@@ -1,0 +1,20 @@
+.DS_Store
+node_modules/
+__pycache__/
+*.pyc
+.env
+.env.*
+
+# generated per machine by .claude/skills/short-editing/engine/setup.mjs
+.claude/skills/short-editing/.runtime/
+.claude/skills/short-editing/assets/music/*.mp3
+.claude/skills/short-editing/assets/icons/*.png
+.claude/skills/short-editing/assets/icons/glyph/
+
+# raw footage and renders (large binaries — keep out of git)
+video-agent/.tmp/
+video-agent/edits/*/output/
+*.mp4
+*.mov
+*.mkv
+*.wav
