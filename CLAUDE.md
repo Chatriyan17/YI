@@ -21,10 +21,11 @@ are examples of the wrapper, not the plan.
 **Every script follows the dopamine loop** in the playbook: stakes, the big question, the head
 fake and the rehook, with the line that carries each step named under the script.
 
-**Series format: Old Computer vs AI.** Every post is one round of a rivalry between two
-characters, refereed by a narrator; the round number is the book section. Read the series bible
+**Series format: Old Tech vs New AI, hosted by Chatriyan.** Every post is a conversational reel:
+characters debate, and the creator (Chatriyan) steps in as host to settle it with the book's
+lesson; the round number is the book section. Read the series bible
 `video-agent/series/rivalry.md` before writing a round, follow its rules (the section decides
-the winner, every round has a checkable measure), and update its scoreboard.
+the winner, every round has a checkable measure, no real brand speaks), and update its scoreboard.
 
 **The creator's content** is the PDF *Designing AI Products: Interaction* (UX Gym Blaze, 353
 pages): 72 numbered sections in 13 chapters (1.1 to 13.4), plus an appendix A.1 to A.14. Each
