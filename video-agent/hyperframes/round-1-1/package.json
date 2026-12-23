@@ -1,0 +1,16 @@
+{
+  "name": "round-1-1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.10.66 preview",
+    "check": "npx --yes hyperframes@0.10.66 check",
+    "render": "npx --yes hyperframes@0.10.66 render",
+    "share": "npx --yes hyperframes@0.10.66 share",
+    "build": "node tools/build.mjs"
+  },
+  "devDependencies": {
+    "three": "0.180.0",
+    "esbuild": "0.25.10"
+  }
+}

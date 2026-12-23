@@ -22,3 +22,6 @@ video-agent/edits/*/output/
 # HyperFrames working files (snapshots, check reports, caches); renders are *.mp4 above
 video-agent/hyperframes/*/.hyperframes/
 video-agent/hyperframes/*/node_modules/
+
+# bundled sound effects (Pixabay licence: use in videos, do not redistribute as files); tools/build.mjs copies them in
+video-agent/hyperframes/*/assets/sfx/*.mp3
