@@ -21,7 +21,12 @@ are examples of the wrapper, not the plan.
 **Every script follows the dopamine loop** in the playbook: stakes, the big question, the head
 fake and the rehook, with the line that carries each step named under the script.
 
-**Series format: Old Tech vs New AI, hosted by Chatriyan.** Every post is a conversational reel:
+**Two standing rules for every post** (creator, 23 Dec 2026): never say or show the book's section
+or round number ("section 1.1", "Round 1.1") in a script, on screen, or in a title, caption or
+description; it is for our files only. And right after the hook, Chatriyan says "Hi, my name is
+Chatriyan. This is Design for AI…", blended into the content, not as a separate intro.
+
+**Series: Design for AI, hosted by Chatriyan. Format: Old Tech vs New AI.** Every post is a conversational reel:
 characters debate, and the creator (Chatriyan) steps in as host to settle it with the book's
 lesson; the round number is the book section. Read the series bible
 `video-agent/series/rivalry.md` before writing a round, follow its rules (the section decides

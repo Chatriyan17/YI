@@ -1,4 +1,6 @@
-# Series bible: Old Tech vs New AI, hosted by Chatriyan
+# Series bible: Design for AI, hosted by Chatriyan
+
+The series name is **Design for AI** (creator, 23 Dec 2026). Old Tech vs New AI is its debate format.
 
 Every post is a conversational reel: a debate between characters, and the creator, Chatriyan,
 steps in as host to settle it with the lesson. The round number is the book section the post
@@ -35,6 +37,16 @@ and YouTube by name, Keyboard as a generic character. Two guardrails keep that s
    of the logo.
 
 ## Rules for every round
+
+**Reminder, set by the creator on 23 Dec 2026, for every post:**
+
+- **Never mention the section or round number** ("section 1.1", "Round 1.1") in anything the viewer
+  hears or sees: script lines, on-screen text, end cards, titles, captions, descriptions. Say "this
+  round" and "next round". The numbers are only for our own files and the scoreboard below.
+- **Chatriyan introduces himself and the series right after the hook**: "Hi, my name is Chatriyan.
+  This is Design for AI…". Blend it into the content: he enters to answer the question the hook
+  just raised, and the sentence that names the series carries straight on into the point
+  ("This is Design for AI, and both teams are right."). Never a separate intro that stops the story.
 
 1. **The book section decides the winner.** Never force a result the section doesn't support. A
    section with no fair contest becomes a draw, or an exhibition round where both teams act out
