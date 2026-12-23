@@ -49,7 +49,6 @@ After the 3 hooks, give a one-sentence recommendation on which to lead with and 
 ## Resources
 
 - `hooks-database.md` — the 100 hook formulas, organized by category, with examples and best-platform tags. **Always read this when the skill activates.**
-- `preview.html` — a styled HTML reference users can open in a browser or send to writers.
 
 ## Workflow tip
 
