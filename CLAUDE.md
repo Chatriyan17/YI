@@ -20,10 +20,19 @@ are examples of the wrapper, not the plan.
 
 ## Voice
 
-- Voiceovers use the creator's cloned ElevenLabs voice **Chatriyan** (`voice_id`
-  `ip1met5s8ql0LsVC4o7L`), model `eleven_v4`, through the ElevenLabs plugin
-  (enabled in `.claude/settings.json`). Generations spend the creator's ElevenLabs credits.
-- Measured pace: about **150 words a minute** (30 words in 12 seconds). Time scripts at 150 wpm.
+- **The creator records every script themselves** (audio only, on their phone). Text-to-speech
+  is not used for narration: it doesn't keep the creator's English pronunciation.
+- Processing, in ElevenLabs flows through the ElevenLabs plugin (enabled in
+  `.claude/settings.json`): Voice Isolator to remove noise, then, if the creator keeps that
+  choice after the first test, Voice Changer (`eleven_voice_changer_v2`) into their cloned voice
+  **Chatriyan** (`voice_id` `ip1met5s8ql0LsVC4o7L`), which keeps their timing and pronunciation.
+  Speech to Text (`eleven_scribe_v1`, with word timestamps) gives the caption timings.
+  Generations spend the creator's ElevenLabs credits.
+- Recordings reach this session as a chat attachment or from the creator's Google Drive.
+  Upload them to a flow with `creative_create_asset_upload`, a PUT to the upload URL, and
+  `creative_finalize_asset_upload`.
+- Pace: time scripts at about **150 words a minute** until the first recording gives the
+  creator's real pace.
 - Each new cloud session must sign in to ElevenLabs once: run
   `claude mcp login plugin:elevenlabs:elevenlabs --no-browser` inside a pseudo-terminal
   (`script`), give the user the link, and paste back the `localhost` address they land on.
