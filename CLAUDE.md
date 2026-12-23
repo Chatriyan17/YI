@@ -59,6 +59,7 @@ the creator to attach it again.
 | 4. Visuals | `canvas-design` (thumbnails, posters), `theme-factory`, `broll` (search own B-roll) |
 | 5. Editing — talking head / screen | `editing` (router), `studio-setup` (first-time install), `short-editing`, `youtube-editing`, `yt-edit` (dead-air EDL from transcript), `clips` (long → shorts), `steal` (copy an editing style), `short-translate` |
 | 6. Editing — motion graphics in code | `remotion-best-practices` (router), `remotion-create`, `remotion-captions`, `remotion-elements`, `remotion-render`, `remotion-studio`, and the other `remotion-*` |
+| 6b. Motion graphics in HTML (alternative to Remotion) | `hyperframes` plugin: `hyperframes:hyperframes` (read first), `hyperframes:hyperframes-cli`, `hyperframes:hyperframes-registry`, `hyperframes:style-sampling`, `hyperframes:reverse-any-video` |
 | 7. Packaging & publishing | `yt-package` (titles/thumbnail text), `yt-seo`, `yt-chapters`, `caption-writer-sms`, `post-writer-sms` |
 | 8. Repurposing | `content-repurposer-sms`, `thread-writer-sms`, `carousel-writer-sms`, `content-calendar-sms` |
 | 9. Analytics & iteration | `performance-analyzer-sms`, `content-pattern-analyzer-sms`, `audience-growth-tracker-sms`, `optimization-advisor-sms`, `yt-comment` |
@@ -69,6 +70,11 @@ the creator to attach it again.
 - `short-editing` engine needs a one-time `node .claude/skills/short-editing/engine/setup.mjs`
   (npm packages, Chromium, whisper.cpp + ~0.5 GB model, generated music). Check with `--check`.
 - Remotion is free for individuals and teams of up to 3; bigger teams need a license (`remotion-license`).
+- HyperFrames (HeyGen, Apache-2.0) is a plugin enabled in `.claude/settings.json`; it needs Node 22.19+
+  and ffmpeg. Start Shorts with `init <dir> --resolution portrait --skip-skills`. The template loads GSAP
+  from `cdn.jsdelivr.net`, which the cloud network blocks: copy `dist/gsap.min.js` from the npm `gsap`
+  package into `assets/` and point the script tag there. Set `HYPERFRAMES_NO_TELEMETRY=1` to turn off
+  its usage reporting.
 - Optional keys, never committed: YouTube Data API (`youtube`), ElevenLabs (`youtube-editing` transcription / `short-translate`).
 
 ## Conventions
