@@ -29,9 +29,10 @@ up to about 13.5). Each numbered subsection is one post.
 - **The creator records every script themselves** (audio only, on their phone). Text-to-speech
   is not used for narration: it doesn't keep the creator's English pronunciation.
 - Processing, in ElevenLabs flows through the ElevenLabs plugin (enabled in
-  `.claude/settings.json`): Voice Isolator to remove noise, then, if the creator keeps that
-  choice after the first test, Voice Changer (`eleven_voice_changer_v2`) into their cloned voice
-  **Chatriyan** (`voice_id` `ip1met5s8ql0LsVC4o7L`), which keeps their timing and pronunciation.
+  `.claude/settings.json`): Voice Isolator to remove noise, then Voice Changer
+  (`eleven_voice_changer_v2`) into their cloned voice **Chatriyan** (`voice_id`
+  `ip1met5s8ql0LsVC4o7L`), which keeps their timing and pronunciation. The creator chose the
+  Voice Changer version over their cleaned raw voice after the first test (23 Dec 2026).
   Speech to Text (`eleven_scribe_v1`, with word timestamps) gives the caption timings.
   Generations spend the creator's ElevenLabs credits.
 - Recordings reach this session as a chat attachment or from the creator's Google Drive.
