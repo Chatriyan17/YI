@@ -12,6 +12,10 @@ judge-and-measure rule. It was decoded from @goofygen_chess; the full report is
 `research/goofygen_chess/goofygen_decode.pdf`. Copy his strategy and structure only, never his
 jokes, lines or branding.
 
+The channel is **UXplained**. `video-agent/voice.md` says who it is for (designers first, and all of India
+for the fun of it), how one video serves both, and how it ends on YouTube (subscribe) and Instagram
+(follow). Read it with the playbook.
+
 **Topics come from the user's own content.** The user supplies what each video teaches (terms,
 tools, tips, facts). The playbook is only the wrapper: one idea, a contest with a judge and a
 measure, a stake, a concrete first 3 seconds, the lesson at the deciding moment, the aftermath and
