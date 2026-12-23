@@ -37,8 +37,15 @@ up to about 13.5). Each numbered subsection is one post.
 - Recordings reach this session as a chat attachment or from the creator's Google Drive.
   Upload them to a flow with `creative_create_asset_upload`, a PUT to the upload URL, and
   `creative_finalize_asset_upload`.
-- Pace: time scripts at about **150 words a minute** until the first recording gives the
-  creator's real pace.
+- **Run order saves credits:** run Voice Isolator on its own first, and only after it completes
+  run Voice Changer and Speech to Text. Running them in one call re-runs the isolator for each
+  output (the first test paid for it three times: 1,236 credits instead of the 582 estimated).
+- Pace, measured on the first recording: 94 words a minute raw, with long pauses (nine over
+  0.35 s, up to 2 s); about **140 words a minute** once pauses are trimmed to 0.25 s. Time scripts
+  at 140 wpm (45 s ≈ 105 words) and always trim pauses in the edit.
+- **Captions come from the script text**, aligned to the Speech to Text word timings, never from
+  the raw transcript: it heard "Hick's law" as "Hitler". In scripts, mark terms that can blur
+  together with a short pause cue.
 - Each new cloud session must sign in to ElevenLabs once: run
   `claude mcp login plugin:elevenlabs:elevenlabs --no-browser` inside a pseudo-terminal
   (`script`), give the user the link, and paste back the `localhost` address they land on.
