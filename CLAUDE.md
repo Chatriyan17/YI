@@ -21,32 +21,28 @@ are examples of the wrapper, not the plan.
 **Every script follows the dopamine loop** in the playbook: stakes, the big question, the head
 fake and the rehook, with the line that carries each step named under the script.
 
-**The creator's content** is one long document of about 70 posts, numbered by section (1.1, 1.2 …
-up to about 13.5). Each numbered subsection is one post.
+**The creator's content** is the PDF *Designing AI Products: Interaction* (UX Gym Blaze, 353
+pages): 72 numbered sections in 13 chapters (1.1 to 13.4), plus an appendix A.1 to A.14. Each
+numbered section is one post. The PDF is not in this repo, which is public: in a new session, ask
+the creator to attach it again.
 
 ## Voice
 
-- **The creator records every script themselves** (audio only, on their phone). Text-to-speech
-  is not used for narration: it doesn't keep the creator's English pronunciation.
-- Processing, in ElevenLabs flows through the ElevenLabs plugin (enabled in
-  `.claude/settings.json`): Voice Isolator to remove noise, then Voice Changer
-  (`eleven_voice_changer_v2`) into their cloned voice **Chatriyan** (`voice_id`
-  `ip1met5s8ql0LsVC4o7L`), which keeps their timing and pronunciation. The creator chose the
-  Voice Changer version over their cleaned raw voice after the first test (23 Dec 2026).
-  Speech to Text (`eleven_scribe_v1`, with word timestamps) gives the caption timings.
-  Generations spend the creator's ElevenLabs credits.
-- Recordings reach this session as a chat attachment or from the creator's Google Drive.
-  Upload them to a flow with `creative_create_asset_upload`, a PUT to the upload URL, and
-  `creative_finalize_asset_upload`.
-- **Run order saves credits:** run Voice Isolator on its own first, and only after it completes
-  run Voice Changer and Speech to Text. Running them in one call re-runs the isolator for each
-  output (the first test paid for it three times: 1,236 credits instead of the 582 estimated).
-- Pace, measured on the first recording: 94 words a minute raw, with long pauses (nine over
-  0.35 s, up to 2 s); about **140 words a minute** once pauses are trimmed to 0.25 s. Time scripts
-  at 140 wpm (45 s ≈ 105 words) and always trim pauses in the edit.
-- **Captions come from the script text**, aligned to the Speech to Text word timings, never from
-  the raw transcript: it heard "Hick's law" as "Hitler". In scripts, mark terms that can blur
-  together with a short pause cue.
+- **Narration is text-to-speech with a standard ElevenLabs voice the creator made** (decided
+  23 Dec 2026). Its name and `voice_id` are still to be confirmed: the workspace's own voices
+  list only shows the clone **Chatriyan** (`ip1met5s8ql0LsVC4o7L`). Find voices with
+  `voices_list_mine` or `creative_list_voices`; never guess a `voice_id`.
+- Dropped routes: text-to-speech with the clone (its pronunciation didn't feel like the creator)
+  and the creator recording every script through Voice Changer.
+- Text-to-speech runs through the ElevenLabs plugin (enabled in `.claude/settings.json`) with
+  `creative_generate_speech`, which returns word timings. Generations spend the creator's
+  ElevenLabs credits.
+- **Captions come from the script text**, aligned to the word timings, never from a raw
+  transcript (Speech to Text once heard "Hick's law" as "Hitler").
+- Time scripts at about 150 words a minute, then re-measure with the chosen voice.
+- If a recording is ever processed: run Voice Isolator on its own first, then Voice Changer and
+  Speech to Text. Running them in one call re-runs the isolator for each output (the first test
+  paid for it three times: 1,236 credits instead of the 582 estimated).
 - Each new cloud session must sign in to ElevenLabs once: run
   `claude mcp login plugin:elevenlabs:elevenlabs --no-browser` inside a pseudo-terminal
   (`script`), give the user the link, and paste back the `localhost` address they land on.
