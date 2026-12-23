@@ -1,13 +1,20 @@
 {
+  "enabledPlugins": {
+    "elevenlabs@elevenlabs": true,
+    "hyperframes@hyperframes": true
+  },
   "extraKnownMarketplaces": {
     "elevenlabs": {
       "source": {
         "source": "github",
         "repo": "elevenlabs/plugin"
       }
+    },
+    "hyperframes": {
+      "source": {
+        "source": "github",
+        "repo": "heygen-com/hyperframes"
+      }
     }
-  },
-  "enabledPlugins": {
-    "elevenlabs@elevenlabs": true
   }
 }

@@ -58,5 +58,13 @@ and YouTube by name, Keyboard as a generic character. Two guardrails keep that s
 ## Voices and looks
 
 To choose before the first video: Chatriyan (the creator's standard ElevenLabs voice, name still
-to confirm) and one voice per recurring character. Record each `voice_id` here once chosen, and
-the look of each character once it is designed.
+to confirm) and one voice per recurring character. Record each `voice_id` here once chosen.
+
+Looks, first test (23 Dec 2026, `video-agent/hyperframes/round-1-1-cast-test`): flat cartoon
+characters on a dark purple stage, each with a name tag in its team colour (Old Tech amber, New AI
+teal, host pink). ChatGPT is a teal-outlined chat bubble, Claude a coral-outlined chat bubble with
+its tail on the other side, Google Maps a red map pin with a face, YouTube a red play-button circle,
+Keyboard a dark keyboard whose space bar is its mouth, Chatriyan a generic illustrated host until
+the creator sends a photo. To fix before the first real episode: give Chatriyan a clear "stop"
+pose (one palm out, not both hands at his head), give YouTube pupils, and draw every character
+about 1.3 to 1.5 times larger so they read on a phone.

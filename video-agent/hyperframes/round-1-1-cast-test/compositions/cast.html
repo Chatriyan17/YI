@@ -1,0 +1,451 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Inter", sans-serif;
+      color: #fff;
+    }
+    #c-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 36%, #2b2070 0%, #151039 46%, #0b0a1f 100%);
+    }
+    #c-floor {
+      position: absolute;
+      left: 120px;
+      top: 1030px;
+      width: 660px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.07);
+    }
+    .abs {
+      position: absolute;
+    }
+    .rig {
+      position: absolute;
+      inset: 0;
+    }
+    .tag {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      font-weight: 700;
+      font-size: 28px;
+      line-height: 1;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(10, 8, 30, 0.82);
+      border: 3px solid currentColor;
+    }
+    .old {
+      color: #ffb020;
+    }
+    .new {
+      color: #4ce0d2;
+    }
+    .host {
+      color: #ff7ad1;
+    }
+    #c-score {
+      left: 120px;
+      top: 300px;
+      width: 768px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 40px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    #c-score .num {
+      color: #fff;
+    }
+    #c-round {
+      left: 384px;
+      top: 394px;
+      width: 240px;
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 28px;
+      letter-spacing: 0.12em;
+      border-radius: 999px;
+      background: #ffd54a;
+      color: #1a1440;
+    }
+    #c-vs {
+      left: 350px;
+      top: 520px;
+      width: 190px;
+      height: 150px;
+    }
+    #c-vs .vs-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 112px;
+      color: #ffd54a;
+    }
+    #c-gpt {
+      left: 550px;
+      top: 468px;
+      width: 220px;
+      height: 250px;
+    }
+    #c-aura {
+      position: absolute;
+      left: -40px;
+      top: -40px;
+      width: 300px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(76, 224, 210, 0.55) 0%, rgba(76, 224, 210, 0) 70%);
+    }
+    #c-claude {
+      left: 560px;
+      top: 760px;
+      width: 200px;
+      height: 240px;
+    }
+    #c-maps {
+      left: 165px;
+      top: 455px;
+      width: 140px;
+      height: 230px;
+    }
+    #c-yt {
+      left: 165px;
+      top: 705px;
+      width: 140px;
+      height: 190px;
+    }
+    #c-kb {
+      left: 145px;
+      top: 905px;
+      width: 180px;
+      height: 165px;
+    }
+    #c-host {
+      left: 350px;
+      top: 690px;
+      width: 190px;
+      height: 380px;
+    }
+    .year {
+      position: absolute;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 30px;
+      padding: 4px 12px;
+      border-radius: 10px;
+      background: #fff;
+      color: #1a1440;
+    }
+    #c-caps {
+      left: 120px;
+      top: 1090px;
+      width: 660px;
+      height: 158px;
+    }
+    .cap {
+      position: absolute;
+      inset: 0;
+    }
+    .cap-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+    }
+    .speaker {
+      font-weight: 900;
+      font-size: 30px;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+    .line {
+      font-weight: 900;
+      font-size: 42px;
+      line-height: 1.12;
+      color: #fff;
+      text-shadow: 0 4px 0 rgba(0, 0, 0, 0.55);
+    }
+  </style>
+
+  <div id="root" data-composition-id="cast" data-width="1080" data-height="1920">
+    <div id="c-bg"></div>
+    <div id="c-floor"></div>
+
+    <div id="c-score" class="abs clip" data-start="0" data-duration="10" data-track-index="1">
+      <span class="old">OLD TECH</span><span class="num" id="c-score-num">0 : 0</span
+      ><span class="new">NEW AI</span>
+    </div>
+    <div id="c-round" class="abs clip" data-start="0" data-duration="10" data-track-index="1">ROUND 1.1</div>
+
+    <div id="c-vs" class="abs clip" data-start="0" data-duration="7.8" data-track-index="2">
+      <div class="vs-inner" id="c-vs-inner">VS</div>
+    </div>
+
+    <!-- NEW AI: ChatGPT (own design, name tag, no logo) -->
+    <div id="c-gpt" class="abs clip" data-start="0" data-duration="10" data-track-index="3">
+      <div class="rig" id="c-gpt-rig">
+        <div id="c-aura"></div>
+        <svg width="220" height="200" viewBox="0 0 220 200">
+          <path
+            d="M34 14 H186 A30 30 0 0 1 216 44 V126 A30 30 0 0 1 186 156 H96 L58 192 V156 H34 A30 30 0 0 1 4 126 V44 A30 30 0 0 1 34 14 Z"
+            fill="#e9fff7" stroke="#10a37f" stroke-width="8" stroke-linejoin="round"
+          />
+          <ellipse id="c-gpt-eye-l" cx="82" cy="72" rx="11" ry="14" fill="#13343b" />
+          <ellipse id="c-gpt-eye-r" cx="138" cy="72" rx="11" ry="14" fill="#13343b" />
+          <circle cx="60" cy="100" r="9" fill="#10a37f" opacity="0.35" />
+          <circle cx="160" cy="100" r="9" fill="#10a37f" opacity="0.35" />
+          <ellipse id="c-gpt-mouth" cx="110" cy="114" rx="20" ry="12" fill="#13343b" />
+        </svg>
+        <div class="tag new" style="top: 208px">ChatGPT</div>
+      </div>
+    </div>
+
+    <!-- NEW AI: Claude (own design, name tag, no logo) -->
+    <div id="c-claude" class="abs clip" data-start="2.2" data-duration="7.8" data-track-index="4">
+      <div class="rig" id="c-claude-rig">
+        <svg width="200" height="182" viewBox="0 0 220 200">
+          <path
+            d="M34 14 H186 A30 30 0 0 1 216 44 V126 A30 30 0 0 1 186 156 H162 V192 L124 156 H34 A30 30 0 0 1 4 126 V44 A30 30 0 0 1 34 14 Z"
+            fill="#fff1ea" stroke="#d97757" stroke-width="8" stroke-linejoin="round"
+          />
+          <ellipse id="c-cl-eye-l" cx="82" cy="72" rx="11" ry="14" fill="#3a1d12" />
+          <ellipse id="c-cl-eye-r" cx="138" cy="72" rx="11" ry="14" fill="#3a1d12" />
+          <circle cx="60" cy="100" r="9" fill="#d97757" opacity="0.35" />
+          <circle cx="160" cy="100" r="9" fill="#d97757" opacity="0.35" />
+          <ellipse id="c-cl-mouth" cx="110" cy="114" rx="20" ry="12" fill="#3a1d12" />
+        </svg>
+        <div class="tag new" style="top: 190px">Claude</div>
+        <div class="year" id="c-cl-year" style="left: 150px; top: -14px">2023</div>
+      </div>
+    </div>
+
+    <!-- OLD TECH: Google Maps (own map-pin design, name tag, no logo) -->
+    <div id="c-maps" class="abs clip" data-start="3.8" data-duration="6.2" data-track-index="5">
+      <div class="rig" id="c-maps-rig">
+        <svg width="140" height="185" viewBox="0 0 140 185">
+          <path
+            d="M70 180 C50 140 6 118 6 70 A64 64 0 1 1 134 70 C134 118 90 140 70 180 Z"
+            fill="#ea4335" stroke="#b3261e" stroke-width="5"
+          />
+          <circle cx="70" cy="70" r="40" fill="#fff" />
+          <ellipse id="c-maps-eye-l" cx="56" cy="62" rx="6" ry="8" fill="#222" />
+          <ellipse id="c-maps-eye-r" cx="84" cy="62" rx="6" ry="8" fill="#222" />
+          <ellipse id="c-maps-mouth" cx="70" cy="88" rx="11" ry="7" fill="#222" />
+        </svg>
+        <div class="tag old" style="top: 192px">Google Maps</div>
+        <div class="year" id="c-maps-year" style="left: 104px; top: -6px">2018</div>
+      </div>
+    </div>
+
+    <!-- OLD TECH: YouTube (own play-button design, name tag, no logo) -->
+    <div id="c-yt" class="abs clip" data-start="6.2" data-duration="3.8" data-track-index="6">
+      <div class="rig" id="c-yt-rig">
+        <svg width="140" height="140" viewBox="0 0 140 140">
+          <circle cx="70" cy="70" r="64" fill="#ff3040" stroke="#c4122a" stroke-width="5" />
+          <ellipse id="c-yt-eye-l" cx="52" cy="42" rx="7" ry="9" fill="#fff" />
+          <ellipse id="c-yt-eye-r" cx="88" cy="42" rx="7" ry="9" fill="#fff" />
+          <path d="M60 56 L88 72 L60 88 Z" fill="#fff" />
+          <ellipse id="c-yt-mouth" cx="70" cy="108" rx="12" ry="6" fill="#5a0010" />
+        </svg>
+        <div class="tag old" style="top: 148px">YouTube</div>
+      </div>
+    </div>
+
+    <!-- OLD TECH: Keyboard (generic) -->
+    <div id="c-kb" class="abs clip" data-start="6.35" data-duration="3.65" data-track-index="7">
+      <div class="rig" id="c-kb-rig">
+        <svg width="180" height="115" viewBox="0 0 180 115">
+          <rect x="4" y="4" width="172" height="107" rx="18" fill="#2b2f3a" stroke="#11131a" stroke-width="5" />
+          <rect x="16" y="16" width="18" height="14" rx="4" fill="#e9ecf2" />
+          <rect x="39" y="16" width="18" height="14" rx="4" fill="#e9ecf2" />
+          <rect x="62" y="16" width="18" height="14" rx="4" fill="#e9ecf2" />
+          <rect x="85" y="16" width="18" height="14" rx="4" fill="#e9ecf2" />
+          <rect x="108" y="16" width="18" height="14" rx="4" fill="#e9ecf2" />
+          <rect x="131" y="16" width="18" height="14" rx="4" fill="#e9ecf2" />
+          <rect x="146" y="16" width="18" height="14" rx="4" fill="#e9ecf2" />
+          <rect x="50" y="36" width="30" height="30" rx="7" fill="#fff" />
+          <rect x="100" y="36" width="30" height="30" rx="7" fill="#fff" />
+          <circle id="c-kb-eye-l" cx="65" cy="51" r="7" fill="#11131a" />
+          <circle id="c-kb-eye-r" cx="115" cy="51" r="7" fill="#11131a" />
+          <rect id="c-kb-mouth" x="52" y="80" width="76" height="16" rx="8" fill="#e9ecf2" />
+        </svg>
+        <div class="tag old" style="top: 122px">Keyboard</div>
+      </div>
+    </div>
+
+    <!-- HOST: Chatriyan (generic illustrated host until a photo arrives) -->
+    <div id="c-host" class="abs clip" data-start="7.6" data-duration="2.4" data-track-index="8">
+      <div class="rig" id="c-host-rig">
+        <svg width="190" height="330" viewBox="0 0 190 330">
+          <rect x="70" y="250" width="20" height="68" rx="8" fill="#23242b" />
+          <rect x="100" y="250" width="20" height="68" rx="8" fill="#23242b" />
+          <ellipse cx="80" cy="321" rx="18" ry="8" fill="#111" />
+          <ellipse cx="110" cy="321" rx="18" ry="8" fill="#111" />
+          <g id="c-host-arm-l">
+            <rect x="30" y="96" width="18" height="76" rx="9" fill="#3b5bdb" />
+            <circle cx="39" cy="92" r="13" fill="#a86b4a" />
+          </g>
+          <g id="c-host-arm-r">
+            <rect x="142" y="96" width="18" height="76" rx="9" fill="#3b5bdb" />
+            <circle cx="151" cy="92" r="13" fill="#a86b4a" />
+          </g>
+          <rect x="52" y="150" width="86" height="110" rx="26" fill="#3b5bdb" />
+          <rect x="85" y="130" width="20" height="24" rx="6" fill="#a86b4a" />
+          <circle cx="95" cy="92" r="44" fill="#a86b4a" />
+          <path
+            d="M51 86 C52 50 80 40 98 42 C120 42 140 56 139 84 C128 70 108 64 92 66 C76 66 62 74 51 86 Z"
+            fill="#1d1d1d"
+          />
+          <path d="M64 104 C70 134 120 134 126 104 C116 122 74 122 64 104 Z" fill="#2b1d16" opacity="0.55" />
+          <ellipse id="c-host-eye-l" cx="80" cy="92" rx="5" ry="6.5" fill="#1d1d1d" />
+          <ellipse id="c-host-eye-r" cx="110" cy="92" rx="5" ry="6.5" fill="#1d1d1d" />
+          <ellipse id="c-host-mouth" cx="95" cy="114" rx="12" ry="6" fill="#5b2a1a" />
+        </svg>
+        <div class="tag host" style="top: 340px">Chatriyan · host</div>
+      </div>
+    </div>
+
+    <!-- Captions: the script's own lines (Round 1.1, lines 1, 2, 3, 6, 8) -->
+    <div id="c-caps" class="abs" data-track-kind="captions">
+      <div id="c-cap1" class="cap clip" data-start="0" data-duration="2.2" data-track-index="9">
+        <div class="cap-inner" id="c-cap1-in">
+          <div class="speaker new">CHATGPT</div>
+          <div class="line">I'm the superpower<br />of 2022.</div>
+        </div>
+      </div>
+      <div id="c-cap2" class="cap clip" data-start="2.2" data-duration="1.6" data-track-index="9">
+        <div class="cap-inner" id="c-cap2-in">
+          <div class="speaker new">CLAUDE</div>
+          <div class="line">And I showed up<br />right after.</div>
+        </div>
+      </div>
+      <div id="c-cap3" class="cap clip" data-start="3.8" data-duration="2.4" data-track-index="9">
+        <div class="cap-inner" id="c-cap3-in">
+          <div class="speaker old">GOOGLE MAPS</div>
+          <div class="line">Superpower? I predicted<br />your traffic in 2018.</div>
+        </div>
+      </div>
+      <div id="c-cap4" class="cap clip" data-start="6.2" data-duration="1.4" data-track-index="9">
+        <div class="cap-inner" id="c-cap4-in">
+          <div class="speaker old">GOOGLE MAPS</div>
+          <div class="line">We were AI first.</div>
+        </div>
+      </div>
+      <div id="c-cap5" class="cap clip" data-start="7.6" data-duration="2.4" data-track-index="9">
+        <div class="cap-inner" id="c-cap5-in">
+          <div class="speaker host">CHATRIYAN</div>
+          <div class="line">Stop. I'm Chatriyan,<br />and both teams are right.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Deterministic mouth flaps for a speaking window (no randomness, no timers).
+    const flap = [1, 0.35, 0.85, 0.3, 0.95, 0.45, 0.7, 0.25];
+    function talk(mouth, start, end) {
+      let i = 0;
+      for (let t = start; t < end - 0.06; t += 0.11) {
+        tl.to(mouth, { scaleY: flap[i % flap.length], duration: 0.055, ease: "power1.inOut", transformOrigin: "50% 50%" }, t);
+        i += 1;
+      }
+      tl.to(mouth, { scaleY: 0.3, duration: 0.08, transformOrigin: "50% 50%" }, end);
+    }
+    // A blink: close, then open; the right eye trails the left by a frame.
+    function blink(left, right, t) {
+      tl.to(left, { scaleY: 0.1, duration: 0.05, transformOrigin: "50% 50%" }, t);
+      tl.to(left, { scaleY: 1, duration: 0.08, transformOrigin: "50% 50%" }, t + 0.07);
+      tl.to(right, { scaleY: 0.1, duration: 0.05, transformOrigin: "50% 50%" }, t + 0.033);
+      tl.to(right, { scaleY: 1, duration: 0.08, transformOrigin: "50% 50%" }, t + 0.103);
+    }
+    // A small bob while talking, finite repeats only.
+    function bob(rig, start, end, amount) {
+      const n = Math.max(1, Math.floor((end - start) / 0.36));
+      tl.fromTo(rig, { y: 0 }, { y: -amount, duration: 0.18, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1 }, start);
+    }
+
+    // Resting mouths.
+    ["#c-gpt-mouth", "#c-cl-mouth", "#c-maps-mouth", "#c-yt-mouth", "#c-kb-mouth", "#c-host-mouth"].forEach((m) =>
+      tl.set(m, { scaleY: 0.3, transformOrigin: "50% 50%" }, 0),
+    );
+
+    // 0.0 ChatGPT is already on screen (frame 0 is the hook), aura pulsing.
+    tl.fromTo("#c-gpt-rig", { scale: 0.97 }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, 0);
+    tl.fromTo("#c-aura", { opacity: 0.25, scale: 0.9 }, { opacity: 0.85, scale: 1.08, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0.1);
+    talk("#c-gpt-mouth", 0.12, 2.0);
+    bob("#c-gpt-rig", 0.12, 2.0, 7);
+    blink("#c-gpt-eye-l", "#c-gpt-eye-r", 1.35);
+    tl.fromTo("#c-cap1-in", { scale: 0.96 }, { scale: 1, duration: 0.2, ease: "power2.out" }, 0);
+
+    // VS emblem.
+    tl.fromTo("#c-vs-inner", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.4)" }, 0.3);
+
+    // 2.2 Claude slides in from the right, 2023 tag pops.
+    tl.fromTo("#c-claude-rig", { x: 260, rotation: 12 }, { x: 0, rotation: 0, duration: 0.45, ease: "back.out(1.6)" }, 2.2);
+    tl.fromTo("#c-cl-year", { scale: 0 }, { scale: 1, duration: 0.25, ease: "back.out(3)" }, 2.5);
+    tl.fromTo("#c-cap2-in", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.15, ease: "power2.out" }, 2.2);
+    talk("#c-cl-mouth", 2.45, 3.7);
+    tl.to("#c-gpt-rig", { rotation: -6, duration: 0.2, ease: "power2.out" }, 2.35);
+    tl.to("#c-gpt-rig", { rotation: 0, duration: 0.3, ease: "power2.inOut" }, 3.2);
+    blink("#c-cl-eye-l", "#c-cl-eye-r", 3.15);
+
+    // 3.8 Google Maps drops in: fall, squash, settle.
+    tl.fromTo("#c-maps-rig", { y: -620 }, { y: 0, duration: 0.36, ease: "power2.in" }, 3.8);
+    tl.to("#c-maps-rig", { scaleY: 0.72, scaleX: 1.18, duration: 0.07, ease: "power1.out", transformOrigin: "50% 100%" }, 4.16);
+    tl.to("#c-maps-rig", { scaleY: 1, scaleX: 1, duration: 0.4, ease: "elastic.out(1, 0.4)", transformOrigin: "50% 100%" }, 4.23);
+    tl.fromTo("#c-maps-year", { scale: 0 }, { scale: 1, duration: 0.25, ease: "back.out(3)" }, 4.4);
+    tl.fromTo("#c-cap3-in", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.15, ease: "power2.out" }, 3.8);
+    talk("#c-maps-mouth", 4.35, 6.1);
+    tl.to("#c-vs-inner", { scale: 1.15, duration: 0.12, ease: "power2.out", yoyo: true, repeat: 1 }, 4.2);
+    blink("#c-maps-eye-l", "#c-maps-eye-r", 5.5);
+    blink("#c-gpt-eye-l", "#c-gpt-eye-r", 5.1);
+
+    // 6.2 YouTube and Keyboard pop in (offset, never in unison); Maps keeps talking.
+    tl.fromTo("#c-yt-rig", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(2.2)", transformOrigin: "50% 100%" }, 6.2);
+    tl.fromTo("#c-kb-rig", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(2.6)", transformOrigin: "50% 100%" }, 6.35);
+    tl.fromTo("#c-cap4-in", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.15, ease: "power2.out" }, 6.2);
+    talk("#c-maps-mouth", 6.25, 7.45);
+    tl.to(["#c-kb-eye-l", "#c-kb-eye-r"], { x: 4, duration: 0.2, ease: "power2.out" }, 6.7);
+    blink("#c-yt-eye-l", "#c-yt-eye-r", 7.0);
+    blink("#c-kb-eye-l", "#c-kb-eye-r", 7.3);
+    blink("#c-cl-eye-l", "#c-cl-eye-r", 6.9);
+
+    // 7.6 Chatriyan rises into the middle; VS fades; both teams lean back.
+    tl.to("#c-vs-inner", { opacity: 0, scale: 0.8, duration: 0.15, ease: "power2.in" }, 7.5);
+    tl.fromTo("#c-host-rig", { y: 520 }, { y: 0, duration: 0.45, ease: "power3.out" }, 7.6);
+    tl.fromTo("#c-host-arm-l", { rotation: -10 }, { rotation: 10, duration: 0.2, ease: "sine.inOut", yoyo: true, repeat: 5, transformOrigin: "50% 100%" }, 7.95);
+    tl.fromTo("#c-host-arm-r", { rotation: 8 }, { rotation: -12, duration: 0.24, ease: "sine.inOut", yoyo: true, repeat: 3, transformOrigin: "50% 100%" }, 8.0);
+    tl.fromTo("#c-cap5-in", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.15, ease: "power2.out" }, 7.6);
+    talk("#c-host-mouth", 7.9, 9.75);
+    ["#c-maps-rig", "#c-yt-rig", "#c-kb-rig"].forEach((r, i) => tl.to(r, { x: -14, duration: 0.3, ease: "power2.out" }, 7.62 + i * 0.05));
+    ["#c-gpt-rig", "#c-claude-rig"].forEach((r, i) => tl.to(r, { x: 14, duration: 0.3, ease: "power2.out" }, 7.64 + i * 0.06));
+    blink("#c-host-eye-l", "#c-host-eye-r", 8.6);
+    blink("#c-maps-eye-l", "#c-maps-eye-r", 8.9);
+    blink("#c-gpt-eye-l", "#c-gpt-eye-r", 8.4);
+
+    // 9.2 the scoreboard twitches: the round is about to be called.
+    tl.to("#c-score-num", { scale: 1.12, duration: 0.14, ease: "power2.out", yoyo: true, repeat: 1 }, 9.2);
+
+    window.__timelines["cast"] = tl;
+  </script>
+</template>

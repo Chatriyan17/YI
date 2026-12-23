@@ -18,3 +18,7 @@ video-agent/edits/*/output/
 *.mov
 *.mkv
 *.wav
+
+# HyperFrames working files (snapshots, check reports, caches); renders are *.mp4 above
+video-agent/hyperframes/*/.hyperframes/
+video-agent/hyperframes/*/node_modules/

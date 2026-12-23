@@ -66,7 +66,7 @@ material or that they have permission to turn it into posts.
 | 3. Scripting | `yt-script` (long-form), `studio-script` (Shorts/Reels/TikTok), `yt-shorts`, `yt-retention` |
 | 4. Visuals | `canvas-design` (thumbnails, posters), `theme-factory`, `broll` (search own B-roll) |
 | 5. Editing — talking head / screen | `editing` (router), `studio-setup` (first-time install), `short-editing`, `youtube-editing`, `yt-edit` (dead-air EDL from transcript), `clips` (long → shorts), `steal` (copy an editing style), `short-translate` |
-| 6. Editing — motion graphics in code | `remotion-best-practices` (router), `remotion-create`, `remotion-captions`, `remotion-elements`, `remotion-render`, `remotion-studio`, and the other `remotion-*` |
+| 6. Editing — motion graphics in code | **HyperFrames first**: `hyperframes:hyperframes` (read first), `hyperframes:hyperframes-cli`, `hyperframes:media-use`, `hyperframes:hyperframes-registry`. Backup: `remotion-best-practices` (router) and the other `remotion-*` |
 | 7. Packaging & publishing | `yt-package` (titles/thumbnail text), `yt-seo`, `yt-chapters`, `caption-writer-sms`, `post-writer-sms` |
 | 8. Repurposing | `content-repurposer-sms`, `thread-writer-sms`, `carousel-writer-sms`, `content-calendar-sms` |
 | 9. Analytics & iteration | `performance-analyzer-sms`, `content-pattern-analyzer-sms`, `audience-growth-tracker-sms`, `optimization-advisor-sms`, `yt-comment` |
@@ -76,7 +76,20 @@ material or that they have permission to turn it into posts.
 - Required: `ffmpeg`/`ffprobe`, `node` 20+, `python3`, `yt-dlp` (`pip install yt-dlp`).
 - `short-editing` engine needs a one-time `node .claude/skills/short-editing/engine/setup.mjs`
   (npm packages, Chromium, whisper.cpp + ~0.5 GB model, generated music). Check with `--check`.
-- Remotion is free for individuals and teams of up to 3; bigger teams need a license (`remotion-license`).
+- **Motion graphics: HyperFrames** (HTML, CSS and GSAP rendered to MP4; Apache 2.0), installed as
+  the project plugin `hyperframes@hyperframes` (enabled in `.claude/settings.json`). Projects live
+  in `video-agent/hyperframes/<name>/`; the first test is `round-1-1-cast-test`. Run the CLI
+  through the plugin launcher, from the project folder, with telemetry off unless the creator
+  opts in:
+  `HYPERFRAMES_NO_TELEMETRY=1 node /root/.claude/plugins/cache/hyperframes/hyperframes/<version>/hyperframes/scripts/plugin-cli.mjs <command>`.
+  Work loop: `lint`, `check --json`, `snapshot --at …` (look at the frames), then
+  `render --quality looks -o renders/<name>.mp4` and confirm it with `ffprobe`.
+- HyperFrames notes for this sandbox: the scaffold loads GSAP from a CDN that is blocked here, so
+  each project ships `assets/vendor/gsap.min.js` (from `npm pack gsap@3.15.0`, free under GSAP's
+  standard license). Shorts are 1080×1920; keep text and characters inside the safe zone (288 to
+  1248 px down, 120 to 888 px across, 780 px below 840 px down).
+- Remotion is the backup renderer; it's free for individuals and teams of up to 3, and bigger
+  teams need a license (`remotion-license`).
 - Optional keys, never committed: YouTube Data API (`youtube`), ElevenLabs (`youtube-editing` transcription / `short-translate`).
 
 ## Conventions
