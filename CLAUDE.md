@@ -24,7 +24,8 @@ fake and the rehook, with the line that carries each step named under the script
 **The creator's content** is the PDF *Designing AI Products: Interaction* (UX Gym Blaze, 353
 pages): 72 numbered sections in 13 chapters (1.1 to 13.4), plus an appendix A.1 to A.14. Each
 numbered section is one post. The PDF is not in this repo, which is public: in a new session, ask
-the creator to attach it again.
+the creator to attach it again. On 23 Dec 2026 the creator confirmed the book is their own
+material or that they have permission to turn it into posts.
 
 ## Voice
 
