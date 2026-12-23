@@ -18,6 +18,18 @@ measure, a stake, a concrete first 3 seconds, the lesson at the deciding moment,
 the series. Don't pick topics yourself. The playbook's 30 ideas and the first week's sample scripts
 are examples of the wrapper, not the plan.
 
+## Voice
+
+- Voiceovers use the creator's cloned ElevenLabs voice **Chatriyan** (`voice_id`
+  `ip1met5s8ql0LsVC4o7L`), model `eleven_v4`, through the ElevenLabs plugin
+  (enabled in `.claude/settings.json`). Generations spend the creator's ElevenLabs credits.
+- Measured pace: about **150 words a minute** (30 words in 12 seconds). Time scripts at 150 wpm.
+- Each new cloud session must sign in to ElevenLabs once: run
+  `claude mcp login plugin:elevenlabs:elevenlabs --no-browser` inside a pseudo-terminal
+  (`script`), give the user the link, and paste back the `localhost` address they land on.
+- ElevenLabs audio downloads: if `elevenlabsusercontent.com` is blocked, use the
+  `fallback_download_url` on `storage.googleapis.com`.
+
 ## Pipeline → skills
 
 | Stage | Skills |
