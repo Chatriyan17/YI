@@ -1,5 +1,10 @@
 # @goofygen_chess — first-pass decode (from titles only)
 
+> **Superseded** by `goofygen_decode.pdf` and `playbook.md` (146 Shorts, views, transcripts and
+> comments). Corrections to this file: stakes began in January 2026 with the dance dare, not only in
+> the last era; skits were a side format (8 Shorts, 0.70x their neighbours); eras run Oct–Nov 2025,
+> Dec 2025–Feb 2026, Feb–Sep 2026 and Sep 2026 onward. Kept for history only.
+
 Source: all 144 Shorts on the channel (`shorts-list.tsv`, newest first). This pass uses titles
 alone; transcripts were not reachable from the cloud sandbox (YouTube's bot check). Scripting
 structure, hooks and pacing still need the transcripts — this file is the frame they will fill.

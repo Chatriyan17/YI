@@ -4,6 +4,14 @@ This repo is a content studio run by Claude. Project skills live in `.claude/ski
 (52 skills, sources and licenses in `.claude/skills/SOURCES.md`). Pick the skill for the
 stage you are in; don't improvise a workflow a skill already covers.
 
+## Channel playbook (read first)
+
+The channel makes UI/UX and AI-design edutainment Shorts. Before planning or scripting any video,
+read `research/goofygen_chess/playbook.md` and follow its hooks, templates, pacing and the
+judge-and-measure rule. It was decoded from @goofygen_chess; the full report is
+`research/goofygen_chess/goofygen_decode.pdf`. Copy his strategy and structure only, never his
+jokes, lines or branding.
+
 ## Pipeline → skills
 
 | Stage | Skills |
