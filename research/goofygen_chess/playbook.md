@@ -105,6 +105,9 @@ first bad design). Never announce a series before one test.
 
 ## The 30 ideas, by series (details and hook lines in the PDF, section 7)
 
+These are examples of the wrapper only. Real topics come from the creator's own content; map each
+piece of it onto one of these series shapes.
+
 - **A. Me vs AI** (flagship; his online 1v1, 1.46x): #1 bus ticket screen · #2 food delivery checkout ·
   #3 the client is my mother · #4 one lazy prompt vs one good brief · #5 AI copied my design · #6 me vs 10 AI designs
 - **B. UX term of the day** (numbered in posting order): #7 signifier · #8 Fitts's law · #9 Hick's law ·
@@ -120,6 +123,9 @@ first bad design). Never announce a series before one test.
 Scripts already written in the PDF: #7 (signifier), #1 (Me vs AI: bus ticket), #16 (my mom vs my design).
 
 ## Month 1, from Monday 4 January 2027: 4 Shorts a week
+
+Keep the slots (terms on Monday and Friday, the contest on Wednesday, a test on Saturday) and fill
+them with the creator's own topics. The idea numbers below are the report's examples.
 
 | Week | Mon (term) | Wed (Me vs AI) | Fri (term) | Sat (test a new pattern) |
 |---|---|---|---|---|

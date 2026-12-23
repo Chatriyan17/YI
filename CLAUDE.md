@@ -12,6 +12,12 @@ judge-and-measure rule. It was decoded from @goofygen_chess; the full report is
 `research/goofygen_chess/goofygen_decode.pdf`. Copy his strategy and structure only, never his
 jokes, lines or branding.
 
+**Topics come from the user's own content.** The user supplies what each video teaches (terms,
+tools, tips, facts). The playbook is only the wrapper: one idea, a contest with a judge and a
+measure, a stake, a concrete first 3 seconds, the lesson at the deciding moment, the aftermath and
+the series. Don't pick topics yourself. The playbook's 30 ideas and the first week's sample scripts
+are examples of the wrapper, not the plan.
+
 ## Pipeline → skills
 
 | Stage | Skills |
