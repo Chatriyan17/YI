@@ -21,10 +21,18 @@ are examples of the wrapper, not the plan.
 **Every script follows the dopamine loop** in the playbook: stakes, the big question, the head
 fake and the rehook, with the line that carries each step named under the script.
 
+**Series format: Old Tech vs New AI, hosted by Chatriyan.** Every post is a conversational reel:
+characters debate, and the creator (Chatriyan) steps in as host to settle it with the book's
+lesson; the round number is the book section. Read the series bible
+`video-agent/series/rivalry.md` before writing a round, follow its rules (the section decides
+the winner, every round has a checkable measure, brand characters only say true things and never
+use official logos), and update its scoreboard.
+
 **The creator's content** is the PDF *Designing AI Products: Interaction* (UX Gym Blaze, 353
 pages): 72 numbered sections in 13 chapters (1.1 to 13.4), plus an appendix A.1 to A.14. Each
 numbered section is one post. The PDF is not in this repo, which is public: in a new session, ask
-the creator to attach it again.
+the creator to attach it again. On 23 Dec 2026 the creator confirmed the book is their own
+material or that they have permission to turn it into posts.
 
 ## Voice
 
@@ -58,8 +66,7 @@ the creator to attach it again.
 | 3. Scripting | `yt-script` (long-form), `studio-script` (Shorts/Reels/TikTok), `yt-shorts`, `yt-retention` |
 | 4. Visuals | `canvas-design` (thumbnails, posters), `theme-factory`, `broll` (search own B-roll) |
 | 5. Editing — talking head / screen | `editing` (router), `studio-setup` (first-time install), `short-editing`, `youtube-editing`, `yt-edit` (dead-air EDL from transcript), `clips` (long → shorts), `steal` (copy an editing style), `short-translate` |
-| 6. Editing — motion graphics in code | `remotion-best-practices` (router), `remotion-create`, `remotion-captions`, `remotion-elements`, `remotion-render`, `remotion-studio`, and the other `remotion-*` |
-| 6b. Motion graphics in HTML (alternative to Remotion) | `hyperframes` plugin: `hyperframes:hyperframes` (read first), `hyperframes:hyperframes-cli`, `hyperframes:hyperframes-registry`, `hyperframes:style-sampling`, `hyperframes:reverse-any-video` |
+| 6. Editing — motion graphics in code | **HyperFrames first**: `hyperframes:hyperframes` (read first), `hyperframes:hyperframes-cli`, `hyperframes:media-use`, `hyperframes:hyperframes-registry`. Backup: `remotion-best-practices` (router) and the other `remotion-*` |
 | 7. Packaging & publishing | `yt-package` (titles/thumbnail text), `yt-seo`, `yt-chapters`, `caption-writer-sms`, `post-writer-sms` |
 | 8. Repurposing | `content-repurposer-sms`, `thread-writer-sms`, `carousel-writer-sms`, `content-calendar-sms` |
 | 9. Analytics & iteration | `performance-analyzer-sms`, `content-pattern-analyzer-sms`, `audience-growth-tracker-sms`, `optimization-advisor-sms`, `yt-comment` |
@@ -69,12 +76,20 @@ the creator to attach it again.
 - Required: `ffmpeg`/`ffprobe`, `node` 20+, `python3`, `yt-dlp` (`pip install yt-dlp`).
 - `short-editing` engine needs a one-time `node .claude/skills/short-editing/engine/setup.mjs`
   (npm packages, Chromium, whisper.cpp + ~0.5 GB model, generated music). Check with `--check`.
-- Remotion is free for individuals and teams of up to 3; bigger teams need a license (`remotion-license`).
-- HyperFrames (HeyGen, Apache-2.0) is a plugin enabled in `.claude/settings.json`; it needs Node 22.19+
-  and ffmpeg. Start Shorts with `init <dir> --resolution portrait --skip-skills`. The template loads GSAP
-  from `cdn.jsdelivr.net`, which the cloud network blocks: copy `dist/gsap.min.js` from the npm `gsap`
-  package into `assets/` and point the script tag there. Set `HYPERFRAMES_NO_TELEMETRY=1` to turn off
-  its usage reporting.
+- **Motion graphics: HyperFrames** (HTML, CSS and GSAP rendered to MP4; Apache 2.0), installed as
+  the project plugin `hyperframes@hyperframes` (enabled in `.claude/settings.json`). Projects live
+  in `video-agent/hyperframes/<name>/`; the first test is `round-1-1-cast-test`. Run the CLI
+  through the plugin launcher, from the project folder, with telemetry off unless the creator
+  opts in:
+  `HYPERFRAMES_NO_TELEMETRY=1 node /root/.claude/plugins/cache/hyperframes/hyperframes/<version>/hyperframes/scripts/plugin-cli.mjs <command>`.
+  Work loop: `lint`, `check --json`, `snapshot --at …` (look at the frames), then
+  `render --quality looks -o renders/<name>.mp4` and confirm it with `ffprobe`.
+- HyperFrames notes for this sandbox: the scaffold loads GSAP from a CDN that is blocked here, so
+  each project ships `assets/vendor/gsap.min.js` (from `npm pack gsap@3.15.0`, free under GSAP's
+  standard license). Shorts are 1080×1920; keep text and characters inside the safe zone (288 to
+  1248 px down, 120 to 888 px across, 780 px below 840 px down).
+- Remotion is the backup renderer; it's free for individuals and teams of up to 3, and bigger
+  teams need a license (`remotion-license`).
 - Optional keys, never committed: YouTube Data API (`youtube`), ElevenLabs (`youtube-editing` transcription / `short-translate`).
 
 ## Conventions
