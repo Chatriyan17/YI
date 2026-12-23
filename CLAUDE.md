@@ -18,6 +18,12 @@ measure, a stake, a concrete first 3 seconds, the lesson at the deciding moment,
 the series. Don't pick topics yourself. The playbook's 30 ideas and the first week's sample scripts
 are examples of the wrapper, not the plan.
 
+**Every script follows the dopamine loop** in the playbook: stakes, the big question, the head
+fake and the rehook, with the line that carries each step named under the script.
+
+**The creator's content** is one long document of about 70 posts, numbered by section (1.1, 1.2 …
+up to about 13.5). Each numbered subsection is one post.
+
 ## Voice
 
 - **The creator records every script themselves** (audio only, on their phone). Text-to-speech

@@ -10,6 +10,31 @@ script a video for this channel. "vs nb" means views compared with his 10 neighb
 Chess produces a winner by itself. Design does not. Every contest needs a **judge and a measure**:
 a stranger's blind pick, seconds taken, or wrong taps counted. Without one, the video is just opinion.
 
+## The dopamine loop: the story structure of every post
+
+The creator chose this 4-step loop for every script. It sits on top of the templates below: each
+script's beats must carry all four steps, in this order.
+
+1. **Stakes.** Make the viewer care before they wonder. Three parts: a character to root for (the
+   creator, a user, a follower, a family member), something at risk, and urgency (a clock, a
+   deadline). The stakes only have to matter to the target viewer; they don't have to be life or death.
+2. **The big question.** The one question the stakes raise and the viewer can't stop wondering
+   about: will the AI design win, will Mom find the button, did the account hit 10,000? It is the
+   open result of the contest.
+3. **The head fake.** Lead the viewer to expect A, then show B. This contrast is what makes a story
+   hard to leave. The twist must be true: it comes from the content (a common belief against what
+   really happens, a result nobody predicted), never from invention.
+4. **The rehook.** As soon as one loop closes, open the next: a new question, the next round, "but
+   that wasn't the worst screen". Good scripts have one loop; great scripts chain several. The last
+   loop can open the next episode.
+
+Under every script, name the line that carries each step. Keep the creator's facts unchanged, and
+flag anything missing as a `{{placeholder}}` instead of inventing it.
+
+How it maps onto Goofygen's strategy: the stakes are his stake and opponent, the big question is
+the contest nobody knows the result of, the head fake is the twist in the aftermath, and the
+rehook is his cascading rounds and numbered series.
+
 ## Copy (strategy only)
 
 1. A contest whose result nobody knows yet.
