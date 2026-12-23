@@ -8,11 +8,11 @@ sections. Read this before writing a round, and update the scoreboard after it.
 ## The two teams and the host
 
 - **OLD TECH**: the technology people used before 2022. Members are cast per round from the
-  section: MAPS (a map-pin character), KEYBOARD, VIDEO APP, OLD COMPUTER (menus, buttons, typed
-  commands), TOUCH SCREEN and others. Proud, a bit grumpy, defensive about their place; they lose
+  section: GOOGLE MAPS, KEYBOARD, YOUTUBE, OLD COMPUTER (menus, buttons, typed commands),
+  TOUCH SCREEN and others. Proud, a bit grumpy, defensive about their place; they lose
   with jokes at their own expense. They are right more often than they get credit for.
 - **NEW AI**: the AI that arrived with the 2022 chat products. Members are cast per round:
-  CHATBOT by default, and later the AI types from the book (generative, agentic, automation, AI in
+  CHATGPT and CLAUDE by default, and later the AI types from the book (generative, agentic, automation, AI in
   the background). Confident, a little smug ("the superpower of 2022"). Not perfect: the book's
   later sections give Old Tech real wins (prediction and hallucination 6.5, non-determinism 6.6,
   bias and sycophancy 6.7, user control 3.3 and 10.4, designing for when the AI is wrong 10.5).
@@ -24,11 +24,15 @@ sections. Read this before writing a round, and update the scoreboard after it.
 
 ## Characters and real brands
 
-The characters are generic: a map pin, a keyboard, a chat bubble, never a real product's logo,
-colours or name as a speaking character. Real names (YouTube, Google Maps, WhatsApp, ChatGPT,
-Claude) may appear as facts in a line or a title, the way the book uses them, but no real brand
-speaks. Scripted lines put in a real product's mouth, with its logo, invite takedowns and imply
-things the company never said.
+The creator chose real product names as characters (23 Dec 2026): ChatGPT, Claude, Google Maps
+and YouTube by name, Keyboard as a generic character. Two guardrails keep that safe:
+
+1. **Every line a brand character says must be true about that product**: facts from the book,
+   or public facts such as launch dates (ChatGPT launched in November 2022, Claude in March 2023).
+   No made-up features, no false claims against another product. Banter stays friendly.
+2. **Name tags and the channel's own character designs, never the official logos or app icons**,
+   which are protected artwork. A character can hint at a product's colour, but it isn't a copy
+   of the logo.
 
 ## Rules for every round
 

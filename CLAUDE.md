@@ -25,7 +25,8 @@ fake and the rehook, with the line that carries each step named under the script
 characters debate, and the creator (Chatriyan) steps in as host to settle it with the book's
 lesson; the round number is the book section. Read the series bible
 `video-agent/series/rivalry.md` before writing a round, follow its rules (the section decides
-the winner, every round has a checkable measure, no real brand speaks), and update its scoreboard.
+the winner, every round has a checkable measure, brand characters only say true things and never
+use official logos), and update its scoreboard.
 
 **The creator's content** is the PDF *Designing AI Products: Interaction* (UX Gym Blaze, 353
 pages): 72 numbered sections in 13 chapters (1.1 to 13.4), plus an appendix A.1 to A.14. Each
