@@ -100,7 +100,7 @@ export function s6(stage) {
     cubes.visible = t >= ZERO && t < FUSE + 0.3;
     if (cubes.visible) {
       src.forEach((p, i) => {
-        const dl = (1.9 - p[1]) * 0.05 + rnd[i][0] * 0.16, u = seg(t, ZERO + dl, ZERO + dl + 1.12, E.io3), th = Math.PI * 2 * u * (1 + 0), bulge = 1 + (0.9 + rnd[i][1]) * Math.sin(Math.PI * u) * 0.75;
+        const dl = (1.9 - p[1]) * 0.05 + rnd[i][0] * 0.16, u = seg(t, ZERO + dl, ZERO + dl + 1.12, E.io3), th = Math.PI * u, bulge = 1 + (0.7 + rnd[i][1]) * Math.sin(Math.PI * u) * 0.6; // half a turn is enough (a zero is the same from both sides) and keeps the cubes from flickering past each other
         const x = mix(p[0], dst[i][0], u), y = mix(p[1], dst[i][1] + ZY, u), z = mix(p[2], dst[i][2], u), c = Math.cos(th), s = Math.sin(th), R0 = bulge;
         o.position.set((x * c + z * s) * R0, y + Math.sin(Math.PI * u) * (rnd[i][2] - 0.35) * 2.2, (-x * s + z * c) * R0); o.rotation.set(u * (3 + 5 * rnd[i][0]) * Math.sin(Math.PI * u), th * 1.0, u * 4 * Math.sin(Math.PI * u) * rnd[i][1]);
         o.scale.setScalar(mix(1, 0.86, u) * (1 - seg(t, FUSE + 0.02, FUSE + 0.2)) + 0.0001); o.updateMatrix(); cubes.setMatrixAt(i, o.matrix); cubes.setColorAt(i, col.copy(cb).lerp(cl, seg(u, 0.35, 0.85)));

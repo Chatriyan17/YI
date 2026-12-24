@@ -19,15 +19,30 @@ Concept: the creator's "THE AI SHOWDOWN" document of 24 Dec 2026.
 
 ## Measured
 
-- **Colour**, 65 frames, one per second: black and white 60.1%, lavender 28.0%, brick 11.9%, nothing else.
-- **Layout, contrast and sound files**, `check` over the whole film in three ranges, against the Shorts and
-  Reels safe areas: 0 errors, every contrast sample passes, no silent or missing sounds.
-- **The finished file** (length, frame count, loudness, peaks, sound against picture): still to measure. The
-  full render is running.
+- **Colour**, 65 frames of the finished file, one per second: black and white 61.5%, lavender 27.6%, brick 10.8%,
+  nothing else.
+- **Layout, contrast and sound files**, `check` over the whole film and again in three ranges, against the
+  Shorts and Reels safe areas: 0 errors, every contrast sample passes, no silent or missing sounds.
+- **The finished file**: 1,950 frames, 65.00 s, 1080×1920, 30 fps, H.264 and AAC, 44 MB. Loudness −19.1 LUFS,
+  true peak −1.2 dBTP. The big hits start within about 50 ms of the picture.
+- **Flashing** (`tools/flash.py`, WCAG 2.3.1): the worst patch of view reaches 20.7%, limit 25%, at the trophy
+  (47 s). Passes.
 
 ## Looked at
 
-One frame per caption on the finished design, 28 frames. The finished file still has to be looked at.
+The joined film, two frames for every second, then every redesigned shot again in the finished file, and the
+frames on both sides of every join between separately rendered pieces.
+
+## Redesigned after the flash test
+
+The first full render flashed too fast in the shots below. What changed:
+
+- **The YouTube cards** (11.4 s) multiply round the player into a wall. They used to rush at the camera.
+- **The light tunnel** (60.2 s) is one steady ring of streaks with white dashes running out along them.
+- **The year wheel** (5.4 s) goes dim while it spins, and only 2018 lights up.
+- **"COMMUNICATION."** (43.9 s) stands up in place, so it can be read the whole time, and the hit is on the full stop.
+- **Impacts** are one heavy swing of the camera, not a fast rattle.
+- **The cubes that turn four into zero** (40 s) make half a turn, not a full one.
 
 ## Not checked
 
@@ -44,7 +59,8 @@ One frame per caption on the finished design, 28 frames. The finished file still
 
 ## Weakest shot
 
-To name once the finished file has been watched through.
+"AI wasn't born in 2022." (23.5 to 25 s): a small phone on a black set, and little moves until the network
+appears behind it. If a shot gets another pass, it's this one.
 
 ## Next
 

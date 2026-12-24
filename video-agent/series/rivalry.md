@@ -83,7 +83,7 @@ it moves.
 | 30% | Lavender `#A98CC7` | New AI, and the court it plays on |
 | 10% | Brick `#A84F49` | Old AI, and its home court |
 
-Nothing else gets a colour. Measure the split on the finished film (Round 1.1: 60, 28, 12).
+Nothing else gets a colour. Measure the split on the finished film (Round 1.1: 61.5, 27.6, 10.8).
 
 **The set** is a sports court with white lines and the round number painted on the floor. It takes the
 colour of the team that holds it, and splits down the middle when they meet. Dark scenes are black
