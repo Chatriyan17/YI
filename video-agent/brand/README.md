@@ -12,8 +12,8 @@ the debate, on the two doors of the intro.
   creator, 11 to 20 the bubble, 21 to 30 their world, 31 to 40 loud, 41 to 50 clean and smart. Recommended: **2** as the logo and **47**, the
   same face in 3D, for the videos. After those: 4, 11 and 23.
 - **The 50 aren't in this repo, because it's public and many of them show the creator.** The creator has them on a private page ("UXplained
-  logo options") and in a zip from the chat, `uxplained-50-logos.zip`: pictures, editable SVG files, the fonts, and the scripts that draw
-  them. In a new session, ask the creator for that zip.
+  logo options") and in a zip from the chat, `uxplained-50-logos.zip`: pictures, editable SVG files, a list of the fonts, and the scripts
+  that draw them (they read the fonts from the npm packages `@fontsource/*`). In a new session, ask the creator for that zip.
 
 ## After the pick
 
