@@ -20,7 +20,7 @@ export function old(scene, { cam }) {
   // ---- behind the wall
   const WZ = 1.0, back = add(new THREE.Group()); back.position.set(C[0], 0, -4.5); back.rotation.y = PI; const in2 = (o) => (back.add(o), o), wallB = in2(card(7.2, 3.95, 0.34, null)); wallB.position.set(0, 2.28, 0.1);
   const steel = mat.solid("#CFB9A0"), G = [O.gear(0.9, 12, steel), O.gear(1.2, 16, steel), O.gear(0.9, 12, steel)], GP = [[-1.88, 2.64], [0, 3.02], [1.88, 2.64]]; G.forEach((q, i) => { q.position.set(GP[i][0], GP[i][1], 0.5); in2(q); });
-  const tags = ["TRAFFIC", "NEXT WORD", "NEXT VIDEO"].map((t) => in2(label(t, { h: 0.5 }))), pin = in2(O.pin()), kb = in2(O.keyboard()), yt = in2(O.youtube()), sh3 = [-2.45, 0, 2.4].map((x) => { const b = in2(blob(2.8, 1.3, 0.36)); b.position.set(x, 0.012, WZ + 0.1); return b; });
+  const tags = ["TRAFFIC", "NEXT WORD", "NEXT VIDEO"].map((t) => in2(label(t, { h: 0.5 }))), pin = in2(O.relit(O.pin())), kb = in2(O.keyboard()), yt = in2(O.relit(O.youtube())), sh3 = [-2.45, 0, 2.4].map((x) => { const b = in2(blob(2.8, 1.3, 0.36)); b.position.set(x, 0.012, WZ + 0.1); return b; });
   const bub = [1.35, 1.55, 1.45].map((w, i) => in2(O.bubble("", { h: 0.9, w, fill: PAL.white, edge: 0.06, side: i === 2 ? 1 : -1, draw: (x, L, Y, W, H) => { x.fillStyle = "#CDBBA6"; for (let k = -1; k < 2; k += 1) { x.beginPath(); x.arc(L + W / 2 + k * 0.27, Y + H / 2, 0.075, 0, 7); x.fill(); } } }))), zero = in2(label("0 MESSAGES", { h: 0.66, fill: PAL.brick }));
   const you = add(O.cursor()), ush = add(blob(1.3, 0.7, 0.4));
   const spin = (T) => { const a = WORK - 1.6, s = BUT + 0.1; return 1.9 * (T < s ? T - a : s - a + (1 - Math.exp(-7 * (T - s))) / 7); };

@@ -123,5 +123,5 @@ export function trophy() {
   const g = group(mesh(new THREE.LatheGeometry(prof, 56), m), mesh(rbox(1.75, 0.62, 1.75, 0.1, 3), mat.white(), at(0, 0.31, 0))); [-1, 1].forEach((s) => { const h = mesh(new THREE.TorusGeometry(0.5, 0.1, 12, 32, Math.PI * 1.12), m, at(s * 1.12, 2.62, 0)); h.rotation.z = s > 0 ? -Math.PI * 0.56 : Math.PI * 0.44; g.add(h); });
   const n = text3("1", mat.white(), { size: 0.85, depth: 0.12, bevel: 0.02 }); n.position.set(0, 2.72, 1.17); n.rotation.x = -0.12; g.add(n); return g;
 }
-export { chatgpt, claude, pin, youtube } from "./logos.js";
+export { chatgpt, claude, pin, youtube, relit } from "./logos.js";
 export { label, blob, decal, print, rr, rng };

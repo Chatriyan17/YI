@@ -33,6 +33,8 @@ function solid(ls, n = 12) {
   const run = (pts, k) => (area(pts) * k > 0 ? pts : [...pts].reverse()), s = new THREE.Shape(run(out, 1)); s.holes = holes.map((h) => new THREE.Path(run(h, -1))); return s;
 }
 const cached = (make) => { let g; return () => (g ||= make()); };
+/** for a logo that stands with its back to the main light, behind the wall: 1.43 times the colour, so it comes out as given there too */
+export const relit = (g, k = 1.43) => { g.traverse((m) => { if (m.isMesh) m.material.color.multiplyScalar(k); }); return g; };
 
 // ------------------------------------------------------------------ New AI
 const TILE = 3.5, tileGeo = cached(() => { const s = new THREE.Shape(), a = TILE / 2, n = 5; for (let i = 0; i < 120; i += 1) { const t = (i / 120) * Math.PI * 2, r = a / (Math.abs(Math.cos(t)) ** n + Math.abs(Math.sin(t)) ** n) ** (1 / n); if (i) s.lineTo(r * Math.cos(t), r * Math.sin(t)); else s.moveTo(r, 0); } s.closePath(); return extrude(s, { depth: 1.0, bevel: 0.2, seg: 8, crease: 1.3 }); });
