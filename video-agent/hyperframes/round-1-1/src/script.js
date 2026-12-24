@@ -1,12 +1,14 @@
 // The one table behind everything that is not a picture: who says what and when, and what makes a sound.
 // Times are script seconds. When the voiceover arrives, put its real times in VOICE and rebuild:
 // pictures, captions and sounds all move together.
-export const DURATION = 65;
+const END = 65;
 
 /** [script second, voiceover second] pairs, in order. Empty = play as scripted. */
 export const VOICE = [];
 export const toFilm = (t) => map(t, 0, 1);
 export const toScript = (t) => map(t, 1, 0);
+/** As long as the voiceover makes it, in whole frames. */
+export const DURATION = Math.round(toFilm(END) * 30) / 30;
 function map(t, a, b) {
   if (!VOICE.length) return t;
   const P = [[0, 0], ...VOICE];

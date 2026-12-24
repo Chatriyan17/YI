@@ -16,7 +16,7 @@ const measure = (file) => { const t = spawnSync("ffmpeg", ["-hide_banner", "-nos
 const tmp = mkdtempSync(tmpdir() + "/finish-");
 try {
   // every tag, summed
-  const mix = new Float32Array(2 * SR * DURATION), files = new Map();
+  const mix = new Float32Array(2 * Math.round(SR * DURATION)), files = new Map();
   for (const tag of readFileSync(root + "index.html", "utf8").match(/<audio [^>]*>/g)) {
     const a = Object.fromEntries([...tag.matchAll(/([a-z-]+)="([^"]*)"/g)].map((m) => [m[1], m[2]])), rate = +(a["data-playback-rate"] || 1), id = a.src + "@" + rate;
     if (!files.has(id)) { const b = ff(["-i", root + a.src, ...(rate !== 1 ? ["-af", `atempo=${rate}`] : []), "-ac", "2", "-ar", String(SR), "-f", "f32le", "-"]); files.set(id, new Float32Array(b.buffer.slice(b.byteOffset, b.byteOffset + (b.length & ~7)))); }

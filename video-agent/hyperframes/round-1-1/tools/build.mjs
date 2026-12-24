@@ -45,7 +45,7 @@ const groups = CUES.map(([a, b, who, text, fix = {}], n) => {
 mkdirSync(root + "compositions", { recursive: true });
 writeFileSync(root + "compositions/captions.html", `<!-- built by tools/build.mjs from src/script.js: edit that, not this -->
 <template id="captions-template">
-  <div id="captions" data-composition-id="captions" data-start="0" data-duration="${DURATION}" data-width="1080" data-height="1920">
+  <div id="captions" data-composition-id="captions" data-start="0" data-duration="${f(DURATION)}" data-width="1080" data-height="1920">
     <style>
       #captions { position: absolute; inset: 0; font-family: "Mona Sans", sans-serif; }
       #captions .cue { position: absolute; left: ${540 - BOX / 2}px; top: 984px; width: ${BOX}px; height: 260px; display: flex; align-items: flex-end; justify-content: center; }
@@ -106,9 +106,9 @@ writeFileSync(root + "index.html", `<!doctype html>
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="${DURATION}" data-width="1080" data-height="1920">
-      <canvas id="world" class="clip" data-start="0" data-duration="${DURATION}" data-track-index="0" width="1080" height="1920"></canvas>
-      <div id="captions-host" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="${DURATION}" data-track-index="1" data-track-kind="captions" data-width="1080" data-height="1920"></div>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="${f(DURATION)}" data-width="1080" data-height="1920">
+      <canvas id="world" class="clip" data-start="0" data-duration="${f(DURATION)}" data-track-index="0" width="1080" height="1920"></canvas>
+      <div id="captions-host" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="${f(DURATION)}" data-track-index="1" data-track-kind="captions" data-width="1080" data-height="1920"></div>
 ${audio.join("\n")}
     </div>
     <script src="assets/vendor/three.min.js"></script>
