@@ -34,6 +34,6 @@ try {
   }
   let video = ["-i", resolve(picture)];
   if (statSync(picture).isDirectory()) { writeFileSync(tmp + "/list.txt", readdirSync(picture).filter((f) => f.endsWith(".mp4")).sort().map((f) => `file '${resolve(picture, f)}'`).join("\n")); video = ["-f", "concat", "-safe", "0", "-i", tmp + "/list.txt"]; }
-  if (picture !== "-") ff([...video, "-i", tmp + "/master.wav", "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", resolve(out)]);
+  ff([...video, "-i", tmp + "/master.wav", "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", resolve(out)]);
   const end = measure(resolve(out)); console.log(`${out}: ${end.loud} LUFS, true peak ${end.peak} dBTP (gain ${gain.toFixed(1)} dB)`);
 } finally { rmSync(tmp, { recursive: true, force: true }); }
