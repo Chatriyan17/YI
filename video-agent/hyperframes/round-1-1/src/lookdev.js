@@ -11,7 +11,7 @@ function sheet(dark) {
   put(O.pin(), -3.4, 1.9, 0.95, 0.3, 0.12); put(O.keyboard(), 0.6, 4.0, 0.9, 0.3, -0.35); put(O.player(), 3.0, 1.6, 0.85, -0.35, 0.05);
   put(O.coin(), -2.9, -1.6, 1, 0.5, 0.1); put(O.trophy(), 0.5, -3.3, 1, 0.3, 0.12); put(O.micButton(), 3.4, -2.0, 0.8, -0.4, 0.1);
   put(O.effortBlock(0), -3.6, -5.6, 0.85, 0.3, 0.15); put(O.effortBlock(1), -1.2, -5.6, 0.85, 0.2, 0.15); put(O.effortBlock(2), 1.2, -5.6, 0.85, -0.2, 0.15); put(O.effortBlock(3), 3.6, -5.6, 0.85, -0.3, 0.15);
-  put(O.weighScale(), -1.6, -8.2, 0.62, 0.3, 0.25); put(O.card(0), 2.0, -8.0, 0.7, -0.4, 0.1); put(O.card(2), 4.1, -7.9, 0.7, -0.4, 0.1);
+  put(O.weighScale(), -1.6, -8.2, 0.62, 0.3, 0.25);
   const v = text3("VS", mat.chrome(), { size: 1.7, depth: 0.7, bevel: 0.09 }); put(v, 0.4, 0.7, 1, -0.25, 0.1);
   const n = text3("2022", mat.gloss(PAL.white), { size: 0.9, depth: 0.4, bevel: 0.05 }); put(n, -2.6, 5.1, 1, 0.3, 0);
   return s;

@@ -229,6 +229,11 @@
   "sync": 0.021,
   "lufs": -22.5
  },
+ "money-notes": {
+  "duration": 0.808,
+  "sync": 0,
+  "lufs": -25
+ },
  "move-spin": {
   "duration": 1.138,
   "sync": 0.007,

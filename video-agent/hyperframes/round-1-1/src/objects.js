@@ -1,7 +1,7 @@
 // The cast and props of "AI vs AI" as physical objects: own designs, no faces, no official logos.
 // Personality comes from how they move (see each scene), never from a drawn expression.
 import {
-  THREE, PAL, mat, mesh, group, rbox, roundRect, extrude, flatShape, text3, glyphShapes,
+  THREE, PAL, mix, clamp, rng, mat, mesh, group, rbox, roundRect, extrude, flatShape, text3, glyphShapes,
 } from "./lib.js";
 
 const T = (x, y, z = 0) => ({ x, y, z });
@@ -160,17 +160,34 @@ export function micButton() {
   const g = group(cap); g.userData = { cap, body: m };
   return g;
 }
-/** Recommendation card */
-export function card(i = 0) {
-  const g = group(mesh(rbox(2.7, 2.02, 0.14, 0.07, 3), mat.satin(PAL.white, { roughness: 0.5 })));
-  g.add(mesh(rbox(2.46, 1.32, 0.05, 0.02, 2), mat.gloss(PAL.black), T(0, 0.23, 0.07)));
-  const c = i % 3 === 0 ? PAL.brick : i % 3 === 1 ? PAL.white : PAL.lav;
-  const s = i % 4;
-  if (s === 0) g.add(mesh(new THREE.SphereGeometry(0.38, 28, 20), mat.gloss(c), T(0, 0.22, 0.12)));
-  else if (s === 1) g.add(mesh(rbox(0.72, 0.72, 0.3, 0.1), mat.gloss(c), T(0.1, 0.22, 0.12)));
-  else if (s === 2) { const t = mesh(new THREE.ConeGeometry(0.44, 0.78, 4), mat.gloss(c), T(0, 0.22, 0.12)); t.rotation.y = 0.6; g.add(t); }
-  else { const t = mesh(new THREE.TorusGeometry(0.32, 0.12, 16, 36), mat.gloss(c), T(0, 0.22, 0.14)); g.add(t); }
-  g.add(mesh(rbox(1.7, 0.13, 0.04, 0.02, 2), mat.flat(PAL.black), T(-0.38, -0.62, 0.06)), mesh(rbox(1.05, 0.1, 0.04, 0.02, 2), mat.flat("#A7A0A3"), T(-0.7, -0.83, 0.06)));
+/** Recommendation cards by the hundred: they pour out from behind the player, fan out around it and rush past the lens. userData.run(t) */
+export function cardStream(n, seed, { from = 0, over = 1.3, at = [0, 2.55], lens = 33.8 } = {}) {
+  const g = new THREE.Group(), r = rng(seed), o = new THREE.Object3D(), col = new THREE.Color();
+  const swarm = (geo, material, [x, y, z], count = n) => { const im = new THREE.InstancedMesh(geo.translate(x, y, z), material, count); im.frustumCulled = false; g.add(im); return im; };
+  const body = [
+    swarm(rbox(2.7, 2.02, 0.14, 0.07, 3), mat.satin(PAL.white, { roughness: 0.5 }), [0, 0, 0]), swarm(rbox(2.46, 1.32, 0.05, 0.02, 2), mat.gloss(PAL.black), [0, 0.23, 0.07]),
+    swarm(rbox(1.7, 0.13, 0.04, 0.02, 2), mat.flat(PAL.black), [-0.38, -0.62, 0.06]), swarm(rbox(1.05, 0.1, 0.04, 0.02, 2), mat.flat("#A7A0A3"), [-0.7, -0.83, 0.06]),
+  ];
+  body[0].castShadow = true;
+  const art = [new THREE.SphereGeometry(0.38, 24, 16), rbox(0.72, 0.72, 0.3, 0.1), new THREE.ConeGeometry(0.44, 0.78, 4).rotateY(0.6), new THREE.TorusGeometry(0.32, 0.12, 14, 32)].map((geo) => swarm(geo, mat.gloss(PAL.white), [0, 0.22, 0.13], Math.ceil(n / 4)));
+  const P = Array.from({ length: n }, (_, i) => {
+    art[i % 4].setColorAt(Math.floor(i / 4), col.set([PAL.brick, PAL.white, PAL.lav][i % 3]));
+    // around the player, never through it or the floor; every seventh turns back in to skim the lens, some of those low over the floor
+    const near = i % 7 === 3, low = i % 21 === 10, a = low ? (i % 42 === 10 ? 0.06 : Math.PI - 0.06) : -0.16 + (Math.PI + 0.32) * ((i * 0.618034) % 1), R = near ? 5.2 : 4.9 + 5.2 * r() ** 1.4;
+    return { a, R, near, low, t0: from + over * (i / n) ** 0.8, sp: 60 + 14 * r(), rz: (r() - 0.5) * 0.55, ry: (r() - 0.5) * 0.8, tw: (r() - 0.5) * 0.5 };
+  });
+  g.userData.run = (t) => {
+    g.visible = t > from && t < from + over + 1.5; if (!g.visible) return;
+    P.forEach((p, i) => {
+      const x = t - p.t0, z = -62 + p.sp * x * (0.75 + 0.5 * x), on = x > 0 && z < lens - 1.2;
+      const q = clamp((z + 62) / 62), out = p.R * (0.35 + 0.65 * q), k = clamp(z / 24), rad = p.near && !p.low ? mix(out, 1.9, k) : out, a = p.a + 0.22 * (q - 1);
+      const px = Math.cos(a) * rad, py = Math.max(0.95, at[1] + Math.sin(a) * rad * 1.2);
+      o.position.set(at[0] + (p.low ? mix(px, 1.35 * Math.sign(px), k) : px), p.low ? mix(py, 0.6, k) : py, z);
+      o.rotation.set(0, p.ry, p.rz + p.tw * x); o.scale.setScalar(on ? 1.05 * clamp(x / 0.12) + 0.0001 : 0); o.updateMatrix();
+      body.forEach((im) => im.setMatrixAt(i, o.matrix)); art[i % 4].setMatrixAt(Math.floor(i / 4), o.matrix);
+    });
+    [...body, ...art].forEach((im) => { im.instanceMatrix.needsUpdate = true; });
+  };
   return g;
 }
 /** "Learning effort" blocks: an old interface you had to learn, cast in brick. userData.act(p) plays it. */

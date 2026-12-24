@@ -1,6 +1,6 @@
 // 5-13 s  THE INTERRUPTION. Google Maps drops in and turns the lights on; the city becomes the keyboard; a key becomes the player.
 import { THREE, PAL, E, seg, mix, kf, spring, ring, shake, squash, clamp, hash, rng, camera, CAM_Z, lightRig, court, mat, mesh, rbox, text3, shock, burst, tint, group } from "./lib.js";
-import { pin, player, card } from "./objects.js";
+import { pin, player, cardStream } from "./objects.js";
 import { ytTalk } from "./acting.js";
 
 const ROWS = ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"];
@@ -72,8 +72,7 @@ export function s2(stage) {
 
   // ---- YouTube
   const Y = player(), yk = blocks.find((b) => b.k && b.k.ch === "Y"); scene.add(Y);
-  const cards = []; const rc = rng(9);
-  for (let i = 0; i < 22; i += 1) { const c = card(i); const a = i * 2.399 + 0.5, rad = 3.6 + 2.6 * rc(); c.userData = { a, rad, t0: 5.95 + i * 0.085, sp: 60 + 14 * rc(), rz: (rc() - 0.5) * 0.5, ry: (rc() - 0.5) * 0.7 }; scene.add(c); cards.push(c); }
+  const cards = cardStream(260, 9, { from: 5.75 }); scene.add(cards);
 
   const HIT = 0.0, CITY = 1.15, KEY = 2.72, VID = 5.12, look = new THREE.Vector3();
   const typed = [...("See you t")], tt = (i) => 3.45 + i * 0.12;
@@ -143,11 +142,7 @@ export function s2(stage) {
     const pump = ytTalk(Y, t, VID + 0.6, 7.75); Y.scale.setScalar(big * (1 + 0.035 * pump));
     Y.userData.setProgress(kf(t, [VID + 0.5, 0.02], [7.9, 0.97]));
     // recommendations stream past the lens
-    cards.forEach((c, i) => {
-      const u = c.userData, x = t - u.t0; c.visible = x > 0 && x < 1.7;
-      const z = -62 + u.sp * x * (0.75 + 0.5 * x); if (z > 33) c.visible = false;
-      c.position.set(Math.cos(u.a) * u.rad, 2.55 + Math.sin(u.a) * u.rad * 1.35, z); c.rotation.set(0, u.ry, u.rz + 0.2 * x); c.scale.setScalar(1.05);
-    });
+    cards.userData.run(t);
   }
-  return { scene, cam, update, blur: (t) => (t < 0.32 || (t > 0.5 && t < 1.12) || (t > VID && t < VID + 0.65)) ? 8 : (t > KEY && t < KEY + 0.75) || t > 6 ? 5 : 1 };
+  return { scene, cam, update, blur: (t) => (t < 0.32 || (t > 0.5 && t < 1.12) || (t > VID && t < VID + 0.65)) ? 8 : (t > KEY && t < KEY + 0.75) ? 5 : t > 6 ? 8 : 1 };
 }

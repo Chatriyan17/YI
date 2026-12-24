@@ -72,6 +72,7 @@ export const SFX = [
   [8.06, "whoosh-medium-hard", -19], [8.36, "mechanical-shutter-heavy", -19],
   ...keys(8.45, 0.12, "See you t", -20), [9.54, "pop-small-in", -24], [9.6, "pop-small-in", -24], [9.66, "pop-small-in", -24], [9.82, "click-tap-firm", -17], [9.9, "swish-soft", -23],
   [10.4, "whoosh-medium-hard", -18], [10.74, "pop-large-in", -16], [10.74, "impact-medium-soft", -19],
+  [11.3, "whoosh-slow-hard", -23], [11.36, "money-notes", -22], [11.72, "swish-medium", -25], [11.88, "swish-soft", -25], [11.96, "money-notes", -21, { rate: 1.12 }], [12.5, "money-notes", -23, { len: 0.4 }],
   [12.02, "reverse-whoosh-long-soft", -24], [12.08, "swish-medium", -23], [12.24, "swish-soft", -25], [12.4, "swish-hard", -23], [12.5, "whoosh-slow-hard", -21], [12.56, "swish-soft", -24], [12.72, "swish-medium", -22], [12.86, "swish-hard", -21],
   // 03 everyone arrives in character, VS lands, the shouting gets faster and louder, then stops dead
   [13.16, "mechanical-ratchet-light", -25], [13.2, "pop-medium-in", -20], [13.36, "pop-large-bubble", -20], [13.5, "whoosh-medium-soft", -25], [13.75, "impact-medium-firm", -20], [14.05, "whoosh-fast-hard", -19],
