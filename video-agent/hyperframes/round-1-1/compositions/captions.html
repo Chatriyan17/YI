@@ -1,82 +1,192 @@
 <!-- built by tools/build.mjs from src/script.js: edit that, not this -->
 <template id="captions-template">
-  <div id="captions" data-composition-id="captions" data-start="0" data-duration="69.733" data-width="1080" data-height="1920">
+  <div id="captions" data-composition-id="captions" data-start="0" data-duration="62.5" data-width="1080" data-height="1920">
     <style>
-      #captions { position: absolute; inset: 0; font-family: "Mona Sans", sans-serif; }
-      #captions .cue { position: absolute; left: 192px; top: 984px; width: 696px; height: 260px; display: flex; align-items: flex-end; justify-content: center; }
-      #captions .card { position: relative; padding: 40px 34px 26px; border-radius: 34px; background: #0b090b; color: #ffffff; text-align: center; transform-origin: 50% 100%; }
-      #captions .tag { position: absolute; left: 50%; top: -26px; transform: translateX(-50%); height: 52px; padding: 0 24px; border-radius: 26px; font-size: 30px; line-height: 52px; font-weight: 750; white-space: nowrap; box-shadow: 0 0 0 7px #0b090b; }
-      #captions .new { background: #a98cc7; color: #0b090b; }
-      #captions .old { background: #a84f49; color: #ffffff; }
-      #captions .ref { background: #ffffff; color: #0b090b; }
-      #captions .txt { display: block; font-weight: 800; line-height: 1.16; letter-spacing: -0.005em; }
-      #captions .line { display: block; white-space: nowrap; }
-      #captions .w { display: inline-block; }
+      #captions { position: absolute; inset: 0; font-family: "Gantari", sans-serif; font-weight: 900; }
+      #captions .cue { position: absolute; left: 192px; top: 1092px; width: 696px; height: 148px; }
+      #captions .cap { position: absolute; left: 0; right: 0; bottom: 2px; height: 102px; display: flex; justify-content: center; }
+      #captions .pill { display: flex; align-items: center; height: 102px; padding: 0 18px; border-radius: 34px; background: #0B090B; color: #8E8580; line-height: 1; letter-spacing: -0.012em; white-space: nowrap; }
+      #captions .w { position: relative; display: block; padding: 14px 12px; }
+      #captions .w i { position: absolute; left: -2px; right: -2px; top: 50%; height: 78px; margin-top: -39px; border-radius: 22px; background: #A98CC7; opacity: 0; }
+      #captions .w b { position: relative; display: block; font-weight: 900; -webkit-text-stroke: 1.6px currentColor; paint-order: stroke fill; }
+      #captions .who { position: absolute; left: 50%; top: -38px; transform: translateX(-50%); z-index: 2; height: 50px; padding: 0 21px; border-radius: 25px; border: 3px solid #FFFFFF; font: 700 30px/44px "JetBrains Mono", monospace; letter-spacing: 0.05em; white-space: nowrap; }
+      #captions .old { background: #0B090B; color: #FFFFFF; }
+      #captions .new { background: #A98CC7; color: #0B090B; border-color: #0B090B; }
+      #captions .ref { background: #FFFFFF; color: #0B090B; border-color: #0B090B; }
     </style>
-      <div class="cue clip" id="c0" data-start="0.22" data-duration="2.457" data-track-index="1"><div class="card" id="k0"><span class="tag new">ChatGPT</span><span class="txt" style="font-size:56px"><span class="line"><span class="w" id="w0-0">I&#8217;m</span> <span class="w" id="w0-1">the</span> <span class="w" id="w0-2">superpower</span></span><span class="line"><span class="w" id="w0-3">of</span> <span class="w" id="w0-4">2022.</span></span></span></div></div>
-      <div class="cue clip" id="c1" data-start="2.697" data-duration="2.021" data-track-index="1"><div class="card" id="k1"><span class="tag new">Claude</span><span class="txt" style="font-size:56px"><span class="line"><span class="w" id="w1-0">And</span> <span class="w" id="w1-1">I</span> <span class="w" id="w1-2">showed</span> <span class="w" id="w1-3">up</span></span><span class="line"><span class="w" id="w1-4">right</span> <span class="w" id="w1-5">after.</span></span></span></div></div>
-      <div class="cue clip" id="c2" data-start="4.738" data-duration="3.468" data-track-index="1"><div class="card" id="k2"><span class="tag old">Google Maps</span><span class="txt" style="font-size:50px"><span class="line"><span class="w" id="w2-0">Superpower?</span> <span class="w" id="w2-1">I</span> <span class="w" id="w2-2">predicted</span></span><span class="line"><span class="w" id="w2-3">your</span> <span class="w" id="w2-4">traffic</span> <span class="w" id="w2-5">in</span> <span class="w" id="w2-6">2018.</span></span></span></div></div>
-      <div class="cue clip" id="c3" data-start="8.226" data-duration="1.752" data-track-index="1"><div class="card" id="k3"><span class="tag old">Keyboard</span><span class="txt" style="font-size:56px"><span class="line"><span class="w" id="w3-0">I</span> <span class="w" id="w3-1">was</span> <span class="w" id="w3-2">guessing</span></span><span class="line"><span class="w" id="w3-3">your</span> <span class="w" id="w3-4">next</span> <span class="w" id="w3-5">word.</span></span></span></div></div>
-      <div class="cue clip" id="c4" data-start="9.998" data-duration="2.1" data-track-index="1"><div class="card" id="k4"><span class="tag old">YouTube</span><span class="txt" style="font-size:56px"><span class="line"><span class="w" id="w4-0">I</span> <span class="w" id="w4-1">picked</span></span><span class="line"><span class="w" id="w4-2">your</span> <span class="w" id="w4-3">next</span> <span class="w" id="w4-4">video.</span></span></span></div></div>
-      <div class="cue clip" id="c5" data-start="12.262" data-duration="1.966" data-track-index="1"><div class="card" id="k5"><span class="tag old">Google Maps</span><span class="txt" style="font-size:56px"><span class="line"><span class="w" id="w5-0">We</span> <span class="w" id="w5-1">were</span> <span class="w" id="w5-2">AI</span> <span class="w" id="w5-3">first.</span></span></span></div></div>
-      <div class="cue clip" id="c6" data-start="14.758" data-duration="2.53" data-track-index="1"><div class="card" id="k6"><span class="tag old">Keyboard</span><span class="txt" style="font-size:56px"><span class="line"><span class="w" id="w6-0">So</span> <span class="w" id="w6-1">why</span> <span class="w" id="w6-2">do</span> <span class="w" id="w6-3">people</span></span><span class="line"><span class="w" id="w6-4">love</span> <span class="w" id="w6-5">you?</span></span></span></div></div>
-      <div class="cue clip" id="c7" data-start="19.775" data-duration="2.563" data-track-index="1"><div class="card" id="k7"><span class="tag ref">Chatriyan</span><span class="txt" style="font-size:52px"><span class="line"><span class="w" id="w7-0">I&#8217;m</span> <span class="w" id="w7-1">Chatriyan,</span> <span class="w" id="w7-2">and</span> <span class="w" id="w7-3">both</span></span><span class="line"><span class="w" id="w7-4">teams</span> <span class="w" id="w7-5">are</span> <span class="w" id="w7-6">right.</span></span></span></div></div>
-      <div class="cue clip" id="c8" data-start="22.358" data-duration="2.417" data-track-index="1"><div class="card" id="k8"><span class="tag ref">Chatriyan</span><span class="txt" style="font-size:56px"><span class="line"><span class="w" id="w8-0">AI</span> <span class="w" id="w8-1">wasn&#8217;t</span> <span class="w" id="w8-2">born</span></span><span class="line"><span class="w" id="w8-3">in</span> <span class="w" id="w8-4">2022.</span></span></span></div></div>
-      <div class="cue clip" id="c9" data-start="24.795" data-duration="2.913" data-track-index="1"><div class="card" id="k9"><span class="tag ref">Chatriyan</span><span class="txt" style="font-size:56px"><span class="line"><span class="w" id="w9-0">They</span> <span class="w" id="w9-1">were</span> <span class="w" id="w9-2">AI,</span> <span class="w" id="w9-3">working</span></span><span class="line"><span class="w" id="w9-4">in</span> <span class="w" id="w9-5">the</span> <span class="w" id="w9-6">background.</span></span></span></div></div>
-      <div class="cue clip" id="c10" data-start="27.728" data-duration="2.126" data-track-index="1"><div class="card" id="k10"><span class="tag ref">Chatriyan</span><span class="txt" style="font-size:56px"><span class="line"><span class="w" id="w10-0">But</span> <span class="w" id="w10-1">nobody</span> <span class="w" id="w10-2">ever</span></span><span class="line"><span class="w" id="w10-3">talked</span> <span class="w" id="w10-4">to</span> <span class="w" id="w10-5">them.</span></span></span></div></div>
-      <div class="cue clip" id="c11" data-start="31.753" data-duration="2.966" data-track-index="1"><div class="card" id="k11"><span class="tag ref">Chatriyan</span><span class="txt" style="font-size:48px"><span class="line"><span class="w" id="w11-0">Today&#8217;s</span> <span class="w" id="w11-1">measure:</span></span><span class="line"><span class="w" id="w11-2">what</span> <span class="w" id="w11-3">you</span> <span class="w" id="w11-4">must</span> <span class="w" id="w11-5">learn</span> <span class="w" id="w11-6">first.</span></span></span></div></div>
-      <div class="cue clip" id="c12" data-start="34.739" data-duration="2.242" data-track-index="1"><div class="card" id="k12"><span class="tag old">Keyboard</span><span class="txt" style="font-size:56px"><span class="line"><span class="w" id="w12-0">Learn</span> <span class="w" id="w12-1">our</span> <span class="w" id="w12-2">menus,</span></span><span class="line"><span class="w" id="w12-3">buttons,</span> <span class="w" id="w12-4">commands</span></span></span></div></div>
-      <div class="cue clip" id="c13" data-start="37.001" data-duration="1.334" data-track-index="1"><div class="card" id="k13"><span class="tag old">Keyboard</span><span class="txt" style="font-size:56px"><span class="line"><span class="w" id="w13-0">and</span> <span class="w" id="w13-1">the</span> <span class="w" id="w13-2">right</span> <span class="w" id="w13-3">order.</span></span></span></div></div>
-      <div class="cue clip" id="c14" data-start="38.355" data-duration="1.844" data-track-index="1"><div class="card" id="k14"><span class="tag ref">Chatriyan</span><span class="txt" style="font-size:56px"><span class="line"><span class="w" id="w14-0">That&#8217;s</span> <span class="w" id="w14-1">four</span> <span class="w" id="w14-2">things</span></span><span class="line"><span class="w" id="w14-3">to</span> <span class="w" id="w14-4">learn.</span></span></span></div></div>
-      <div class="cue clip" id="c15" data-start="40.219" data-duration="1.841" data-track-index="1"><div class="card" id="k15"><span class="tag new">ChatGPT</span><span class="txt" style="font-size:56px"><span class="line"><span class="w" id="w15-0">Just</span> <span class="w" id="w15-1">talk</span> <span class="w" id="w15-2">to</span> <span class="w" id="w15-3">me</span></span><span class="line"><span class="w" id="w15-4">like</span> <span class="w" id="w15-5">a</span> <span class="w" id="w15-6">friend.</span></span></span></div></div>
-      <div class="cue clip" id="c16" data-start="43.319" data-duration="0.771" data-track-index="1"><div class="card" id="k16"><span class="tag ref">Chatriyan</span><span class="txt" style="font-size:56px"><span class="line"><span class="w" id="w16-0">Zero.</span></span></span></div></div>
-      <div class="cue clip" id="c17" data-start="44.11" data-duration="1.926" data-track-index="1"><div class="card" id="k17"><span class="tag ref">Chatriyan</span><span class="txt" style="font-size:56px"><span class="line"><span class="w" id="w17-0">You</span> <span class="w" id="w17-1">already</span> <span class="w" id="w17-2">know</span></span><span class="line"><span class="w" id="w17-3">how</span> <span class="w" id="w17-4">to</span> <span class="w" id="w17-5">talk.</span></span></span></div></div>
-      <div class="cue clip" id="c18" data-start="46.056" data-duration="3.15" data-track-index="1"><div class="card" id="k18"><span class="tag ref">Chatriyan</span><span class="txt" style="font-size:50px"><span class="line"><span class="w" id="w18-0">That&#8217;s</span> <span class="w" id="w18-1">what</span> <span class="w" id="w18-2">changed</span></span><span class="line"><span class="w" id="w18-3">in</span> <span class="w" id="w18-4">2022:</span> <span class="w" id="w18-5">communication.</span></span></span></div></div>
-      <div class="cue clip" id="c19" data-start="49.276" data-duration="2.409" data-track-index="1"><div class="card" id="k19"><span class="tag ref">Chatriyan</span><span class="txt" style="font-size:56px"><span class="line"><span class="w" id="w19-0">Round</span> <span class="w" id="w19-1">1.1</span> <span class="w" id="w19-2">goes</span></span><span class="line"><span class="w" id="w19-3">to</span> <span class="w" id="w19-4">New</span> <span class="w" id="w19-5">AI.</span></span></span></div></div>
-      <div class="cue clip" id="c20" data-start="51.705" data-duration="1.654" data-track-index="1"><div class="card" id="k20"><span class="tag new">ChatGPT</span><span class="txt" style="font-size:56px"><span class="line"><span class="w" id="w20-0">Told</span> <span class="w" id="w20-1">you.</span></span><span class="line"><span class="w" id="w20-2">Superpower.</span></span></span></div></div>
-      <div class="cue clip" id="c21" data-start="53.379" data-duration="2.41" data-track-index="1"><div class="card" id="k21"><span class="tag new">Claude</span><span class="txt" style="font-size:56px"><span class="line"><span class="w" id="w21-0">Superpowers.</span></span><span class="line"><span class="w" id="w21-1">Plural.</span></span></span></div></div>
-      <div class="cue clip" id="c22" data-start="55.809" data-duration="1.28" data-track-index="1"><div class="card" id="k22"><span class="tag ref">Chatriyan</span><span class="txt" style="font-size:56px"><span class="line"><span class="w" id="w22-0">Designing</span></span><span class="line"><span class="w" id="w22-1">that</span> <span class="w" id="w22-2">conversation</span></span></span></div></div>
-      <div class="cue clip" id="c23" data-start="57.109" data-duration="1.684" data-track-index="1"><div class="card" id="k23"><span class="tag ref">Chatriyan</span><span class="txt" style="font-size:56px"><span class="line"><span class="w" id="w23-0">is</span> <span class="w" id="w23-1">now</span> <span class="w" id="w23-2">a</span></span><span class="line"><span class="w" id="w23-3">designer&#8217;s</span> <span class="w" id="w23-4">job.</span></span></span></div></div>
-      <div class="cue clip" id="c24" data-start="58.813" data-duration="1.403" data-track-index="1"><div class="card" id="k24"><span class="tag old">Keyboard</span><span class="txt" style="font-size:56px"><span class="line"><span class="w" id="w24-0">Your</span> <span class="w" id="w24-1">parents</span></span><span class="line"><span class="w" id="w24-2">needed</span> <span class="w" id="w24-3">lessons</span></span></span></div></div>
-      <div class="cue clip" id="c25" data-start="60.236" data-duration="1.8" data-track-index="1"><div class="card" id="k25"><span class="tag old">Keyboard</span><span class="txt" style="font-size:56px"><span class="line"><span class="w" id="w25-0">just</span> <span class="w" id="w25-1">to</span> <span class="w" id="w25-2">open</span></span><span class="line"><span class="w" id="w25-3">WhatsApp.</span></span></span></div></div>
-      <div class="cue clip" id="c26" data-start="62.106" data-duration="3.434" data-track-index="1"><div class="card" id="k26"><span class="tag ref">Chatriyan</span><span class="txt" style="font-size:49px"><span class="line"><span class="w" id="w26-0">Next</span> <span class="w" id="w26-1">round:</span> <span class="w" id="w26-2">why</span> <span class="w" id="w26-3">nobody</span></span><span class="line"><span class="w" id="w26-4">taught</span> <span class="w" id="w26-5">them</span> <span class="w" id="w26-6">voice</span> <span class="w" id="w26-7">notes.</span></span></span></div></div>
+      <div class="cue clip" id="c0" data-start="0.28" data-duration="0.33" data-track-index="1"><div class="cap" id="k0"><span class="who new">CHATGPT</span><span class="pill" style="font-size:62px"><span class="w"><i id="i0-0"></i><b id="b0-0">I&#8217;m</b></span><span class="w"><i id="i0-1"></i><b id="b0-1">the</b></span></span></div></div>
+      <div class="cue clip" id="c1" data-start="0.61" data-duration="0.878" data-track-index="1"><div class="cap" id="k1"><span class="who new">CHATGPT</span><span class="pill" style="font-size:62px"><span class="w"><i id="i1-0"></i><b id="b1-0">superpower</b></span></span></div></div>
+      <div class="cue clip" id="c2" data-start="1.488" data-duration="1.269" data-track-index="1"><div class="cap" id="k2"><span class="who new">CHATGPT</span><span class="pill" style="font-size:62px"><span class="w"><i id="i2-0"></i><b id="b2-0">of</b></span><span class="w"><i id="i2-1"></i><b id="b2-1">2022.</b></span></span></div></div>
+      <div class="cue clip" id="c3" data-start="2.757" data-duration="0.29" data-track-index="1"><div class="cap" id="k3"><span class="who new">CLAUDE</span><span class="pill" style="font-size:62px"><span class="w"><i id="i3-0"></i><b id="b3-0">And</b></span><span class="w"><i id="i3-1"></i><b id="b3-1">I</b></span></span></div></div>
+      <div class="cue clip" id="c4" data-start="3.047" data-duration="0.53" data-track-index="1"><div class="cap" id="k4"><span class="who new">CLAUDE</span><span class="pill" style="font-size:62px"><span class="w"><i id="i4-0"></i><b id="b4-0">showed</b></span><span class="w"><i id="i4-1"></i><b id="b4-1">up</b></span></span></div></div>
+      <div class="cue clip" id="c5" data-start="3.577" data-duration="1.08" data-track-index="1"><div class="cap" id="k5"><span class="who new">CLAUDE</span><span class="pill" style="font-size:62px"><span class="w"><i id="i5-0"></i><b id="b5-0">right</b></span><span class="w"><i id="i5-1"></i><b id="b5-1">after.</b></span></span></div></div>
+      <div class="cue clip" id="c6" data-start="4.657" data-duration="1.166" data-track-index="1"><div class="cap" id="k6"><span class="who old">GOOGLE MAPS</span><span class="pill" style="font-size:62px"><span class="w"><i id="i6-0"></i><b id="b6-0">Superpower?</b></span></span></div></div>
+      <div class="cue clip" id="c7" data-start="5.823" data-duration="0.527" data-track-index="1"><div class="cap" id="k7"><span class="who old">GOOGLE MAPS</span><span class="pill" style="font-size:62px"><span class="w"><i id="i7-0"></i><b id="b7-0">I</b></span><span class="w"><i id="i7-1"></i><b id="b7-1">predicted</b></span></span></div></div>
+      <div class="cue clip" id="c8" data-start="6.35" data-duration="0.6" data-track-index="1"><div class="cap" id="k8"><span class="who old">GOOGLE MAPS</span><span class="pill" style="font-size:62px"><span class="w"><i id="i8-0"></i><b id="b8-0">your</b></span><span class="w"><i id="i8-1"></i><b id="b8-1">traffic</b></span></span></div></div>
+      <div class="cue clip" id="c9" data-start="6.95" data-duration="1.226" data-track-index="1"><div class="cap" id="k9"><span class="who old">GOOGLE MAPS</span><span class="pill" style="font-size:62px"><span class="w"><i id="i9-0"></i><b id="b9-0">in</b></span><span class="w"><i id="i9-1"></i><b id="b9-1">2018.</b></span></span></div></div>
+      <div class="cue clip" id="c10" data-start="8.176" data-duration="0.24" data-track-index="1"><div class="cap" id="k10"><span class="who old">KEYBOARD</span><span class="pill" style="font-size:62px"><span class="w"><i id="i10-0"></i><b id="b10-0">I</b></span><span class="w"><i id="i10-1"></i><b id="b10-1">was</b></span></span></div></div>
+      <div class="cue clip" id="c11" data-start="8.416" data-duration="0.317" data-track-index="1"><div class="cap" id="k11"><span class="who old">KEYBOARD</span><span class="pill" style="font-size:62px"><span class="w"><i id="i11-0"></i><b id="b11-0">guessing</b></span></span></div></div>
+      <div class="cue clip" id="c12" data-start="8.733" data-duration="0.356" data-track-index="1"><div class="cap" id="k12"><span class="who old">KEYBOARD</span><span class="pill" style="font-size:62px"><span class="w"><i id="i12-0"></i><b id="b12-0">your</b></span><span class="w"><i id="i12-1"></i><b id="b12-1">next</b></span></span></div></div>
+      <div class="cue clip" id="c13" data-start="9.089" data-duration="0.69" data-track-index="1"><div class="cap" id="k13"><span class="who old">KEYBOARD</span><span class="pill" style="font-size:62px"><span class="w"><i id="i13-0"></i><b id="b13-0">word.</b></span></span></div></div>
+      <div class="cue clip" id="c14" data-start="9.779" data-duration="0.48" data-track-index="1"><div class="cap" id="k14"><span class="who old">YOUTUBE</span><span class="pill" style="font-size:62px"><span class="w"><i id="i14-0"></i><b id="b14-0">I</b></span><span class="w"><i id="i14-1"></i><b id="b14-1">picked</b></span></span></div></div>
+      <div class="cue clip" id="c15" data-start="10.259" data-duration="0.38" data-track-index="1"><div class="cap" id="k15"><span class="who old">YOUTUBE</span><span class="pill" style="font-size:62px"><span class="w"><i id="i15-0"></i><b id="b15-0">your</b></span><span class="w"><i id="i15-1"></i><b id="b15-1">next</b></span></span></div></div>
+      <div class="cue clip" id="c16" data-start="10.639" data-duration="1.01" data-track-index="1"><div class="cap" id="k16"><span class="who old">YOUTUBE</span><span class="pill" style="font-size:62px"><span class="w"><i id="i16-0"></i><b id="b16-0">video.</b></span></span></div></div>
+      <div class="cue clip" id="c17" data-start="11.649" data-duration="0.409" data-track-index="1"><div class="cap" id="k17"><span class="who old">GOOGLE MAPS</span><span class="pill" style="font-size:62px"><span class="w"><i id="i17-0"></i><b id="b17-0">We</b></span><span class="w"><i id="i17-1"></i><b id="b17-1">were</b></span></span></div></div>
+      <div class="cue clip" id="c18" data-start="12.058" data-duration="1.327" data-track-index="1"><div class="cap" id="k18"><span class="who old">GOOGLE MAPS</span><span class="pill" style="font-size:62px"><span class="w"><i id="i18-0"></i><b id="b18-0">AI</b></span><span class="w"><i id="i18-1"></i><b id="b18-1">first.</b></span></span></div></div>
+      <div class="cue clip" id="c19" data-start="13.385" data-duration="0.529" data-track-index="1"><div class="cap" id="k19"><span class="who old">KEYBOARD</span><span class="pill" style="font-size:62px"><span class="w"><i id="i19-0"></i><b id="b19-0">So</b></span><span class="w"><i id="i19-1"></i><b id="b19-1">why</b></span></span></div></div>
+      <div class="cue clip" id="c20" data-start="13.914" data-duration="0.433" data-track-index="1"><div class="cap" id="k20"><span class="who old">KEYBOARD</span><span class="pill" style="font-size:62px"><span class="w"><i id="i20-0"></i><b id="b20-0">do</b></span><span class="w"><i id="i20-1"></i><b id="b20-1">people</b></span></span></div></div>
+      <div class="cue clip" id="c21" data-start="14.347" data-duration="1.608" data-track-index="1"><div class="cap" id="k21"><span class="who old">KEYBOARD</span><span class="pill" style="font-size:62px"><span class="w"><i id="i21-0"></i><b id="b21-0">love</b></span><span class="w"><i id="i21-1"></i><b id="b21-1">you?</b></span></span></div></div>
+      <div class="cue clip" id="c22" data-start="17.871" data-duration="0.191" data-track-index="1"><div class="cap" id="k22"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i22-0"></i><b id="b22-0">I&#8217;m</b></span></span></div></div>
+      <div class="cue clip" id="c23" data-start="18.062" data-duration="0.696" data-track-index="1"><div class="cap" id="k23"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i23-0"></i><b id="b23-0">Chatriyan,</b></span></span></div></div>
+      <div class="cue clip" id="c24" data-start="18.758" data-duration="0.518" data-track-index="1"><div class="cap" id="k24"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i24-0"></i><b id="b24-0">and</b></span><span class="w"><i id="i24-1"></i><b id="b24-1">both</b></span></span></div></div>
+      <div class="cue clip" id="c25" data-start="19.276" data-duration="0.291" data-track-index="1"><div class="cap" id="k25"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i25-0"></i><b id="b25-0">teams</b></span></span></div></div>
+      <div class="cue clip" id="c26" data-start="19.567" data-duration="0.827" data-track-index="1"><div class="cap" id="k26"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i26-0"></i><b id="b26-0">are</b></span><span class="w"><i id="i26-1"></i><b id="b26-1">right.</b></span></span></div></div>
+      <div class="cue clip" id="c27" data-start="20.394" data-duration="1.082" data-track-index="1"><div class="cap" id="k27"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i27-0"></i><b id="b27-0">AI</b></span><span class="w"><i id="i27-1"></i><b id="b27-1">wasn&#8217;t</b></span></span></div></div>
+      <div class="cue clip" id="c28" data-start="21.476" data-duration="0.345" data-track-index="1"><div class="cap" id="k28"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i28-0"></i><b id="b28-0">born</b></span><span class="w"><i id="i28-1"></i><b id="b28-1">in</b></span></span></div></div>
+      <div class="cue clip" id="c29" data-start="21.821" data-duration="1.059" data-track-index="1"><div class="cap" id="k29"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i29-0"></i><b id="b29-0">2022.</b></span></span></div></div>
+      <div class="cue clip" id="c30" data-start="22.88" data-duration="1.314" data-track-index="1"><div class="cap" id="k30"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i30-0"></i><b id="b30-0">They</b></span><span class="w"><i id="i30-1"></i><b id="b30-1">were</b></span><span class="w"><i id="i30-2"></i><b id="b30-2">AI,</b></span></span></div></div>
+      <div class="cue clip" id="c31" data-start="24.194" data-duration="0.464" data-track-index="1"><div class="cap" id="k31"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i31-0"></i><b id="b31-0">working</b></span><span class="w"><i id="i31-1"></i><b id="b31-1">in</b></span><span class="w"><i id="i31-2"></i><b id="b31-2">the</b></span></span></div></div>
+      <div class="cue clip" id="c32" data-start="24.658" data-duration="0.909" data-track-index="1"><div class="cap" id="k32"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i32-0"></i><b id="b32-0">background.</b></span></span></div></div>
+      <div class="cue clip" id="c33" data-start="25.567" data-duration="0.759" data-track-index="1"><div class="cap" id="k33"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i33-0"></i><b id="b33-0">But</b></span><span class="w"><i id="i33-1"></i><b id="b33-1">nobody</b></span></span></div></div>
+      <div class="cue clip" id="c34" data-start="26.326" data-duration="0.509" data-track-index="1"><div class="cap" id="k34"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i34-0"></i><b id="b34-0">ever</b></span><span class="w"><i id="i34-1"></i><b id="b34-1">talked</b></span></span></div></div>
+      <div class="cue clip" id="c35" data-start="26.835" data-duration="0.777" data-track-index="1"><div class="cap" id="k35"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i35-0"></i><b id="b35-0">to</b></span><span class="w"><i id="i35-1"></i><b id="b35-1">them.</b></span></span></div></div>
+      <div class="cue clip" id="c36" data-start="27.612" data-duration="0.282" data-track-index="1"><div class="cap" id="k36"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i36-0"></i><b id="b36-0">Today&#8217;s</b></span></span></div></div>
+      <div class="cue clip" id="c37" data-start="27.894" data-duration="0.614" data-track-index="1"><div class="cap" id="k37"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i37-0"></i><b id="b37-0">measure:</b></span></span></div></div>
+      <div class="cue clip" id="c38" data-start="28.508" data-duration="0.391" data-track-index="1"><div class="cap" id="k38"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i38-0"></i><b id="b38-0">what</b></span><span class="w"><i id="i38-1"></i><b id="b38-1">you</b></span></span></div></div>
+      <div class="cue clip" id="c39" data-start="28.899" data-duration="0.809" data-track-index="1"><div class="cap" id="k39"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i39-0"></i><b id="b39-0">must</b></span><span class="w"><i id="i39-1"></i><b id="b39-1">learn</b></span></span></div></div>
+      <div class="cue clip" id="c40" data-start="29.708" data-duration="0.7" data-track-index="1"><div class="cap" id="k40"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i40-0"></i><b id="b40-0">first.</b></span></span></div></div>
+      <div class="cue clip" id="c41" data-start="30.408" data-duration="0.307" data-track-index="1"><div class="cap" id="k41"><span class="who old">KEYBOARD</span><span class="pill" style="font-size:62px"><span class="w"><i id="i41-0"></i><b id="b41-0">Learn</b></span><span class="w"><i id="i41-1"></i><b id="b41-1">our</b></span></span></div></div>
+      <div class="cue clip" id="c42" data-start="30.715" data-duration="0.597" data-track-index="1"><div class="cap" id="k42"><span class="who old">KEYBOARD</span><span class="pill" style="font-size:62px"><span class="w"><i id="i42-0"></i><b id="b42-0">menus,</b></span></span></div></div>
+      <div class="cue clip" id="c43" data-start="31.312" data-duration="0.49" data-track-index="1"><div class="cap" id="k43"><span class="who old">KEYBOARD</span><span class="pill" style="font-size:62px"><span class="w"><i id="i43-0"></i><b id="b43-0">buttons,</b></span></span></div></div>
+      <div class="cue clip" id="c44" data-start="31.802" data-duration="0.868" data-track-index="1"><div class="cap" id="k44"><span class="who old">KEYBOARD</span><span class="pill" style="font-size:62px"><span class="w"><i id="i44-0"></i><b id="b44-0">commands</b></span></span></div></div>
+      <div class="cue clip" id="c45" data-start="32.67" data-duration="0.24" data-track-index="1"><div class="cap" id="k45"><span class="who old">KEYBOARD</span><span class="pill" style="font-size:62px"><span class="w"><i id="i45-0"></i><b id="b45-0">and</b></span><span class="w"><i id="i45-1"></i><b id="b45-1">the</b></span></span></div></div>
+      <div class="cue clip" id="c46" data-start="32.91" data-duration="0.963" data-track-index="1"><div class="cap" id="k46"><span class="who old">KEYBOARD</span><span class="pill" style="font-size:62px"><span class="w"><i id="i46-0"></i><b id="b46-0">right</b></span><span class="w"><i id="i46-1"></i><b id="b46-1">order.</b></span></span></div></div>
+      <div class="cue clip" id="c47" data-start="33.873" data-duration="0.273" data-track-index="1"><div class="cap" id="k47"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i47-0"></i><b id="b47-0">That&#8217;s</b></span></span></div></div>
+      <div class="cue clip" id="c48" data-start="34.146" data-duration="0.664" data-track-index="1"><div class="cap" id="k48"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i48-0"></i><b id="b48-0">four</b></span><span class="w"><i id="i48-1"></i><b id="b48-1">things</b></span></span></div></div>
+      <div class="cue clip" id="c49" data-start="34.81" data-duration="0.777" data-track-index="1"><div class="cap" id="k49"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i49-0"></i><b id="b49-0">to</b></span><span class="w"><i id="i49-1"></i><b id="b49-1">learn.</b></span></span></div></div>
+      <div class="cue clip" id="c50" data-start="35.587" data-duration="0.453" data-track-index="1"><div class="cap" id="k50"><span class="who new">CHATGPT</span><span class="pill" style="font-size:62px"><span class="w"><i id="i50-0"></i><b id="b50-0">Just</b></span><span class="w"><i id="i50-1"></i><b id="b50-1">talk</b></span></span></div></div>
+      <div class="cue clip" id="c51" data-start="36.04" data-duration="0.16" data-track-index="1"><div class="cap" id="k51"><span class="who new">CHATGPT</span><span class="pill" style="font-size:62px"><span class="w"><i id="i51-0"></i><b id="b51-0">to</b></span><span class="w"><i id="i51-1"></i><b id="b51-1">me</b></span></span></div></div>
+      <div class="cue clip" id="c52" data-start="36.2" data-duration="1.248" data-track-index="1"><div class="cap" id="k52"><span class="who new">CHATGPT</span><span class="pill" style="font-size:62px"><span class="w"><i id="i52-0"></i><b id="b52-0">like</b></span><span class="w"><i id="i52-1"></i><b id="b52-1">a</b></span><span class="w"><i id="i52-2"></i><b id="b52-2">friend.</b></span></span></div></div>
+      <div class="cue clip" id="c53" data-start="37.448" data-duration="0.941" data-track-index="1"><div class="cap" id="k53"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i53-0"></i><b id="b53-0">Zero.</b></span></span></div></div>
+      <div class="cue clip" id="c54" data-start="38.389" data-duration="0.691" data-track-index="1"><div class="cap" id="k54"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i54-0"></i><b id="b54-0">You</b></span><span class="w"><i id="i54-1"></i><b id="b54-1">already</b></span></span></div></div>
+      <div class="cue clip" id="c55" data-start="39.08" data-duration="0.409" data-track-index="1"><div class="cap" id="k55"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i55-0"></i><b id="b55-0">know</b></span><span class="w"><i id="i55-1"></i><b id="b55-1">how</b></span></span></div></div>
+      <div class="cue clip" id="c56" data-start="39.489" data-duration="0.846" data-track-index="1"><div class="cap" id="k56"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i56-0"></i><b id="b56-0">to</b></span><span class="w"><i id="i56-1"></i><b id="b56-1">talk.</b></span></span></div></div>
+      <div class="cue clip" id="c57" data-start="40.335" data-duration="0.482" data-track-index="1"><div class="cap" id="k57"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i57-0"></i><b id="b57-0">That&#8217;s</b></span><span class="w"><i id="i57-1"></i><b id="b57-1">what</b></span></span></div></div>
+      <div class="cue clip" id="c58" data-start="40.817" data-duration="0.363" data-track-index="1"><div class="cap" id="k58"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i58-0"></i><b id="b58-0">changed</b></span></span></div></div>
+      <div class="cue clip" id="c59" data-start="41.18" data-duration="1.057" data-track-index="1"><div class="cap" id="k59"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i59-0"></i><b id="b59-0">in</b></span><span class="w"><i id="i59-1"></i><b id="b59-1">2022:</b></span></span></div></div>
+      <div class="cue clip" id="c60" data-start="42.237" data-duration="1.218" data-track-index="1"><div class="cap" id="k60"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i60-0"></i><b id="b60-0">communication.</b></span></span></div></div>
+      <div class="cue clip" id="c61" data-start="43.455" data-duration="1.082" data-track-index="1"><div class="cap" id="k61"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i61-0"></i><b id="b61-0">Round</b></span><span class="w"><i id="i61-1"></i><b id="b61-1">1.1</b></span></span></div></div>
+      <div class="cue clip" id="c62" data-start="44.537" data-duration="0.372" data-track-index="1"><div class="cap" id="k62"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i62-0"></i><b id="b62-0">goes</b></span><span class="w"><i id="i62-1"></i><b id="b62-1">to</b></span></span></div></div>
+      <div class="cue clip" id="c63" data-start="44.909" data-duration="1.205" data-track-index="1"><div class="cap" id="k63"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i63-0"></i><b id="b63-0">New</b></span><span class="w"><i id="i63-1"></i><b id="b63-1">AI.</b></span></span></div></div>
+      <div class="cue clip" id="c64" data-start="46.114" data-duration="0.695" data-track-index="1"><div class="cap" id="k64"><span class="who new">CHATGPT</span><span class="pill" style="font-size:62px"><span class="w"><i id="i64-0"></i><b id="b64-0">Told</b></span><span class="w"><i id="i64-1"></i><b id="b64-1">you.</b></span></span></div></div>
+      <div class="cue clip" id="c65" data-start="46.809" data-duration="1.009" data-track-index="1"><div class="cap" id="k65"><span class="who new">CHATGPT</span><span class="pill" style="font-size:62px"><span class="w"><i id="i65-0"></i><b id="b65-0">Superpower.</b></span></span></div></div>
+      <div class="cue clip" id="c66" data-start="47.818" data-duration="1.6" data-track-index="1"><div class="cap" id="k66"><span class="who new">CLAUDE</span><span class="pill" style="font-size:62px"><span class="w"><i id="i66-0"></i><b id="b66-0">Superpowers.</b></span></span></div></div>
+      <div class="cue clip" id="c67" data-start="49.418" data-duration="0.91" data-track-index="1"><div class="cap" id="k67"><span class="who new">CLAUDE</span><span class="pill" style="font-size:62px"><span class="w"><i id="i67-0"></i><b id="b67-0">Plural.</b></span></span></div></div>
+      <div class="cue clip" id="c68" data-start="50.328" data-duration="0.636" data-track-index="1"><div class="cap" id="k68"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i68-0"></i><b id="b68-0">Designing</b></span><span class="w"><i id="i68-1"></i><b id="b68-1">that</b></span></span></div></div>
+      <div class="cue clip" id="c69" data-start="50.964" data-duration="0.664" data-track-index="1"><div class="cap" id="k69"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i69-0"></i><b id="b69-0">conversation</b></span></span></div></div>
+      <div class="cue clip" id="c70" data-start="51.628" data-duration="0.591" data-track-index="1"><div class="cap" id="k70"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i70-0"></i><b id="b70-0">is</b></span><span class="w"><i id="i70-1"></i><b id="b70-1">now</b></span><span class="w"><i id="i70-2"></i><b id="b70-2">a</b></span></span></div></div>
+      <div class="cue clip" id="c71" data-start="52.219" data-duration="1.313" data-track-index="1"><div class="cap" id="k71"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i71-0"></i><b id="b71-0">designer&#8217;s</b></span><span class="w"><i id="i71-1"></i><b id="b71-1">job.</b></span></span></div></div>
+      <div class="cue clip" id="c72" data-start="53.532" data-duration="0.722" data-track-index="1"><div class="cap" id="k72"><span class="who old">KEYBOARD</span><span class="pill" style="font-size:62px"><span class="w"><i id="i72-0"></i><b id="b72-0">Your</b></span><span class="w"><i id="i72-1"></i><b id="b72-1">parents</b></span></span></div></div>
+      <div class="cue clip" id="c73" data-start="54.254" data-duration="0.701" data-track-index="1"><div class="cap" id="k73"><span class="who old">KEYBOARD</span><span class="pill" style="font-size:62px"><span class="w"><i id="i73-0"></i><b id="b73-0">needed</b></span><span class="w"><i id="i73-1"></i><b id="b73-1">lessons</b></span></span></div></div>
+      <div class="cue clip" id="c74" data-start="54.955" data-duration="0.683" data-track-index="1"><div class="cap" id="k74"><span class="who old">KEYBOARD</span><span class="pill" style="font-size:62px"><span class="w"><i id="i74-0"></i><b id="b74-0">just</b></span><span class="w"><i id="i74-1"></i><b id="b74-1">to</b></span><span class="w"><i id="i74-2"></i><b id="b74-2">open</b></span></span></div></div>
+      <div class="cue clip" id="c75" data-start="55.638" data-duration="0.987" data-track-index="1"><div class="cap" id="k75"><span class="who old">KEYBOARD</span><span class="pill" style="font-size:62px"><span class="w"><i id="i75-0"></i><b id="b75-0">WhatsApp.</b></span></span></div></div>
+      <div class="cue clip" id="c76" data-start="56.625" data-duration="0.841" data-track-index="1"><div class="cap" id="k76"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i76-0"></i><b id="b76-0">Next</b></span><span class="w"><i id="i76-1"></i><b id="b76-1">round:</b></span></span></div></div>
+      <div class="cue clip" id="c77" data-start="57.466" data-duration="0.827" data-track-index="1"><div class="cap" id="k77"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i77-0"></i><b id="b77-0">why</b></span><span class="w"><i id="i77-1"></i><b id="b77-1">nobody</b></span></span></div></div>
+      <div class="cue clip" id="c78" data-start="58.293" data-duration="0.454" data-track-index="1"><div class="cap" id="k78"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i78-0"></i><b id="b78-0">taught</b></span><span class="w"><i id="i78-1"></i><b id="b78-1">them</b></span></span></div></div>
+      <div class="cue clip" id="c79" data-start="58.747" data-duration="1.352" data-track-index="1"><div class="cap" id="k79"><span class="who ref">CHATRIYAN</span><span class="pill" style="font-size:62px"><span class="w"><i id="i79-0"></i><b id="b79-0">voice</b></span><span class="w"><i id="i79-1"></i><b id="b79-1">notes.</b></span></span></div></div>
     <script>
       (function () {
         var tl = gsap.timeline({ paused: true });
         [
-      [0, 0.22, 2.677, [0.27, 0.506, 0.6, 1.478, 1.628]],
-      [1, 2.697, 4.718, [2.747, 2.907, 3.037, 3.307, 3.567, 3.817]],
-      [2, 4.738, 8.206, [4.788, 5.954, 6.045, 6.481, 6.581, 7.081, 7.199]],
-      [3, 8.226, 9.978, [8.276, 8.363, 8.517, 8.834, 8.94, 9.19]],
-      [4, 9.998, 12.098, [10.048, 10.228, 10.528, 10.638, 10.908]],
-      [5, 12.262, 14.228, [12.312, 12.457, 12.721, 13.093]],
-      [6, 14.758, 17.288, [14.808, 15.039, 15.337, 15.453, 15.77, 16.02]],
-      [7, 19.775, 22.338, [19.825, 20.016, 20.711, 20.902, 21.229, 21.52, 21.62]],
-      [8, 22.358, 24.775, [22.408, 22.981, 23.49, 23.727, 23.836]],
-      [9, 24.795, 27.708, [24.845, 25.108, 25.399, 26.158, 26.467, 26.549, 26.622]],
-      [10, 27.728, 29.854, [27.778, 28.137, 28.537, 28.701, 29.047, 29.101]],
-      [11, 31.753, 34.719, [31.803, 32.085, 32.698, 32.935, 33.089, 33.644, 33.898]],
-      [12, 34.739, 36.981, [34.789, 35.01, 35.097, 35.693, 36.183]],
-      [13, 37.001, 38.335, [37.051, 37.224, 37.291, 37.493]],
-      [14, 38.355, 40.199, [38.405, 38.678, 39.014, 39.341, 39.459]],
-      [15, 40.219, 42.06, [40.269, 40.495, 40.721, 40.769, 40.882, 41.052, 41.099]],
-      [16, 43.319, 44.09, [43.369]],
-      [17, 44.11, 46.036, [44.16, 44.369, 44.851, 45.097, 45.26, 45.369]],
-      [18, 46.056, 49.206, [46.106, 46.397, 46.588, 46.951, 47.069, 48.008]],
-      [19, 49.276, 51.685, [49.326, 49.608, 50.408, 50.68, 50.78, 51.135]],
-      [20, 51.705, 53.359, [51.755, 52.095, 52.45]],
-      [21, 53.379, 55.789, [53.429, 55.029]],
-      [22, 55.809, 57.089, [55.859, 56.313, 56.495]],
-      [23, 57.109, 58.793, [57.159, 57.359, 57.668, 57.75, 58.368]],
-      [24, 58.813, 60.216, [58.863, 59.113, 59.585, 59.844]],
-      [25, 60.236, 62.036, [60.286, 60.46, 60.633, 60.969]],
-      [26, 62.106, 65.54, [62.156, 62.538, 62.997, 63.269, 63.824, 64.069, 64.278, 64.624]],
+      [0, 0.28, 0.61, [0.28, 0.556]],
+      [1, 0.61, 1.488, [0.61]],
+      [2, 1.488, 2.757, [1.488, 1.678]],
+      [3, 2.757, 3.047, [2.757, 2.957]],
+      [4, 3.047, 3.577, [3.047, 3.357]],
+      [5, 3.577, 4.657, [3.577, 3.867]],
+      [6, 4.657, 5.823, [4.657]],
+      [7, 5.823, 6.35, [5.823, 5.954]],
+      [8, 6.35, 6.95, [6.35, 6.49]],
+      [9, 6.95, 8.176, [6.95, 7.108]],
+      [10, 8.176, 8.416, [8.176, 8.302]],
+      [11, 8.416, 8.733, [8.416]],
+      [12, 8.733, 9.089, [8.733, 8.879]],
+      [13, 9.089, 9.779, [9.089]],
+      [14, 9.779, 10.259, [9.779, 9.999]],
+      [15, 10.259, 10.639, [10.259, 10.409]],
+      [16, 10.639, 11.649, [10.639]],
+      [17, 11.649, 12.058, [11.649, 11.834]],
+      [18, 12.058, 13.385, [12.058, 12.47]],
+      [19, 13.385, 13.914, [13.385, 13.656]],
+      [20, 13.914, 14.347, [13.914, 14.069]],
+      [21, 14.347, 15.955, [14.347, 14.637]],
+      [22, 17.871, 18.062, [17.871]],
+      [23, 18.062, 18.758, [18.062]],
+      [24, 18.758, 19.276, [18.758, 18.989]],
+      [25, 19.276, 19.567, [19.276]],
+      [26, 19.567, 20.394, [19.567, 19.707]],
+      [27, 20.394, 21.476, [20.394, 21.007]],
+      [28, 21.476, 21.821, [21.476, 21.752]],
+      [29, 21.821, 22.88, [21.821]],
+      [30, 22.88, 24.194, [22.88, 23.184, 23.475]],
+      [31, 24.194, 24.658, [24.194, 24.543, 24.625]],
+      [32, 24.658, 25.567, [24.658]],
+      [33, 25.567, 26.326, [25.567, 25.966]],
+      [34, 26.326, 26.835, [26.326, 26.53]],
+      [35, 26.835, 27.612, [26.835, 26.93]],
+      [36, 27.612, 27.894, [27.612]],
+      [37, 27.894, 28.508, [27.894]],
+      [38, 28.508, 28.899, [28.508, 28.784]],
+      [39, 28.899, 29.708, [28.899, 29.493]],
+      [40, 29.708, 30.408, [29.708]],
+      [41, 30.408, 30.715, [30.408, 30.669]],
+      [42, 30.715, 31.312, [30.715]],
+      [43, 31.312, 31.802, [31.312]],
+      [44, 31.802, 32.67, [31.802]],
+      [45, 32.67, 32.91, [32.67, 32.883]],
+      [46, 32.91, 33.873, [32.91, 33.152]],
+      [47, 33.873, 34.146, [33.873]],
+      [48, 34.146, 34.81, [34.146, 34.523]],
+      [49, 34.81, 35.587, [34.81, 34.968]],
+      [50, 35.587, 36.04, [35.587, 35.854]],
+      [51, 36.04, 36.2, [36.04, 36.127]],
+      [52, 36.2, 37.448, [36.2, 36.41, 36.457]],
+      [53, 37.448, 38.389, [37.448]],
+      [54, 38.389, 39.08, [38.389, 38.638]],
+      [55, 39.08, 39.489, [39.08, 39.366]],
+      [56, 39.489, 40.335, [39.489, 39.638]],
+      [57, 40.335, 40.817, [40.335, 40.666]],
+      [58, 40.817, 41.18, [40.817]],
+      [59, 41.18, 42.237, [41.18, 41.338]],
+      [60, 42.237, 43.455, [42.237]],
+      [61, 43.455, 44.537, [43.455, 43.777]],
+      [62, 44.537, 44.909, [44.537, 44.849]],
+      [63, 44.909, 46.114, [44.909, 45.304]],
+      [64, 46.114, 46.809, [46.114, 46.494]],
+      [65, 46.809, 47.818, [46.809]],
+      [66, 47.818, 49.418, [47.818]],
+      [67, 49.418, 50.328, [49.418]],
+      [68, 50.328, 50.964, [50.328, 50.822]],
+      [69, 50.964, 51.628, [50.964]],
+      [70, 51.628, 52.219, [51.628, 51.868, 52.177]],
+      [71, 52.219, 53.532, [52.219, 52.877]],
+      [72, 53.532, 54.254, [53.532, 53.822]],
+      [73, 54.254, 54.955, [54.254, 54.553]],
+      [74, 54.955, 55.638, [54.955, 55.169, 55.342]],
+      [75, 55.638, 56.625, [55.638]],
+      [76, 56.625, 57.466, [56.625, 57.047]],
+      [77, 57.466, 58.293, [57.466, 57.778]],
+      [78, 58.293, 58.747, [58.293, 58.578]],
+      [79, 58.747, 60.099, [58.747, 59.133]],
         ].forEach(function (c) {
-          var card = "#captions #k" + c[0];
-          tl.fromTo(card, { scale: 0.86, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(1.6)" }, c[1]);
-          c[3].forEach(function (t, i) { tl.fromTo("#captions #w" + c[0] + "-" + i, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, t); });
-          tl.to(card, { opacity: 0, duration: 0.1, ease: "power2.in" }, c[2] - 0.1);
-          tl.set(card, { opacity: 0, visibility: "hidden" }, c[2]);
+          var cap = "#captions #k" + c[0], id = "#captions #", n = c[0] + "-";
+          tl.fromTo(cap, { opacity: 0 }, { opacity: 1, duration: 0.066, ease: "none" }, c[1]);
+          c[3].forEach(function (t, i) {
+            tl.fromTo(id + "i" + n + i, { rotation: -4, scale: 0.8 }, { rotation: 0, scale: 1, duration: 0.14, ease: "back.out(2.4)" }, t);
+            tl.set(id + "i" + n + i, { opacity: 1 }, t).set(id + "b" + n + i, { color: "#0B090B" }, t);
+            if (c[3][i + 1]) tl.set(id + "i" + n + i, { opacity: 0 }, c[3][i + 1]).set(id + "b" + n + i, { color: "#FFFFFF" }, c[3][i + 1]);
+          });
+          tl.set(cap, { opacity: 0, visibility: "hidden" }, c[2]);
         });
         window.__timelines = window.__timelines || {};
         window.__timelines["captions"] = tl;

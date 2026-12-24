@@ -1,22 +1,21 @@
 // node tools/voices.mjs [--dry] : fits the film to the voices.
 // Reads the recordings and their word times (assets/voice/, times from tools/align.py) and the table in src/script.js.
 // Cuts every line out of its recording, tightens the pauses, sets speed and loudness (assets/voice/lines/*.flac), and
-// works out where every line and every moment of the picture falls in the film (src/timing.js). Then run tools/build.mjs.
+// lays them out one after the other (src/timing.js). Pictures, captions and sounds follow. Then run tools/build.mjs.
 import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url)), SR = 48000, PAUSE = 0.15, LOUD = -16, dry = process.argv.includes("--dry");
-if (!existsSync(root + "src/timing.js")) writeFileSync(root + "src/timing.js", "export const MAP = [[0, 0]];\nexport const SPOKEN = [];\n");
-const { LINES, WAIT, RATE } = await import("../src/script.js");
+if (!existsSync(root + "src/timing.js")) writeFileSync(root + "src/timing.js", "export const SPOKEN = [];\n");
+const { LINES, RATE } = await import("../src/script.js");
 const J = JSON.parse(readFileSync(root + "assets/voice/words.json")), all = J.all, at = {};
 const r3 = (x) => Math.round(x * 1000) / 1000;
 
 // 1. every line out of its recording: which stretches to keep, and when each word starts, beats and ends after the edit
-const lines = LINES.map(([who, text, o = {}], n) => {
-  if (!who) return { silence: true, moment: text, after: o };
-  const src = all || J[who], key = all ? "all" : who, count = text.replace(/[/|]/g, " ").trim().split(/\s+/).length, i0 = at[key] || 0, W = src.words.slice(i0, i0 + count); at[key] = i0 + count;
-  const plain = (s) => s.toLowerCase().replace(/[^a-z0-9.]/g, ""), want = text.replace(/[/|]/g, " ").trim().split(/\s+/); want.forEach((w, i) => { if (!W[i] || plain(W[i][0]) !== plain(w)) throw new Error(`line ${n + 1}: the recording says "${W[i]?.[0]}", the script "${w}". Run tools/align.py again`); });
+const lines = LINES.map(([name, who, text, o = {}], n) => {
+  const src = all || J[who], key = all ? "all" : who, count = text.replace(/\|/g, " ").trim().split(/\s+/).length, i0 = at[key] || 0, W = src.words.slice(i0, i0 + count); at[key] = i0 + count;
+  const plain = (s) => s.toLowerCase().replace(/[^a-z0-9.]/g, ""), want = text.replace(/\|/g, " ").trim().split(/\s+/); want.forEach((w, i) => { if (!W[i] || plain(W[i][0]) !== plain(w)) throw new Error(`line ${n + 1}: the recording says "${W[i]?.[0]}", the script "${w}". Run tools/align.py again`); });
   const rate = RATE[who] || 1, prev = src.words[i0 - 1], next = src.words[i0 + count], hold = o.hold || {};
   const head = Math.min(0.04, prev ? Math.max(0, (W[0][1] - prev[2]) / 2) : W[0][1]), tail = Math.min(0.16, next ? Math.max(0, (next[1] - W[count - 1][2]) / 2) : 0.16);
   const keep = [[W[0][1] - head, 0]], pads = []; // stretches of the recording, and the silence put after each
@@ -31,42 +30,18 @@ const lines = LINES.map(([who, text, o = {}], n) => {
   keep[keep.length - 1][1] = W[count - 1][2] + tail;
   const place = (t) => { let x = 0; for (let k = 0; k < keep.length; k += 1) { const [a, b] = keep[k]; if (t <= b || k === keep.length - 1) return x + Math.max(0, Math.min(t, b) - a); x += b - a + pads[k]; } return x; };
   const words = W.map(([, s, e, b]) => [s, b, e].map((t) => (place(t) - head) / rate)); // seconds after the first word starts
-  return { who, text, o, n, file: src.file, keep, pads, rate, head: head / rate, length: (keep.reduce((x, [a, b]) => x + b - a, 0) + pads.reduce((x, y) => x + y, 0)) / rate, words };
+  return { key: name, who, text, o, n, file: src.file, keep, pads, rate, head: head / rate, length: (keep.reduce((x, [a, b]) => x + b - a, 0) + pads.reduce((x, y) => x + y, 0)) / rate, words };
 });
 
-// 2. where they fall. The voices set the pace; between two beats the picture waits or hurries where it is still (WAIT)
-const knots = [[0, 0]], last = () => knots[knots.length - 1], notes = [];
-const knot = (s, f) => { const [a, b] = last(); if (s - a < 0.004) return; if (f <= b) throw new Error(`moment ${s} would come before moment ${a}`); knots.push([s, f]); };
-let end = null;
-lines.forEach((l) => {
-  const natural = (s) => last()[1] + s - last()[0];
-  if (l.silence) { if (natural(l.moment) < end + l.after) knot(l.moment, end + l.after); return; }
-  const { o, words } = l, [lo, hi] = [o.gap ?? PAUSE].flat(); (o.on || []).forEach(([k]) => { if (!words[Math.floor(k)]) throw new Error(`line ${l.n + 1} has no word ${k}`); });
-  const pos = (k) => (Number.isInteger(k) ? words[k][1] : words[Math.floor(k)][0] + (words[Math.floor(k)][2] - words[Math.floor(k)][0]) * (k % 1));
-  const beats = o.from !== undefined ? [[null, o.from], ...(o.on || [])] : o.on || [], off = (k) => (k === null ? 0 : pos(k));
-  let f = o.at ?? (beats.length ? natural(beats[0][1]) - off(beats[0][0]) : end + lo);
-  if (end !== null) { if (f < end + lo) f = end + lo; if (hi !== undefined && f > end + hi) f = end + hi; }
-  beats.forEach(([k, s]) => knot(s, f + off(k)));
-  l.start = f; l.pause = end === null ? f : f - end; end = f + words[words.length - 1][2]; l.end = end;
-});
-knots.forEach((k) => { k[1] = k[0] + Math.round((k[1] - k[0]) * 30) / 30; }); // whole frames, so an untouched stretch stays the same picture, frame for frame
-const MAP = [[0, 0]];
-for (let i = 1; i < knots.length; i += 1) {
-  const [sa, fa] = knots[i - 1], [sb, fb] = knots[i], extra = fb - fa - (sb - sa), spans = WAIT.map(([a, b]) => [Math.max(a, sa), Math.min(b, sb)]).filter(([a, b]) => b - a > 0.01), room = spans.reduce((x, [a, b]) => x + b - a, 0);
-  const give = !room || Math.abs(extra) < 0.012 ? 0 : extra > 0 ? extra : Math.max(extra, -0.6 * room), rest = (fb - fa - give) / (sb - sa); // what the still spans can't give, everything shares
-  let s = sa, f = fa; const go = (to, more) => { if (to - s < 1e-6) return; f += (to - s) * rest + more; s = to; MAP.push([s, f]); };
-  if (give) spans.forEach(([a, b]) => { go(a, 0); go(b, (give * (b - a)) / room); });
-  go(sb, 0); MAP[MAP.length - 1] = [sb, fb];
-  if (rest < 0.7 || rest > 1.3) notes.push(`the picture runs at ${(1 / rest).toFixed(2)}x between ${sa.toFixed(2)} and ${sb.toFixed(2)}`);
-}
-const film = (t) => { for (let i = 1; i < MAP.length; i += 1) if (t <= MAP[i][0]) { const p = MAP[i - 1], q = MAP[i]; return p[1] + ((q[1] - p[1]) * (t - p[0])) / (q[0] - p[0]); } const l = MAP[MAP.length - 1]; return l[1] + t - l[0]; };
+// 2. where they fall: one after the other, each after its own pause
+let end = 0;
+lines.forEach((l) => { l.pause = l.o.gap ?? PAUSE; l.start = end + l.pause; end = l.start + l.words[l.words.length - 1][2]; l.end = end; });
 
 const spoken = lines.filter((l) => l.who);
 spoken.forEach((l, i) => { l.id = String(i + 1).padStart(2, "0") + "-" + l.who; });
 const mm = (x) => `${Math.floor(x / 60)}:${(x % 60).toFixed(2).padStart(5, "0")}`;
-if (dry || process.argv.includes("--list")) spoken.forEach((l) => console.log(`${mm(l.start)} to ${mm(l.end)}  pause ${l.pause.toFixed(2)}  ${l.who.padEnd(6)} ${l.text.replace(/ [/|] /g, " ")}`));
-notes.forEach((x) => console.log("note: " + x));
-console.log(`${spoken.length} lines, last word at ${mm(end)}, ${MAP.length - 1} stretches: ${MAP.slice(1).map(([s, f], i) => [s, (s - MAP[i][0]) / (f - MAP[i][1])]).filter(([, v]) => Math.abs(v - 1) > 0.03).map(([s, v]) => `to ${s.toFixed(2)} at ${v.toFixed(2)}x`).join(", ")}`);
+if (dry || process.argv.includes("--list")) spoken.forEach((l) => console.log(`${mm(l.start)} to ${mm(l.end)}  pause ${l.pause.toFixed(2)}  ${l.who.padEnd(6)} ${l.text.replace(/ \| /g, " ")}`));
+console.log(`${spoken.length} lines, last word at ${mm(end)}`);
 if (dry) process.exit();
 
 // 3. the sound of every line: cut, joined without clicks, sped up without changing pitch, evened out, all equally loud
@@ -90,11 +65,9 @@ for (const l of spoken) {
   ff([...raw, "-i", "-", "-af", `volume=${gain.toFixed(2)}dB,alimiter=limit=0.85:attack=2:release=60:level=false`, "-c:a", "flac", "-sample_fmt", "s32", dir + l.id + ".flac"], shaped);
 }
 writeFileSync(root + "src/timing.js", `// built by tools/voices.mjs from the recordings and src/script.js: edit that, not this
-/** [script second, film second] */
-export const MAP = ${JSON.stringify(MAP.map((p) => p.map((x) => Math.round(x * 1e4) / 1e4))).replace(/\],\[/g, "], [")};
 /** every line in film seconds: its sound (from, length) when each word starts and ends, and how loud it is (0 to 9, 30 times a second) */
 export const SPOKEN = [
-${spoken.map((l) => "  " + JSON.stringify({ id: l.id, who: l.who, text: l.text, card: l.o.card !== false, from: r3(l.start - l.head), length: r3(l.length), words: l.words.map(([s, , e]) => [r3(l.start + s), r3(l.start + e)]), loud: l.loud })).join(",\n")},
+${spoken.map((l) => "  " + JSON.stringify({ key: l.key, id: l.id, who: l.who, text: l.text, card: l.o.card !== false, from: r3(l.start - l.head), length: r3(l.length), words: l.words.map(([s, , e]) => [r3(l.start + s), r3(l.start + e)]), loud: l.loud })).join(",\n")},
 ];
 `);
 console.log(`cut ${spoken.length} lines into assets/voice/lines/`);

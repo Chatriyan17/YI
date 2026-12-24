@@ -1,9 +1,9 @@
-// node tools/build.mjs : bundles the 3D film and writes index.html and compositions/captions.html from src/script.js
-// and src/timing.js (which tools/voices.mjs makes from the recordings)
+// node tools/build.mjs : bundles the 3D film and writes index.html, compositions/captions.html and compositions/hud.html
+// (headline and progress line) from src/script.js and src/timing.js (which tools/voices.mjs makes from the recordings)
 import { build } from "esbuild";
 import { existsSync, readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { SFX, HEADROOM, WHO, DURATION, toFilm } from "../src/script.js";
+import { SFX, HEADROOM, WHO, DURATION, HEADS, FLAGS, DOORS, CHANNEL, ROUND, PLATFORMS } from "../src/script.js";
 import { SPOKEN } from "../src/timing.js";
 import { sounds } from "./sounds.mjs";
 
@@ -28,38 +28,37 @@ const fromGlobal = { name: "three-global", setup(b) { b.onResolve({ filter: /^th
 await build({ entryPoints: [root + "src/main.js"], bundle: true, minify: true, loader: { ".json": "json" }, plugins: [fromGlobal], outfile: root + "assets/js/world.js", logLevel: "warning" });
 
 const f = (n) => String(Math.round(n * 1000) / 1000), esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/'/g, "&#8217;");
-const G = JSON.parse(readFileSync(root + "src/glyphs.json")).text, em = (s) => [...s].reduce((a, c) => a + G[c].w, 0);
-const BOX = 696, PAD = 34; // widest caption that stays clear of the buttons on Shorts and Reels (x 192 to 888)
+const FONT = JSON.parse(readFileSync(root + "src/glyphs.json")), em = (s, set = "head", track = 0) => [...s].reduce((a, c) => { if (!FONT[set].g[c]) throw new Error(`no letter "${c}" in ${set}`); return a + FONT[set].g[c].w + track; }, 0);
+// the look, measured on the reference reel and moved up so the buttons of Shorts and Reels lie over nothing that matters
+const C = { cream: "#F7E8D5", sand: "#D9C4AB", black: "#0B090B", white: "#FFFFFF", lav: "#A98CC7", grey: "#8E8580" }, BOX = 696, X0 = 540 - BOX / 2; // x 192 to 888
+const doors = DOORS();
 
-// one card per caption; a card opens with its first word, every word appears as it is spoken, and it closes soon after the last
-const cards = SPOKEN.filter((l) => l.card).flatMap((l) => { let i = 0; return l.text.split("|").map((t) => { const lines = t.split("/").map((x) => x.trim().split(/\s+/)), n = lines.flat().length; return { who: l.who, text: t, lines, words: l.words.slice(i, (i += n)) }; }); });
-cards.forEach((c) => { c.start = Math.max(0, c.words[0][0] - 0.08); });
-cards.forEach((c, n) => { c.end = Math.min(c.words[c.words.length - 1][1] + 0.45, cards[n + 1] ? cards[n + 1].start - 0.02 : DURATION); });
-
-const groups = cards.map(({ who, text, lines, words, start, end }, n) => {
-  const size = Math.min(56, Math.floor((BOX - 2 * PAD) / Math.max(...lines.map((l) => em(l.join(" ")) * 1.045))));
-  if (size < 44) throw new Error(`caption too long: ${text}`);
-  let k = 0; const html = lines.map((l) => `<span class="line">${l.map((w) => `<span class="w" id="w${n}-${k++}">${esc(w)}</span>`).join(" ")}</span>`).join("");
-  const [name, team] = WHO[who], s = start, e = end;
-  return { html: `      <div class="cue clip" id="c${n}" data-start="${f(s)}" data-duration="${f(e - s)}" data-track-index="1"><div class="card" id="k${n}"><span class="tag ${team}">${name}</span><span class="txt" style="font-size:${size}px">${html}</span></div></div>`,
-    js: `      [${n}, ${f(s)}, ${f(e)}, [${words.map(([x]) => f(Math.max(s, x - 0.03))).join(", ")}]],` };
+// ------------------------------------------------------------------ captions: a black pill, one to three words, the spoken one on a chip
+const cards = SPOKEN.filter((l) => l.card).flatMap((l) => { let i = 0; return l.text.split("|").map((t) => { const words = t.trim().split(/\s+/); return { who: l.who, text: words, words: l.words.slice(i, (i += words.length)) }; }); });
+cards.forEach((c) => { c.start = Math.max(0, c.words[0][0] - 0.07); });
+cards.forEach((c, n) => { c.end = Math.min(c.words[c.words.length - 1][1] + 0.5, cards[n + 1] ? cards[n + 1].start : DURATION); });
+const groups = cards.map(({ who, text, words, start, end }, n) => {
+  const size = Math.min(62, Math.floor((BOX - 2 * 18 - text.length * 24) / em(text.join("")))); if (size < 46) throw new Error(`caption too long: ${text.join(" ")}`);
+  const [name, team] = WHO[who];
+  return { html: `      <div class="cue clip" id="c${n}" data-start="${f(start)}" data-duration="${f(end - start)}" data-track-index="1"><div class="cap" id="k${n}"><span class="who ${team}">${name.toUpperCase()}</span><span class="pill" style="font-size:${size}px">${text.map((w, k) => `<span class="w"><i id="i${n}-${k}"></i><b id="b${n}-${k}">${esc(w)}</b></span>`).join("")}</span></div></div>`,
+    js: `      [${n}, ${f(start)}, ${f(end)}, [${words.map(([x], k) => f(Math.max(start, k ? x - 0.03 : start))).join(", ")}]],` };
 });
-
 mkdirSync(root + "compositions", { recursive: true });
 writeFileSync(root + "compositions/captions.html", `<!-- built by tools/build.mjs from src/script.js: edit that, not this -->
 <template id="captions-template">
   <div id="captions" data-composition-id="captions" data-start="0" data-duration="${f(DURATION)}" data-width="1080" data-height="1920">
     <style>
-      #captions { position: absolute; inset: 0; font-family: "Mona Sans", sans-serif; }
-      #captions .cue { position: absolute; left: ${540 - BOX / 2}px; top: 984px; width: ${BOX}px; height: 260px; display: flex; align-items: flex-end; justify-content: center; }
-      #captions .card { position: relative; padding: 40px ${PAD}px 26px; border-radius: 34px; background: #0b090b; color: #ffffff; text-align: center; transform-origin: 50% 100%; }
-      #captions .tag { position: absolute; left: 50%; top: -26px; transform: translateX(-50%); height: 52px; padding: 0 24px; border-radius: 26px; font-size: 30px; line-height: 52px; font-weight: 750; white-space: nowrap; box-shadow: 0 0 0 7px #0b090b; }
-      #captions .new { background: #a98cc7; color: #0b090b; }
-      #captions .old { background: #a84f49; color: #ffffff; }
-      #captions .ref { background: #ffffff; color: #0b090b; }
-      #captions .txt { display: block; font-weight: 800; line-height: 1.16; letter-spacing: -0.005em; }
-      #captions .line { display: block; white-space: nowrap; }
-      #captions .w { display: inline-block; }
+      #captions { position: absolute; inset: 0; font-family: "Gantari", sans-serif; font-weight: 900; }
+      #captions .cue { position: absolute; left: ${X0}px; top: 1092px; width: ${BOX}px; height: 148px; }
+      #captions .cap { position: absolute; left: 0; right: 0; bottom: 2px; height: 102px; display: flex; justify-content: center; }
+      #captions .pill { display: flex; align-items: center; height: 102px; padding: 0 18px; border-radius: 34px; background: ${C.black}; color: ${C.grey}; line-height: 1; letter-spacing: -0.012em; white-space: nowrap; }
+      #captions .w { position: relative; display: block; padding: 14px 12px; }
+      #captions .w i { position: absolute; left: -2px; right: -2px; top: 50%; height: 78px; margin-top: -39px; border-radius: 22px; background: ${C.lav}; opacity: 0; }
+      #captions .w b { position: relative; display: block; font-weight: 900; -webkit-text-stroke: 1.6px currentColor; paint-order: stroke fill; }
+      #captions .who { position: absolute; left: 50%; top: -38px; transform: translateX(-50%); z-index: 2; height: 50px; padding: 0 21px; border-radius: 25px; border: 3px solid ${C.white}; font: 700 30px/44px "JetBrains Mono", monospace; letter-spacing: 0.05em; white-space: nowrap; }
+      #captions .old { background: ${C.black}; color: ${C.white}; }
+      #captions .new { background: ${C.lav}; color: ${C.black}; border-color: ${C.black}; }
+      #captions .ref { background: ${C.white}; color: ${C.black}; border-color: ${C.black}; }
     </style>
 ${groups.map((g) => g.html).join("\n")}
     <script>
@@ -68,11 +67,14 @@ ${groups.map((g) => g.html).join("\n")}
         [
 ${groups.map((g) => g.js).join("\n")}
         ].forEach(function (c) {
-          var card = "#captions #k" + c[0];
-          tl.fromTo(card, { scale: 0.86, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(1.6)" }, c[1]);
-          c[3].forEach(function (t, i) { tl.fromTo("#captions #w" + c[0] + "-" + i, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, t); });
-          tl.to(card, { opacity: 0, duration: 0.1, ease: "power2.in" }, c[2] - 0.1);
-          tl.set(card, { opacity: 0, visibility: "hidden" }, c[2]);
+          var cap = "#captions #k" + c[0], id = "#captions #", n = c[0] + "-";
+          tl.fromTo(cap, { opacity: 0 }, { opacity: 1, duration: 0.066, ease: "none" }, c[1]);
+          c[3].forEach(function (t, i) {
+            tl.fromTo(id + "i" + n + i, { rotation: -4, scale: 0.8 }, { rotation: 0, scale: 1, duration: 0.14, ease: "back.out(2.4)" }, t);
+            tl.set(id + "i" + n + i, { opacity: 1 }, t).set(id + "b" + n + i, { color: "${C.black}" }, t);
+            if (c[3][i + 1]) tl.set(id + "i" + n + i, { opacity: 0 }, c[3][i + 1]).set(id + "b" + n + i, { color: "${C.white}" }, c[3][i + 1]);
+          });
+          tl.set(cap, { opacity: 0, visibility: "hidden" }, c[2]);
         });
         window.__timelines = window.__timelines || {};
         window.__timelines["captions"] = tl;
@@ -82,11 +84,92 @@ ${groups.map((g) => g.js).join("\n")}
 </template>
 `);
 
+// ------------------------------------------------------------------ headline and progress line
+const heads = HEADS(), SMALL = 87, hud = [], move = [];
+heads.forEach(([t0, one, two, t2, { steps = [] } = {}], n) => {
+  if (!one) return; const end = heads[n + 1] ? heads[n + 1][0] : DURATION, big = Math.min(148, Math.floor(BOX / em(one, "head", -0.022))), small = Math.min(SMALL, big), at2 = Math.max(t2, t0 + 0.3);
+  const words = [[at2, two], ...steps], size = Math.min(106, Math.floor((BOX - 64) / Math.max(...words.map(([, w]) => em(w, "head", -0.008))))), h = Math.round(size * 0.668 + 48);
+  hud.push(`      <div class="head clip" id="h${n}" data-start="${f(t0)}" data-duration="${f(end - t0)}" data-track-index="0"><div class="in" id="n${n}"><div class="one" id="o${n}" style="font-size:${big}px;top:${Math.round(317 - big / 2)}px">${esc(one)}</div>${words.map(([, w], k) => `<div class="two" id="t${n}-${k}"><span style="font-size:${size}px;height:${h}px;line-height:${h}px">${esc(w)}</span></div>`).join("")}</div></div>`);
+  move.push(`      [${n}, ${f(t0)}, ${f(end)}, ${(small / big).toFixed(3)}, [${words.map(([t]) => f(Math.max(at2, t))).join(", ")}]],`);
+});
+const px = (t) => Math.round(X0 + (BOX * t) / DURATION), clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`, flags = [], plant = [];
+FLAGS().forEach(([word, on, t, { row = 0, open, side = 1, becomes } = {}], n) => {
+  const x = px(on), top = row ? 1322 : 1278, cloth = (w, o, id) => `<span class="${o ? "box" : "cloth"}" id="${id}">${esc(w)}</span>`;
+  flags.push(`      <div class="flag ${side < 0 ? "left" : "right"}" id="f${n}" style="left:${x}px;top:${top}px;height:${1376 - top}px">${cloth(word, open, `fa${n}`)}${becomes ? cloth(becomes[1], 0, `fb${n}`) : ""}</div>`);
+  plant.push(`      [${n}, ${f(t)}, ${becomes ? f(becomes[0]) : 0}],`);
+});
+const ticks = Array.from({ length: Math.floor(DURATION / 5) + 1 }, (_, i) => `<i style="left:${px(i * 5) - X0 - 1}px"></i>`).join("");
+writeFileSync(root + "compositions/hud.html", `<!-- built by tools/build.mjs from src/script.js: edit that, not this -->
+<template id="hud-template">
+  <div id="hud" data-composition-id="hud" data-start="0" data-duration="${f(DURATION)}" data-width="1080" data-height="1920">
+    <style>
+      #hud { position: absolute; inset: 0; font-family: "Gantari", sans-serif; font-weight: 900; color: ${C.black}; }
+      #hud .fog { position: absolute; left: 0; right: 0; top: 1096px; bottom: 0; background: linear-gradient(to bottom, rgba(247, 232, 213, 0) 0, rgba(247, 232, 213, 0.5) 80px, ${C.cream} 170px); }
+      #hud .head, #hud .in { position: absolute; left: 0; top: 0; width: 1080px; height: 560px; }
+      #hud .one { position: absolute; left: 0; width: 1080px; text-align: center; line-height: 1; letter-spacing: -0.022em; white-space: nowrap; -webkit-text-stroke: 3.4px ${C.black}; paint-order: stroke fill; }
+      #hud .two { position: absolute; left: 0; top: 362px; width: 1080px; text-align: center; opacity: 0; }
+      #hud .two span { display: inline-block; padding: 0 28px; border-radius: 15px; background: ${C.black}; color: ${C.white}; letter-spacing: -0.008em; white-space: nowrap; -webkit-text-stroke: 2.6px ${C.white}; paint-order: stroke fill; }
+      #hud .bar { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      #hud .rail, #hud .fill { position: absolute; left: ${X0}px; top: 1374px; width: ${BOX}px; height: 8px; border-radius: 4px; background: ${C.sand}; }
+      #hud .fill { background: ${C.black}; transform-origin: 0 50%; }
+      #hud .knob { position: absolute; left: ${X0 - 17}px; top: 1361px; width: 34px; height: 34px; border-radius: 17px; border: 7px solid ${C.black}; background: ${C.cream}; }
+      #hud .ticks { position: absolute; left: ${X0}px; top: 1392px; } #hud .ticks i { position: absolute; top: 0; width: 3px; height: 9px; background: ${C.sand}; }
+      #hud .time { position: absolute; left: ${X0}px; top: 1412px; font: 700 26px/34px "JetBrains Mono", monospace; } #hud .time span { color: #6d6259; }
+      #hud .name { position: absolute; right: ${1080 - X0 - BOX}px; top: 1412px; font-size: 30px; line-height: 34px; letter-spacing: -0.01em; }
+      #hud .flag { position: absolute; width: 4px; background: ${C.black}; transform-origin: 50% 100%; }
+      #hud .flag span { position: absolute; top: 0; height: 36px; white-space: nowrap; } #hud .right span { left: 0; } #hud .left span { right: 0; }
+      #hud .cloth { padding: 0 22px 0 11px; font: 700 21px/36px "JetBrains Mono", monospace; background: ${C.black}; color: ${C.white}; clip-path: polygon(0 0, 100% 0, calc(100% - 11px) 50%, 100% 100%, 0 100%); } #hud .left .cloth { padding: 0 11px 0 22px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 11px 50%); }
+      #hud .box { padding: 0 10px; font-size: 22px; line-height: 30px; border: 3px solid ${C.black}; border-radius: 4px; background: ${C.cream}; }
+    </style>
+    <div class="fog" id="fog"></div>
+${hud.join("\n")}
+    <div class="bar" id="bar">
+      <div class="rail"></div><div class="fill" id="fill"></div><div class="ticks">${ticks}</div>
+${flags.join("\n")}
+      <div class="knob" id="knob"></div>
+      <div class="time"><b id="now">0:00</b><span> / ${clock(DURATION)}</span></div><div class="name" id="name">${esc(CHANNEL)}</div>
+    </div>
+    <script>
+      (function () {
+        var tl = gsap.timeline({ paused: true }), id = "#hud #", D = ${f(DURATION)};
+        // [headline, from, to, small size, when each second line comes]
+        [
+${move.join("\n")}
+        ].forEach(function (h) {
+          var one = id + "o" + h[0], two = id + "t" + h[0] + "-";
+          if (h[1] > 0) tl.fromTo(id + "n" + h[0], { opacity: 0 }, { opacity: 1, duration: 0.066, ease: "none" }, h[1]);
+          tl.fromTo(one, { y: 74, scale: h[1] > 0 ? 0.9 : 1 }, { y: 68, scale: 1, duration: 0.16, ease: "power3.out" }, h[1]);
+          tl.to(one, { y: 0, scale: h[3], duration: 0.2, ease: "power4.out" }, h[4][0]);
+          h[4].forEach(function (t, k) {
+            tl.fromTo(two + k, { y: k ? 16 : 52, opacity: 0 }, { y: 0, opacity: 1, duration: k ? 0.1 : 0.16, ease: "power3.out" }, t);
+            if (h[4][k + 1]) tl.set(two + k, { opacity: 0 }, h[4][k + 1]);
+          });
+          if (h[2] < D) tl.to(id + "n" + h[0], { opacity: 0, duration: 0.066, ease: "none" }, h[2] - 0.066);
+        });
+        tl.fromTo(id + "fill", { scaleX: 0 }, { scaleX: 1, duration: D, ease: "none" }, 0).fromTo(id + "knob", { x: 0 }, { x: ${BOX}, duration: D, ease: "none" }, 0);
+        for (var s = 1; s < D; s += 1) tl.set(id + "now", { textContent: Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2) }, s);
+        // [flag, planted at, turns into its answer at]
+        [
+${plant.join("\n")}
+        ].forEach(function (p) {
+          tl.fromTo(id + "f" + p[0], { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, duration: 0.26, ease: "back.out(2.2)" }, p[1]);
+          if (p[2]) tl.fromTo(id + "fb" + p[0], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0).set(id + "fa" + p[0], { opacity: 0 }, p[2]).set(id + "fb" + p[0], { opacity: 1 }, p[2]).fromTo(id + "fb" + p[0], { scale: 1.4 }, { scale: 1, duration: 0.24, ease: "back.out(2)" }, p[2]);
+        });
+        // the doors of the intro cover everything
+        tl.to([id + "fog", id + "bar"], { opacity: 0, duration: 0.1, ease: "none" }, ${f(doors[0])}).to([id + "fog", id + "bar"], { opacity: 1, duration: 0.2, ease: "none" }, ${f(doors[1])});
+        window.__timelines = window.__timelines || {};
+        window.__timelines["hud"] = tl;
+      })();
+    </script>
+  </div>
+</template>
+`);
+
 // each sound starts early enough for its sync point to land one frame after the picture
 const LIB = sounds([...new Set(SFX.map((x) => x[1]))], root + "assets/sfx/"), LAG = 1 / 30;
-const lanes = [], audio = SFX.map(([at, id, loud, { len, stop, rate = 1, plus = 0, duck } = {}], i) => {
-  const { duration, sync, lufs } = LIB[id]; let s = toFilm(at) + plus + LAG - sync / rate, skip = 0; if (s < 0) { skip = -s * rate; s = 0; }
-  const whole = (duration - skip) / rate, d = Math.min(stop ? toFilm(at) + plus + LAG - s : len || whole, whole, DURATION - s), fade = stop ? 0.02 : d < whole - 0.01 ? Math.min(0.35, d * 0.4) : 0;
+const lanes = [], audio = SFX.map(([at, id, loud, { len, stop, rate = 1, duck } = {}], i) => {
+  const { duration, sync, lufs } = LIB[id]; let s = at + LAG - sync / rate, skip = 0; if (s < 0) { skip = -s * rate; s = 0; }
+  const whole = (duration - skip) / rate, d = Math.min(stop ? at + LAG - s : len || whole, whole, DURATION - s), fade = stop ? 0.02 : d < whole - 0.01 ? Math.min(0.35, d * 0.4) : 0;
   const vol = Math.min(3.98, 10 ** ((loud + HEADROOM - lufs) / 20)); let l = lanes.findIndex((end) => end <= s); if (l < 0) { l = lanes.length; lanes.push(0); } lanes[l] = s + d;
   return `      <audio id="s${i}" src="assets/sfx/${id}.flac" data-start="${f(s)}" data-duration="${f(d)}"${skip ? ` data-media-start="${f(skip)}"` : ""}${rate !== 1 ? ` data-playback-rate="${rate}"` : ""} data-volume="${vol.toFixed(3)}"${fade ? ` data-fade-out="${f(fade)}"` : ""}${duck !== undefined ? ` data-duck="${duck}"` : ""} data-track-index="${12 + l}"></audio>`;
 });
@@ -95,17 +178,18 @@ const lines = SPOKEN.filter((l) => existsSync(`${root}assets/voice/lines/${l.id}
 const voices = lines.map((l, i) => { const skip = Math.max(0, -l.from), s = l.from + skip; return `      <audio id="v${i}" data-voice="${l.who}" src="assets/voice/lines/${l.id}.flac" data-start="${f(s)}" data-duration="${f(Math.min(l.length - skip, DURATION - s))}"${skip ? ` data-media-start="${f(skip)}"` : ""} data-volume="${(10 ** (HEADROOM / 20)).toFixed(3)}" data-track-index="${10 + (i % 2)}"></audio>`; });
 
 writeFileSync(root + "index.html", `<!doctype html>
-<!-- built by tools/build.mjs: edit src/ and rebuild -->
-<html lang="en">
+<!-- built by tools/build.mjs: edit src/ and rebuild. data-platform: ${Object.keys(PLATFORMS).join(" or ")} (only the button at the end differs) -->
+<html lang="en" data-platform="youtube">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
-    <title>AI vs AI, Round 1.1</title>
+    <title>AI vs AI, Round ${ROUND}</title>
     <script src="assets/vendor/gsap.min.js"></script>
     <style>
-      @font-face { font-family: "Mona Sans"; src: url("assets/fonts/MonaSans-Variable.woff2") format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; }
+      @font-face { font-family: "Gantari"; src: url("assets/fonts/Gantari-Black.woff2") format("woff2"); font-weight: 900; }
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-Bold.woff2") format("woff2"); font-weight: 700; }
       * { margin: 0; padding: 0; box-sizing: border-box; }
-      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b090b; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: ${C.cream}; }
       #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
       .clip { position: absolute; }
       #world { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
@@ -114,7 +198,8 @@ writeFileSync(root + "index.html", `<!doctype html>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="${f(DURATION)}" data-width="1080" data-height="1920">
       <canvas id="world" class="clip" data-start="0" data-duration="${f(DURATION)}" data-track-index="0" width="1080" height="1920"></canvas>
-      <div id="captions-host" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="${f(DURATION)}" data-track-index="1" data-track-kind="captions" data-width="1080" data-height="1920"></div>
+      <div id="hud-host" data-composition-id="hud" data-composition-src="compositions/hud.html" data-start="0" data-duration="${f(DURATION)}" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="captions-host" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="${f(DURATION)}" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920"></div>
 ${[...voices, ...audio].join("\n")}
     </div>
     <script src="assets/vendor/three.min.js"></script>
@@ -126,4 +211,4 @@ ${[...voices, ...audio].join("\n")}
   </body>
 </html>
 `);
-console.log(`built: ${f(DURATION)} s, ${cards.length} captions, ${voices.length} voice lines, ${SFX.length} sounds on ${lanes.length} lanes`);
+console.log(`built: ${f(DURATION)} s, ${cards.length} captions, ${move.length} headlines, ${voices.length} voice lines, ${SFX.length} sounds on ${lanes.length} lanes`);

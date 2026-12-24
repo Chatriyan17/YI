@@ -108,7 +108,7 @@ def align(path, lines):
     return res
 
 
-js = "import('./src/script.js').then(m=>console.log(JSON.stringify(m.LINES.filter(l=>l[0]).map(l=>[l[0],l[1].replace(/[\\/|]/g,' ').trim().split(/\\s+/)]))))"
+js = "import('./src/script.js').then(m=>console.log(JSON.stringify(m.LINES.map(l=>[l[1],l[2].replace(/\\|/g,' ').trim().split(/\\s+/)]))))"
 lines = json.loads(subprocess.run(["node", "-e", js], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
 find = lambda who: next(iter(sorted(glob.glob(f"{ROOT}/assets/voice/{who}.*") , key=lambda p: not p.endswith((".wav", ".flac", ".m4a", ".mp3")))), None)
 result, everyone = {}, find("all")
