@@ -43,8 +43,11 @@ material or that they have permission to turn it into posts.
   sound effects without asking.
 - **Cast:** Chatriyan is the creator's own clone, "Chatriyan"; ChatGPT is Adam, Claude is River, Google Maps is Bill,
   Keyboard is Laura, YouTube is Liam. Take the `voice_id`s from the connector's list, never from memory. Don't imitate
-  the products' real voices. The creator once felt the clone's pronunciation wasn't like them, so ask how it sounds after
-  each round, and take their own recording any time they send one: it replaces the clone's file and everything follows.
+  the products' real voices. **The host's voice isn't settled:** the creator heard the clone in
+  Round 1.1 and said its pronunciation doesn't feel like them, as with the first test takes on two models. Don't make host
+  lines from plain text with the clone again. Their own recording is the sure way: it replaces `assets/voice/me.mp3` and
+  everything follows. `eleven_v4` can also be given the exact sounds of a word (IPA between slashes), worked out by comparing
+  a recording of theirs with a take of the same text. Agree on it with them before spending credits.
 - **This repo is public: no voice recordings in it.** `assets/voice/` keeps only the word times. In a new session,
   download the takes again from the flow (`creative_list_flows`, then `creative_get_flow_run_status`), which is free.
 - **Captions come from the script text**, aligned to the voice's word timings, never from a raw

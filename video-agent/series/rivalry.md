@@ -110,7 +110,7 @@ ElevenLabs voices, asked for by the creator on 24 Dec 2026. Keep the same voice 
 
 | Character | Voice | Sounds like |
 |---|---|---|
-| Chatriyan | the creator's own clone, "Chatriyan" | The host: calm, clear, unhurried |
+| Chatriyan | the creator's own clone, "Chatriyan", for now: its pronunciation doesn't feel like them, so ask before using it | The host: calm, clear, unhurried |
 | ChatGPT | Adam | Certain, a little too big |
 | Claude | River | Calm and dry; never raises its voice |
 | Google Maps | Bill | The veteran, unimpressed |
