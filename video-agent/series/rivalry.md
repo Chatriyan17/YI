@@ -22,10 +22,11 @@ Discoverability, 1.4 Cognitive load, 1.5 Trust, 1.6 Human behaviour.
   later sections give Old AI real wins (prediction and hallucination 6.5, non-determinism 6.6,
   bias and sycophancy 6.7, user control 3.3 and 10.4, designing for when the AI is wrong 10.5).
   From chapter 9 on, New AI members can also debate each other.
-- **CHATRIYAN** (the host): the only human, and the creator himself. Lets the debate run, then
+- **CHATRIYAN** (the host): the only human, and the creator in person. Lets the debate run, then
   steps in at the deciding moment with the book's lesson and term, sets the round's measure, calls
   the result and keeps score. Calm, funny, on the viewer's side. On screen: a referee's coin (see
-  Look) until the creator sends a logo or 3D avatar.
+  Look) for now. The creator sent their own character on 24 Dec 2026, for the logo: once that's
+  picked, ask whether the character should play the host too.
 
 ## Characters and real brands
 

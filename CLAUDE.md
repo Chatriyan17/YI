@@ -33,9 +33,9 @@ cartoon faces, headline, captions and progress line in fixed places, the intro r
 hook), and update its scoreboard.
 
 **Every video is made twice:** YouTube ends on SUBSCRIBE, Instagram on FOLLOW, before the video ends.
-In the intro, right after their name, the host says the series and the channel. The logo is in
-`video-agent/brand/`: read its README first, because the creator still has to pick one of the three.
-Never invent a name or a handle; no handle is confirmed yet.
+In the intro, right after their name, the host says the series and the channel. The logo isn't picked
+yet: the creator turned down the first three and has 50 new ones to choose from (24 Dec 2026). Read
+`video-agent/brand/README.md` first. Never invent a name or a handle; no handle is confirmed yet.
 
 **The creator's content** is the PDF *Designing AI Products: Interaction* (UX Gym Blaze, 353
 pages): 72 numbered sections in 13 chapters (1.1 to 13.4), plus an appendix A.1 to A.14. Each
