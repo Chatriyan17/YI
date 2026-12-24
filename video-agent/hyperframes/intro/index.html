@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- The ending of the intro: a flat, see-through layer over the 3D film (3d/). tools/make.mjs draws it and lays it on top.
+     The tiles, the logo and the times come from tools/logo.py (assets/js/logo.js). -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>UXplained intro</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/js/logo.js"></script>
+    <style>
+      @font-face { font-family: "Gantari"; src: url("assets/fonts/Gantari-Bold.woff2") format("woff2"); font-weight: 700; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #B79AF4; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      #end { position: absolute; inset: 0; }
+      #flat { position: absolute; inset: 0; background: #B79AF4; opacity: 0; }
+      #flat svg { position: absolute; left: 0; top: 0; }
+      #tag { position: absolute; left: 0; top: 896px; width: 1080px; padding-left: 7px; text-align: center; white-space: nowrap; font: 700 47px/64px "Gantari", sans-serif; color: #151319; }
+      #tag i { display: inline-block; font-style: normal; margin-right: 7.3px; transform-origin: 100% 77%; opacity: 0; }
+      #tag b { display: inline-block; width: 13px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="7" data-width="1080" data-height="1920">
+      <section id="end" class="clip" data-start="5.4" data-duration="1.6" data-track-index="0" data-track-kind="graphics">
+        <div id="flat">
+          <svg id="art" width="1080" height="1920" viewBox="0 0 1080 1920" role="img" aria-label="UXplained"></svg>
+          <p id="tag" aria-label="Design, decoded."><i id="t0">D</i><i id="t1">E</i><i id="t2">S</i><i id="t3">I</i><i id="t4">G</i><i id="t5">N</i><i id="t6">,</i><b></b><i id="t7">D</i><i id="t8">E</i><i id="t9">C</i><i id="t10">O</i><i id="t11">D</i><i id="t12">E</i><i id="t13">D</i><i id="t14">.</i></p>
+        </div>
+      </section>
+    </div>
+    <script>
+      (function () {
+        var L = window.LOGO, S = L.snap, C = L.colours, NS = "http://www.w3.org/2000/svg", art = document.getElementById("art");
+        // when each part moves, in seconds after the tiles lock
+        var SHEET = [0.0, 0.1], TILE = 0.07, STEP = 0.018, TURN = 0.2, BUBBLE = [0.05, 0.27], AI = [0.15, 0.24], TAG = 0.19, DONE = 0.44;
+        function el(n, a, to) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); (to || art).appendChild(e); return e; }
+        function clamp(x) { return Math.max(0, Math.min(1, x)); }
+        function soft(x) { x = clamp(x); return x * x * (3 - 2 * x); }
+        function back(x, s) { x = clamp(x) - 1; return 1 + (s + 1) * x * x * x + s * x * x; }
+        function line(a, b, s) { for (var d = "", i = 0; i < a.length; i += 1) d += (i ? "L" : "M") + (a[i][0] + (b[i][0] - a[i][0]) * s).toFixed(2) + " " + (a[i][1] + (b[i][1] - a[i][1]) * s).toFixed(2); return d + "Z"; }
+        function shape(cs) { return cs.map(function (c) { return line(c, c, 0); }).join(""); }
+        function mid(c) { var x = c.map(function (p) { return p[0]; }), y = c.map(function (p) { return p[1]; }); return [(Math.min.apply(0, x) + Math.max.apply(0, x)) / 2, (Math.min.apply(0, y) + Math.max.apply(0, y)) / 2]; }
+        // the parts, from back to front
+        var move = el("g", {}), bubble = el("path", { fill: C.ux }, move), big = L.big.map(function (b) { return el("path", { d: shape(b.cap), fill: C.ink, "fill-rule": "evenodd" }, move); }), ai = el("path", { d: shape([L.ai]), fill: C.ai }, move), aiMid = mid(L.ai);
+        var dark = L.dark.map(function (t) { return { t: t, body: el("path", { fill: C.ink, "fill-rule": "evenodd" }, move), cap: el("path", { d: shape(t.cap), fill: C.cream, "fill-rule": "evenodd" }, move) }; });
+        // the logo itself, untouched: it takes over as soon as everything has arrived
+        var k = (L.box[2] - L.box[0]) / L.view[2], logo = el("g", { transform: "translate(" + L.box[0] + " " + L.box[1] + ") scale(" + k + ") translate(" + -L.view[0] + " " + -L.view[1] + ")" }); logo.innerHTML = L.svg;
+        function draw(time) {
+          var t = time - S, done = t >= DONE; document.getElementById("flat").style.opacity = clamp((t - SHEET[0]) / (SHEET[1] - SHEET[0])); move.style.display = done ? "none" : ""; logo.style.display = done ? "" : "none"; if (done) return;
+          var s = back((t - BUBBLE[0]) / BUBBLE[1], 1.5); bubble.setAttribute("d", line(L.ux[0], L.ux[1], s));
+          big.forEach(function (e, i) { var b = L.big[i], q = [0, 1, 2].map(function (j) { return b.frm[j] + (b.to[j] - b.frm[j]) * s; }); e.setAttribute("transform", "translate(" + q[0] + " " + q[1] + ") scale(" + q[2] + ") translate(" + -b.to[0] + " " + -b.to[1] + ")"); });
+          var g = t < AI[0] ? 0 : 0.35 + 0.65 * back((t - AI[0]) / AI[1], 2.2); ai.setAttribute("transform", "translate(" + aiMid[0] + " " + aiMid[1] + ") scale(" + g + ") translate(" + -aiMid[0] + " " + -aiMid[1] + ")");
+          dark.forEach(function (e, i) {
+            var u = (t - TILE - i * STEP) / TURN, m = back(u, 1.1), c = soft(u / 0.45), n = e.t, q = n.steps; e.body.setAttribute("d", q[Math.max(0, Math.min(q.length - 1, Math.round((m / 1.12) * (q.length - 1))))]);
+            e.body.setAttribute("transform", "translate(" + (n.at[0] + (n.to[0] - n.at[0]) * m) + " " + (n.at[1] + (n.to[1] - n.at[1]) * m) + ")");
+            e.cap.setAttribute("transform", "translate(" + (n.at[0] + (n.home[0] - n.at[0]) * m) + " " + (n.at[1] + (n.home[1] - n.at[1]) * m) + ") scale(" + (1 - c) + ") translate(" + -n.at[0] + " " + -n.at[1] + ")");
+          });
+        }
+        window.addEventListener("hf-seek", function (e) { draw(e.detail.time); }); draw(0); window.drawEnding = draw;
+        // the tagline: its letters stand up one after the other, like the tiles did
+        var tl = gsap.timeline({ paused: true });
+        for (var i = 0; i < 15; i += 1) tl.fromTo("#t" + i, { rotation: 88 }, { rotation: 0, duration: 0.2, ease: "back.out(1.9)" }, S + TAG + i * 0.013).set("#t" + i, { opacity: 1 }, S + TAG + i * 0.013 + 0.02);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+      })();
+    </script>
+  </body>
+</html>

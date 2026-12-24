@@ -1,0 +1,107 @@
+{
+ "click-clip-firm": {
+  "duration": 0.056,
+  "sync": 0.009,
+  "lufs": -25
+ },
+ "click-mouse-firm": {
+  "duration": 0.094,
+  "sync": 0.009,
+  "lufs": -25
+ },
+ "click-snap-firm": {
+  "duration": 0.125,
+  "sync": 0.015,
+  "lufs": -23
+ },
+ "click-tap-firm": {
+  "duration": 0.024,
+  "sync": 0.009,
+  "lufs": -25
+ },
+ "data-tick": {
+  "duration": 0.018,
+  "sync": 0.008,
+  "lufs": -28
+ },
+ "foley-wood-slide": {
+  "duration": 0.585,
+  "sync": 0.01,
+  "lufs": -25
+ },
+ "foley-wood-touch": {
+  "duration": 0.128,
+  "sync": 0.012,
+  "lufs": -24
+ },
+ "impact-light-firm": {
+  "duration": 0.099,
+  "sync": 0.011,
+  "lufs": -25
+ },
+ "impact-light-hard": {
+  "duration": 0.087,
+  "sync": 0.01,
+  "lufs": -25
+ },
+ "impact-medium-firm": {
+  "duration": 0.175,
+  "sync": 0.012,
+  "lufs": -22
+ },
+ "impact-medium-soft": {
+  "duration": 0.21,
+  "sync": 0.013,
+  "lufs": -22
+ },
+ "mechanical-latch-heavy": {
+  "duration": 0.191,
+  "sync": 0.078,
+  "lufs": -22.5
+ },
+ "mechanical-slider-light": {
+  "duration": 0.439,
+  "sync": 0.424,
+  "lufs": -25
+ },
+ "pop-large-in": {
+  "duration": 0.112,
+  "sync": 0.011,
+  "lufs": -20
+ },
+ "pop-medium-bubble": {
+  "duration": 0.126,
+  "sync": 0.011,
+  "lufs": -22.5
+ },
+ "pop-medium-in": {
+  "duration": 0.06,
+  "sync": 0.011,
+  "lufs": -22.5
+ },
+ "pop-small-bubble": {
+  "duration": 0.081,
+  "sync": 0.01,
+  "lufs": -25
+ },
+ "reverse-whoosh-long-strong": {
+  "duration": 1.358,
+  "sync": 1.165,
+  "lufs": -20
+ },
+ "riser-2s-soft": {
+  "duration": 2.189,
+  "sync": 1.994,
+  "lufs": -24
+ },
+ "swish-soft": {
+  "duration": 0.223,
+  "sync": 0.085,
+  "lufs": -24
+ },
+ "tone-ding-mid": {
+  "duration": 1.064,
+  "sync": 0,
+  "lufs": -23
+ }
+}

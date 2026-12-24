@@ -102,6 +102,10 @@ AI, VS, AI, the round, the series line, all in 2.8 s with the series' own sting.
 cut on, the host also says where you are, right after their name: "This is the Design for AI series, on our channel, UXplained." The label
 turns into the series' name and the channel's logo comes together on the doors (`video-agent/brand/README.md`).
 
+**The channel's own intro** (24 Dec 2026, the creator's brief) is a separate clip: nine dominoes that spell UXPLAINED, seven seconds, one file
+for both platforms (`video-agent/hyperframes/intro`). The creator hasn't said whether it replaces the doors in the rounds, so ask before you put
+it in one.
+
 **Two versions of every round:** YouTube ends on a SUBSCRIBE button, Instagram on FOLLOW. The whole cast stands behind it, and you
 press it. Only that button differs. The channel's logo shows in the intro, by the progress line and at the foot of the button. Until
 it's picked, `CHANNEL` (`src/script.js`) is a stand-in there.

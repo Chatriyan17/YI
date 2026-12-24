@@ -37,6 +37,11 @@ In the intro, right after their name, the host says the series and the channel. 
 yet: the creator turned down the first three and has 50 new ones to choose from (24 Dec 2026). Read
 `video-agent/brand/README.md` first. Never invent a name or a handle; no handle is confirmed yet.
 
+**The channel's intro** is `video-agent/hyperframes/intro` (24 Dec 2026, made to the creator's brief): seven seconds, nine dominoes that
+spell UXPLAINED fall, freeze, stand up again and become the logo with "DESIGN, DECODED.". Blender draws the 3D part, HyperFrames the
+ending. Read its `README.md` before you change it. In a round it comes right after the hook; ask the creator before putting it in one,
+because it's 4 seconds longer than the doors in Round 1.1. The logo at its end is a stand-in (logo B) until the creator sends theirs.
+
 **The creator's content** is the PDF *Designing AI Products: Interaction* (UX Gym Blaze, 353
 pages): 72 numbered sections in 13 chapters (1.1 to 13.4), plus an appendix A.1 to A.14. Each
 numbered section is one post. The PDF is not in this repo, which is public: in a new session, ask
