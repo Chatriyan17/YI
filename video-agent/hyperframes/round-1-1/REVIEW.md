@@ -38,8 +38,8 @@ One frame per caption on the finished design, 28 frames. The finished file still
 
 - `timeline_track_too_dense`: all 26 captions live in one generated file.
 - `canvas_content_at_edge`: the 3D set fills the frame.
-- The first frame is black with a small cursor, as the concept asks. Set the cover to another moment when
-  posting (0:14.5, the showdown, is the clearest).
+- The first frame is nearly black: a glowing cursor, with the year barely visible behind it. Set the cover to
+  another moment when posting (0:14.5, the showdown, is the clearest).
 - The quiet stretches: the freeze before "STOP.", the empty speech bubble, and the cut to black.
 
 ## Weakest shot
