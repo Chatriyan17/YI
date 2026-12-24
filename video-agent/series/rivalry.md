@@ -35,8 +35,11 @@ and YouTube by name, Keyboard as a generic character. Two guardrails keep that s
 1. **Every line a brand character says must be true about that product**: facts from the book,
    or public facts such as launch dates (ChatGPT launched in November 2022, Claude in March 2023).
    No made-up features, no false claims against another product. Banter stays friendly.
-2. **Name tags and the channel's own objects, never the official logos or app icons**, which are
-   protected artwork.
+2. **The real logos, exactly as they are** (the creator asked for them on 24 Dec 2026; before that, stand-ins played the apps):
+   ChatGPT's app icon, Claude's logo by itself without a tile, the Google Maps pin, YouTube's red play button. The keyboard is the
+   channel's own object. The logos belong to those companies, so: the current version, from the company's own files, in the exact
+   shape and colours, with nothing drawn on them and no face. They may jump, squash and turn, but always come to rest the way their
+   owner draws them. Never fold a logo up, hide its middle or put one right behind another: people must know it at a glance.
 
 ## Rules for every round
 
@@ -68,15 +71,16 @@ Keep all of it in every round.
 **One endless sand-coloured space, no hard cuts.** Every scene is a set on the same floor, and the camera flies from one to the next
 in 0.15 to 0.3 s, blurred. Something moves in every frame.
 
-**Objects with a personality, no cartoon faces.** Each app is a soft clay object, and its character is in how it moves.
+**Objects with a personality, no cartoon faces.** Each app is its real logo as a thick, soft 3D object (`src/logos.js` in the round's
+project), and its character is in how it moves.
 
 | Character | Object | Moves like |
 |---|---|---|
-| ChatGPT | Lavender chat bubble with three dots that talk | Overconfident: drops in, flexes, bounces |
-| Claude | Pale lavender bubble with three lines that write themselves | Calm and dry: one neat hop, then fixes the others' spelling |
-| Google Maps | Black map pin | The veteran: slams down on its point, then leads the way |
+| ChatGPT | Its app icon: a white tile with the black mark | Overconfident: drops in, flexes, and its mark clicks round by a sixth of a turn (it looks the same after each one) |
+| Claude | Its logo, the terracotta starburst, by itself | Calm and dry: one neat hop with the rays shooting out, then fixes the others' spelling |
+| Google Maps | Its pin with the blended colours (the version of March 2026) | The veteran: slams down on its point, then leads the way |
 | Keyboard | Black keyboard, white keys | Fast and argumentative: keys rattle with every syllable |
-| YouTube | Black player with a white play button | Attention seeker: fans out videos, plays before anybody asked |
+| YouTube | Its red play button | Attention seeker: fans out videos, presses its own triangle before anybody asked |
 | Chatriyan | A referee's coin, black and white stripes with a C | Controlled: comes level, lands on the tip |
 | **You** | A small brick-coloured cursor | The viewer. Thrown about by all of them, and in every shot |
 
@@ -84,8 +88,9 @@ in 0.15 to 0.3 s, blurred. Something moves in every frame.
 Heavy, is a paid Apple font. If the creator buys a licence, it can replace Gantari.)
 
 **Colour:** sand `#F7E8D5` for the space, black `#0B090B` and white for type, Old AI and Chatriyan, lavender `#A98CC7` for New AI, brick
-`#A84F49` for you and for whatever counts against you. Lavender and brick are the UXplained palette. Nothing else gets a colour. The
-creator's 60-30-10 rule holds inside the set: black and white most, lavender second, brick least.
+`#A84F49` for you and for whatever counts against you. Lavender and brick are the UXplained palette. The logos keep their own
+colours, and nothing else gets one. The creator's 60-30-10 rule holds for everything but the space and the logos: black and white
+most, lavender second, brick least.
 
 **On top of the picture,** always in the same places: a headline in two steps (a big black line, then the second line on a black
 label), captions in a black pill with the spoken word on a lavender chip and the speaker's name above, and a progress line that
@@ -117,5 +122,5 @@ ElevenLabs voices, asked for by the creator on 24 Dec 2026. Keep the same voice 
 | YouTube | Liam | The showman |
 
 These are the channel's own readings, not imitations of the products' real voices. Whoever speaks moves with their
-own voice: bubbles, pin and player swell with each syllable, the keyboard's keys go down, and a line across the
+own voice: the logos swell with each syllable, Claude's rays quiver, the keyboard's keys go down, and a line across the
 scene moves with Chatriyan's. If the creator records a part, the recording replaces that voice.

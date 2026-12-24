@@ -419,11 +419,6 @@
   "sync": 0.155,
   "lufs": -27
  },
- "writing-pen-write": {
-  "duration": 1.328,
-  "sync": 0,
-  "lufs": -27
- },
  "zip-out-hard": {
   "duration": 0.199,
   "sync": 0.011,

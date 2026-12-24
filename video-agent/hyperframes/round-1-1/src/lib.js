@@ -85,7 +85,14 @@ export const mat = {
   brick: (o = {}) => new THREE.MeshStandardMaterial({ color: "#A5443D", roughness: 0.6, ...o }),
   solid: (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.65, ...o }),
   flat: (color, o = {}) => new THREE.MeshBasicMaterial({ color, ...o }),
+  /** a company's own colour (or its picture, as map): a face that looks at the lens comes out exactly as given, edges still get light
+   *  and shade. LIT and SHINE are what lights() does to such a face, measured; a third of the colour glows by itself */
+  brand: (color, { map, glow = 0.35, ...o } = {}) => {
+    const m = new THREE.MeshStandardMaterial({ roughness: 0.65, ...o }), c = new THREE.Color(color); if (map) { m.map = m.emissiveMap = map; }
+    m.emissive.copy(c).multiplyScalar(glow); m.color.setRGB(...["r", "g", "b"].map((k, i) => (c[k] * (1 - glow) - (map ? 0 : SHINE)) / LIT[i])); return m;
+  },
 };
+const LIT = [0.84, 0.808, 0.776], SHINE = 0.0086;
 
 // ------------------------------------------------------------------ geometry helpers
 export const rbox = (w, h, d, r = 0.2, s = 5) => new RoundedBoxGeometry(w, h, d, s, Math.min(r, w / 2, h / 2, d / 2) * 0.999);

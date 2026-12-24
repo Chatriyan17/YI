@@ -1,45 +1,12 @@
-// The cast and props of "AI vs AI" as physical objects: own designs, no faces, no official logos.
-// Old AI is black, New AI is lavender, the referee is both black and white, and you are the small brick cursor.
-import { THREE, PAL, E, seg, mix, clamp, hash, rng, mat, mesh, group, rbox, roundRect, extrude, text3, decal, print, rr, blob, label } from "./lib.js";
+// The cast and props of "AI vs AI" as physical objects. The four brands are their real logos (logos.js); everything else is our own design.
+// Old AI's things are black, New AI's are lavender, the referee is both black and white, and you are the small brick cursor.
+import { THREE, PAL, seg, mix, clamp, hash, rng, mat, mesh, group, rbox, extrude, text3, decal, print, rr, blob, label } from "./lib.js";
 import { loud } from "./voice.js";
 
 const at = (x, y, z = 0) => ({ x, y, z });
-const puffy = (w, h, r, depth, bevel, material) => mesh(extrude(roundRect(w, h, r), { depth, bevel, seg: 8, curve: 14, crease: 1.3 }), material);
-function tail(side, material, s = 1) {
-  const sh = new THREE.Shape(); sh.moveTo(-0.5, 0.35); sh.lineTo(0.62, 0.35); sh.quadraticCurveTo(0.34, -0.42, -0.5, -0.78); sh.quadraticCurveTo(-0.68, -0.8, -0.62, -0.6); sh.quadraticCurveTo(-0.5, -0.2, -0.5, 0.35);
-  const m = mesh(extrude(sh, { depth: 0.62, bevel: 0.16, seg: 5, curve: 12, crease: 1.2 }), material); m.scale.set(side < 0 ? s : -s, s, s);
-  if (side > 0) { m.material = material.clone(); m.material.side = THREE.DoubleSide; }
-  return m;
-}
 
-// ------------------------------------------------------------------ New AI
-/** ChatGPT: a big inflated speech bubble; its three dots do the talking. Stands on its tail: origin at the bottom */
-export function chatgpt() {
-  const m = mat.lav(), b = group(puffy(3.3, 2.5, 1.12, 1.2, 0.48, m)), g = group(b); b.position.y = 1.95;
-  const tl = tail(-1, m, 1.05); tl.position.set(-0.98, -1.16, 0); b.add(tl);
-  const dots = [-0.82, 0, 0.82].map((x) => { const d = mesh(new THREE.SphereGeometry(0.28, 28, 20), mat.white(), at(x, 0.02, 0.58)); b.add(d); return d; });
-  g.userData = { dots, body: b, talk(T, k = 1) { const v = loud("gpt", T); dots.forEach((d, i) => { const s = Math.max(0, Math.sin(2 * Math.PI * (T * 2.4 - i * 0.17))); d.position.y = 0.02 + 0.36 * s * v * k; d.scale.setScalar(1 + 0.18 * s * v); }); b.scale.set(1 + 0.03 * v * k, 1 + 0.075 * v * k, 1); return v; } };
-  return g;
-}
-/** Claude: a calm, square-shouldered bubble; three lines that write themselves */
-export function claude() {
-  const m = mat.lav({ color: "#C6B0DF" }), b = group(puffy(3.0, 2.7, 0.7, 1.05, 0.34, m)), g = group(b); b.position.y = 2.05;
-  const tl = tail(1, m, 1.0); tl.position.set(0.86, -1.28, 0); b.add(tl);
-  const lines = [[1.8, 0.62], [1.8, 0.04], [1.1, -0.54]].map(([w, y]) => { const l = group(mesh(rbox(w, 0.26, 0.2, 0.1, 3), mat.black(), at(w / 2, 0, 0))); l.position.set(-0.9, y, 0.52); b.add(l); return l; });
-  g.userData = { lines, body: b, write(T, t0, step = 0.18) { lines.forEach((l, i) => { l.scale.x = Math.max(0.08, seg(T, t0 + i * step, t0 + i * step + 0.4, E.out3)); }); }, talk(T, k = 1) { const v = loud("claude", T); b.scale.set(1 + 0.025 * v * k, 1 + 0.06 * v * k, 1); return v; } };
-  return g;
-}
-
-// ------------------------------------------------------------------ Old AI
-/** Google Maps: a heavy map pin, origin at the tip */
-export function pin() {
-  const R = 1.18, d = 2.6, th = Math.asin(R / d) * 0.86, tp = [R * Math.cos(th), d - R * Math.sin(th)], pts = [new THREE.Vector2(0.0001, 0)], c1 = [0.2, 0.1], c2 = [0.46, 1.0];
-  for (let i = 1; i <= 16; i += 1) { const u = i / 16, v = 1 - u; pts.push(new THREE.Vector2(3 * v * v * u * c1[0] + 3 * v * u * u * c2[0] + u ** 3 * tp[0], 3 * v * v * u * c1[1] + 3 * v * u * u * c2[1] + u ** 3 * tp[1])); }
-  for (let i = 1; i <= 22; i += 1) { const a = -th + ((Math.PI / 2 + th) * i) / 22; pts.push(new THREE.Vector2(Math.max(0.0001, R * Math.cos(a)), d + R * Math.sin(a))); }
-  const b = group(mesh(new THREE.LatheGeometry(pts, 48), mat.black()), mesh(new THREE.SphereGeometry(0.58, 32, 22), mat.white(), at(0, d, 0.74))), g = group(b);
-  g.userData = { body: b, talk(T, k = 1) { const v = loud("maps", T); b.scale.set(1 + 0.03 * v * k, 1 + 0.08 * v * k, 1 + 0.03 * v * k); return v; } };
-  return g;
-}
+// ------------------------------------------------------------------ the debaters
+// ChatGPT, Claude, Google Maps and YouTube are their own real logos: src/logos.js
 /** Keyboard: the keys face you, so it can stand up and argue. Origin at the bottom edge */
 export function keyboard() {
   const b = group(mesh(rbox(4.55, 2.12, 0.46, 0.22, 5), mat.black())), g = group(b), white = mat.white(), keys = []; b.position.y = 1.06;
@@ -50,17 +17,6 @@ export function keyboard() {
   g.userData = { body: b, keys, press, talk(T, k = 1) { const v = loud("kb", T); press(T, v); b.scale.set(1 + 0.02 * v * k, 1 + 0.09 * v * k, 1); b.rotation.z = 0.02 * v * Math.sin(T * 41); return v; } };
   return g;
 }
-/** YouTube: a video player that wants to be watched. Origin at the bottom edge */
-export function player() {
-  const b = group(mesh(rbox(4.2, 2.75, 0.42, 0.21, 5), mat.black())), g = group(b), btn = new THREE.Group(); b.position.y = 1.375; btn.position.set(0, 0.16, 0.24);
-  const disc = mesh(new THREE.CylinderGeometry(0.76, 0.76, 0.16, 48), mat.white()); disc.rotation.x = Math.PI / 2; const tri = new THREE.Shape(); tri.moveTo(-0.24, -0.36); tri.lineTo(0.42, 0); tri.lineTo(-0.24, 0.36); tri.closePath();
-  btn.add(disc, mesh(extrude(tri, { depth: 0.16, bevel: 0.03, seg: 2, offset: false }), mat.black(), at(0, 0, 0.12))); b.add(btn, mesh(rbox(3.4, 0.12, 0.06, 0.03, 2), mat.solid("#6B6468"), at(0, -0.98, 0.22)));
-  const fill = group(mesh(rbox(1, 0.12, 0.07, 0.03, 2), mat.white(), at(0.5, 0, 0))); fill.position.set(-1.7, -0.98, 0.24); const knob = mesh(new THREE.SphereGeometry(0.15, 18, 14), mat.white(), at(0, -0.98, 0.28)); b.add(fill, knob);
-  const progress = (p) => { fill.scale.x = Math.max(0.001, 3.4 * p); knob.position.x = -1.7 + 3.4 * p; }; progress(0.35);
-  g.userData = { body: b, btn, progress, talk(T, k = 1) { const v = loud("yt", T); btn.scale.setScalar(1 + 0.22 * v * k); b.scale.set(1 + 0.02 * v * k, 1 + 0.06 * v * k, 1); return v; } };
-  return g;
-}
-
 // ------------------------------------------------------------------ the referee and you
 /** Chatriyan: the referee's coin. Black and white stripes, a C. Origin in the middle */
 export function coin() {
@@ -167,4 +123,5 @@ export function trophy() {
   const g = group(mesh(new THREE.LatheGeometry(prof, 56), m), mesh(rbox(1.75, 0.62, 1.75, 0.1, 3), mat.white(), at(0, 0.31, 0))); [-1, 1].forEach((s) => { const h = mesh(new THREE.TorusGeometry(0.5, 0.1, 12, 32, Math.PI * 1.12), m, at(s * 1.12, 2.62, 0)); h.rotation.z = s > 0 ? -Math.PI * 0.56 : Math.PI * 0.44; g.add(h); });
   const n = text3("1", mat.white(), { size: 0.85, depth: 0.12, bevel: 0.02 }); n.position.set(0, 2.72, 1.17); n.rotation.x = -0.12; g.add(n); return g;
 }
+export { chatgpt, claude, pin, youtube } from "./logos.js";
 export { label, blob, decal, print, rr, rng };

@@ -118,9 +118,9 @@ const row = (t, gap, n, id, loud, up = 0, o) => Array.from({ length: n }, (_, i)
  * One sound per thing that moves. A pure bass hit is silent on a phone: every big one has a bright one with it.
  */
 export const SFX = [
-  // the claim: the bubble drops on 2022 and flexes, the year turns lavender letter by letter. Claude hops in beside it
+  // the claim: ChatGPT drops on 2022 and flexes, the year turns lavender letter by letter. Claude hops in beside it, rays first
   [H.LAND - 0.12, "whoosh-fast-hard", -19], [H.LAND, "cinematic-slam-big", -16], [H.LAND, "impact-heavy-hard", -13], [H.LAND + 0.02, "pop-large-bubble", -17], [H.SUPER + 0.14, "shimmer-short-bright", -23], ...tones(H.Y22 + 0.09, 0.085, [1, 2, 3, 5], -21),
-  [H.CL - 0.24, "whoosh-medium-medium", -21], [H.CL, "impact-medium-hard", -17], [H.CL, "pop-large-in", -18], [H.CL + 0.1, "writing-pen-write", -28, { len: 0.8 }],
+  [H.CL - 0.24, "whoosh-medium-medium", -21], [H.CL, "impact-medium-hard", -17], [H.CL, "pop-large-in", -18], [H.CL + 0.05, "shimmer-short-bright", -25],
   // Google Maps slams down, then takes everybody back: a tick for every year, a thump on the map, the way around the jam, 2018
   [H.PIN - 0.16, "whoosh-fast-hard", -17], [H.PIN, "impact-heavy-hard", -12], [H.PIN, "impact-deep-hard", -14], [H.PIN, "cinematic-drum-big", -17, { len: 1.3 }], ...row(H.PIN + 0.32, 0.07, 4, "impact-light-firm", -25, -1),
   [H.FLY + 0.26, "whoosh-slow-hard", -18], ...all("maps1", [1, 1, 1]).map((t, i) => [t + 0.42 + 0.2 * i, "click-rocker-firm", -20]), [H.FLY + 0.6, "impact-medium-firm", -19], [H.FLY + 0.6, "foley-wood-touch", -22], ...row(H.FLY + 0.52, 0.07, 4, "click-mouse-firm", -26), [H.TRAF, "pop-medium-in", -20], [H.TRAF + 0.04, "notification-failure-knock", -25],

@@ -25,10 +25,11 @@ fake and the rehook, with the line that carries each step named under the script
 conversational reel: characters debate, and the creator (Chatriyan) steps in as host to settle it
 with the book's lesson; the round number is the book section. Read the series bible
 `video-agent/series/rivalry.md` before writing a round, follow its rules (the section decides
-the winner, every round has a checkable measure, brand characters only say true things and never
-use official logos) and its look (the style of the reel the creator chose: one sand-coloured space
-without hard cuts, clay objects with a personality instead of cartoon faces, headline, captions and
-progress line in fixed places, the intro right after the hook), and update its scoreboard.
+the winner, every round has a checkable measure, brand characters are the companies' real logos,
+kept exactly as they are, and only say true things) and its look (the style of the reel the creator
+chose: one sand-coloured space without hard cuts, soft 3D objects with a personality instead of
+cartoon faces, headline, captions and progress line in fixed places, the intro right after the
+hook), and update its scoreboard.
 
 **Every video is made twice:** YouTube ends on SUBSCRIBE, Instagram on FOLLOW, before the video ends.
 The channel's name goes in `CHANNEL` in the round's `src/script.js`; the creator still has to send it.
@@ -96,9 +97,11 @@ material or that they have permission to turn it into posts.
   HyperFrames). `npm ci` and `pip install pocketsphinx numpy`, then:
   - `src/script.js` is the one table: who says what, `CUE` (which word sets off which moment; the scenes and the sounds
     both read it), the headlines, the flags on the progress line, and every sound (moment, sound, loudness). `src/lib.js`,
-    `objects.js` and `voice.js` are the kit, the characters and how they react to their own voice; `src/a-hook.js` to
-    `src/g-next.js` are the scenes, and `src/film.js` the running order, the camera and the motion blur.
-    `STORYBOARD.md` says what each shot is for.
+    `logos.js`, `objects.js` and `voice.js` are the kit, the brands' real logos in 3D, the other characters and props, and how they
+    react to their own voice; `src/a-hook.js` to `src/g-next.js` are the scenes, and `src/film.js` the running order, the camera
+    and the motion blur. `STORYBOARD.md` says what each shot is for.
+  - **A new brand's logo** goes into `src/logos.js`: the company's own current file, as a solid object. Nothing is redrawn or added.
+    Lay a front view of it over the file before you use it (the first four differ on 0.1 to 1.3% of the pixels, all at the edges).
   - **Voices:** one recording per character in `assets/voice/` (`me`, `gpt`, `claude`, `maps`, `kb`, `yt`), then
     `python3 tools/align.py` (when every word is spoken), `node tools/voices.mjs` (cuts the lines, evens them out and fits the
     film to them; `--dry` only shows the timing) and `node tools/build.mjs`. Pictures, captions, sounds and the
@@ -113,10 +116,10 @@ material or that they have permission to turn it into posts.
     lossless files (−14 LUFS, effects 8 dB down while someone speaks) and joins them to the picture without re-encoding it.
 - Work loop: `check --json` (safe zones `shorts` and `reels`), `snapshot --at …` (look at the frames, with the
   captions on), render, finish, then `ffprobe`, `audio --json` and `python3 tools/flash.py <file>` on the final file.
-  The flash test is a must-pass: no more than three flashes a second (WCAG 2.3.1). Fast streams of
-  high-contrast objects, spinning type and fast camera shakes all failed it in Round 1.1, and so did camera flights past
-  striped or lettered things: let those drop or shrink away as the camera leaves, and let small parts appear on arrival.
-  Test the joined picture before you finish the sound.
+  The flash test is a must-pass: no more than three flashes a second (WCAG 2.3.1), counted for brightness and for saturated
+  red. Fast streams of high-contrast objects, spinning type and fast camera shakes all failed it in Round 1.1, and so did
+  camera flights past striped or lettered things: let those drop or shrink away as the camera leaves, and let small parts
+  appear on arrival. Test the joined picture before you finish the sound.
 - HyperFrames notes for this sandbox:
   - The scaffold loads GSAP from a CDN that is blocked here, so each project ships
     `assets/vendor/gsap.min.js` (from `npm pack gsap@3.15.0`, free under GSAP's standard license).

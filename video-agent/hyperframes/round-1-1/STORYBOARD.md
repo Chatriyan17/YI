@@ -13,23 +13,25 @@ words and its branding are not.
 | Captions in a black pill, the spoken word on a coloured chip | The same, plus a name tag: six voices talk here |
 | A progress line with flags that fill up as the story goes | The same: 2022, 2018, 1.1, MEASURE, TALK, NEW AI, 1.2. Two of them start as questions (WHY?, WHO WINS?) and turn into the answer |
 | Lettering: Avenir Next Heavy, a paid Apple font | **Gantari Black**, the closest free one of about 95 measured (90% the same shape in capitals). Small labels: JetBrains Mono. Both are open source (OFL), and the files are in `assets/fonts` |
-| Soft clay objects with a dark rim, white rings on every landing | The same, on the channel's own objects |
-| Sand, black, white, one accent | Sand, black, white, and the UXplained lavender (New AI) and brick (you, and whatever counts against you) |
+| Soft clay objects with a dark rim, white rings on every landing | The same, on the real logos and the channel's own objects |
+| Sand, black, white, one accent | Sand, black, white, and the UXplained lavender (New AI) and brick (you, and whatever counts against you). The logos keep their own colours |
 
 ## The cast
 
-Old AI is black, New AI is lavender, Chatriyan is the black and white coin, and **you** are the small brick-coloured cursor that gets
-thrown about by all of them. The viewer has a part in every shot.
+The apps are **their real logos** in 3D, as the creator asked: ChatGPT's app icon, Claude's logo by itself, the Google Maps pin and
+YouTube's play button. The keyboard is our own. Labels, podiums and numbers carry the teams' colours: black for Old AI, lavender for
+New AI. Chatriyan is the black and white coin, and **you** are the small brick-coloured cursor that gets thrown about by all of them.
+The viewer has a part in every shot.
 
 ## Shot by shot
 
 | Time | Who says what | What you see | Dopamine loop |
 |---|---|---|---|
-| 0:00 | ChatGPT: "I'm the superpower of 2022." | The bubble drops on a giant 2022, flexes, and the year turns lavender letter by letter | Stakes: a claim |
-| 0:03 | Claude: "And I showed up right after." | Claude hops in beside it, and you change sides | |
+| 0:00 | ChatGPT: "I'm the superpower of 2022." | The ChatGPT icon drops on a giant 2022, flexes, and the year turns lavender letter by letter | Stakes: a claim |
+| 0:03 | Claude: "And I showed up right after." | Claude's logo hops in beside it, its rays shooting out, and you change sides | |
 | 0:05 | Google Maps: "Superpower? I predicted your traffic in 2018." | The pin slams down in front of them, 2022 drops away, and it flies you back over 2021, 2020 and 2019. A traffic jam builds up, and the pin draws the way round it | The head fake: AI is older than that |
 | 0:09 | Keyboard: "I was guessing your next word." | "see you …" The guesses spin, and *tomorrow* jumps into the box | |
-| 0:10 | YouTube: "I picked your next video." | Five videos fan out, one steps forward and plays by itself | |
+| 0:10 | YouTube: "I picked your next video." | Five videos fan out from behind the logo, one steps forward and flies in, and YouTube presses its own play button | |
 | 0:12 | Google Maps: "We were AI first." | The three line up and land together | |
 | 0:14 | Keyboard: "So why do people love you?" | A crowd of cursors walks past the old three to the new two, hearts and all. You go with them | The big question |
 | 0:16 | Chatriyan: "Stop." | Everybody freezes | |
@@ -44,7 +46,7 @@ thrown about by all of them. The viewer has a part in every shot.
 | 0:36 | ChatGPT: "Just talk to me like a friend." | You slip out from under it and stand on New AI's scale: "hi!", "hey!" | |
 | 0:38 | Chatriyan: "Zero." | A giant 0. The camera, and you, go through it | The answer to the measure |
 | 0:39 | "You already know how to talk." | Age 1 "mama", age 4 "why?", now "hey!" | |
-| 0:41 | "That's what changed in 2022: communication." | Words fly to and fro over 2022 like a ball over a net, then two arrows in one bubble, and a line that moves with the host's own voice | The answer to the big question |
+| 0:41 | "That's what changed in 2022: communication." | Words fly to and fro between you and ChatGPT, over 2022, like a ball over a net (Claude isn't there: it came right after), then two arrows in one bubble, and a line that moves with the host's own voice | The answer to the big question |
 | 0:44 | "Round 1.1 goes to New AI." | The podium wavers while the coin spins. New AI goes up, and the cup lands | |
 | 0:47 | ChatGPT: "Told you. Superpower." | SUPER POWER bursts out of the ground | |
 | 0:49 | Claude: "Superpowers. Plural." | Claude pushes in the missing S | The joke |
