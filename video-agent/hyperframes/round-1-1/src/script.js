@@ -103,7 +103,7 @@ export const SFX = [
   [41.45, "reverse-whoosh-medium-strong", -19, { stop: 1 }], [41.45, "sting-bright-short", -14], [41.45, "boom-hit-medium", -15], [41.45, "pop-large-in", -16],
   [43.06, "transform-morph", -21], [43.42, "pop-large-bubble", -16], [43.8, "whoosh-medium-hard", -17],
   // 07 communication; the card flips; the trophy lands; one S too many
-  ...keys(43.92, 0.058, "COMMUNICATION.", -21), [45.03, "whoosh-medium-medium", -20], [45.24, "impact-deep-firm", -15], [45.24, "impact-medium-hard", -17], [46.03, "whoosh-medium-hard", -18],
+  ...keys(43.92, 0.058, "COMMUNICATION.", -21), [44.72, "impact-deep-firm", -15], [44.72, "impact-medium-hard", -17], [46.03, "whoosh-medium-hard", -18],
   [46.76, "appear-flip-quick", -18], [46.76, "mechanical-latch-heavy", -15], [46.74, "celebration-popper", -17], [46.8, "data-number-land", -17], [46.9, "celebration-confetti", -26],
   [47.1, "impact-heavy-hard", -14], [47.1, "foley-glass-touch", -20], [47.18, "notification-success-fanfare", -16], [47.56, "impact-heavy-soft", -15], [47.56, "pop-large-in", -16],
   [47.92, "pop-small-in", -25], [48, "pop-small-in", -24], [48.08, "pop-small-in", -24], [48.16, "pop-small-in", -23], [48.24, "pop-small-in", -23], [48.5, "whoosh-fast-soft", -25], [48.7, "foley-glass-touch", -23],

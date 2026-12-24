@@ -54,9 +54,9 @@ export function s2(stage) {
   wave.position.y = 0.06; scene.add(P);
 
   // ---- the year wheel: a mechanical counter that spins back from 2022 to 2018
-  const years = ["2022", "2021", "2020", "2019", "2018"], wheel = new THREE.Group(), R = 3.1;
+  const years = ["2022", "2021", "2020", "2019", "2018"], wheel = new THREE.Group(), R = 3.1, yearInk = mat.flat(PAL.white), landInk = mat.flat(PAL.white);
   const drum = mesh(new THREE.CylinderGeometry(R * 0.985, R * 0.985, 9.0, 72), mat.gloss(PAL.black, { roughness: 0.3 })); drum.rotation.z = Math.PI / 2; wheel.add(drum);
-  years.forEach((y, i) => { const a = i * 0.72, g = text3(y, mat.flat(PAL.white), { size: 2.05, set: "wide" }); const h = new THREE.Group(); g.position.z = R + 0.02; h.add(g); h.rotation.x = -a; wheel.add(h); });
+  years.forEach((y, i) => { const a = i * 0.72, g = text3(y, i === 4 ? landInk : yearInk, { size: 2.05, set: "wide" }); const h = new THREE.Group(); g.position.z = R + 0.02; h.add(g); h.rotation.x = -a; wheel.add(h); });
   scene.add(wheel);
 
   // ---- typing: a field and three guesses, facing the camera
@@ -72,7 +72,7 @@ export function s2(stage) {
 
   // ---- YouTube
   const Y = player(), yk = blocks.find((b) => b.k && b.k.ch === "Y"); scene.add(Y);
-  const cards = cardStream(260, 9, { from: 5.75 }); scene.add(cards);
+  const cards = cardStream({ from: 6.24, to: 8, passes: [[7.08, 2.45], [7.28, 0.62], [7.44, 3.3], [7.6, 1.2], [7.76, -0.16], [7.92, 2.0], [8.06, 0.4]] }); scene.add(cards);
 
   const HIT = 0.0, CITY = 1.15, KEY = 2.72, VID = 5.12, look = new THREE.Vector3();
   const typed = [...("See you t")], tt = (i) => 3.45 + i * 0.12;
@@ -99,6 +99,8 @@ export function s2(stage) {
     wave.userData.run(t, HIT, 0.7, 0.6, 9); dust.userData.run(t, HIT, [0, 0.2, 0]);
     // the wheel of years
     const spin = kf(t, [0.3, 0], [0.5, -0.16, E.out2], [1.12, 4 * 0.72 + 0.1, E.io3], [1.3, 4 * 0.72, E.out2]);
+    // the years go dim as the wheel spins (white numbers rushing by would strobe) and only the one it lands on lights up
+    yearInk.color.set(PAL.white).multiplyScalar(mix(1, 0.085, seg(t, 0.44, 0.6))); landInk.color.set(PAL.white).multiplyScalar(mix(0.085, 1, seg(t, 1.04, 1.2)));
     wheel.rotation.x = spin; wheel.visible = t > HIT + 0.02 && t < 2.3;
     wheel.position.set(0, kf(t, [HIT, 6.15], [1.4, 6.15], [1.95, 24, E.in3]), -7.5);
     // buildings rise from the middle out, then become keys
@@ -141,8 +143,8 @@ export function s2(stage) {
     Y.visible = t >= VID; Y.position.set(mix(kx, 0, v), mix(1.1, 2.55, v) + 2.2 * Math.sin(Math.PI * v), mix(kz, 0, v)); Y.rotation.set(mix(-Math.PI / 2, 0, v), 0, 0);
     const pump = ytTalk(Y, t, VID + 0.6, 7.75); Y.scale.setScalar(big * (1 + 0.035 * pump));
     Y.userData.setProgress(kf(t, [VID + 0.5, 0.02], [7.9, 0.97]));
-    // recommendations stream past the lens
-    cards.userData.run(t);
+    // recommendations multiply round the player
+    cards.userData.run(t, cam);
   }
   return { scene, cam, update, blur: (t) => (t < 0.32 || (t > 0.5 && t < 1.12) || (t > VID && t < VID + 0.65)) ? 8 : (t > KEY && t < KEY + 0.75) ? 5 : t > 6 ? 8 : 1 };
 }

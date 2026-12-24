@@ -93,7 +93,9 @@ material or that they have permission to turn it into posts.
   - `node tools/finish.mjs <render or folder of parts> <out.mp4>` mixes the sound from the lossless
     files, holds the peaks and joins it to the picture without re-encoding it.
 - Work loop: `check --json` (safe zones `shorts` and `reels`), `snapshot --at …` (look at the frames),
-  render, finish, then `ffprobe` and `audio --json` on the final file.
+  render, finish, then `ffprobe`, `audio --json` and `python3 tools/flash.py <file>` on the final file.
+  The flash test is a must-pass: no more than three flashes a second (WCAG 2.3.1). Fast streams of
+  high-contrast objects, spinning type and fast camera shakes all failed it in Round 1.1.
 - HyperFrames notes for this sandbox:
   - The scaffold loads GSAP from a CDN that is blocked here, so each project ships
     `assets/vendor/gsap.min.js` (from `npm pack gsap@3.15.0`, free under GSAP's standard license).

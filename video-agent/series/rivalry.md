@@ -89,6 +89,10 @@ Nothing else gets a colour. Measure the split on the finished film (Round 1.1: 6
 colour of the team that holds it, and splits down the middle when they meet. Dark scenes are black
 sets with one light. Type is Mona Sans.
 
+**No strobing.** Flashing can trigger seizures in photosensitive viewers, so nothing may flash more than three
+times a second over a quarter of the view. Impacts are one heavy swing, not a rattle. Things that spin or
+rush past go dim, slow down, or hold still on screen. `tools/flash.py` in the round's project measures it.
+
 **In every round:** the chrome VS drop; the lights going out on STOP.; the coin-toss entrance; the hanging
 sign with the round and its measure; the scoreboard whose card flips; and the end card (the next round, "To
 be continued.", the series line), which ends on the cursor the film opened with, so the video loops.

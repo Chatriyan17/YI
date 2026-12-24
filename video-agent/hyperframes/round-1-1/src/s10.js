@@ -20,8 +20,10 @@ export function s10(stage) {
   [[-3.28, 0.86, 0.9], [-3.62, 0.88, 0.8]].forEach(([y, r, a]) => { const c = mesh(new THREE.TorusGeometry(r, 0.022, 8, 40, a), mat.flat("#C9C2CC"), { y, cast: false }); c.rotation.set(Math.PI / 2, 0, Math.PI / 2 - a / 2); c.rotation.order = "XYZ"; finger.add(c); }); scene.add(finger);
   // recording clock
   const clock = ["0:00", "0:01", "0:02"].map((s) => { const g = text3(s, mat.flat(PAL.white), { size: 0.42, set: "text", track: 0.03 }); g.position.set(0.22, 3.4, 0); scene.add(g); return g; }), dot = mesh(new THREE.SphereGeometry(0.15, 24, 16), mat.flat(PAL.brick), { x: -0.86, y: 3.4, cast: false }); scene.add(dot);
-  // the waveform: a ring of bars round the button, then a tunnel of them
-  const N = 72, R = 14, o = new THREE.Object3D(), bars = new THREE.InstancedMesh(rbox(0.1, 1, 0.1, 0.05, 2), mat.flat(PAL.white), N * R), col = new THREE.Color(), cw = new THREE.Color(PAL.white), cl = new THREE.Color(PAL.lav); bars.frustumCulled = false; scene.add(bars);
+  // the waveform: a ring of bars round the button, then the note on its way: a tunnel of long streaks.
+  // Photosensitive viewers: nothing here may flash more than three times a second. The streaks have no gaps and the
+  // camera doesn't roll, so they hold still on screen; one white dash per streak carries the speed.
+  const N = 72, R = 20, LONG = 9, o = new THREE.Object3D(), bars = new THREE.InstancedMesh(rbox(0.1, 1, 0.1, 0.05, 2), mat.flat(PAL.white), N), tun = new THREE.InstancedMesh(new THREE.BoxGeometry(0.15, 1, LONG), mat.flat(PAL.white), N * (R - 1)), col = new THREE.Color(), cw = new THREE.Color(PAL.white), cl = new THREE.Color(PAL.lav); [bars, tun].forEach((b) => { b.frustumCulled = false; scene.add(b); }); scene.fog = new THREE.Fog(PAL.black, 45, 165);
 
   // end card
   const card = new THREE.Group(); scene.add(card); const wm = mat.gloss(PAL.white, { roughness: 0.3 }), lm = mat.gloss(PAL.lav, { roughness: 0.32, emissive: PAL.lav, emissiveIntensity: 0.25 });
@@ -33,7 +35,7 @@ export function s10(stage) {
 
   const DOWN = 0.98, UP = 3.0, CUT = 3.98, ED = 4.16, END = 7.24;
   function update(t) {
-    const a = t < CUT; [M, halo, hot, finger, bars, dot].forEach((x) => { x.visible = a; }); clock.forEach((c) => { c.visible = false; }); card.visible = t >= ED; waves.forEach((w) => { w.visible = false; });
+    const a = t < CUT; [M, halo, hot, finger, bars, dot].forEach((x) => { x.visible = a; }); tun.visible = a && t > UP - 0.12; clock.forEach((c) => { c.visible = false; }); card.visible = t >= ED; waves.forEach((w) => { w.visible = false; });
     if (a) {
       const on = spring(t, 0.02, 2.0, 0.6), press = seg(t, DOWN - 0.1, DOWN, E.in2) * (1 - seg(t, UP - 0.05, UP + 0.08, E.out2)), hold = t > DOWN && t < UP, go = seg(t, UP + 0.02, CUT, E.in3), pulse = 0.5 + 0.5 * Math.sin(t * 5.2);
       M.position.set(0, CY, -1.2 * go); M.scale.setScalar(MS * Math.max(0.001, on * (1 - 0.06 * press) * (1 - seg(t, UP + 0.06, UP + 0.4, E.in3)))); M.visible = t < UP + 0.4; M.userData.cap.position.z = -0.34 * press; M.userData.body.emissiveIntensity = mix(0.18 + 0.12 * pulse, 0.62, press);
@@ -44,14 +46,24 @@ export function s10(stage) {
       const sec = clamp(Math.floor((t - DOWN) / 0.9), 0, 2); clock.forEach((c, i) => { c.visible = t > DOWN && i === sec && t < UP + 0.35; }); dot.visible = t > DOWN && t < UP + 0.35 && Math.floor((t - DOWN) * 3) % 3 !== 2;
       // bars: ring 0 lives round the button; the others are the note on its way
       const grow = seg(t, DOWN, DOWN + 0.45, E.out3);
-      for (let r = 0; r < R; r += 1) for (let i = 0; i < N; i += 1) {
-        const th = (i / N) * Math.PI * 2, v = voice(i, (r ? t - r * 0.09 : Math.min(t, UP)) + 1), k = r === 0 ? grow : seg(t, UP - 0.12 + r * 0.03, UP + 0.12 + r * 0.03, E.out2), len = k * (0.12 + (r ? 1.9 : 1.05) * v), rad = (r ? 2.42 + 0.28 * Math.sin(r * 1.7) : 1.98) + len / 2;
-        o.position.set(Math.cos(th) * rad, CY + Math.sin(th) * rad, -r * 9 - 0.2); o.rotation.set(0, 0, th - Math.PI / 2); o.scale.set(k > 0 ? (r ? 1.5 : 1) : 0, k > 0 ? len : 0, k > 0 ? (r ? 10 : 1) : 0); o.updateMatrix(); bars.setMatrixAt(r * N + i, o.matrix); bars.setColorAt(r * N + i, col.copy(r % 2 ? cl : cw).multiplyScalar(r ? 0.95 : 1));
+      for (let i = 0; i < N; i += 1) {
+        const th = (i / N) * Math.PI * 2, len = grow * (0.12 + 1.05 * voice(i, Math.min(t, UP) + 1)), rad = 1.98 + len / 2;
+        o.position.set(Math.cos(th) * rad, CY + Math.sin(th) * rad, -0.2); o.rotation.set(0, 0, th - Math.PI / 2); o.scale.set(grow > 0 ? 1 : 0, len, grow > 0 ? 1 : 0); o.updateMatrix(); bars.setMatrixAt(i, o.matrix);
       }
-      bars.instanceMatrix.needsUpdate = true; bars.instanceColor.needsUpdate = true;
-      cam.position.set(0, CY * go, CAM_Z + kf(t, [0, 1.5], [UP, -2.2, E.io2]) - 148 * seg(t, UP + 0.08, CUT, E.in3)); cam.rotation.z = 0.7 * seg(t, UP + 0.08, CUT, E.in2);
+      bars.instanceMatrix.needsUpdate = true;
+      if (tun.visible) {
+        const heat = 0.62 * seg(t, CUT - 0.34, CUT - 0.04, E.in2);                // the streaks brighten just before the cut
+        for (let r = 1; r < R; r += 1) for (let i = 0; i < N; i += 1) {
+          const th = (i / N) * Math.PI * 2, k = seg(t, UP - 0.12 + r * 0.02, UP + 0.12 + r * 0.02, E.out2), len = k * (0.12 + 1.9 * voice(i, UP - r * 0.09 + 1)), rad = 2.42 + len / 2, n = (r - 1) * N + i;
+          o.position.set(Math.cos(th) * rad, CY + Math.sin(th) * rad, -r * LONG - 0.2); o.rotation.set(0, 0, th - Math.PI / 2); o.scale.set(k > 0 ? 1 : 0, len, k > 0 ? 1 : 0); o.updateMatrix(); tun.setMatrixAt(n, o.matrix);
+          if (r === 2 + Math.floor(hash(i * 31) * (R - 4))) col.copy(cw); else col.copy(cl).multiplyScalar(r % 2 ? 1 : 0.78).lerp(cw, heat);
+          tun.setColorAt(n, col);
+        }
+        tun.instanceMatrix.needsUpdate = true; tun.instanceColor.needsUpdate = true;
+      }
+      cam.position.set(0, CY * go, CAM_Z + kf(t, [0, 1.5], [UP, -2.2, E.io2]) - 148 * seg(t, UP + 0.08, CUT, E.in3));
     } else {
-      cam.rotation.z = 0; cam.position.set(0, 0, CAM_Z + kf(t, [ED, 1.6], [END, -0.6, E.out2]));
+      cam.position.set(0, 0, CAM_Z + kf(t, [ED, 1.6], [END, -0.6, E.out2]));
       const pop = (g, t0, st) => g.userData.letters.forEach((l, i) => { const p = seg(t, t0 + i * st, t0 + i * st + 0.4, E.outX); l.visible = t > t0 + i * st; l.rotation.x = mix(1.5, 0, p); l.position.y = mix(-0.5, 0, p); }), type = (g, t0, st) => g.userData.letters.forEach((l, i) => { l.visible = t > t0 + i * st; });
       const bridge = t > END; pop(rd, ED, 0.03); const nk = spring(t, ED + 0.24, 2.1, 0.5); nm.visible = nk > 0.01; nm.scale.setScalar(Math.max(0.001, nk)); nm.rotation.y = 0.16 * Math.sin((t - ED) * 1.3);
       type(q1, ED + 0.62, 0.022); type(q2, ED + 1.05, 0.022); type(tb, ED + 1.72, 0.034); const L = tb.userData.letters, n = L.filter((l) => l.visible).length; caret.position.set(n ? L[n - 1].userData.x0 + L[n - 1].userData.w / 2 + 0.14 : -1.6, -3.72, 0); caret.visible = t > ED + 1.6 && (n < L.length || Math.floor(t * 2.6) % 2 === 0);

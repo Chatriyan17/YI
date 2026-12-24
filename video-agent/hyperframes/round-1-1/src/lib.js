@@ -57,11 +57,12 @@ export function rng(seed) {
   let a = seed >>> 0;
   return () => { a = (a + 0x6d2b79f5) >>> 0; let x = Math.imul(a ^ (a >>> 15), 1 | a); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
 }
-/** camera shake after an impact */
+/** camera shake after an impact: a thud, not a rattle. One and a half swings, because a hard edge that jitters many times a second
+ *  flickers, and more than three flashes a second can harm photosensitive viewers */
 export function shake(t, t0, dur = 0.45, amp = 0.25) {
   if (t < t0 || t > t0 + dur) return [0, 0];
-  const k = Math.pow(1 - (t - t0) / dur, 2) * amp;
-  return [k * Math.sin((t - t0) * 95), k * Math.cos((t - t0) * 117 + 0.6)];
+  const x = (t - t0) / dur, k = (1 - x) ** 2 * amp;
+  return [0.55 * k * Math.sin(3 * Math.PI * x), k * Math.cos(3 * Math.PI * x)];
 }
 
 // ------------------------------------------------------------------ frame: 1 unit = 100 px at z = 0

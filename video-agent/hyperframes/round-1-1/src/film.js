@@ -10,7 +10,7 @@ import { s9 } from "./s9.js";
 import { s10 } from "./s10.js";
 const PLAN = [[0, 5, s1], [5, 13, s2], [13, 23, s3], [23, 31, s5], [31, 43.9, s6], [43.9, 51, s7], [51, 54, s8], [54, 57.4, s9], [57.4, 65, s10]];
 // the hardest hits: twice the blur passes, so nothing breaks up into separate copies
-const HITS = [[1.36, 1.6], [4.84, 5.16], [11.9, 12.94], [13.82, 14.24], [17.98, 18.22], [28.6, 28.94], [32.3, 32.66], [36.26, 36.64], [38, 38.2], [43.62, 43.9], [46.86, 47.16], [47.3, 47.62], [60.9, 61.4]];
+const HITS = [[1.36, 1.6], [4.84, 5.16], [11.7, 12.94], [13.82, 14.24], [17.98, 18.22], [28.6, 28.94], [32.3, 32.66], [36.26, 36.64], [38, 38.2], [43.62, 43.9], [46.86, 47.16], [47.3, 47.62], [60.9, 61.4]];
 export function makeFilm(stage, only) {
   const live = new Map();
   const get = (i) => { if (!live.has(i)) live.set(i, PLAN[i][2](stage)); return live.get(i); };
