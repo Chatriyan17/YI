@@ -1,7 +1,7 @@
 # YI — content creation to video editing studio
 
 This repo is a content studio run by Claude. Project skills live in `.claude/skills/`
-(52 skills, sources and licenses in `.claude/skills/SOURCES.md`). Pick the skill for the
+(53 skills, sources and licenses in `.claude/skills/SOURCES.md`). Pick the skill for the
 stage you are in; don't improvise a workflow a skill already covers.
 
 ## Channel playbook (read first)
@@ -71,7 +71,7 @@ material or that they have permission to turn it into posts.
 | 3. Scripting | `yt-script` (long-form), `studio-script` (Shorts/Reels/TikTok), `yt-shorts`, `yt-retention` |
 | 4. Visuals | `canvas-design` (thumbnails, posters), `theme-factory`, `broll` (search own B-roll) |
 | 5. Editing — talking head / screen | `editing` (router), `studio-setup` (first-time install), `short-editing`, `youtube-editing`, `yt-edit` (dead-air EDL from transcript), `clips` (long → shorts), `steal` (copy an editing style), `short-translate` |
-| 6. Editing — motion graphics in code | **HyperFrames first**: `hyperframes:hyperframes` (read first), `hyperframes:hyperframes-cli`, `hyperframes:media-use`, `hyperframes:hyperframes-registry`. Backup: `remotion-best-practices` (router) and the other `remotion-*` |
+| 6. Editing — motion graphics in code | **HyperFrames first**: `hyperframes:hyperframes` (read first), `hyperframes:hyperframes-cli`, `hyperframes:media-use`, `hyperframes:hyperframes-registry`. `bang-motion` for acting cartoon characters (instructions in Indonesian). Backup: `remotion-best-practices` (router) and the other `remotion-*` |
 | 7. Packaging & publishing | `yt-package` (titles/thumbnail text), `yt-seo`, `yt-chapters`, `caption-writer-sms`, `post-writer-sms` |
 | 8. Repurposing | `content-repurposer-sms`, `thread-writer-sms`, `carousel-writer-sms`, `content-calendar-sms` |
 | 9. Analytics & iteration | `performance-analyzer-sms`, `content-pattern-analyzer-sms`, `audience-growth-tracker-sms`, `optimization-advisor-sms`, `yt-comment` |
@@ -93,6 +93,11 @@ material or that they have permission to turn it into posts.
   each project ships `assets/vendor/gsap.min.js` (from `npm pack gsap@3.15.0`, free under GSAP's
   standard license). Shorts are 1080×1920; keep text and characters inside the safe zone (288 to
   1248 px down, 120 to 888 px across, 780 px below 840 px down).
+- `bang-motion` in this sandbox: its cartoon stage starter
+  (`assets/starter-explainer-panggung-lentur.html`) renders with `scripts/kanvas.mjs`, which needs
+  `puppeteer-core` from npm (`PUPPETEER_DIR=<folder with node_modules>`) and `CHROME=<a wrapper
+  script that runs /opt/pw-browsers/chromium --no-sandbox>`. Its other starters load GSAP from a
+  blocked CDN: point them at a local `gsap.min.js`. It has no captions by default; our posts do.
 - Remotion is the backup renderer; it's free for individuals and teams of up to 3, and bigger
   teams need a license (`remotion-license`).
 - Optional keys, never committed: YouTube Data API (`youtube`), ElevenLabs (`youtube-editing` transcription / `short-translate`).

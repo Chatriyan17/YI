@@ -54,3 +54,4 @@
 | canvas-design | github.com/anthropics/skills | c82f95b | Apache-2.0 |
 | theme-factory | github.com/anthropics/skills | c82f95b | Apache-2.0 |
 | youtube | github.com/AgriciDaniel/claude-youtube | 6b4b9d9 | MIT |
+| bang-motion | github.com/bangtutorial/bang-motion | 2383b22 | MIT |
