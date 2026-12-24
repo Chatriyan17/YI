@@ -1,7 +1,7 @@
 # YI — content creation to video editing studio
 
 This repo is a content studio run by Claude. Project skills live in `.claude/skills/`
-(52 skills, sources and licenses in `.claude/skills/SOURCES.md`). Pick the skill for the
+(53 skills, sources and licenses in `.claude/skills/SOURCES.md`). Pick the skill for the
 stage you are in; don't improvise a workflow a skill already covers.
 
 ## Channel playbook (read first)
@@ -49,6 +49,7 @@ are examples of the wrapper, not the plan.
 | 4. Visuals | `canvas-design` (thumbnails, posters), `theme-factory`, `broll` (search own B-roll) |
 | 5. Editing — talking head / screen | `editing` (router), `studio-setup` (first-time install), `short-editing`, `youtube-editing`, `yt-edit` (dead-air EDL from transcript), `clips` (long → shorts), `steal` (copy an editing style), `short-translate` |
 | 6. Editing — motion graphics in code | `remotion-best-practices` (router), `remotion-create`, `remotion-captions`, `remotion-elements`, `remotion-render`, `remotion-studio`, and the other `remotion-*` |
+| 6b. Motion graphics & cartoon explainers in HTML | `bang-motion` (openers, promos, kinetic typography, explainers with cartoon characters, satellite maps; GSAP/Canvas `index.html`, MP4 export) |
 | 7. Packaging & publishing | `yt-package` (titles/thumbnail text), `yt-seo`, `yt-chapters`, `caption-writer-sms`, `post-writer-sms` |
 | 8. Repurposing | `content-repurposer-sms`, `thread-writer-sms`, `carousel-writer-sms`, `content-calendar-sms` |
 | 9. Analytics & iteration | `performance-analyzer-sms`, `content-pattern-analyzer-sms`, `audience-growth-tracker-sms`, `optimization-advisor-sms`, `yt-comment` |
@@ -59,6 +60,15 @@ are examples of the wrapper, not the plan.
 - `short-editing` engine needs a one-time `node .claude/skills/short-editing/engine/setup.mjs`
   (npm packages, Chromium, whisper.cpp + ~0.5 GB model, generated music). Check with `--check`.
 - Remotion is free for individuals and teams of up to 3; bigger teams need a license (`remotion-license`).
+- `bang-motion` is written in Indonesian: follow it, but reply and write all on-screen text in the
+  creator's language. Its starters' demo text (e.g. "TAMAN") must be replaced. Use it for
+  character explainers and one-off openers; use Remotion for reusable, templated video, and
+  `short-editing` / `youtube-editing` for the creator's own footage unless they ask for `bang-motion`.
+- `bang-motion` in cloud sessions: `cdnjs.cloudflare.com` is blocked, so `npm i gsap@3.12.5` in the
+  work folder and point the page at a local `gsap.min.js`. Install `puppeteer` there too with
+  `PUPPETEER_SKIP_DOWNLOAD=1`; set `PUPPETEER_DIR` to that folder, and `CHROME` and
+  `PUPPETEER_EXECUTABLE_PATH` to a wrapper that runs `/opt/pw-browsers/chromium --no-sandbox "$@"`.
+  Copy `snap.mjs` / `export-frames.mjs` into that folder before running them.
 - Optional keys, never committed: YouTube Data API (`youtube`), ElevenLabs (`youtube-editing` transcription / `short-translate`).
 
 ## Conventions
