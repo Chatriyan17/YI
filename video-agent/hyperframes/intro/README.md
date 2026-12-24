@@ -23,7 +23,7 @@ creator before it goes into one. From 3.2 s on (tap, stand up, lock, logo) it al
 
 ## How it's made
 
-`python tools/make.py` makes `renders/uxplained-intro.mp4`. One part at a time: `3d`, `flat`, `sound`, `join`. The 3D frames take about 35
+`python tools/make.py` makes `renders/uxplained-intro.mp4`. One part at a time: `3d`, `flat`, `sound`, `join`. The 3D frames take about 45
 minutes on four cores, so run it in the background. Frames that exist are kept; after a change, `3d 40-90` draws only those again.
 
 - `3d/motion.py` is the one table, with every time, tile, cursor, question mark and camera position in it. The picture, the ending and the
@@ -46,7 +46,8 @@ change `parts()` and `COLOURS` in `tools/logo.py` and run `flat` and `join`. The
 
 ## Before it goes out
 
-`python3 ../round-1-1/tools/flash.py renders/uxplained-intro.mp4` must pass: no more than three flashes a second. A row of dark tiles that
+`python3 ../round-1-1/tools/flash.py renders/uxplained-intro.mp4` must pass: no more than three flashes a second. The film of
+24 Dec 2026 reaches 22.9% (limit 25%). A row of dark tiles that
 passes sideways in front of a bright background fails it quickly. What helps: a steep view, so that the tiles cover the gaps between them,
 and a row that drifts up or down while it passes. More lens blur doesn't help. After any change to the camera, test the small real preview,
 because the flat one reads a few points too low at some moments.

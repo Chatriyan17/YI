@@ -1,5 +1,5 @@
 """Makes the intro, renders/uxplained-intro.mp4. python tools/make.py [3d | flat | sound | join | all] [first-last frame, for 3d]
-  3d     the tiles in Blender: renders/3d/0000.png ... (about half an hour on four cores). Frames that exist are kept, so a
+  3d     the tiles in Blender: renders/3d/0000.png ... (about 45 minutes on four cores). Frames that exist are kept, so a
          stopped render carries on; after a change, name the frames it touches ("3d 40-90") and only those are drawn again
   flat   the logo and the tagline as a see-through layer: renders/flat/ (half a minute)
   sound  the mix: renders/sound.wav (tools/sound.py)

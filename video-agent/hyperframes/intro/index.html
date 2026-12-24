@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- The ending of the intro: a flat, see-through layer over the 3D film (3d/). tools/make.mjs draws it and lays it on top.
+<!-- The ending of the intro: a flat, see-through layer over the 3D film (3d/). tools/make.py renders it and lays it on top.
      The tiles, the logo and the times come from tools/logo.py (assets/js/logo.js). -->
 <html lang="en">
   <head>
@@ -34,7 +34,7 @@
       (function () {
         var L = window.LOGO, S = L.snap, C = L.colours, NS = "http://www.w3.org/2000/svg", art = document.getElementById("art");
         // when each part moves, in seconds after the tiles lock
-        var SHEET = [0.0, 0.1], TILE = 0.07, STEP = 0.018, TURN = 0.2, BUBBLE = [0.05, 0.27], AI = [0.15, 0.24], TAG = 0.19, DONE = 0.44;
+        var SHEET = [0.0, 0.05], TILE = 0.07, STEP = 0.018, TURN = 0.2, BUBBLE = [0.05, 0.27], AI = [0.15, 0.24], TAG = 0.19, DONE = 0.44;
         function el(n, a, to) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); (to || art).appendChild(e); return e; }
         function clamp(x) { return Math.max(0, Math.min(1, x)); }
         function soft(x) { x = clamp(x); return x * x * (3 - 2 * x); }
