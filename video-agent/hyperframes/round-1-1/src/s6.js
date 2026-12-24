@@ -3,7 +3,7 @@ import { THREE, PAL, E, seg, mix, kf, spring, ring, shake, squash, clamp, rng, c
 import { chatgpt, effortBlock, weighScale } from "./objects.js";
 import { gptTalk } from "./acting.js";
 
-const CAP = 0.729, ZH = 4.1;
+const CAP = 0.729, ZH = 3.9;
 /** the zero, and how it becomes a speech bubble */
 export function zeroToBubble(material) {
   const g = glyphShapes("0", "wide"), k = ZH / CAP, sh = g.shapes[0], ctr = (p) => new THREE.Vector2((p.x - g.w / 2) * k, (p.y - CAP / 2) * k);
@@ -31,7 +31,7 @@ export function measureSign(a, b) {
 
 export function s6(stage) {
   const scene = new THREE.Scene(); scene.background = new THREE.Color(PAL.white);
-  const cam = camera(), rig = lightRig(scene, stage, { dir: [-8, 17, 13], area: 12, soft: 7 }), FL = -3.55;
+  const cam = camera(), rig = lightRig(scene, stage, { dir: [-8, 17, 13], area: 12, soft: 7 }), FL = -3.3, F4 = 2.4;
   court(scene, { y: FL, back: -13 });
   const sign = measureSign("ROUND 1.1", "LEARNING EFFORT"); scene.add(sign);
   const S = weighScale(); chromed(S, stage); S.position.set(0, FL + 0.625, 0); scene.add(S);
@@ -39,7 +39,7 @@ export function s6(stage) {
   const B = [0, 1, 2, 3].map((k) => { const b = effortBlock(k); b.userData.at = [(k % 2 ? 1 : -1) * 1.31, top + 0.9 + (k > 1 ? 1.79 : 0)]; scene.add(b); return b; });
   const LANDS = [2.42, 2.98, 3.54, 4.1];
 
-  const four = new THREE.Group(), f = text3("4", mat.gloss(PAL.brick, { roughness: 0.28 }), { size: 4.9, depth: 1.5, bevel: 0.17, curve: 14 }); const fw = f.userData.width; f.position.set(fw / 2, 2.45, 0); four.add(f); scene.add(four);
+  const four = new THREE.Group(), f = text3("4", [mat.gloss(PAL.brick, { roughness: 0.28 }), mat.gloss(PAL.white, { roughness: 0.32 })], { size: 4.8, depth: 1.4, bevel: 0.13, curve: 14 }); const fw = f.userData.width; f.position.set(fw / 2, 2.4, 0); four.add(f); scene.add(four);
   const G = chatgpt(); scene.add(G);
   const puff = burst(scene, mat.gloss(PAL.white), 44, 31, { size: 0.24, speed: 9, up: 5, gravity: 15, spread: [1, 0.3, 0.8], life: 0.9 }), wave = shock(scene, PAL.white, { flat: true, w: 0.1 }); wave.position.y = FL + 0.03;
 
@@ -62,7 +62,7 @@ export function s6(stage) {
   const rnd = src.map(() => [r(), r(), r()]), cubes = new THREE.InstancedMesh(rbox(cs * 0.97, cs * 0.97, cs * 0.97, 0.07, 2), mat.gloss(PAL.white), src.length); cubes.castShadow = true; cubes.receiveShadow = true; cubes.frustumCulled = false; scene.add(cubes);
   const o = new THREE.Object3D(), col = new THREE.Color(), cb = new THREE.Color(PAL.brick), cl = new THREE.Color(PAL.lav);
   const flash = shock(scene, PAL.lav, { w: 0.05 });
-  const ZY = 0.72, FOUR = 5.55, BUMP = 7.12, FOLD = 7.3, SEND = 8.78, ZERO = 9.0, FUSE = 10.45, MORPH = 12.05, FILL = 12.5;
+  const ZY = 0.84, FOUR = 5.55, BUMP = 7.12, FOLD = 7.3, SEND = 8.78, ZERO = 9.0, FUSE = 10.45, MORPH = 12.05, FILL = 12.5;
 
   function update(t) {
     // the sign drops and swings itself still
@@ -83,8 +83,8 @@ export function s6(stage) {
     });
     // FOUR.
     const tip = seg(t, BUMP, BUMP + 0.5, E.in2), [wx, wy] = squash(t, FOUR, 0.13); four.visible = t > FOUR - 0.3 && t < BUMP + 0.62;
-    four.position.set(-fw / 2 - 2.6 * tip - 7 * seg(t, BUMP + 0.3, BUMP + 0.62, E.in2), kf(t, [FOUR - 0.3, 15], [FOUR, FL, E.in2]), 4.3); four.rotation.z = Math.PI * 0.5 * tip; four.scale.set(wx, wy, wx); four.rotation.y = 0.1 * Math.sin((t - FOUR) * 0.9);
-    puff.userData.run(t, FOUR, [0, FL + 0.1, 4.3]); wave.position.z = 4.3; wave.userData.run(t, FOUR, 0.7, 1, 11);
+    four.position.set(-fw / 2 - 2.6 * tip - 7 * seg(t, BUMP + 0.3, BUMP + 0.62, E.in2), kf(t, [FOUR - 0.3, 15], [FOUR, FL, E.in2]), F4); four.rotation.z = Math.PI * 0.5 * tip; four.scale.set(wx, wy, wx); four.rotation.y = 0.1 * Math.sin((t - FOUR) * 0.9);
+    puff.userData.run(t, FOUR, [0, FL + 0.1, F4]); wave.position.z = F4; wave.userData.run(t, FOUR, 0.7, 1, 11);
     // ChatGPT walks through it
     G.visible = t > 6.86 && t < 9.95; const gx = kf(t, [6.86, 12], [BUMP, 1.9, E.in2], [7.6, 2.98, E.out3], [9.35, 2.98], [9.9, 9.5, E.in3]);
     G.position.set(gx, kf(t, [6.86, 0.6], [BUMP, 0.5], [7.6, 2.2, E.io3]) + 0.05 * Math.sin(t * 5), kf(t, [BUMP, 5.0], [7.6, 2.6, E.io3])); G.rotation.z = kf(t, [6.86, 0.32], [BUMP, 0.42], [7.5, 0, E.out3]); G.rotation.y = -0.18;
@@ -115,5 +115,5 @@ export function s6(stage) {
     const sh = [[0.78, 0.3, 0.14], ...LANDS.map((x, i) => [x, 0.26, 0.07 + i * 0.035]), [FOUR, 0.55, 0.62], [BUMP, 0.35, 0.3], [FUSE, 0.3, 0.12]].map(([a, d, m]) => shake(t, a, d, m)).reduce((a, b) => [a[0] + b[0], a[1] + b[1]], [0, 0]);
     cam.position.set(sh[0], sh[1], CAM_Z + kf(t, [0, 1.2], [4.2, -0.8, E.io2], [FOUR, -0.8], [7.0, -1.8, E.out2], [7.6, 0, E.io3], [9, -0.4], [12, -2.0, E.io2]));
   }
-  return { scene, cam, update, blur: (t) => (t < 0.8 || (t > 5.26 && t < 5.62) || (t > 6.86 && t < 7.8) || t > FILL) ? 5 : LANDS.some((x) => t > x - 0.34 && t < x + 0.03) || (t > 9.1 && t < 10.3) ? 4 : 1 };
+  return { scene, cam, update, blur: (t) => (t < 0.8 || (t > 5.26 && t < 5.62) || (t > 6.86 && t < 7.8) || t > FILL) ? 8 : LANDS.some((x) => t > x - 0.34 && t < x + 0.03) || (t > 9.1 && t < 10.3) ? 5 : 1 };
 }

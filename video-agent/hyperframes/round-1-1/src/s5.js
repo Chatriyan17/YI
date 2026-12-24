@@ -91,16 +91,16 @@ export function s5(stage) {
 
   // the two lines, set as one poster
   const wm = mat.gloss(PAL.white, { roughness: 0.32 }), lm = mat.gloss(PAL.lav, { roughness: 0.34, emissive: PAL.lav, emissiveIntensity: 0.3 });
-  const rows = [["AI WAS", wm, 1.4, 2.82], ["ALWAYS", wm, 1.146, 1.27], ["THERE.", wm, 1.444, -0.31], ["THE CONVERSATION", lm, 0.8, -1.88, "slim"], ["WASN'T.", lm, 1.125, -3.12]].map(([w, m, size, y, set], i) => { const x = text3(w, m, { size, depth: 0.3, bevel: 0.035, set: set || "wide" }); x.position.y = y; x.userData.t0 = [5.72, 5.9, 6.08, 6.72, 7.0][i]; scene.add(x); return x; });
+  const rows = [["AI WAS", wm, 1.4, 2.82], ["ALWAYS", wm, 1.146, 1.27], ["THERE.", wm, 1.444, -0.31], ["THE CONVERSATION", lm, 0.8, -1.88, "slim"], ["WASN’T.", lm, 1.125, -3.12]].map(([w, m, size, y, set], i) => { const x = text3(w, m, { size, depth: 0.3, bevel: 0.035, set: set || "wide" }); x.position.y = y; x.userData.t0 = [5.72, 5.9, 6.08, 6.72, 7.0][i]; scene.add(x); return x; });
 
   const OPEN = 1.35, SHUT = 3.92, BUB = 4.62, FLY = 5.5;
   function update(t) {
     const op = seg(t, OPEN, OPEN + 1.0, E.io3) * (1 - seg(t, SHUT, SHUT + 0.62, E.io3));
     const gone = seg(t, FLY, FLY + 0.55, E.in3);
     D.visible = gone < 1;
-    D.position.set(kf(t, [OPEN, 0], [2.4, -0.15, E.io3], [SHUT, -0.45], [SHUT + 0.62, 0, E.io3]), kf(t, [0, -13], [0.75, 0.25, E.out4]) - 0.12 * Math.sin(t * 1.4) * (1 - gone), -9 * gone);
+    D.position.set(kf(t, [OPEN, 0], [2.4, -0.15, E.io3], [SHUT, -0.45], [SHUT + 0.62, 0, E.io3]), kf(t, [0, -13], [0.75, 0.25, E.out4]) + 0.42 * op - 0.12 * Math.sin(t * 1.4) * (1 - gone), -9 * gone);
     D.rotation.set(kf(t, [0, 0.9], [1.0, 0.0, E.out3], [OPEN, 0], [2.4, 0.2, E.io3], [SHUT, 0.16], [SHUT + 0.62, 0, E.io3]), kf(t, [0, -1.9], [1.1, -0.22, E.out3], [OPEN, -0.16], [2.4, 0.78, E.io3], [SHUT, 0.93, E.sine], [SHUT + 0.62, 0, E.io3]), kf(t, [0, 0.25], [1.0, 0, E.out3]));
-    D.scale.setScalar(kf(t, [OPEN, 1], [2.4, 1.0, E.io3], [SHUT, 1.05], [SHUT + 0.62, 1, E.io3]) * (1 - 0.1 * seg(t, BUB, BUB + 0.5, E.io3)));
+    D.scale.setScalar(kf(t, [OPEN, 1], [2.4, 0.93, E.io3], [SHUT, 0.97], [SHUT + 0.62, 1, E.io3]) * (1 - 0.1 * seg(t, BUB, BUB + 0.5, E.io3)));
     P.screen.material.opacity = 1 - 0.93 * op; P.back.material.opacity = 1 - op; P.back.visible = op < 0.98; year.children.forEach((l) => { l.children[0].material.opacity = 1 - op; });
     const dim = 1 - 0.62 * seg(t, BUB, BUB + 0.4); rig.key.intensity = t > FLY ? 3.6 : 2.4 * dim; scene.environmentIntensity = t > FLY ? 1.5 : 1; P.screen.material.color.setScalar(dim);
     cards.forEach((c, i) => {

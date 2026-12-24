@@ -58,5 +58,5 @@ export function s10(stage) {
       rig.key.intensity = 3.4; scene.environmentIntensity = 1.4;
     }
   }
-  return { scene, cam, update, blur: (t) => (t > UP + 0.05 && t < CUT) ? 6 : (t > 0.42 && t < DOWN) || (t > ED && t < ED + 0.6) ? 3 : 1 };
+  return { scene, cam, update, blur: (t) => (t > UP + 0.05 && t < CUT) ? 8 : (t > 0.42 && t < DOWN) || (t > ED && t < ED + 0.6) ? 3 : 1 };
 }

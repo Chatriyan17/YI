@@ -34,21 +34,21 @@ export function s3(stage) {
   const chips = burst(scene, mat.gloss(PAL.black), 40, 13, { size: 0.2, speed: 8, up: 5, gravity: 13, spread: [1, 0.3, 0.8], life: 0.9 });
 
   // the argument, faster and faster. Every line is true or a question.
-  const SH = [["2018!", 1, -1.2, 1.75], ["2022!", 0, 1.1, 1.85], ["AI FIRST!", 1, -1.35, 0.35], ["SUPERPOWER!", 0, 0.9, -1.0], ["WHO?", 1, -1.45, -2.0], ["TALK TO ME!", 0, 0.95, 0.35], ["WE WERE HERE!", 1, -0.85, 1.35], ["HMM?", 0, 1.35, -3.0], ["FIRST!", 1, -1.3, -1.2], ["NO!", 0, 1.3, 1.7], ["YES!", 1, -1.35, 1.75], ["NO!!", 0, 1.2, -0.7]];
+  const SH = [["2018!", 1, -1.2, 1.75], ["2022!", 0, 1.1, 1.85], ["AI FIRST!", 1, -1.35, 0.35], ["SUPERPOWER!", 0, 0.9, -1.0], ["WHO?", 1, -1.45, -2.0], ["TALK TO ME!", 0, 0.95, 0.35], ["WE WERE HERE!", 1, -0.85, 1.35], ["HMM?", 0, 1.35, -2.05], ["FIRST!", 1, -1.3, -1.2], ["NO!", 0, 1.3, 1.7], ["YES!", 1, -1.35, 1.75], ["NO!!", 0, 1.2, -0.7]];
   let acc = 1.75; const sh = SH.map(([w, old, x, y], i) => { const g = shout(w, old, old ? 1 : -1); scene.add(g); const t0 = acc; acc += Math.max(0.17, 0.34 - i * 0.016); return { g, x, y, t0, z: 3.4 + i * 0.16, r: (hash(i + 2) - 0.5) * 0.24 }; });
 
   // STOP.
-  const stop = text3("STOP.", mat.gloss(PAL.black, { roughness: 0.25 }), { size: 2.35, depth: 0.9, bevel: 0.09, set: "slim", track: 0.05, curve: 14 }); scene.add(stop);
+  const stop = text3("STOP.", [mat.flat(PAL.white), mat.flat("#7A727D")], { size: 2.35, depth: 0.9, bevel: 0.09, set: "slim", track: 0.05, curve: 14 }); scene.add(stop);
 
   // his light, his coin
   const spotDisc = mesh(new THREE.CircleGeometry(1, 96), mat.flat(PAL.white), { z: -3.2, cast: false }); spotDisc.receiveShadow = false; scene.add(spotDisc);
   const halo = glow(scene, PAL.white, 26, -5);
   const C = coin(); scene.add(C); const rim = rims(scene, "#FFFFFF", "#FFFFFF");
   const name = text3("CHATRIYAN", mat.flat(PAL.white), { size: 0.82, set: "wide", track: 0.02 }); scene.add(name);
-  const role = text3("The Designer  +  The Referee", mat.flat(PAL.white), { size: 0.27, set: "text", track: 0.03 }); scene.add(role);
+  const role = text3("The Designer  •  The Referee", mat.flat(PAL.white), { size: 0.27, set: "text", track: 0.03 }); scene.add(role);
 
-  const LAND = 1.12, FREEZE = 4.92, SLAM = 5.12, DARK = 6.0, LIT = 6.1, ORB = 6.98, CY = 0.55;
-  const slots = { maps: [-3.72, 0.35], kb: [-2.95, 2.45], yt: [0, 3.95], gpt: [2.95, 2.45], cl: [3.72, 0.35] };
+  const LAND = 1.12, FREEZE = 4.92, SLAM = 5.12, DARK = SLAM, OUT = 6.0, LIT = 6.1, ORB = 6.98, CY = 0.88;
+  const slots = { maps: [-3.66, 0.62], kb: [-2.92, 2.7], yt: [0, 4.05], gpt: [2.92, 2.7], cl: [3.66, 0.62] };
   function update(tt) {
     const t = Math.min(tt, FREEZE);                         // the argument's own clock stops dead
     const dark = seg(tt, DARK, DARK + 0.07), orb = (i) => seg(tt, ORB + i * 0.07, ORB + 0.95 + i * 0.07, E.ioX);
@@ -81,29 +81,29 @@ export function s3(stage) {
     wave.userData.run(tt, LAND, 0.7, 1, 13); chips.userData.run(tt, LAND, [0, -1.2, 2.3]);
     // shouting
     sh.forEach((s, i) => {
-      const k = spring(t, s.t0, 3.2, 0.5), out = seg(t, s.t0 + 0.78, s.t0 + 0.9, E.in2), fall = tt > SLAM ? seg(tt, SLAM, SLAM + 0.55, E.in2) : 0;
-      s.g.visible = k * (1 - out) > 0.01 && tt < DARK && fall < 1; s.g.scale.setScalar(Math.max(0.001, k * (1 - out)));
+      const k = spring(t, s.t0, 3.2, 0.5), out = seg(t, s.t0 + 0.78, s.t0 + 0.9, E.in2);
+      s.g.visible = k * (1 - out) > 0.01 && tt < OUT; s.g.scale.setScalar(Math.max(0.001, k * (1 - out)));
       s.g.position.set(s.x, s.y + 0.14 * k, s.z); s.g.rotation.z = s.r;
     });
-    // STOP. everything holds, one word lands
-    stop.visible = tt > SLAM - 0.16 && tt < DARK + 0.02; stop.position.set(0, -0.1, kf(tt, [SLAM - 0.16, 26], [SLAM, 6.4, E.in2])); stop.rotation.x = -0.03;
+    // STOP. One word lands and takes the lights with it; the argument hangs behind it in the dark
+    stop.visible = tt > SLAM - 0.16 && tt < OUT + 0.06; stop.position.set(0, -0.1, kf(tt, [SLAM - 0.16, 26], [SLAM, 6.4, E.in2])); stop.rotation.x = -0.03;
     // lights out, one light on
     tint(scene.background, PAL.white, PAL.black, dark); tint(floor.userData.floor.color, PAL.lav, "#0F0B10", dark); tint(floor.userData.lines.color, PAL.white, "#1A151B", dark); floor.userData.shadow.opacity = 0.3 * (1 - dark); floor.userData.num.opacity = mix(0.2, 0.025, dark);
-    const back = seg(tt, ORB - 0.1, ORB + 0.7, E.io2), lv = mix(1, mix(0.045, 0.9, back), dark);
-    rig.key.intensity = 2.2 * lv; rig.hemi.intensity = 0.95 * lv; scene.environmentIntensity = 0.95 * mix(1, mix(0.05, 0.8, back), dark);
-    const r = kf(tt, [LIT, 0.001], [LIT + 0.55, 2.95, E.outX]); spotDisc.visible = tt > LIT; spotDisc.scale.setScalar(r); spotDisc.position.y = CY;
+    const back = seg(tt, ORB - 0.1, ORB + 0.7, E.io2), low = mix(0.2, 0.045, seg(tt, OUT, OUT + 0.08)), lv = mix(1, mix(low, 0.9, back), dark);
+    rig.key.intensity = 2.2 * lv; rig.hemi.intensity = 0.95 * lv; scene.environmentIntensity = 0.95 * mix(1, mix(low * 1.1, 0.8, back), dark);
+    const r = kf(tt, [LIT, 0.001], [LIT + 0.55, 2.82, E.outX]); spotDisc.visible = tt > LIT; spotDisc.scale.setScalar(r); spotDisc.position.y = CY;
     halo.material.opacity = tt > LIT ? 0.16 * seg(tt, LIT, LIT + 0.5) : 0; halo.position.y = CY;
     // the coin: thrown once, lands square, does not wobble
     C.visible = tt > LIT + 0.02; const cp = seg(tt, LIT + 0.02, LIT + 1.0, E.out3);
-    C.position.set(0, CY + kf(tt, [LIT, -9], [LIT + 0.42, 2.4, E.out3], [LIT + 1.0, 0, E.io2]), 1.4); C.rotation.x = mix(-Math.PI * 7, 0, cp); C.scale.setScalar(1.06);
+    C.position.set(0, CY + kf(tt, [LIT, -9], [LIT + 0.42, 2.4, E.out3], [LIT + 1.0, 0, E.io2]), 1.4); C.rotation.x = mix(-Math.PI * 7, 0, cp); C.scale.setScalar(1.0);
     if (C.visible) C.children.forEach((k) => k.traverse((n) => { if (n.material && n.material.emissive) { n.material.emissive.copy(n.material.color); n.material.emissiveIntensity = mix(0.5, 0, back) * dark; } }));
-    name.position.set(0, -2.62, 0.8); role.position.set(0, -3.38, 0.8); name.scale.setScalar(0.9);
+    name.position.set(0, -2.2, 0.8); role.position.set(0, -2.94, 0.8); name.scale.setScalar(0.9);
     name.userData.letters.forEach((l, i) => { const p = seg(tt, LIT + 1.3 + i * 0.035, LIT + 1.55 + i * 0.035, E.outX); l.visible = p > 0; l.scale.set(Math.max(0.01, p), 1, 1); });
     role.userData.letters.forEach((l, i) => { l.visible = tt > LIT + 1.72 + i * 0.012; });
     name.visible = role.visible = tt > LIT + 1.2;
     rim.set(dark * mix(0.5, 5, back));
     const [a1, b1] = shake(tt, LAND, 0.42, 0.34), [a2, b2] = shake(tt, SLAM, 0.36, 0.5);
-    cam.position.set(a1 + a2, b1 + b2, CAM_Z + kf(tt, [0, 1.4], [0.9, 0, E.out3], [1.4, 0], [4.9, -1.6, E.lin], [SLAM, -1.6], [DARK, -1.6], [DARK + 0.01, 0]));
+    cam.position.set(a1 + a2, b1 + b2, CAM_Z + kf(tt, [0, 1.4], [0.9, 0, E.out3], [1.4, 0], [4.9, -1.6, E.lin], [SLAM, -1.6], [OUT, -2.4, E.out2], [OUT + 0.01, 0]));
   }
   return { scene, cam, update, blur: (t) => (t < 0.55 || (t > 0.76 && t < 1.16) || (t > 4.95 && t < 5.16) || (t > 6.1 && t < 7.0)) ? 8 : t > 1.7 && t < 4.92 ? 2 : t > ORB && t < 8.3 ? 4 : 1 };
 }

@@ -2,9 +2,12 @@ import json, os
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont, OverlapMode
 from fontTools.pens.recordingPen import DecomposingRecordingPen
-SRC = "package/files/mona-sans-latin-wdth-normal.woff2"
-CAPS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.!?,>_'+-"
-ASCII = "".join(chr(c) for c in range(33, 127))
+# python3 tools/glyphs.py : turns the font's letters into outlines the 3D scenes can extrude (needs fonttools and brotli)
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+SRC = os.path.join(ROOT, "assets/fonts/MonaSans-Variable.woff2")
+CAPS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.!?,>_'+-\u2019"
+ASCII = "".join(chr(c) for c in range(33, 127)) + "\u2019\u2022"
+OUT = os.path.join(ROOT, "src/glyphs.json")
 out = {}
 for name, wg, w, chars in (("wide", 900, 125, CAPS), ("mid", 900, 100, CAPS), ("slim", 900, 75, CAPS), ("text", 700, 100, ASCII)):
     f = instantiateVariableFont(TTFont(SRC), {"wght": wg, "wdth": w}, inplace=False, overlap=OverlapMode.REMOVE)
@@ -29,5 +32,5 @@ for name, wg, w, chars in (("wide", 900, 125, CAPS), ("mid", 900, 100, CAPS), ("
         d[c] = {"w": round(gs[g].width / upm, 4), "p": [[k[0]] + [round(v / upm, 4) for v in k[1:]] for k in cmds]}
     d[" "] = {"w": round(gs[cmap[32]].width / upm, 4), "p": []}
     out[name] = d
-json.dump(out, open("/home/user/YI/video-agent/hyperframes/round-1-1/src/glyphs.json", "w"), separators=(",", ":"))
-print({k: len(v) for k, v in out.items()}, os.path.getsize("/home/user/YI/video-agent/hyperframes/round-1-1/src/glyphs.json"))
+json.dump(out, open(OUT, "w"), separators=(",", ":"))
+print({k: len(v) for k, v in out.items()}, os.path.getsize(OUT))

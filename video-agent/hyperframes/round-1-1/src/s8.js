@@ -53,12 +53,12 @@ export function s8(stage) {
     rig.key.position.x = -6 + X * pan; rig.key.target.position.x = X * pan; cam.position.set(X * pan, 0, CAM_Z + kf(t, [1.28, 0], [3, -1.6, E.io2]));
     ROW.forEach((g, i) => {
       const { c, m, w, mine, t0 } = g.userData, f = seg(t, t0, t0 + 0.34, E.io3), side = mine ? 3.3 - w / 2 : -4.0 + w / 2, inn = spring(t, 0.86 + i * 0.05, 2.0, 0.7);
-      g.position.set(X + mix(-0.35, side, f), 2.7 - i * 1.6, 1.7 * Math.sin(Math.PI * f)); g.rotation.x = -Math.PI * f + ring(t, t0 + 0.34, 0.16, 3, 7); c.visible = f < 0.5; m.visible = f >= 0.5; g.scale.setScalar(Math.max(0.001, inn));
+      g.position.set(X + mix(-0.35, side, f), 3.0 - i * 1.5, 1.7 * Math.sin(Math.PI * f)); g.rotation.x = -Math.PI * f + ring(t, t0 + 0.34, 0.16, 3, 7); c.visible = f < 0.5; m.visible = f >= 0.5; g.scale.setScalar(Math.max(0.001, inn));
     });
     // the cursor: pulls the corner, walks to the parts, taps each one once
-    const taps = ROW.map((g, i) => [g.userData.t0 - 0.05, X + 0.9 - 0.2 * i, 2.45 - i * 1.6]);
-    const cx = kf(t, [0.1, 6.5], [0.55, 1.0, E.out3], [0.8, 1.0], [1.3, taps[0][1], E.io3], [taps[1][0], taps[1][1], E.io3], [taps[2][0], taps[2][1], E.io3], [taps[3][0], taps[3][1], E.io3], [3.0, X + 1.4, E.io3]);
-    const cy = kf(t, [0.1, -8], [0.55, -3.45, E.out3], [0.8, -3.45], [1.3, taps[0][2], E.io3], [taps[1][0], taps[1][2], E.io3], [taps[2][0], taps[2][2], E.io3], [taps[3][0], taps[3][2], E.io3], [3.0, -3.3, E.io3]);
+    const taps = ROW.map((g, i) => [g.userData.t0 - 0.05, X + 0.9 - 0.2 * i, 2.72 - i * 1.5]);
+    const cx = kf(t, [0.1, 6.5], [0.55, 1.0, E.out3], [0.8, 1.0], [1.3, taps[0][1], E.io3], [taps[1][0], taps[1][1], E.io3], [taps[2][0], taps[2][1], E.io3], [taps[3][0], taps[3][1], E.io3], [2.52, taps[3][1]], [2.9, X + 7.4, E.in2]);
+    const cy = kf(t, [0.1, -8], [0.55, -3.45, E.out3], [0.8, -3.45], [1.3, taps[0][2], E.io3], [taps[1][0], taps[1][2], E.io3], [taps[2][0], taps[2][2], E.io3], [taps[3][0], taps[3][2], E.io3], [2.52, taps[3][2]], [2.9, 0.6, E.in2]);
     let press = 0; taps.forEach(([a]) => { press += Math.sin(Math.PI * seg(t, a - 0.05, a + 0.13)); }); cur.position.set(cx, cy, 2.6 - 0.5 * press); cur.scale.setScalar(0.92 * (1 - 0.14 * press));
   }
   return { scene, cam, update, blur: (t) => (t < 0.6 || (t > 0.8 && t < 1.28)) ? 5 : t > 1.35 && t < 2.8 ? 3 : 1 };

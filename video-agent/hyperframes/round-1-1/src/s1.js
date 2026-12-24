@@ -5,6 +5,9 @@ import { gptTalk, claudeWrite } from "./acting.js";
 
 export const label = (str, color = PAL.white, size = 0.3) => text3(str, mat.flat(color, { transparent: true }), { size, set: "text", track: 0.012 });
 
+/** the middle of the opening frame: the cursor, the year and the burst all sit on it, and the last frame of the film returns to it */
+export const CY = 0.2;
+
 export function s1(stage) {
   const scene = new THREE.Scene(); scene.background = new THREE.Color(PAL.black);
   const cam = camera();
@@ -13,22 +16,22 @@ export function s1(stage) {
   const halo = glow(scene, PAL.lav, 30, -14);
 
   const white = mat.gloss(PAL.white, { roughness: 0.3 });
-  const digits = [["2", -2.02, 2.2], ["0", 2.02, 2.2], ["2", -2.02, -2.2], ["2", 2.02, -2.2]].map(([c, x, y], i) => {
-    const g = text3(c, white, { size: 4.05, depth: 1.15, bevel: 0.13, curve: 14 }); g.userData.p = [x, y];
+  const digits = [["2", -1.67, CY + 1.85], ["0", 1.67, CY + 1.85], ["2", -1.67, CY - 1.85], ["2", 1.67, CY - 1.85]].map(([c, x, y], i) => {
+    const g = text3(c, white, { size: 3.35, depth: 1.0, bevel: 0.11, curve: 14 }); g.userData.p = [x, y];
     g.userData.v = [[-9.5, 6.2, -0.7, 0.9], [9.2, 6.8, 0.8, -0.8], [-9.4, -5.6, 0.9, 0.7], [9.8, -6.2, -0.8, -0.9]][i];
     scene.add(g); return g;
   });
-  const cur = mesh(rbox(0.2, 1.35, 0.2, 0.09, 3), mat.flat(PAL.lav), { z: 3, cast: false }); scene.add(cur);
-  const curGlow = glow(scene, PAL.lav, 5, 2.7);
+  const cur = mesh(rbox(0.2, 1.35, 0.2, 0.09, 3), mat.flat(PAL.lav), { y: CY, z: 3, cast: false }); scene.add(cur);
+  const curGlow = glow(scene, PAL.lav, 5, 2.7); curGlow.position.y = CY;
 
   const g = chatgpt(), c = claude();
   const gl = label("ChatGPT"), cl = label("Claude"); gl.position.set(0.1, -2.15, 0.2); cl.position.set(-0.1, -2.15, 0.2);
   const G = group(g, gl), CL = group(c, cl); scene.add(G, CL);
-  const wave = shock(scene, PAL.white, { w: 0.035 }), wave2 = shock(scene, PAL.lav, { w: 0.09 });
+  const wave = shock(scene, PAL.white, { w: 0.035 }), wave2 = shock(scene, PAL.lav, { w: 0.09 }); wave.position.y = wave2.position.y = CY;
   const bits = burst(scene, white, 90, 7, { size: 0.2, speed: 15, gravity: 5, life: 1.25 });
 
   const lm = mat.gloss(PAL.white, { roughness: 0.3 });
-  const words = [["SUPER", -1.42, 1.36], ["POWER", -2.98, 1.205]].map(([w, y, size]) => { const x = text3(w, lm, { size, depth: 0.42, bevel: 0.05 }); x.position.y = y; scene.add(x); return x; });
+  const words = [["SUPER", -1.13, 1.27], ["POWER", -2.55, 1.125]].map(([w, y, size]) => { const x = text3(w, lm, { size, depth: 0.42, bevel: 0.05 }); x.position.y = y; scene.add(x); return x; });
   const letters = words.flatMap((w) => w.userData.letters);
 
   const P = pin(); scene.add(P);
@@ -54,13 +57,13 @@ export function s1(stage) {
     });
     tint(white.color, PAL.white, "#4A424D", seg(t, 1.5, 2.2));
     wave.userData.run(t, HIT, 0.8, 1.2, 12); wave2.userData.run(t, HIT + 0.05, 1.0, 0.8, 9, 0.8);
-    bits.userData.run(t, HIT - 0.02, [0, 0, 1]);
+    bits.userData.run(t, HIT - 0.02, [0, CY, 1]);
     halo.material.opacity = kf(t, [HIT - 0.05, 0], [HIT + 0.08, 0.85], [2.3, 0.34, E.out2]);
     halo.position.y = kf(t, [HIT, 0], [2.1, 1.6, E.io2]);
     // ChatGPT: arrives too big, too close, and loves it
     G.visible = t > 1.1;
     G.position.z = kf(t, [1.1, -95], [HIT, 6], [HIT + 0.07, 12, E.out2], [2.05, 0, E.ioX]);
-    G.position.y = kf(t, [1.7, 0], [2.15, 2.0, E.io3]);
+    G.position.y = kf(t, [1.7, CY], [2.15, 2.14, E.io3]);
     g.rotation.y = kf(t, [1.1, -5], [HIT + 0.1, 0.25], [2.2, 0.16, E.io2]) + ring(t, HIT, 0.35, 2.2, 3.5);
     g.rotation.x = ring(t, 2.05, 0.16, 2.2, 4);
     const s0 = kf(t, [HIT, 1], [2.1, 1.16], [3.3, 1.16], [3.9, 0.98, E.io2]);
@@ -74,7 +77,7 @@ export function s1(stage) {
     });
     // Claude: one smooth slide, no hurry, ChatGPT happens to be in the way
     const cx = kf(t, [2.78, 9], [4.0, 1.86, E.io3]);
-    CL.visible = t > 2.7; CL.position.set(cx, 2.0, 0.4);
+    CL.visible = t > 2.7; CL.position.set(cx, 2.14, 0.4);
     c.rotation.y = kf(t, [2.9, -0.55], [4.1, -0.2, E.out2]); c.scale.setScalar(0.98);
     G.position.x = Math.min(0, cx - 3.35) + kf(t, [3.75, 0], [4.35, -0.34, E.out3]);
     g.rotation.z = -ring(t, PUSH, 0.3, 1.5, 2.8);
@@ -85,5 +88,5 @@ export function s1(stage) {
     const [a, b] = shake(t, HIT, 0.5, 0.42);
     cam.position.set(a, b, CAM_Z + kf(t, [0, 4.5], [1.3, 0, E.out3], [HIT, -1.4], [2.2, 0, E.out3], [5, -1.2]));
   }
-  return { scene, cam, update, blur: (t) => (t > 1.1 && t < 1.75) || (t > 1.85 && t < 2.5) || t > 4.74 ? 4 : 1 };
+  return { scene, cam, update, blur: (t) => (t > 1.1 && t < 1.75) || t > 4.74 ? 8 : t > 1.85 && t < 2.5 ? 6 : 1 };
 }

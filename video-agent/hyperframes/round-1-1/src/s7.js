@@ -5,8 +5,8 @@ import { gptTalk, claudeWrite } from "./acting.js";
 
 /** the scoreboard every episode ends on */
 export function scoreboard(round) {
-  const g = group(mesh(rbox(7.1, 3.05, 0.5, 0.22, 6), mat.gloss(PAL.black, { roughness: 0.28 })));
-  const head = text3(round, mat.flat(PAL.white), { size: 0.25, set: "mid", track: 0.04 }); head.position.set(0, 1.2, 0.26); g.add(head);
+  const g = group(mesh(rbox(7.1, 3.32, 0.5, 0.22, 6), mat.gloss(PAL.black, { roughness: 0.28 }), { y: 0.08 }));
+  const head = text3(round, mat.flat(PAL.white), { size: 0.29, set: "mid", track: 0.04 }); head.position.set(0, 1.27, 0.26); g.add(head);
   const col = (x, name, pill, ink, a, b) => {
     const c = new THREE.Group(); c.position.x = x; g.add(c);
     const lit = mesh(rbox(3.1, 2.3, 0.1, 0.05, 4), mat.flat("#1D181E"), { y: -0.26, z: 0.24, cast: false }); c.add(lit);
@@ -33,7 +33,7 @@ export function s7(stage) {
   const G = chatgpt(), C = claude(); scene.add(G, C);
   const ringT = shock(scene, PAL.white, { flat: true, w: 0.1 }), ringG = shock(scene, PAL.white, { flat: true, w: 0.08 }); ringT.position.y = ringG.position.y = FL + 0.03;
   const puff = burst(scene, mat.gloss(PAL.white), 36, 61, { size: 0.2, speed: 8, up: 5, gravity: 14, spread: [1, 0.3, 0.8], life: 0.85 });
-  const conf = burst(scene, mat.gloss(PAL.lav), 54, 19, { size: 0.24, speed: 13, up: 9, gravity: 13, spread: [1, 0.5, 0.6], life: 1.6 });
+  const conf = burst(scene, mat.gloss(PAL.lav), 64, 19, { size: 0.26, speed: 17, up: 10, gravity: 12, spread: [1, 0.5, 0.12], life: 1.7 });
   const sp = text3("SUPERPOWER", mat.gloss(PAL.black), { size: 0.54, depth: 0.4, bevel: 0.034, set: "mid", track: 0.018 }), SP = group(sp); scene.add(SP); const half = sp.userData.width / 2;
   const S = chromed(text3("S", mat.chrome({ roughness: 0.07 }), { size: 1.36, depth: 0.66, bevel: 0.09, set: "wide", curve: 14 }), stage); scene.add(S); const sh2 = S.userData.width / 2;
 
@@ -47,7 +47,7 @@ export function s7(stage) {
     look.set(tx + q[0], mix(FL + 0.3, 0, sw) + q[1], 0); cam.position.set(tx + q[0], look.y + d * Math.sin(ph), d * Math.cos(ph) - kf(t, [SWING + 0.62, 0], [4.8, 1.0, E.io2], [7.1, 1.5])); cam.lookAt(look);
     // the board: the card flips, the winner's side lights up
     const fl = seg(t, FLIP, FLIP + 0.34, E.io3); board.visible = t > SWING; board.userData.R.card.rotation.x = Math.PI * fl + ring(t, FLIP + 0.34, 0.22, 3, 7); board.userData.R.card.position.z = 0.52 + 0.75 * Math.sin(Math.PI * fl); tint(board.userData.R.lit.material.color, "#1D181E", PAL.lav, seg(t, FLIP + 0.24, FLIP + 0.42)); board.scale.setScalar(1 + 0.03 * Math.exp(-6 * Math.max(0, t - FLIP - 0.3)) * (t > FLIP + 0.3 ? 1 : 0));
-    conf.userData.run(t, FLIP + 0.3, [1.7, 1.4, -1.2]);
+    conf.userData.run(t, FLIP + 0.3, [0.9, 2.2, -3.6]);
     // the trophy, on New AI's side
     const [tx1, ty1] = squash(t, DROP, 0.14), grab = seg(t, 4.35, 4.85, E.io3), sl = seg(t, SPLIT, SPLIT + 0.5, E.io3); T.visible = t > DROP - 0.3; T.scale.set(tx1 * 0.92, ty1 * 0.92, tx1 * 0.92);
     T.position.set(mix(2.1, 0.15, grab), FL + kf(t, [DROP - 0.3, 14], [DROP, 0, E.in2]) + Math.abs(ring(t, LANDG, 0.34, 1.9, 6)) + 0.35 * Math.sin(Math.PI * grab), -0.2); T.rotation.y = 0.3 * Math.sin((t - DROP) * 1.3) * (1 - sl); T.rotation.z = -0.16 * Math.sin(Math.PI * grab);
@@ -63,5 +63,5 @@ export function s7(stage) {
     S.visible = t > PUSH0; S.position.set(sx, FL + 0.68, 3.3); S.rotation.y = -0.32 + 0.3 * seg(t, PUSH1 - 0.1, PUSH1 + 0.4, E.io2) + 0.1 * Math.sin((t - PUSH1) * 1.5) * (t > PUSH1 ? 1 : 0);
     const st = seg(t, PUSH1 - 0.05, PUSH1 + 0.6, E.io3); C.visible = t > PUSH0; C.position.set(mix(sx + 2.35, 2.85, st), mix(FL + 1.72, FL + 1.95, st), mix(2.2, 0.1, st)); C.scale.setScalar(0.88); C.rotation.y = mix(-0.5, -0.28, st); claudeWrite(C, t, PUSH0 + 0.35, 0.3);
   }
-  return { scene, cam, update, blur: (t) => (t < 1.35 || (t > SWING && t < SWING + 0.62)) ? 5 : (t > DROP - 0.3 && t < DROP + 0.03) || (t > LANDG - 0.3 && t < LANDG + 0.03) || (t > FLIP && t < FLIP + 0.36) ? 4 : t > PUSH0 && t < PUSH1 ? 2 : 1 };
+  return { scene, cam, update, blur: (t) => (t < 1.35 || (t > SWING && t < SWING + 0.62)) ? 8 : (t > DROP - 0.3 && t < DROP + 0.03) || (t > LANDG - 0.3 && t < LANDG + 0.03) || (t > FLIP && t < FLIP + 0.36) ? 4 : t > PUSH0 && t < PUSH1 ? 2 : 1 };
 }

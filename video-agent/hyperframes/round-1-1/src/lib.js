@@ -314,7 +314,7 @@ export function glow(scene, color, size = 14, z = -8) {
 }
 /** thin expanding ring (shockwave) facing the camera or lying on the floor */
 export function shock(scene, color, { flat = false, w = 0.05 } = {}) {
-  const m = new THREE.Mesh(new THREE.RingGeometry(1 - w, 1, 96), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0, depthWrite: false, toneMapped: false, side: THREE.DoubleSide }));
+  const m = new THREE.Mesh(new THREE.RingGeometry(1 - w, 1, 200), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0, depthWrite: false, toneMapped: false, side: THREE.DoubleSide }));
   if (flat) m.rotation.x = -Math.PI / 2;
   scene.add(m);
   m.userData.run = (t, t0, dur, r0, r1, o = 0.9) => {

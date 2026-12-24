@@ -125,7 +125,7 @@ export function trophy() {
   const P = [[0.0001, 0.62], [0.52, 0.62], [0.5, 0.74], [0.24, 0.92], [0.17, 1.25], [0.3, 1.5], [0.82, 1.78], [1.1, 2.25], [1.2, 2.85], [1.24, 3.35], [1.3, 3.42], [1.24, 3.48], [1.12, 3.4], [1.05, 2.85], [0.9, 2.3], [0.5, 1.95], [0.0001, 1.85]];
   const curve = new THREE.SplineCurve(P.map((p) => new THREE.Vector2(p[0], p[1])));
   const prof = curve.getPoints(70).map((p) => new THREE.Vector2(Math.max(0.0001, p.x), p.y));
-  const chrome = mat.chrome({ side: THREE.DoubleSide }), base = mat.gloss(PAL.black);
+  const chrome = mat.chrome({ side: THREE.DoubleSide }), base = mat.gloss(PAL.white, { roughness: 0.35 });
   const half = (sgn) => {
     const g = new THREE.Group();
     g.add(mesh(new THREE.LatheGeometry(prof, 48, sgn > 0 ? 0 : Math.PI, Math.PI), chrome));
