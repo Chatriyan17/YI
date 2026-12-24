@@ -1,0 +1,239 @@
+diff --git a/video-agent/hyperframes/round-1-1/src/b-intro.js b/video-agent/hyperframes/round-1-1/src/b-intro.js
+index dc61a8f..5d3c8e3 100644
+--- a/video-agent/hyperframes/round-1-1/src/b-intro.js
++++ b/video-agent/hyperframes/round-1-1/src/b-intro.js
+@@ -1,24 +1,28 @@
+ // The series' own two seconds: two doors slam shut in front of the lens. Old AI on the black one, New AI on the lavender one.
+-import { THREE, PAL, E, SHIFT, pxAt, seg, mix, clamp, label, text3, group, mesh, mat, pop, ring, kf } from "./lib.js";
++import { THREE, PAL, E, SHIFT, pxAt, seg, mix, clamp, label, text3, group, mesh, mat, pop, ring, roundRect } from "./lib.js";
+ import * as O from "./objects.js";
+-import { CUE, CHANNEL, SERIES, ROUND } from "./script.js";
++import { CUE, SERIES, ROUND } from "./script.js";
++import { uxplained, ON, PICK } from "./uxlogo.js";
+ 
+ export function intro(scene, { cam }) {
+   const root = new THREE.Group(); cam.add(root); const D = 10, k = pxAt(D), P = (x, y) => [(x - 540) / k, (1960 / 2 - SHIFT - y - 20) / k];
+-  const { SLAM, NAME, OPEN } = CUE.intro;
++  const { SLAM, NAME, SERIES: SER, OUR, CHAN, UX, OPEN } = CUE.intro;
+   const all = group(); root.add(all); all.position.z = -D; const door = (s, m) => { const g = group(mesh(new THREE.BoxGeometry(1.9, 6.4, 0.5), m, { x: s * 0.95, y: -0.42, z: -0.25 })); all.add(g); return g; }, L = door(-1, mat.flat(PAL.black)), R = door(1, mat.flat(PAL.lav));
+   const a = text3("AI", mat.flat(PAL.white), { size: 0.66, depth: 0.1, bevel: 0.01, track: 0.02 }), b = text3("AI", mat.flat(PAL.black), { size: 0.66, depth: 0.1, bevel: 0.01, track: 0.02 }); a.position.set(-0.87, 0.44, 0.05); b.position.set(0.87, 0.44, 0.05); L.add(a); R.add(b);
+   const vs = group(mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.12, 48).rotateX(Math.PI / 2), mat.flat(PAL.white)), mesh(new THREE.RingGeometry(0.3, 0.33, 60), mat.flat(PAL.black), { x: 0, y: 0, z: 0.061 })); const vt = text3("VS", mat.flat(PAL.black), { size: 0.21, depth: 0.03, bevel: 0 }); vt.position.z = 0.08; vs.add(vt); vs.position.set(0, 0.44, 0.3); all.add(vs);
+-  const tag = (s, h, y, o) => { const l = label(s, { h, ppu: 400, ...o }); l.position.set(0, y, 0.45); all.add(l); return l; }, round = tag("ROUND " + ROUND, 0.29, -0.22, { fill: PAL.white, ink: PAL.black, edge: PAL.black }), by = tag("BY CHATRIYAN", 0.2, -0.57), ch = tag(CHANNEL === SERIES ? "A DESIGN SERIES" : CHANNEL.toUpperCase(), 0.2, -0.57);
++  const tag = (s, h, y, o) => { const l = label(s, { h, ppu: 400, ...o }); l.position.set(0, y, 0.45); all.add(l); return l; }, round = tag("ROUND " + ROUND, 0.29, -0.22, { fill: PAL.white, ink: PAL.black, edge: PAL.black }), by = tag("BY CHATRIYAN", 0.2, -0.57), what = tag(SERIES.toUpperCase(), 0.34, -0.2, { fill: PAL.white, ink: PAL.black, edge: PAL.black });
++  // the channel's logo on its plate: a white sign across both doors
++  const PW = 1.92, PH = PICK === "c" ? 0.7 : 0.6, sheetOf = (w, h, r, c, z) => mesh(new THREE.ShapeGeometry(roundRect(w, h, r), 16), mat.flat(c), { x: 0, y: 0, z }), plate = group(sheetOf(PW + 0.05, PH + 0.05, 0.185, PAL.black, 0), sheetOf(PW, PH, 0.16, PAL.white, 0.004)), ux = uxplained(PICK, ON.white[PICK], { width: PICK === "c" ? 1.62 : 1.68, depth: 0.03 }), sign = group(plate, ux); sign.position.set(0, 0.43, 0.46); ux.position.set(0, PICK === "c" ? -0.07 : 0.022, 0.06); all.add(sign);
+   const you = O.cursor(); all.add(you);
+-  return { root, from: SLAM - 0.2, to: OPEN + 0.5, jump: false, views: [], shakes: [], quick: [[SLAM - 0.16, SLAM + 0.02, 6], [OPEN, OPEN + 0.34, 5]],
++  return { root, from: SLAM - 0.2, to: OPEN + 0.5, jump: false, views: [], shakes: [], quick: [[SLAM - 0.16, SLAM + 0.02, 6], [OUR - 0.02, OUR + 0.14, 4], [OPEN, OPEN + 0.34, 5]],
+     update(T) {
+       const shut = seg(T, SLAM - 0.15, SLAM, E.in2), kick = T > SLAM ? 0.05 * Math.exp(-11 * (T - SLAM)) * Math.abs(Math.sin(22 * (T - SLAM))) : 0, open = seg(T, OPEN, OPEN + 0.36, E.in3), x = 1.75 * (1 - shut) + kick + 1.95 * open; L.position.x = -x; R.position.x = x;
+       all.scale.setScalar(1 + 0.05 * seg(T, SLAM, OPEN) + 0.03 * Math.exp(-9 * Math.max(0, T - SLAM)) * (T > SLAM ? 1 : 0)); all.position.y = T > SLAM ? 0.05 * Math.exp(-10 * (T - SLAM)) * Math.cos(30 * (T - SLAM)) : 0;
+       const stamp = (o, t) => { const p = seg(T, t - 0.1, t, E.in2); o.visible = p > 0; o.scale.setScalar(mix(1.9, 1, p) * (1 + (T > t ? -0.1 * Math.exp(-10 * (T - t)) * Math.cos(24 * (T - t)) : 0))); };
+-      stamp(a, SLAM + 0.2); stamp(b, SLAM + 0.56); vs.visible = T > SLAM + 0.3; vs.scale.setScalar(pop(T, SLAM + 0.34, OPEN - 0.02)); vs.rotation.z = (1 - seg(T, SLAM + 0.34, SLAM + 0.62, E.out3)) * -4 + ring(T, SLAM + 0.56, 0.2, 3, 6);
+-      round.scale.setScalar(pop(T, SLAM + 0.84, OPEN - 0.05)); ch.scale.setScalar(pop(T, SLAM + 1.08, NAME - 0.1)); by.scale.setScalar(pop(T, NAME, OPEN - 0.05));
+-      const u = pop(T, SLAM + 0.94, OPEN - 0.1); you.position.set(0.62, -0.08 + 0.24 * Math.abs(Math.sin((T - SLAM) * 5)) * Math.exp(-1.6 * Math.max(0, T - SLAM - 0.94)), 0.5); you.scale.setScalar(Math.max(0.001, 0.17 * u)); you.userData.pose(0, 0.14 * Math.sin(T * 6));
++      stamp(a, SLAM + 0.2); stamp(b, SLAM + 0.56); const gone = 1 - seg(T, OUR - 0.02, OUR + 0.12, E.in2); [a, b].forEach((o) => { o.scale.multiplyScalar(gone); o.visible = o.visible && gone > 0; }); vs.visible = T > SLAM + 0.3; vs.scale.setScalar(pop(T, SLAM + 0.34, OUR - 0.02)); vs.rotation.z = (1 - seg(T, SLAM + 0.34, SLAM + 0.62, E.out3)) * -4 + ring(T, SLAM + 0.56, 0.2, 3, 6);
++      const flip = seg(T, SER - 0.12, SER - 0.03, E.in2); round.scale.setScalar(pop(T, SLAM + 0.84)); round.scale.y *= 1 - flip; round.visible = flip < 1; what.scale.setScalar(pop(T, SER - 0.03, OPEN - 0.05)); by.scale.setScalar(pop(T, NAME, OPEN - 0.05));
++      const out = 1 - seg(T, OPEN - 0.06, OPEN + 0.08, E.in2), hit = T > UX + 0.24 ? 0.05 * Math.exp(-9 * (T - UX - 0.24)) * Math.cos(24 * (T - UX - 0.24)) : 0; sign.visible = T > OUR && out > 0; sign.scale.set(Math.max(0.001, E.back(1.6)(seg(T, OUR, OUR + 0.24)) * out), Math.max(0.001, seg(T, OUR, OUR + 0.1, E.out2) * out * (1 + hit)), 1); ux.userData.arrive(T, OUR + 0.14, CHAN + 0.06, UX);
++      const u = pop(T, SLAM + 0.94, SER - 0.1); you.position.set(0.62, -0.08 + 0.24 * Math.abs(Math.sin((T - SLAM) * 5)) * Math.exp(-1.6 * Math.max(0, T - SLAM - 0.94)), 0.5); you.scale.setScalar(Math.max(0.001, 0.17 * u)); you.userData.pose(0, 0.14 * Math.sin(T * 6));
+     },
+   };
+ }
+diff --git a/video-agent/hyperframes/round-1-1/src/g-next.js b/video-agent/hyperframes/round-1-1/src/g-next.js
+index 66005c4..194cd16 100644
+--- a/video-agent/hyperframes/round-1-1/src/g-next.js
++++ b/video-agent/hyperframes/round-1-1/src/g-next.js
+@@ -1,7 +1,8 @@
+ // What it means for you: that conversation has to be designed. Then the joke that sets up the next round, and the button.
+ import { THREE, PAL, E, seg, mix, kf, clamp, ring, label, blob, card, decal, print, rr, rng, text3, face, pop, hop, jolt, put, shock, burst, floor, mesh, group, rbox, mat, tint } from "./lib.js";
+ import * as O from "./objects.js";
+-import { CUE, DURATION, NEXT, CHANNEL, PLATFORMS } from "./script.js";
++import { CUE, DURATION, NEXT, PLATFORMS } from "./script.js";
++import { uxplained, ON, PICK } from "./uxlogo.js";
+ import { loud } from "./voice.js";
+ import { TAU } from "./d-measure.js";
+ import { Q } from "./f-win.js";
+@@ -23,7 +24,7 @@ export function next(scene, { cam, platform }) {
+   // ---- next round
+   const n12 = add(O.standing(NEXT, 1.75, { track: 0.05, depth: 0.7 })), nsh = add(blob(6, 2.2, 0.36)), dust = add(shock(PAL.white)), note = add(group()), nb = O.bubble("", { h: 1.5, w: 6.5, fill: PAL.lav, side: 1, edge: 0.07, draw: (x, L, Y, W, H) => { x.fillStyle = PAL.black; x.beginPath(); x.arc(L + 0.82, Y + H / 2, 0.47, 0, 7); x.fill(); x.fillStyle = "#fff"; x.beginPath(); x.moveTo(L + 0.68, Y + H / 2 - 0.24); x.lineTo(L + 1.08, Y + H / 2); x.lineTo(L + 0.68, Y + H / 2 + 0.24); x.fill(); print(x, "0:07", L + W - 0.7, Y + H / 2 + 0.11, 0.21, { color: PAL.black }); } }), bars = Array.from({ length: 23 }, (_, i) => mesh(new THREE.PlaneGeometry(0.1, 1), mat.flat(PAL.black), { x: -1.72 + i * 0.158, y: 0.2, z: 0.03 })), none = add(label("0 LESSONS", { h: 0.62, fill: PAL.brick })); note.add(nb, ...bars);
+   // ---- the button
+-  const word = PLATFORMS[platform], after = { SUBSCRIBE: "SUBSCRIBED", FOLLOW: "FOLLOWING" }[word], BW = 6.9, BH = 1.75, bm = mat.brick(), btn = add(group(mesh(rbox(BW, BH, 0.9, 0.42, 6), bm))), say = (t, c) => { const d = decal(BW - 0.4, BH - 0.4, (x, w, h) => { const k = Math.min(0.66, 0.668 * (w - 0.3) / Math.max(1, print(x, t, -99, -99, 0.668, { set: "head" }))); print(x, t, w / 2, h / 2 + k / 2, k, { set: "head", color: c }); }, { ppu: 170 }); d.position.z = 0.47; btn.add(d); return d; }, t1 = say(word, PAL.white), t2 = say(after, PAL.black), base = add(mesh(rbox(BW + 0.5, 0.5, 1.7, 0.2, 4), mat.black())), zsh = add(blob(10, 3, 0.38)), name = add(label(CHANNEL.toUpperCase(), { h: 0.6 }));
++  const word = PLATFORMS[platform], after = { SUBSCRIBE: "SUBSCRIBED", FOLLOW: "FOLLOWING" }[word], BW = 6.9, BH = 1.75, bm = mat.brick(), btn = add(group(mesh(rbox(BW, BH, 0.9, 0.42, 6), bm))), say = (t, c) => { const d = decal(BW - 0.4, BH - 0.4, (x, w, h) => { const k = Math.min(0.66, 0.668 * (w - 0.3) / Math.max(1, print(x, t, -99, -99, 0.668, { set: "head" }))); print(x, t, w / 2, h / 2 + k / 2, k, { set: "head", color: c }); }, { ppu: 170 }); d.position.z = 0.47; btn.add(d); return d; }, t1 = say(word, PAL.white), t2 = say(after, PAL.black), base = add(mesh(rbox(BW + 0.5, 0.86, 1.7, 0.2, 4), mat.black())), zsh = add(blob(10, 3, 0.38)), name = add(uxplained(PICK, ON.black[PICK], { width: PICK === "c" ? 2.75 : 3.0, depth: 0.05 }));
+   const team = [[O.pin(), 0.45, -3.4], [O.chatgpt(), 0.43, -2.06], [O.youtube(), 0.4, -0.46], [O.claude(), 0.43, 1.25], [O.keyboard(), 0.36, 2.86]].map(([o, k, x], i) => { add(o); return { o, k, x, t: GO + 0.3 + 0.07 * [2, 1, 0, 1, 2][i], z: -1.1 + 0.25 * (i % 2) }; }), ringB = add(shock(PAL.white, { flat: false, w: 0.045 })), party = add(burst(44, 77, { size: 0.21, speed: 12, up: 5, life: 1.3, colors: [PAL.lav, PAL.white, PAL.black, PAL.brick] }));
+ 
+   return { root, from: IN - 0.25, to: DURATION + 1, shakes: [[ROUND2 + 0.02, 0.8], [PRESS, 0.6]], quick: [[FLIP, FLIP + 0.4, 7], [GUST, GUST + 0.4, 5], [ROUND2 - 0.14, ROUND2 + 0.05, 4], [PRESS - 0.08, PRESS + 0.1, 3]],
+@@ -57,12 +58,12 @@ export function next(scene, { cam, platform }) {
+       }
+       dust.position.set(N[0], 0.03, N[2] - 0.6); dust.userData.run(T, ROUND2 + 0.03, { from: 1, to: 7 });
+       if (z) {
+-        const rise = E.back(1.5)(seg(T, GO + 0.1, GO + 0.46)), dn = T > PRESS - 0.06 ? 0.3 * seg(T, PRESS - 0.06, PRESS) * (1 - 0.55 * seg(T, PRESS + 0.06, PRESS + 0.24, E.back(2))) : 0, on = seg(T, PRESS, PRESS + 0.1), hum = T < PRESS ? 0.018 * Math.sin(T * 9) : 0.05 * Math.exp(-6 * (T - PRESS)) * Math.sin(24 * (T - PRESS)); btn.position.set(Z[0], mix(-2.2, 1.45, rise), Z[2] + 0.35 - dn); btn.scale.set(1 + hum, 1 + hum, 1); base.position.set(Z[0], mix(-1.5, 0.25, rise), Z[2]); zsh.position.set(Z[0], 0.013, Z[2] + 0.4); tint(bm.color, "#A5443D", "#A083C2", on); t1.material.opacity = 1 - on; t2.material.opacity = on; t2.visible = on > 0; t1.visible = on < 1;
+-        name.position.set(Z[0], 0.27, Z[2] + 1.05); name.scale.setScalar(Math.max(0.001, pop(T, GO + 0.5)));
+-        team.forEach((m, i) => { const p = E.back(1.9)(seg(T, m.t, m.t + 0.3)), joy = seg(T, PRESS, PRESS + 0.12); put(m.o, Z[0] + m.x, mix(0.1, 2.42, p) + 0.5 * bob(i * 0.8, 7.2) * joy * (1 - 0.6 * seg(T, PRESS + 0.7, PRESS + 1.3)), Z[2] + m.z, m.k); m.o.rotation.z = 0.07 * Math.sin(T * 5 + i); }); team[1].o.userData.turn(T, [GO + 0.55, PRESS, PRESS + 0.45, PRESS + 0.9]); team[3].o.userData.spark(T, { in: GO + 0.36, flares: [PRESS, PRESS + 0.5] }); team[4].o.userData.press(T, 1); team[2].o.userData.beat(0); team[2].o.userData.press(T, PRESS + 0.04);
++        const rise = E.back(1.5)(seg(T, GO + 0.1, GO + 0.46)), dn = T > PRESS - 0.06 ? 0.3 * seg(T, PRESS - 0.06, PRESS) * (1 - 0.55 * seg(T, PRESS + 0.06, PRESS + 0.24, E.back(2))) : 0, on = seg(T, PRESS, PRESS + 0.1), hum = T < PRESS ? 0.018 * Math.sin(T * 9) : 0.05 * Math.exp(-6 * (T - PRESS)) * Math.sin(24 * (T - PRESS)); btn.position.set(Z[0], mix(-2.2, 1.78, rise), Z[2] + 0.35 - dn); btn.scale.set(1 + hum, 1 + hum, 1); base.position.set(Z[0], mix(-1.5, 0.43, rise), Z[2]); zsh.position.set(Z[0], 0.013, Z[2] + 0.4); tint(bm.color, "#A5443D", "#A083C2", on); t1.material.opacity = 1 - on; t2.material.opacity = on; t2.visible = on > 0; t1.visible = on < 1;
++        name.position.set(Z[0], 0.47, Z[2] + 0.9); name.scale.setScalar(Math.max(0.001, pop(T, GO + 0.5)));
++        team.forEach((m, i) => { const p = E.back(1.9)(seg(T, m.t, m.t + 0.3)), joy = seg(T, PRESS, PRESS + 0.12); put(m.o, Z[0] + m.x, mix(0.1, 2.75, p) + 0.5 * bob(i * 0.8, 7.2) * joy * (1 - 0.6 * seg(T, PRESS + 0.7, PRESS + 1.3)), Z[2] + m.z, m.k); m.o.rotation.z = 0.07 * Math.sin(T * 5 + i); }); team[1].o.userData.turn(T, [GO + 0.55, PRESS, PRESS + 0.45, PRESS + 0.9]); team[3].o.userData.spark(T, { in: GO + 0.36, flares: [PRESS, PRESS + 0.5] }); team[4].o.userData.press(T, 1); team[2].o.userData.beat(0); team[2].o.userData.press(T, PRESS + 0.04);
+         const go = kf(T, [GO + 0.25, 0], [PRESS - 0.3, 1, E.io2]), tap = T > PRESS - 0.3 ? -0.75 * Math.sin(PI * clamp((T - PRESS + 0.3) / 0.6)) : 0, back = seg(T, PRESS + 0.2, PRESS + 0.6, E.io2); k = 0.8; q = [Z[0] + mix(5.6, 3.3, go) + 0.1 * back, mix(-1.3, -0.28, go) + 0.12 * Math.sin(T * 4) * back, Z[2] + 2.5 + tap]; lean = 0.12 * tap; ush.visible = false;
+       }
+-      ringB.position.set(Z[0], 1.45, Z[2] + 0.9); ringB.scale.setScalar(1); ringB.userData.run(T, PRESS, { from: 1.5, to: 6.5 }); party.userData.run(T, PRESS + 0.01, [Z[0] + 0.4, 2.0, Z[2] + 1.0]);
++      ringB.position.set(Z[0], 1.78, Z[2] + 0.9); ringB.scale.setScalar(1); ringB.userData.run(T, PRESS, { from: 1.5, to: 6.5 }); party.userData.run(T, PRESS + 0.01, [Z[0] + 0.4, 2.3, Z[2] + 1.0]);
+       if (q) { put(you, q[0], q[1], q[2], k); you.userData.pose(st, lean + 0.05 * Math.sin(T * 6)); face(you, cam); ush.position.set(q[0], 0.014, q[2] + 0.05); }
+     },
+   };
+diff --git a/video-agent/hyperframes/round-1-1/src/logos.js b/video-agent/hyperframes/round-1-1/src/logos.js
+index 57d0d81..d57ac9a 100644
+--- a/video-agent/hyperframes/round-1-1/src/logos.js
++++ b/video-agent/hyperframes/round-1-1/src/logos.js
+@@ -15,7 +15,7 @@ const SCREEN = "M14.4848 20C14.4848 20 23.5695 20 25.8229 19.4C27.0917 19.06 28.
+ const CLAY = "#D97757", RED = "#FF0033";
+ 
+ /** the closed loops of an SVG path (absolute M L H V C Z), k units long per SVG unit, centred on (cx, cy), y upwards */
+-function loops(d, k, cx, cy) {
++export function loops(d, k, cx, cy) {
+   const out = [], X = (v) => (v - cx) * k, Y = (v) => (cy - v) * k; let p, x = 0, y = 0;
+   for (const [, c, a] of d.matchAll(/([MLHVCZ])([^MLHVCZ]*)/g)) {
+     const n = (a.match(/-?(?:\d+\.?\d*|\.\d+)/g) || []).map(Number);
+diff --git a/video-agent/hyperframes/round-1-1/src/script.js b/video-agent/hyperframes/round-1-1/src/script.js
+index c2dad4f..a45d004 100644
+--- a/video-agent/hyperframes/round-1-1/src/script.js
++++ b/video-agent/hyperframes/round-1-1/src/script.js
+@@ -4,8 +4,8 @@
+ import { SPOKEN } from "./timing.js";
+ 
+ /** what the overlay writes on the right of the progress line, on the intro and at the end */
+-export const SERIES = "AI vs AI";
+-export const CHANNEL = SERIES; // the channel's name goes here ("..."): it shows in the intro, beside the progress line and on the last button
++export const SERIES = "Design for AI";
++export const CHANNEL = "UXplained"; // the channel's name goes here ("..."): it shows in the intro, beside the progress line and on the last button
+ export const ROUND = "1.1", NEXT = "1.2";
+ export const PLATFORMS = { youtube: "SUBSCRIBE", instagram: "FOLLOW" };
+ 
+@@ -30,7 +30,10 @@ export const LINES = [
+   ["maps2", "maps", "We were | AI first.", { gap: 0.3 }],
+   ["kb2", "kb", "So why | do people | love you?", { gap: 0.3 }],
+   ["stop", "me", "Stop.", { gap: 0.15, loud: 2, card: false }],
+-  ["me1", "me", "I'm | Chatriyan, | and both | teams | are right.", { gap: 1.7 }],
++  ["me1", "me", "I'm | Chatriyan.", { gap: 1.7 }],
++  ["who", "me", "This is the | Design for AI | series,", { gap: 0.25 }],
++  ["chan", "me", "on our | channel, | UXplained.", { gap: 0.15 }],
++  ["teams", "me", "And both | teams | are right.", { gap: 0.3 }],
+   ["me2", "me", "AI wasn't | born in | 2022.", { gap: 0.3 }],
+   ["me3", "me", "They were AI, | working in the | background.", { gap: 0.25 }],
+   ["me4", "me", "But nobody | ever talked | to them.", { gap: 0.3, loud: -1.5 }],
+@@ -62,8 +65,8 @@ export const DURATION = Math.round((CTA() + 2.6) * 30) / 30;
+ const J = (key, k, d = 0) => at(key, k) + d, all = (key, ks, d = 0) => ks.map((k) => at(key, k) + d), CTA0 = CTA() - 0.12;
+ export const CUE = {
+   hook: { LAND: 0.22, SUPER: J("gpt1", 2), Y22: J("gpt1", 4), CL: J("claude1", 3, 0.12), PIN: J("maps1", 0, -0.2), FLY: J("maps1", 1, -0.04), TRAF: J("maps1", 4), Y18: J("maps1", 6), KB: J("kb1", 0), GUESS: J("kb1", 2), WORD: J("kb1", 5, 0.06), YT: J("yt1", 0), PICK: J("yt1", 1), NEXTV: J("yt1", 3), VID: J("yt1", 4, 0.1), WE: J("maps2", 0), AI1: J("maps2", 2), FIRST: J("maps2", 3, 0.45), WHY: J("kb2", 0), LOVE: J("kb2", 4), STOP: J("stop", 0) },
+-  intro: { SLAM: J("stop", 0, 0.38), NAME: J("me1", 1), OPEN: J("me1", 2, -0.03) },
+-  old: { OPEN: J("me1", 2, -0.1), TEAMS: J("me1", 4), ARE: J("me1", 5), RIGHT: J("me1", 6), AI: J("me2", 0), WASNT: J("me2", 1), Y22: J("me2", 4), THEY: J("me3", 0), WORK: J("me3", 3), BUT: J("me4", 0), NOBODY: J("me4", 1), TALK: J("me4", 3), THEM: J("me4", 5), OUT: J("me5", 0, -0.12) },
++  intro: { SLAM: J("stop", 0, 0.38), NAME: J("me1", 1), SERIES: J("who", 3), OUR: J("chan", 0, 0.02), CHAN: J("chan", 2), UX: J("chan", 3, 0.04), OPEN: J("teams", 0, -0.03) },
++  old: { OPEN: J("teams", 0, -0.1), TEAMS: J("teams", 2), ARE: J("teams", 3), RIGHT: J("teams", 4), AI: J("me2", 0), WASNT: J("me2", 1), Y22: J("me2", 4), THEY: J("me3", 0), WORK: J("me3", 3), BUT: J("me4", 0), NOBODY: J("me4", 1), TALK: J("me4", 3), THEM: J("me4", 5), OUT: J("me5", 0, -0.12) },
+   measure: { IN: J("me5", 0, -0.12), DROP: J("me5", 1, 0.5), MUST: J("me5", 4), LEARN: J("me5", 5), HIT: all("kb3", [2, 3, 4, 7], 0.07), FOUR: J("me6", 1), SLIP: J("gpt2", 0, -0.24), TALK: J("gpt2", 1), LIKE: J("gpt2", 4), FRIEND: J("gpt2", 6), ZERO: J("zero", 0), GO: J("me7", 0, -0.3) },
+   talk: { GO: J("me7", 0, -0.3), ONE: J("me7", 1, -0.05), FOUR: J("me7", 2, 0.02), NOW: J("me7", 5, -0.02), THATS: J("me8", 0), CHANGED: J("me8", 2), Y22: J("me8", 4), COMM: J("me8", 5), OUT: J("win", 0, -0.1) },
+   win: { IN: J("win", 0, -0.1), GOES: J("win", 2), NEW: J("win", 4), AI: J("win", 5, 0.48), TOLD: J("gpt3", 0), SUPER: J("gpt3", 2, 0.04), ESS: J("claude2", 0, 1.22), PLUR: J("claude2", 1), OUT: J("me9", 0, -0.12) },
+@@ -81,7 +84,7 @@ export const HEADS = () => [
+   [J("maps2", 0, -0.12), "WE WERE", "AI FIRST", J("maps2", 2, -0.05)],
+   [J("kb2", 0, -0.05), "PEOPLE", "LOVE YOU ?", J("kb2", 4, -0.05)],
+   [CUE.intro.SLAM - 0.08, null],
+-  [J("me1", 3, -0.05), "BOTH TEAMS", "ARE RIGHT", J("me1", 5, -0.05)],
++  [J("teams", 1, -0.05), "BOTH TEAMS", "ARE RIGHT", J("teams", 3, -0.05)],
+   [J("me2", 0, -0.05), "AI WASN'T", "BORN IN 2022", J("me2", 2, -0.05)],
+   [J("me3", 0, 0.1), "IN THE", "BACKGROUND", J("me3", 6, -0.05)],
+   [J("me4", 1, -0.05), "NOBODY", "TALKED TO THEM", J("me4", 3, -0.05)],
+@@ -99,11 +102,11 @@ export const HEADS = () => [
+   [CTA() - 0.08, "DON'T MISS", "ROUND " + NEXT, CTA() + 0.3],
+ ];
+ /** when the doors of the intro are shut: nothing lies over them */
+-export const DOORS = () => [CUE.intro.SLAM - 0.14, J("me1", 2, 0.12)];
++export const DOORS = () => [CUE.intro.SLAM - 0.14, J("teams", 0, 0.12)];
+ /** flags on the progress line: [word, the moment it stands on, planted at, { row: 0 high, 1 low; open: 1 = an outlined question; side: -1 = hangs to the left; becomes: [when, word] }] */
+ export const FLAGS = () => [
+-  ["2022", J("gpt1", 4), J("gpt1", 4), { row: 0 }], ["2018", J("maps1", 6), J("maps1", 6), { row: 1 }], ["1.1", J("me1", 1), J("me1", 2, 0.45), { row: 1 }],
+-  ["WHY ?", J("me8", 5), J("kb2", 4), { row: 0, open: 1, side: -1, becomes: [J("me8", 5, 0.35), "TALK"] }], ["WHO WINS ?", J("win", 5), J("me1", 2, 0.6), { row: 1, open: 1, becomes: [J("win", 5, 0.2), "NEW AI"] }],
++  ["2022", J("gpt1", 4), J("gpt1", 4), { row: 0 }], ["2018", J("maps1", 6), J("maps1", 6), { row: 1 }], ["1.1", J("me1", 1), J("teams", 0, 0.45), { row: 1 }],
++  ["WHY ?", J("me8", 5), J("kb2", 4), { row: 0, open: 1, side: -1, becomes: [J("me8", 5, 0.35), "TALK"] }], ["WHO WINS ?", J("win", 5), J("teams", 0, 0.6), { row: 1, open: 1, becomes: [J("win", 5, 0.2), "NEW AI"] }],
+   ["MEASURE", J("me5", 1), J("me5", 1), { row: 1 }], [NEXT + " ?", DURATION - 0.6, J("next", 1), { row: 0, side: -1 }],
+ ];
+ 
+@@ -134,7 +137,10 @@ export const SFX = [
+   [H.WHY + 0.34, "whoosh-slow-soft", -24], ...row(H.WHY + 0.25, 0.11, 17, "pop-small-in", -29, 0.2), ...row(H.LOVE + 0.03, 0.09, 8, "pop-small-bubble", -25, 0.5), [H.STOP, "riser-1s-soft", -21, { stop: 1, duck: 4 }],
+   // the intro: the doors slam on the p of "Stop", AI, VS, AI, the round, and the series' own sting
+   [I.SLAM - 0.07, "whoosh-fast-hard", -17, { duck: 2 }], [I.SLAM, "impact-heavy-hard", -10, { duck: 1 }], [I.SLAM, "cinematic-slam-massive", -13, { len: 1.6, duck: 1 }], [I.SLAM, "mechanical-latch-heavy", -16, { duck: 1 }], [I.SLAM + 0.2, "impact-heavy-firm", -13, { duck: 1 }], [I.SLAM + 0.36, "whoosh-fast-medium", -20], [I.SLAM + 0.36, "pop-large-in", -17],
+-  [I.SLAM + 0.56, "impact-heavy-hard", -12], [I.SLAM + 0.56, "cinematic-metal-big", -19, { len: 1.2 }], [I.SLAM + 0.84, "sting-bold-short", -15], [I.SLAM + 0.84, "click-clip-firm", -18], [I.SLAM + 0.94, "pop-small-in", -22], [I.SLAM + 1.08, "pop-medium-bubble", -19], [I.NAME, "pop-medium-in", -21],
++  [I.SLAM + 0.56, "impact-heavy-hard", -12], [I.SLAM + 0.56, "cinematic-metal-big", -19, { len: 1.2 }], [I.SLAM + 0.84, "sting-bold-short", -15], [I.SLAM + 0.84, "click-clip-firm", -18], [I.SLAM + 0.94, "pop-small-in", -22], [I.NAME, "pop-medium-in", -21],
++  // the round's label flips to the series. The channel's logo is a chat: UX says something (sent), ai answers (received), and the letters fill in
++  [I.SERIES - 0.12, "appear-flip-quick", -20], [I.SERIES, "pop-large-in", -18], [I.OUR, "whoosh-fast-medium", -19], [I.OUR + 0.12, "impact-medium-firm", -20], [I.OUR + 0.17, "notification-message-out-clear", -16], [I.CHAN + 0.09, "notification-message-in-clear", -16],
++  ...row(I.UX + 0.04, 0.045, 5, "pop-small-in", -23, 0.6), [I.UX + 0.27, "sting-bright-short", -16, { duck: 4 }], [I.UX + 0.27, "impact-medium-soft", -19],
+   [I.OPEN + 0.02, "mechanical-latch-heavy", -17], [I.OPEN + 0.24, "whoosh-medium-hard", -18],
+   // both teams are right: the seesaw tips, tips back, and comes level
+   [O.TEAMS - 0.02, "foley-wood-touch", -20], [O.ARE, "tone-step-2", -22], [O.RIGHT + 0.04, "tone-step-5", -22], [O.RIGHT + 0.1, "impact-medium-firm", -20],
+diff --git a/video-agent/hyperframes/round-1-1/src/uxlogo.js b/video-agent/hyperframes/round-1-1/src/uxlogo.js
+new file mode 100644
+index 0000000..b848718
+--- /dev/null
++++ b/video-agent/hyperframes/round-1-1/src/uxlogo.js
+@@ -0,0 +1,44 @@
++// The channel's logo as a solid object, from the same outlines as its files (video-agent/brand). It comes in parts that can move:
++// the bubbles grow out of their tails, the letters drop in one by one. Its light is painted on, so it looks the same wherever the camera is.
++import { THREE, mat, mesh, group, extrude, mix, clamp, seg, E } from "./lib.js";
++import { loops } from "./logos.js";
++import SHAPES from "./uxshapes.json";
++
++const { area } = THREE.ShapeUtils, SUN = new THREE.Vector3(-0.42, 0.78, 0.46).normalize(), WHITE = new THREE.Color("#ffffff");
++/** the shapes of a path, sorted by what lies inside what (an "i" is two shapes, an "a" is one with a hole) */
++function areas(d, k, cx, cy, n = 14) {
++  const ls = loops(d, k, cx, cy).map((l) => l.getPoints(n).filter((p, i, a) => p.distanceTo(a[(i + 1) % a.length]) > 1e-5)), run = (p, s) => (area(p) * s > 0 ? p : [...p].reverse()), out = new Map();
++  const inside = (q, l) => { let c = false; for (let i = 0, j = l.length - 1; i < l.length; j = i, i += 1) if (l[i].y > q.y !== l[j].y > q.y && q.x < ((l[j].x - l[i].x) * (q.y - l[i].y)) / (l[j].y - l[i].y) + l[i].x) c = !c; return c; }, by = ls.map((l) => ls.filter((o) => o !== l && inside(l[0], o)));
++  ls.forEach((l, i) => { if (by[i].length % 2 === 0) out.set(l, new THREE.Shape(run(l, 1))); });
++  ls.forEach((l, i) => { if (by[i].length % 2) out.get(by[i].filter((o) => out.has(o)).sort((a, b) => Math.abs(area(a)) - Math.abs(area(b)))[0]).holes.push(new THREE.Path(run(l, -1))); });
++  return [...out.values()];
++}
++/** the faces keep the logo's exact colours; only the sides, seen when it turns, get light and shade */
++function painted(geo, color) {
++  const n = geo.attributes.normal, base = new THREE.Color(color), c = new THREE.Color(), v = new THREE.Vector3(), out = new Float32Array(n.count * 3);
++  for (let i = 0; i < n.count; i += 1) { v.fromBufferAttribute(n, i); const s = v.dot(SUN); c.copy(base); if (v.z < 0.999) { if (s > 0) c.lerp(WHITE, 0.12 * s); else c.multiplyScalar(1 + 0.7 * s); } out.set([c.r, c.g, c.b], i * 3); }
++  geo.setAttribute("color", new THREE.BufferAttribute(out, 3)); return mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true }));
++}
++/** width in units; the origin lies in the middle of the capitals. userData: ux, ai, tip (the bubbles and the cursor) and letters */
++export function uxplained(name, colours, { which = "word", width = 1.7, depth = 0.1 } = {}) {
++  const { box, parts } = SHAPES[name][which], k = width / (box[2] - box[0]), cx = (box[0] + box[2]) / 2, g = group(), u = (g.userData = { ux: null, ai: null, tip: null, letters: [] });
++  parts.forEach(([part, d]) => {
++    const inner = part.startsWith("in"), h = inner ? depth * 0.34 : depth, geo = extrude(areas(d, k, cx, -334, 24), { depth: h, bevel: 0, crease: 0.6 }); geo.computeBoundingBox();
++    const b = geo.boundingBox, own = part === "bubble" || part === "bubble2" || part === "cursor", at = own ? [part === "bubble2" ? b.max.x : b.min.x, part === "cursor" ? b.max.y : b.min.y] : [(b.min.x + b.max.x) / 2, b.min.y];
++    const home = inner && (name === "c" ? u.ux : u[part === "in" ? "ux" : "ai"]), o = home ? home.position : { x: at[0], y: at[1] }; geo.translate(-o.x, -o.y, inner ? depth / 2 + h / 2 - 0.004 : 0); const m = painted(geo, colours[part]);
++    if (home) { home.add(m); return; } const q = group(m); q.position.set(o.x, o.y, 0); g.add(q); if (part === "bubble") u.ux = q; else if (part === "bubble2") u.ai = q; else if (part === "cursor") u.tip = q; else u.letters.push(q);
++  });
++  /** the bubbles pop out of their tails at t1 and t2, then the letters drop in at t3 */
++  u.arrive = (T, t1, t2, t3) => {
++    const grow = (t) => (T < t ? 0.001 : Math.max(0.001, E.back(2.4)(clamp((T - t) / 0.26))));
++    if (u.ux) { u.ux.scale.setScalar(grow(t1)); u.ux.rotation.z = 0.5 * (1 - seg(T, t1, t1 + 0.3, E.out3)); } if (u.ai) { u.ai.scale.setScalar(grow(t2)); u.ai.rotation.z = -0.5 * (1 - seg(T, t2, t2 + 0.3, E.out3)); }
++    if (u.tip) { const p = seg(T, t2 - 0.05, t2 + 0.22, E.out3); u.tip.visible = p > 0; u.tip.position.x = u.tip.userData.x0 - 1.1 * (1 - p); u.tip.position.y = u.tip.userData.y0 + 0.9 * (1 - p); }
++    u.letters.forEach((l, i) => { const t = t3 + 0.035 * i, p = seg(T, t, t + 0.2, E.back(2)); l.visible = T > t; l.position.y = l.userData.y0 + 0.26 * (1 - p); l.scale.set(1, mix(0.4, 1, p), 1); });
++  };
++  [u.tip, ...u.letters].forEach((q) => q && Object.assign(q.userData, { x0: q.position.x, y0: q.position.y })); return g;
++}
++export const ON = {
++  white: { a: { bubble: "#A98CC7", in: "#0B090B", word: "#0B090B" }, b: { bubble: "#0B090B", in: "#FFFFFF", word: "#0B090B", bubble2: "#A98CC7", in2: "#0B090B" }, c: { bubble: "#0B090B", in: "#FFFFFF", in2: "#A98CC7", cursor: "#A84F49" } },
++  black: { a: { bubble: "#A98CC7", in: "#0B090B", word: "#FFFFFF" }, b: { bubble: "#FFFFFF", in: "#0B090B", word: "#FFFFFF", bubble2: "#A98CC7", in2: "#0B090B" }, c: { bubble: "#A98CC7", in: "#0B090B", in2: "#0B090B", cursor: "#FFFFFF" } },
++};
++export const PICK = "b";
+diff --git a/video-agent/hyperframes/round-1-1/tools/build.mjs b/video-agent/hyperframes/round-1-1/tools/build.mjs
+index 22dfc02..e980572 100644
+--- a/video-agent/hyperframes/round-1-1/tools/build.mjs
++++ b/video-agent/hyperframes/round-1-1/tools/build.mjs
+@@ -92,6 +92,7 @@ heads.forEach(([t0, one, two, t2, { steps = [] } = {}], n) => {
+   hud.push(`      <div class="head clip" id="h${n}" data-start="${f(t0)}" data-duration="${f(end - t0)}" data-track-index="0"><div class="in" id="n${n}"><div class="one" id="o${n}" style="font-size:${big}px;top:${(319 - big * 0.36).toFixed(1)}px">${esc(one)}</div>${words.map(([, w], k) => `<div class="two" id="t${n}-${k}"><span style="font-size:${size}px;height:${h}px;line-height:${h}px">${esc(w)}</span></div>`).join("")}</div></div>`);
+   move.push(`      [${n}, ${f(t0)}, ${f(end)}, ${(small / big).toFixed(3)}, [${words.map(([t]) => f(Math.max(at2, t))).join(", ")}]],`);
+ });
++const LOGO = readFileSync(root + "src/uxlogo.svg", "utf8").trim().replace("<svg ", `<svg style="display:block;height:34px" `);
+ const px = (t) => Math.round(X0 + (BOX * t) / DURATION), clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`, flags = [], plant = [];
+ FLAGS().forEach(([word, on, t, { row = 0, open, side = 1, becomes } = {}], n) => {
+   const x = px(on), top = row ? 1322 : 1278, cloth = (w, o, id) => `<span class="${o ? "box" : "cloth"}" id="${id}">${esc(w)}</span>`;
+@@ -127,7 +128,7 @@ ${hud.join("\n")}
+       <div class="rail"></div><div class="fill" id="fill"></div><div class="ticks">${ticks}</div>
+ ${flags.join("\n")}
+       <div class="knob" id="knob"></div>
+-      <div class="time"><b id="now">0:00</b><span> / ${clock(DURATION)}</span></div><div class="name" id="name">${esc(CHANNEL)}</div>
++      <div class="time"><b id="now">0:00</b><span> / ${clock(DURATION)}</span></div><div class="name" id="name">${LOGO}</div>
+     </div>
+     <script>
+       (function () {

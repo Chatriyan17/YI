@@ -89,5 +89,6 @@ the caption and the thumbnail.
 
 ## Still open
 
-- **The channel's name.** `CHANNEL` in `src/script.js` says "AI vs AI" until the creator sends it.
+- **The channel's logo and the host's new line.** The names are UXplained and Design for AI, but the film still says "AI vs AI" and "A design
+  series". The change waits in `video-agent/brand/` for the creator's pick of the logo and for the voice.
 - **The host's voice.** The creator says the clone's pronunciation doesn't feel like them. Their own recording can replace it.

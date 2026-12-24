@@ -64,5 +64,6 @@ They differ in one object, the button at the end. Everything before 1:00.7 is th
 | The button | SUBSCRIBE, then SUBSCRIBED | FOLLOW, then FOLLOWING |
 | Picture | `renders/master-youtube.mp4` | `renders/master-instagram.mp4` |
 
-**The channel's name is still to come.** Put it in `CHANNEL` at the top of `src/script.js`. It then shows in three places: the intro, the
-end of the progress line, and the foot of the button. Until then they say "AI vs AI" and "A design series".
+**The names are known, the film doesn't have them yet.** The channel is UXplained and the series is Design for AI. The film still says "AI vs
+AI" and "A design series" in three places: the intro, the end of the progress line, and the foot of the button. The change is ready in
+`video-agent/brand/` and waits for the creator's pick of the logo and for the host's new line.

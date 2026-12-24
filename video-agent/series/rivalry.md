@@ -1,13 +1,13 @@
-# Series bible: AI vs AI, a design series by Chatriyan
+# Series bible: Design for AI, by Chatriyan (the AI vs AI debates)
 
 Every post is a conversational reel: a debate between characters, and the creator, Chatriyan,
 steps in as host to settle it with the lesson. The round number is the book section the post
 comes from (Round 1.1, Round 1.2 …). Format chosen by the creator on 23 Dec 2026, for all 72
 sections. Read this before writing a round, and update the scoreboard after it.
 
-**Names on screen** (the creator's concept, 24 Dec 2026): the series is **AI vs AI**, with the line
-"A design series by Chatriyan". The teams read **OLD AI** and **NEW AI**. Older scripts say "Old
-Tech" for the same team. The channel's own name is still to come from the creator: never invent one. Rounds the creator has named: 1.1 Communication, 1.2 Intuitiveness, 1.3
+**Names on screen** (the creator's, 24 Dec 2026): the channel is **UXplained**, the series is **Design for AI**, "by Chatriyan".
+**AI vs AI** is the title of the debate, on the two doors of the intro. The teams read **OLD AI** and **NEW AI**. Older scripts say "Old
+Tech" for the same team. Never invent a name or a handle. Rounds the creator has named: 1.1 Communication, 1.2 Intuitiveness, 1.3
 Discoverability, 1.4 Cognitive load, 1.5 Trust, 1.6 Human behaviour.
 
 ## The two teams and the host
@@ -97,11 +97,13 @@ label), captions in a black pill with the spoken word on a lavender chip and the
 plants a flag for every fact (some start as a question and turn into the answer).
 
 **The intro** comes right after the hook, never before it. The host says "Stop.", everybody freezes, and two doors slam shut on the p:
-AI, VS, AI, the round, the series line, all in 2.8 s with the series' own sting. They open on the host's first sentence.
+AI, VS, AI, the round, the series line, all in 2.8 s with the series' own sting. They open on the host's first sentence. From the next
+cut on, the host also says where you are, right after their name: "This is the Design for AI series, on our channel, UXplained." The label
+turns into the series' name and the channel's logo comes together on the doors (`video-agent/brand/README.md`).
 
 **Two versions of every round:** YouTube ends on a SUBSCRIBE button, Instagram on FOLLOW. The whole cast stands behind it, and you
-press it. Only that button differs. The channel's name goes in `CHANNEL` (`src/script.js`) and shows in the intro, by the progress
-line and at the foot of the button.
+press it. Only that button differs. The channel's logo shows in the intro, by the progress line and at the foot of the button. Until
+it's picked, `CHANNEL` (`src/script.js`) is a stand-in there.
 
 **No strobing.** Flashing can trigger seizures in photosensitive viewers, so nothing may flash more than three times a second over a
 quarter of the view. `tools/flash.py` in the round's project measures it.

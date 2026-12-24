@@ -21,7 +21,8 @@ are examples of the wrapper, not the plan.
 **Every script follows the dopamine loop** in the playbook: stakes, the big question, the head
 fake and the rehook, with the line that carries each step named under the script.
 
-**Series format: "AI vs AI", a design series by Chatriyan** (Old AI vs New AI). Every post is a
+**The channel is UXplained, the series is "Design for AI", by Chatriyan** (the creator's names, 24 Dec
+2026). The format is a debate, "AI vs AI" (Old AI vs New AI). Every post is a
 conversational reel: characters debate, and the creator (Chatriyan) steps in as host to settle it
 with the book's lesson; the round number is the book section. Read the series bible
 `video-agent/series/rivalry.md` before writing a round, follow its rules (the section decides
@@ -32,8 +33,9 @@ cartoon faces, headline, captions and progress line in fixed places, the intro r
 hook), and update its scoreboard.
 
 **Every video is made twice:** YouTube ends on SUBSCRIBE, Instagram on FOLLOW, before the video ends.
-The channel's name goes in `CHANNEL` in the round's `src/script.js`; the creator still has to send it.
-Never invent a name or a handle.
+In the intro, right after their name, the host says the series and the channel. The logo is in
+`video-agent/brand/`: read its README first, because the creator still has to pick one of the three.
+Never invent a name or a handle; no handle is confirmed yet.
 
 **The creator's content** is the PDF *Designing AI Products: Interaction* (UX Gym Blaze, 353
 pages): 72 numbered sections in 13 chapters (1.1 to 13.4), plus an appendix A.1 to A.14. Each
