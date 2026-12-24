@@ -106,4 +106,17 @@ enters and again on the end card.
 
 ## Voices
 
-The creator supplies the voiceover for every round (24 Dec 2026).
+ElevenLabs voices, asked for by the creator on 24 Dec 2026. Keep the same voice for a character in every round.
+
+| Character | Voice | Sounds like |
+|---|---|---|
+| Chatriyan | the creator's own clone, "Chatriyan" | The host: calm, clear, unhurried |
+| ChatGPT | Adam | Certain, a little too big |
+| Claude | River | Calm and dry; never raises its voice |
+| Google Maps | Bill | The veteran, unimpressed |
+| Keyboard | Laura | Quick, annoyed, clipped |
+| YouTube | Liam | The showman |
+
+These are the channel's own readings, not imitations of the products' real voices. Whoever speaks moves with their
+own voice: bubbles, pin and player swell with each syllable, the keyboard's space bar goes down, and the light round
+Chatriyan's coin pulses. If the creator records a part, the recording replaces that voice.

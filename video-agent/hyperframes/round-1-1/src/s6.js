@@ -1,5 +1,7 @@
 // 31-43.9 s  THE EXPERIMENT. Four blocks on a scale. A 4 heavy enough to shake the room. One sentence. Then a zero that weighs nothing.
 import { THREE, PAL, E, seg, mix, kf, spring, ring, shake, squash, clamp, rng, camera, CAM_Z, lightRig, court, chromed, mat, mesh, rbox, text3, glyphShapes, extrude, outline, bubbleShape, shock, burst, tint, group } from "./lib.js";
+import { speak } from "./voice.js";
+import { toFilm } from "./script.js";
 import { chatgpt, effortBlock, weighScale } from "./objects.js";
 import { gptTalk } from "./acting.js";
 
@@ -64,31 +66,37 @@ export function s6(stage) {
   const flash = shock(scene, PAL.lav, { w: 0.05 });
   const SCALE = 1.62, ZY = 0.84, FOUR = 5.55, BUMP = 7.12, FOLD = 7.3, SEND = 8.78, ZERO = 9.0, FUSE = 10.45, MORPH = 12.05, FILL = 12.5;
 
-  function update(t) {
+  // the zero that became a bubble is typing: three dots, while Chatriyan sets up the word
+  const dotM = mat.gloss(PAL.white, { roughness: 0.3 }), dots = [-1, 0, 1].map((i) => { const d = mesh(new THREE.SphereGeometry(0.44, 40, 28), dotM, { x: i * 1.42, y: 0.25, z: 0.72, cast: false }); zero.add(d); return d; });
+  const film = (s) => toFilm(31 + s); // a moment of this scene, on the film's clock
+
+  /** t runs with the voices, now is the film's own clock: what floats, floats on */
+  function update(t, now) {
+    const rg = (a, ...k) => ring(now, film(a), ...k), sq = (a, k) => squash(now, film(a), k); // what bounces, settles in its own time
     // the sign drops and swings itself still
-    const up = seg(t, SCALE - 0.06, SCALE + 0.36, E.outX), sy = kf(t, [0.05, 9], [0.42, 0.95, E.in2]); sign.position.set(0, mix(sy, 3.32, up) + ring(t, 0.42, 0.28, 2.2, 5) - kf(t, [12.3, 0], [12.7, -6, E.in3]), mix(6.4, 0.2, up)); sign.scale.setScalar(mix(1.06, 1, up)); sign.rotation.z = ring(t, 0.42, 0.05, 1.3, 1.7) + ring(t, SCALE, 0.03, 1.8, 3) + ring(t, FOUR, 0.035, 1.5, 2.2);
+    const up = seg(t, SCALE - 0.06, SCALE + 0.36, E.outX), sy = kf(t, [0.05, 9], [0.42, 0.95, E.in2]); sign.position.set(0, mix(sy, 3.32, up) + rg(0.42, 0.28, 2.2, 5) - kf(t, [12.3, 0], [12.7, -6, E.in3]), mix(6.4, 0.2, up)); sign.scale.setScalar(mix(1.06, 1, up)); sign.rotation.z = rg(0.42, 0.05, 1.3, 1.7) + rg(SCALE, 0.03, 1.8, 3) + rg(FOUR, 0.035, 1.5, 2.2);
     // the scale lands, then settles under each block
     const n = LANDS.filter((x) => t >= x).length, live = t >= ZERO ? Math.max(0, 4 - Math.floor((t - ZERO) / 0.11)) : n;
-    const sc = kf(t, [SCALE - 0.34, 13], [SCALE, 0, E.in2]); const [ax, ay] = squash(t, SCALE, 0.16); S.visible = t > SCALE - 0.34; S.scale.set(ax, ay, ax); S.position.y = FL + 0.625 * ay + sc;
-    let sink = 0; LANDS.forEach((x) => { sink += 0.075 * (t > x ? 1 : 0) * (1 + 1.1 * Math.exp(-7 * (t - x)) * Math.cos((t - x) * 26)); }); sink *= 1 - spring(t, ZERO + 0.1, 2.3, 0.3); sink += ring(t, FOUR, 0.06, 5, 7);
-    S.userData.plate.position.y = 0.98 - sink; S.userData.digits.forEach((d, i) => { d.visible = i === live && !(t > SCALE + 0.1 && t < SCALE + 0.62 && Math.floor(t * 16) % 2) && t > SCALE + 0.1; }); S.userData.digits.forEach((d, i) => { d.scale.setScalar(1 + 0.5 * Math.exp(-9 * Math.max(0, t - (LANDS[i - 1] ?? 9e9))) * (t >= (LANDS[i - 1] ?? 9e9) ? 1 : 0)); });
+    const sc = kf(t, [SCALE - 0.34, 13], [SCALE, 0, E.in2]); const [ax, ay] = sq(SCALE, 0.16); S.visible = t > SCALE - 0.34; S.scale.set(ax, ay, ax); S.position.y = FL + 0.625 * ay + sc;
+    let sink = 0; LANDS.forEach((x) => { const s = now - film(x); sink += 0.075 * (t > x ? 1 : 0) * (1 + 1.1 * Math.exp(-7 * s) * Math.cos(s * 26)); }); sink *= 1 - spring(t, ZERO + 0.1, 2.3, 0.3); sink += rg(FOUR, 0.06, 5, 7);
+    S.userData.plate.position.y = 0.98 - sink; S.userData.digits.forEach((d, i) => { d.visible = i === live && !(t > SCALE + 0.1 && now < film(SCALE) + 0.62 && Math.floor(now * 16) % 2) && t > SCALE + 0.1; }); S.userData.digits.forEach((d, i) => { d.scale.setScalar(1 + 0.5 * Math.exp(-9 * Math.max(0, now - film(LANDS[i - 1] ?? 9e9))) * (t >= (LANDS[i - 1] ?? 9e9) ? 1 : 0)); });
     // the blocks: four things you had to learn
-    const thud = Math.abs(ring(t, FOUR, 0.42, 1.9, 5.5)), dead = seg(t, FOLD, FOLD + 0.35, E.in2);
+    const thud = Math.abs(rg(FOUR, 0.42, 1.9, 5.5)), dead = seg(t, FOLD, FOLD + 0.35, E.in2);
     B.forEach((b, i) => {
       const L = LANDS[i], [x, y] = b.userData.at; b.visible = t > L - 0.34 && t < ZERO;
-      const [qx, qy] = squash(t, L, 0.17); let hopy = 0; LANDS.forEach((q, j) => { if (j > i) hopy += Math.abs(ring(t, q, 0.07, 2.6, 7)); });
-      b.position.set(x, kf(t, [L - 0.34, y + 13], [L, y, E.in2]) - sink + hopy + thud * (i > 1 ? 1 : 0.55), 0); b.rotation.z = (i % 2 ? -1 : 1) * (ring(t, L, 0.035, 3, 7) + ring(t, FOUR, 0.05, 2.4, 6)); b.rotation.x = 0; b.scale.set(qx, qy, qx);
+      const [qx, qy] = sq(L, 0.17); let hopy = 0; LANDS.forEach((q, j) => { if (j > i) hopy += Math.abs(rg(q, 0.07, 2.6, 7)); });
+      b.position.set(x, kf(t, [L - 0.34, y + 13], [L, y, E.in2]) - sink + hopy + thud * (i > 1 ? 1 : 0.55), 0); b.rotation.z = (i % 2 ? -1 : 1) * (rg(L, 0.035, 3, 7) + rg(FOUR, 0.05, 2.4, 6)); b.rotation.x = 0; b.scale.set(qx, qy, qx);
       const go = t > SEND + 0.08 ? 0.03 * Math.sin(t * 90 + i) : 0; b.position.x += go;
-      const a0 = [L + 0.16, L + 0.2, L + 0.14, L + 0.14][i]; b.userData.act(i === 1 ? seg(t, a0, a0 + 0.3) : seg(t, a0, a0 + 0.42, E.out2)); b.userData.ui.scale.setScalar(Math.max(0.001, 1 - dead)); b.userData.ui.visible = dead < 1;
+      const a0 = film(L) + [0.16, 0.2, 0.14, 0.14][i]; b.userData.act(i === 1 ? seg(now, a0, a0 + 0.3) : seg(now, a0, a0 + 0.42, E.out2)); b.userData.ui.scale.setScalar(Math.max(0.001, 1 - dead)); b.userData.ui.visible = dead < 1;
     });
     // FOUR.
-    const tip = seg(t, BUMP, BUMP + 0.5, E.in2), [wx, wy] = squash(t, FOUR, 0.13); four.visible = t > FOUR - 0.3 && t < BUMP + 0.62;
+    const tip = seg(t, BUMP, BUMP + 0.5, E.in2), [wx, wy] = sq(FOUR, 0.13); four.visible = t > FOUR - 0.3 && t < BUMP + 0.62;
     four.position.set(-fw / 2 - 2.6 * tip - 7 * seg(t, BUMP + 0.3, BUMP + 0.62, E.in2), kf(t, [FOUR - 0.3, 15], [FOUR, FL, E.in2]), F4); four.rotation.z = Math.PI * 0.5 * tip; four.scale.set(wx, wy, wx); four.rotation.y = 0.1 * Math.sin((t - FOUR) * 0.9);
     puff.userData.run(t, FOUR, [0, FL + 0.1, F4]); wave.position.z = F4; wave.userData.run(t, FOUR, 0.7, 1, 11);
     // ChatGPT walks through it
     G.visible = t > 6.86 && t < 9.95; const gx = kf(t, [6.86, 12], [BUMP, 1.9, E.in2], [7.6, 2.98, E.out3], [9.35, 2.98], [9.9, 9.5, E.in3]);
     G.position.set(gx, kf(t, [6.86, 0.6], [BUMP, 0.5], [7.6, 2.2, E.io3]) + 0.05 * Math.sin(t * 5), kf(t, [BUMP, 5.0], [7.6, 2.6, E.io3])); G.rotation.z = kf(t, [6.86, 0.32], [BUMP, 0.42], [7.5, 0, E.out3]); G.rotation.y = -0.18;
-    const got = 0.36 * Math.exp(-5 * Math.max(0, t - SEND - 0.14)) * (t > SEND + 0.14 ? 1 : 0); const gs = kf(t, [BUMP, 1.25], [7.6, 0.54, E.io3]) * (1 + got * Math.cos((t - SEND) * 16)); G.scale.setScalar(gs); gptTalk(G, t, 7.4, SEND);
+    const got = 0.36 * Math.exp(-5 * Math.max(0, t - SEND - 0.14)) * (t > SEND + 0.14 ? 1 : 0); const gs = kf(t, [BUMP, 1.25], [7.6, 0.54, E.io3]) * (1 + got * Math.cos((t - SEND) * 16)); G.scale.setScalar(gs); gptTalk(G, t, 7.4, SEND); speak(G, "gpt", now);
     // the four interfaces fold into one line of text
     leaves.forEach((m, i) => {
       const p = seg(t, FOLD + i * 0.06, FOLD + 0.42 + i * 0.06, E.io3), [x, y] = B[i].userData.at; m.visible = p > 0 && t < FOLD + 0.64;
@@ -109,10 +117,11 @@ export function s6(stage) {
     }
     // ZERO. It floats, because it weighs nothing
     const zk = t < FUSE ? 0 : 1 + 0.16 * Math.exp(-6 * (t - FUSE)) * Math.cos((t - FUSE) * 17), mp = seg(t, MORPH, MORPH + 0.42, E.io3), fl = seg(t, FILL, 12.88, E.in3);
-    zero.visible = t >= FUSE; zero.userData.set(mp); const bob = 0.13 * Math.sin((t - FUSE) * 2.6) * (1 - fl);
-    zero.position.set(0, mix(ZY + bob, 0.6, fl), 31.2 * fl); zero.scale.setScalar(Math.max(0.001, zk + ring(t, MORPH + 0.36, 0.08, 3, 7))); zero.rotation.set(0.03 * Math.sin(t * 1.7) * (1 - mp), (0.34 * Math.sin((t - FUSE) * 1.9)) * (1 - mp) * seg(t, FUSE, FUSE + 0.4), 0); zeroM.emissiveIntensity = 0.55 * fl + 0.5 * Math.exp(-7 * Math.max(0, t - FUSE)) * (t >= FUSE ? 1 : 0);
+    zero.visible = t >= FUSE; zero.userData.set(mp); const bob = 0.13 * Math.sin((now - film(FUSE)) * 2.6) * (1 - fl), typed = film(MORPH + 0.42);
+    dots.forEach((d, i) => { const k = t < MORPH + 0.42 ? 0 : spring(now, typed + 0.1 + i * 0.18, 2.6, 0.5) * (1 - seg(t, FILL, FILL + 0.09)), up = Math.max(0, Math.sin(2 * Math.PI * ((now - typed) * 1.25 - 0.55 - i * 0.16))); d.visible = k > 0.001; d.scale.setScalar(Math.max(0.001, k)); d.position.y = 0.25 + 0.4 * up * clamp((now - typed - 0.75) * 3); });
+    zero.position.set(0, mix(ZY + bob, 0.6, fl), 31.2 * fl); zero.scale.setScalar(Math.max(0.001, zk + ring(now, film(MORPH + 0.36), 0.08, 3, 7))); zero.rotation.set(0.03 * Math.sin(t * 1.7) * (1 - mp), (0.34 * Math.sin((t - FUSE) * 1.9)) * (1 - mp) * seg(t, FUSE, FUSE + 0.4), 0); zeroM.emissiveIntensity = 0.55 * fl + 0.5 * Math.exp(-7 * Math.max(0, t - FUSE)) * (t >= FUSE ? 1 : 0);
     flash.position.set(0, ZY, 0.9); flash.userData.run(t, FUSE, 0.7, 2.2, 8.5, 0.8);
-    const sh = [[SCALE, 0.3, 0.2], ...LANDS.map((x, i) => [x, 0.26, 0.07 + i * 0.035]), [FOUR, 0.55, 0.62], [BUMP, 0.35, 0.3], [FUSE, 0.3, 0.12]].map(([a, d, m]) => shake(t, a, d, m)).reduce((a, b) => [a[0] + b[0], a[1] + b[1]], [0, 0]);
+    const sh = [[SCALE, 0.3, 0.2], ...LANDS.map((x, i) => [x, 0.26, 0.07 + i * 0.035]), [FOUR, 0.55, 0.62], [BUMP, 0.35, 0.3], [FUSE, 0.3, 0.12]].map(([a, d, m]) => shake(now, film(a), d, m)).reduce((a, b) => [a[0] + b[0], a[1] + b[1]], [0, 0]);
     cam.position.set(sh[0], sh[1], CAM_Z + kf(t, [0, 1.2], [4.2, -0.8, E.io2], [FOUR, -0.8], [7.0, -1.8, E.out2], [7.6, 0, E.io3], [9, -0.4], [12, -2.0, E.io2]));
   }
   return { scene, cam, update, blur: (t) => (t < 0.45 || (t > SCALE - 0.34 && t < SCALE + 0.2) || (t > 5.26 && t < 5.62) || (t > 6.86 && t < 7.8) || t > FILL) ? 8 : LANDS.some((x) => t > x - 0.34 && t < x + 0.03) || (t > 9.1 && t < 10.3) ? 5 : 1 };

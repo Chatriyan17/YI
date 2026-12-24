@@ -19,10 +19,16 @@ video-agent/edits/*/output/
 *.mkv
 *.wav
 
-# HyperFrames working files (snapshots, check reports, caches); renders are *.mp4 above
+# HyperFrames working files (snapshots, check reports, caches) and renders
 video-agent/hyperframes/*/.hyperframes/
 video-agent/hyperframes/*/node_modules/
+video-agent/hyperframes/*/renders/
 
 # sound effects (CC0); each project's tools/build.mjs fetches the ones it uses
 video-agent/hyperframes/*/assets/sfx/*.mp3
 video-agent/hyperframes/*/assets/sfx/*.flac
+
+# voices: the creator's own voice never goes into this public repo (word times in *.json do)
+video-agent/hyperframes/*/assets/voice/**/*.mp3
+video-agent/hyperframes/*/assets/voice/**/*.flac
+video-agent/hyperframes/*/assets/voice/**/*.m4a

@@ -1,5 +1,6 @@
 // 5-13 s  THE INTERRUPTION. Google Maps drops in and turns the lights on; the city becomes the keyboard; a key becomes the player.
 import { THREE, PAL, E, seg, mix, kf, spring, ring, shake, squash, clamp, hash, rng, camera, CAM_Z, lightRig, court, mat, mesh, rbox, text3, shock, burst, tint, group } from "./lib.js";
+import { loud, speak } from "./voice.js";
 import { pin, player, cardStream } from "./objects.js";
 import { ytTalk } from "./acting.js";
 
@@ -76,7 +77,7 @@ export function s2(stage) {
 
   const HIT = 0.0, CITY = 1.15, KEY = 2.72, VID = 5.12, look = new THREE.Vector3();
   const typed = [...("See you t")], tt = (i) => 3.45 + i * 0.12;
-  function update(t) {
+  function update(t, now) {
     // the pin lands and the arena lights come on
     tint(floor.userData.floor.color, "#1B1113", PAL.brick, seg(t, HIT, HIT + 0.22, E.out2)); tint(floor.userData.lines.color, "#4A424D", PAL.white, seg(t, HIT, HIT + 0.22, E.out2));
     tint(scene.background, PAL.black, PAL.white, seg(t, HIT, HIT + 0.22, E.out2));
@@ -95,7 +96,7 @@ export function s2(stage) {
     const hop = seg(t, 1.2, 1.7, E.io3);
     P.position.set(mix(0, mix(path[0][0], at.x, clamp(ride * 50)), hop), 2.4 * Math.sin(Math.PI * hop) + (hop >= 1 ? 0.15 : 0), mix(0, ride > 0 ? at.z : path[0][1], hop));
     const [sx, sy] = squash(t, HIT, 0.26), out = kf(t, [KEY - 0.05, 1], [KEY + 0.25, 0.001, E.in3]);
-    const ps = mix(1.22, 1.0, hop) * out; P.scale.set(ps * sx, ps * sy, ps * sx); P.rotation.z = ring(t, HIT + 0.3, 0.12, 1.6, 2.6); P.rotation.y = mix(0, 0.42, cu); P.visible = out > 0.01;
+    const ps = mix(1.22, 1.0, hop) * out; P.scale.set(ps * sx, ps * sy, ps * sx); P.rotation.z = ring(t, HIT + 0.3, 0.12, 1.6, 2.6); P.rotation.y = mix(0, 0.42, cu); P.visible = out > 0.01; P.rotation.x = 0.1 * speak(P, "maps", now);
     wave.userData.run(t, HIT, 0.7, 0.6, 9); dust.userData.run(t, HIT, [0, 0.2, 0]);
     // the wheel of years
     const spin = kf(t, [0.3, 0], [0.5, -0.16, E.out2], [1.12, 4 * 0.72 + 0.1, E.io3], [1.3, 4 * 0.72, E.out2]);
@@ -109,7 +110,7 @@ export function s2(stage) {
       if (q.k) {
         const p = seg(t, KEY + 0.012 * q.i, KEY + 0.62 + 0.012 * q.i, E.io3), arc = Math.sin(Math.PI * p) * 1.6;
         const idx = typed.findIndex((c, i) => c.toUpperCase() === q.k.ch && t >= tt(i) - 0.05 && t < tt(i) + 0.12);
-        const tp = idx >= 0 ? Math.sin(Math.PI * clamp((t - tt(idx) + 0.05) / 0.17)) : 0;
+        const tp = Math.max(idx >= 0 ? Math.sin(Math.PI * clamp((t - tt(idx) + 0.05) / 0.17)) : 0, q.k.ch === " " ? 1.2 * loud("kb", now) : 0); // the space bar is its mouth
         const h = mix(Math.max(0.02, q.h * rise), 0.62, p), w = mix(q.bw, q.k.w, p), d = mix(q.bd, 0.86, p);
         if (q.k.ch === " ") tint(m.material.color, PAL.white, PAL.brick, seg(p, 0.3, 0.9));
         m.position.set(mix(q.x, q.k.kx, p), h / 2 + mix(0, 0.12, p) + arc - 0.2 * tp, mix(q.z, q.k.kz, p)); m.scale.set(w, h, d);
@@ -141,7 +142,7 @@ export function s2(stage) {
     const v = seg(t, VID, VID + 0.62, E.ioX), kx = yk.k.kx, kz = yk.k.kz, big = kf(t, [VID, 0.2], [VID + 0.62, 1.78, E.ioX], [6.3, 1.66, E.io2], [8, 1.5, E.io2]);
     tint(Y.children[0].material.color, PAL.white, PAL.black, seg(t, VID + 0.02, VID + 0.24));
     Y.visible = t >= VID; Y.position.set(mix(kx, 0, v), mix(1.1, 2.55, v) + 2.2 * Math.sin(Math.PI * v), mix(kz, 0, v)); Y.rotation.set(mix(-Math.PI / 2, 0, v), 0, 0);
-    const pump = ytTalk(Y, t, VID + 0.6, 7.75); Y.scale.setScalar(big * (1 + 0.035 * pump));
+    const pump = ytTalk(Y, t, VID + 0.6, 7.75); Y.scale.setScalar(big * (1 + 0.035 * pump)); speak(Y, "yt", now);
     Y.userData.setProgress(kf(t, [VID + 0.5, 0.02], [7.9, 0.97]));
     // recommendations multiply round the player
     cards.userData.run(t, cam);

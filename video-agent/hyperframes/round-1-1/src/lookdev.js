@@ -17,5 +17,5 @@ function sheet(dark) {
   return s;
 }
 const cam = camera();
-window.shot = (dark) => { stage.draw(sheet(dark), cam, () => {}, 0, 1); return 1; };
+window.shot = (dark) => { stage.draw(sheet(dark), cam, () => {}, 1); return 1; };
 window.ready = 1;

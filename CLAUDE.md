@@ -37,25 +37,28 @@ material or that they have permission to turn it into posts.
 
 ## Voice and sound
 
-- **The creator supplies the voiceover** (decided 24 Dec 2026). Don't generate speech, music or
-  effects with ElevenLabs and don't spend its credits. The creator allows downloading ready-made
-  sounds from its library, but its connector can't browse or download that library.
-- Give the creator a recording sheet for each round, like `video-agent/scripts/round-1-1-voiceover.md`.
-  When the recording arrives, re-time the film to it (see Tooling), not the other way round.
+- **Voices come from ElevenLabs** (the creator asked for it on 24 Dec 2026). Keep credits low: write the whole round
+  first, then one `eleven_v4` take per character, all in one flow named after the round. It costs about half a credit per
+  letter (Round 1.1: 665). Never run a generation again to retry; ask before paying for a retake. Don't generate music or
+  sound effects without asking.
+- **Cast:** Chatriyan is the creator's own clone, "Chatriyan"; ChatGPT is Adam, Claude is River, Google Maps is Bill,
+  Keyboard is Laura, YouTube is Liam. Take the `voice_id`s from the connector's list, never from memory. Don't imitate
+  the products' real voices. The creator once felt the clone's pronunciation wasn't like them, so ask how it sounds after
+  each round, and take their own recording any time they send one: it replaces the clone's file and everything follows.
+- **This repo is public: no voice recordings in it.** `assets/voice/` keeps only the word times. In a new session,
+  download the takes again from the flow (`creative_list_flows`, then `creative_get_flow_run_status`), which is free.
 - **Captions come from the script text**, aligned to the voice's word timings, never from a raw
   transcript (Speech to Text once heard "Hick's law" as "Hitler").
-- Until there's a recording, time scripts at about 150 words a minute.
+- **Put big hits just after the key word, not on it**, or the word drowns. `tools/finish.mjs` names the closest moments.
 - **Effects: SFX Kit by Wyzowl** (320 sounds, CC0, each with a sync point and loudness), from the npm
   package `@fastmotion/sfx`. Free, no credits, no licence limits. There's no source for music here:
   leave the bed out and say so, unless the creator sends a track.
 - Check that hits carry sound above 300 Hz. A pure bass hit is silent on a phone.
-- Tried and dropped: text-to-speech with the clone **Chatriyan** (its pronunciation didn't feel like
-  the creator), Voice Changer over the creator's recordings, and a standard ElevenLabs voice.
-- Only if the creator brings ElevenLabs back: each new cloud session signs in once with
+- Each new cloud session signs in to ElevenLabs once with
   `claude mcp login plugin:elevenlabs:elevenlabs --no-browser` inside a pseudo-terminal (`script`);
-  give the creator the link and paste back the `localhost` address they land on. Never guess a
-  `voice_id`. If `elevenlabsusercontent.com` is blocked, use the `fallback_download_url`. Run Voice
-  Isolator on its own first (chained calls paid for it three times).
+  give the creator the link and paste back the `localhost` address they land on. If `elevenlabsusercontent.com` is
+  blocked, use the `fallback_download_url`. Run Voice Isolator on its own first (chained calls paid for it three times).
+- Tried and dropped: Voice Changer over the creator's recordings.
 
 ## Pipeline → skills
 
@@ -82,27 +85,31 @@ material or that they have permission to turn it into posts.
   folder, with telemetry off unless the creator opts in:
   `HYPERFRAMES_NO_TELEMETRY=1 node /root/.claude/plugins/cache/hyperframes/hyperframes/<version>/hyperframes/scripts/plugin-cli.mjs <command>`.
 - **Start each round from `video-agent/hyperframes/round-1-1`**, the series' 3D kit (three.js inside
-  HyperFrames). `npm ci`, then:
-  - `src/script.js` is the one table: who says what and when, and every sound (moment, sound,
-    loudness). `src/lib.js`, `objects.js` and `acting.js` are the studio, the characters and how they
-    move; `src/s*.js` are the scenes and `src/film.js` the running order.
-  - `node tools/build.mjs` writes `index.html`, the captions and `assets/js/world.js` (never edit
-    those by hand) and fetches the sounds.
-  - Voiceover: put `[script second, recording second]` pairs in `VOICE` and rebuild. Pictures,
-    captions and sounds move together.
-  - `node tools/finish.mjs <render or folder of parts> <out.mp4>` mixes the sound from the lossless
-    files, holds the peaks and joins it to the picture without re-encoding it.
-- Work loop: `check --json` (safe zones `shorts` and `reels`), `snapshot --at …` (look at the frames),
-  render, finish, then `ffprobe`, `audio --json` and `python3 tools/flash.py <file>` on the final file.
+  HyperFrames). `npm ci` and `pip install pocketsphinx numpy`, then:
+  - `src/script.js` is the one table: who says what, which word lands on which moment of the picture, and every sound
+    (moment, sound, loudness). `src/lib.js`, `objects.js`, `acting.js` and `voice.js` are the studio, the characters, how
+    they move and how they react to their own voice; `src/s*.js` are the scenes and `src/film.js` the running order.
+  - **Voices:** one recording per character in `assets/voice/` (`me`, `gpt`, `claude`, `maps`, `kb`, `yt`), then
+    `python3 tools/align.py` (when every word is spoken), `node tools/voices.mjs` (cuts the lines, evens them out and fits the
+    film to them; `--dry` only shows the timing) and `node tools/build.mjs`. Pictures, captions, sounds and the
+    characters' movement follow the recording.
+  - `node tools/build.mjs` writes `index.html`, the captions and `assets/js/world.js`, and fetches the sounds. Never edit
+    those, or `src/timing.js`, by hand.
+  - `node tools/render.mjs all` renders the 3D picture and the captions as two layers and joins them in
+    `renders/master.mp4`. The picture is slow (about 45 minutes for 70 seconds, in the background); the captions take a minute.
+    A stopped render carries on. After a change, `picture 24,31` draws only those seconds again; for the captions, `captions`.
+  - `node tools/finish.mjs renders/master.mp4 <out.mp4>` mixes voices and effects from the lossless files (−14 LUFS, effects
+    8 dB down while someone speaks) and joins them to the picture without re-encoding it.
+- Work loop: `check --json` (safe zones `shorts` and `reels`), `snapshot --at …` (look at the frames, with the
+  captions on), render, finish, then `ffprobe`, `audio --json` and `python3 tools/flash.py <file>` on the final file.
   The flash test is a must-pass: no more than three flashes a second (WCAG 2.3.1). Fast streams of
   high-contrast objects, spinning type and fast camera shakes all failed it in Round 1.1.
 - HyperFrames notes for this sandbox:
   - The scaffold loads GSAP from a CDN that is blocked here, so each project ships
     `assets/vendor/gsap.min.js` (from `npm pack gsap@3.15.0`, free under GSAP's standard license).
-  - 3D draws in software here: about 0.3 s per pass, and motion blur takes 5 to 16 passes. Render
-    scene by scene (`--start`/`--end`), a few scenes at a time with `-w 2` each and
-    `HYPERFRAMES_RENDER_LOCK=off`, in the background. A render stops when the shell that started it
-    exits.
+  - 3D draws in software here: about 0.3 s per pass, and motion blur takes 5 to 16 passes. That's why
+    `tools/render.mjs` works in short pieces, three at a time. Run it in the background: a render stops when the shell
+    that started it exits.
   - Shorts are 1080×1920; keep text and characters inside the safe zone (288 to 1248 px down, 120 to
     888 px across, 780 px below 840 px down).
 - Remotion is the backup renderer; it's free for individuals and teams of up to 3, and bigger

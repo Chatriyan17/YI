@@ -1,5 +1,6 @@
 // 13-23 s  THE CONFRONTATION, then CHATRIYAN. One set: the argument freezes mid-air and stays frozen until he moves it.
 import { THREE, PAL, E, seg, mix, kf, spring, ring, shake, squash, clamp, hash, camera, CAM_Z, lightRig, court, mat, mesh, rbox, text3, extrude, roundRect, glow, shock, burst, tint, group, rims, chromed } from "./lib.js";
+import { loud, speak } from "./voice.js";
 import { chatgpt, claude, pin, keyboard, player, coin } from "./objects.js";
 import { gptTalk, claudeWrite, kbTalk, ytTalk, pinLean } from "./acting.js";
 
@@ -49,7 +50,7 @@ export function s3(stage) {
 
   const LAND = 1.12, FREEZE = 4.92, SLAM = 5.12, DARK = SLAM, OUT = 6.0, LIT = 6.1, ORB = 6.98, CY = 0.88;
   const slots = { maps: [-3.66, 0.62], kb: [-2.92, 2.7], yt: [0, 4.05], gpt: [2.92, 2.7], cl: [3.66, 0.62] };
-  function update(tt) {
+  function update(tt, now) {
     const t = Math.min(tt, FREEZE);                         // the argument's own clock stops dead
     const dark = seg(tt, DARK, DARK + 0.07), orb = (i) => seg(tt, ORB + i * 0.07, ORB + 0.95 + i * 0.07, E.ioX);
     // arrivals, each in character
@@ -71,7 +72,7 @@ export function s3(stage) {
       const settle = tt > 7.95 ? 0.18 * Math.abs(Math.sin(Math.PI * clamp((tt - 8.0 - i * 0.06) / 0.34))) : 0;
       a.g.position.y += settle;
       a.g.rotation.set((a.rx || 0) * (1 - o), mix(ry, id === "maps" || id === "kb" ? 0.32 : id === "yt" ? 0 : -0.32, o), mix(rz, 0, o));
-      a.g.scale.setScalar(Math.max(0.001, mix(sc, a.s * (id === "maps" ? 0.8 : 0.74), o)));
+      a.g.scale.setScalar(Math.max(0.001, mix(sc, a.s * (id === "maps" ? 0.8 : 0.74), o))); speak(a.g, id === "cl" ? "claude" : id, now, 1.6);
     });
     const tp = (o, x, t0) => { const k = spring(tt, t0, 2.2, 0.62); o.position.set(x, 3.34, 0.4); o.scale.setScalar(Math.max(0.001, k)); o.visible = k > 0.01 && tt < DARK; };
     tp(teamL, -2.55, 0.3); tp(teamR, 2.35, 0.4);
@@ -91,11 +92,12 @@ export function s3(stage) {
     tint(scene.background, PAL.white, PAL.black, dark); floor.userData.split(kf(tt, [0.14, 11], [0.78, 0, E.io3])); tint(floor.userData.floor.color, PAL.lav, "#0F0B10", dark); tint(floor.userData.half.color, PAL.brick, "#0F0B10", dark); tint(floor.userData.lines.color, PAL.white, "#1A151B", dark); floor.userData.shadow.opacity = 0.3 * (1 - dark); floor.userData.num.opacity = mix(0.2, 0.025, dark);
     const back = seg(tt, ORB - 0.1, ORB + 0.7, E.io2), low = mix(0.2, 0.045, seg(tt, OUT, OUT + 0.08)), lv = mix(1, mix(low, 0.9, back), dark);
     rig.key.intensity = 2.2 * lv; rig.hemi.intensity = 0.95 * lv; scene.environmentIntensity = 0.95 * mix(1, mix(low * 1.1, 0.8, back), dark);
-    const r = kf(tt, [LIT, 0.001], [LIT + 0.55, 2.82, E.outX]); spotDisc.visible = tt > LIT; spotDisc.scale.setScalar(r); spotDisc.position.y = CY;
+    const r = kf(tt, [LIT, 0.001], [LIT + 0.55, 2.82, E.outX]); const me = tt > LIT ? loud("me", now) : 0; spotDisc.visible = tt > LIT; spotDisc.scale.setScalar(r * (1 + 0.075 * me)); // the light round him is his voice
+    spotDisc.position.y = CY;
     halo.material.opacity = tt > LIT ? 0.16 * seg(tt, LIT, LIT + 0.5) : 0; halo.position.y = CY;
     // the coin: thrown once, lands square, does not wobble
     C.visible = tt > LIT + 0.02; const cp = seg(tt, LIT + 0.02, LIT + 1.0, E.out3);
-    C.position.set(0, CY + kf(tt, [LIT, -9], [LIT + 0.42, 2.4, E.out3], [LIT + 1.0, 0, E.io2]), 1.4); C.rotation.x = mix(-Math.PI * 7, 0, cp); C.scale.setScalar(1.0);
+    C.position.set(0, CY + kf(tt, [LIT, -9], [LIT + 0.42, 2.4, E.out3], [LIT + 1.0, 0, E.io2]), 1.4); C.rotation.x = mix(-Math.PI * 7, 0, cp); C.scale.setScalar(1 + 0.045 * me);
     if (C.visible) C.children.forEach((k) => k.traverse((n) => { if (n.material && n.material.emissive) { n.material.emissive.copy(n.material.color); n.material.emissiveIntensity = mix(0.5, 0, back) * dark; } }));
     name.position.set(0, -2.2, 0.8); role.position.set(0, -2.94, 0.8); name.scale.setScalar(0.9);
     name.userData.letters.forEach((l, i) => { const p = seg(tt, LIT + 1.3 + i * 0.035, LIT + 1.55 + i * 0.035, E.outX); l.visible = p > 0; l.scale.set(Math.max(0.01, p), 1, 1); });

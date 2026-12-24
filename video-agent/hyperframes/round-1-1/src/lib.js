@@ -268,12 +268,12 @@ export class Stage {
     r.shadowMap.enabled = true; r.shadowMap.type = THREE.VSMShadowMap;
     this.env = { light: envMap(r, "light"), dark: envMap(r, "dark"), chrome: chromeEnv(r) };
   }
-  /** average n renders across the shutter (true motion blur), then show the frame */
-  draw(scene, cam, update, t, n = 1, shutter = 1 / 55) {
+  /** average n renders across the shutter (true motion blur), then show the frame. update(d) sets the scene d film seconds away */
+  draw(scene, cam, update, n = 1, shutter = 1 / 55) {
     // shadows cost as much as the picture and are soft already: a blurred frame redraws them twice, not on every pass
     const sm = this.renderer.shadowMap, hold = n > 4 ? Math.ceil(n / 2) : n; sm.autoUpdate = false;
     for (let i = 0; i < n; i += 1) {
-      update(n === 1 ? t : t + ((i + 0.5) / n - 0.5) * shutter);
+      update(n === 1 ? 0 : ((i + 0.5) / n - 0.5) * shutter);
       if (i % hold === 0) sm.needsUpdate = true;
       this.renderer.render(scene, cam);
       this.ctx.globalAlpha = 1 / (i + 1);

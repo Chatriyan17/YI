@@ -1,5 +1,6 @@
 // 23-31 s  THE REVELATION. One phone, opened like a book: the apps in front, the AI behind them, and a bubble nobody ever filled.
 import { THREE, PAL, E, seg, mix, kf, spring, ring, clamp, rng, camera, CAM_Z, lightRig, rims, mat, mesh, rbox, roundRect, extrude, flatShape, bubbleShape, text3, glow, group } from "./lib.js";
+import { toFilm } from "./script.js";
 
 const PW = 3.7, PH = 7.0;
 /** the phone's own parts: a rim, a back, a screen. The screen can fade to glass. */
@@ -77,7 +78,9 @@ export function s5(stage) {
   const halo = glow(scene, PAL.lav, 26, -10);
   const D = new THREE.Group(); scene.add(D);
   const P = phone(); D.add(P.g);
-  const year = text3("2018", mat.flat(PAL.black, { transparent: true }), { size: 0.17, set: "text" }); year.position.set(-1.22, 3.13, 0.14); D.add(year);
+  const year = text3("2018", mat.flat(PAL.black, { transparent: true }), { size: 0.34, set: "mid" }); year.position.set(0, 3.03, 0.14); D.add(year);
+  // the year jumps out of the phone the moment Chatriyan says "2022"
+  const big = text3("2018", [mat.gloss(PAL.brick, { roughness: 0.28 }), mat.gloss(PAL.white, { roughness: 0.32 })], { size: 1.72, depth: 0.55, bevel: 0.085, set: "wide", curve: 14 }); D.add(big);
   const cards = [mapCard(), videoCard(), keysCard()]; const cy = [1.52, -0.72, -2.52]; cards.forEach((c) => D.add(c));
   const net = network(scene); D.add(net);
   // what each app is fed with: three threads from the network into every card
@@ -93,8 +96,8 @@ export function s5(stage) {
   const wm = mat.gloss(PAL.white, { roughness: 0.32 }), lm = mat.gloss(PAL.lav, { roughness: 0.34, emissive: PAL.lav, emissiveIntensity: 0.3 });
   const rows = [["AI WAS", wm, 1.4, 2.82], ["ALWAYS", wm, 1.146, 1.27], ["THERE.", wm, 1.444, -0.31], ["THE CONVERSATION", lm, 0.8, -1.88, "slim"], ["WASN’T.", lm, 1.125, -3.12]].map(([w, m, size, y, set], i) => { const x = text3(w, m, { size, depth: 0.3, bevel: 0.035, set: set || "wide" }); x.position.y = y; x.userData.t0 = [5.72, 5.9, 6.08, 6.72, 7.0][i]; scene.add(x); return x; });
 
-  const OPEN = 1.35, SHUT = 3.92, BUB = 4.62, FLY = 5.5;
-  function update(t) {
+  const YEAR = 0.9, OPEN = 1.35, SHUT = 3.92, BUB = 4.62, FLY = 5.5;
+  function update(t, now) {
     const op = seg(t, OPEN, OPEN + 1.0, E.io3) * (1 - seg(t, SHUT, SHUT + 0.62, E.io3));
     const gone = seg(t, FLY, FLY + 0.55, E.in3);
     D.visible = gone < 1;
@@ -118,11 +121,14 @@ export function s5(stage) {
     // an empty bubble. It waits. Nothing comes.
     const k = spring(t, BUB, 2.3, 0.55), z = seg(t, FLY, FLY + 0.42, E.in4);
     bub.visible = t > BUB && z < 1; bub.position.set(0, 0.55, 2.2 + 26 * z); bub.scale.setScalar(Math.max(0.001, k)); bub.rotation.z = ring(t, BUB, 0.05, 1.8, 4);
-    caret.visible = Math.floor((t - BUB) * 3.1) % 2 === 0; veil.material.opacity = 0.9;
+    caret.visible = Math.floor((now - toFilm(23 + BUB)) * 3.1) % 2 === 0; veil.material.opacity = 0.9;
     rows.forEach((r) => r.userData.letters.forEach((l, i) => {
       const t0 = r.userData.t0 + i * 0.018, p = seg(t, t0, t0 + 0.42, E.outX); l.visible = t > t0; l.rotation.x = mix(1.5, 0, p); l.position.y = mix(-0.5, 0, p); l.position.z = mix(-1.5, 0, p);
     }));
-    cam.position.set(0, 0, CAM_Z + kf(t, [5.6, 1.6], [8, -0.6, E.out2]) * (t > 5.6 ? 1 : 0));
+    const said = toFilm(23 + YEAR), back = seg(t, OPEN, OPEN + 0.24, E.in3), y18 = t < YEAR ? 0 : spring(now, said, 2.5, 0.42) * (1 - back);
+    big.visible = y18 > 0.01; big.scale.setScalar(Math.max(0.001, mix(0.2, 1, y18) * (1 - back))); big.position.set(0, mix(3.03, 1.95, y18), mix(0.2, 1.9, y18)); big.rotation.set(-0.05, 0.12 + 0.07 * Math.sin((now - said) * 2.1), 0.035 * y18);
+    if (t >= YEAR && t < OPEN + 0.4) { D.rotation.x += 0.07 * ring(now, said, 1, 2.2, 5); D.position.z -= 0.5 * y18; }
+    cam.position.set(0, 0, CAM_Z - 1.1 * seg(now, said, said + 1.1, E.out2) * (1 - seg(t, OPEN, OPEN + 0.9, E.io3)) + kf(t, [5.6, 1.6], [8, -0.6, E.out2]) * (t > 5.6 ? 1 : 0));
   }
-  return { scene, cam, update, blur: (t) => (t < 0.7 || (t > FLY && t < 6.4)) ? 5 : (t > OPEN && t < 2.3) || (t > SHUT && t < SHUT + 0.6) ? 3 : 1 };
+  return { scene, cam, update, blur: (t) => (t < 0.7 || (t > FLY && t < 6.4)) ? 5 : (t > YEAR && t < YEAR + 0.12) || (t > OPEN && t < 2.3) || (t > SHUT && t < SHUT + 0.6) ? 3 : 1 };
 }

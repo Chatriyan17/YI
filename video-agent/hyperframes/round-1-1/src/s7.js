@@ -1,5 +1,6 @@
 // 43.9-51 s  THE WIN. One word seen from above, a scoreboard, a trophy, and Claude's plural.
 import { THREE, PAL, E, seg, mix, kf, spring, ring, shake, squash, clamp, camera, CAM_Z, lightRig, court, chromed, mat, mesh, rbox, text3, shock, burst, tint, group } from "./lib.js";
+import { speak } from "./voice.js";
 import { chatgpt, claude, trophy } from "./objects.js";
 import { gptTalk, claudeWrite } from "./acting.js";
 
@@ -38,7 +39,7 @@ export function s7(stage) {
   const S = chromed(text3("S", mat.chrome({ roughness: 0.07 }), { size: 1.36, depth: 0.66, bevel: 0.09, set: "wide", curve: 14 }), stage); scene.add(S); const sh2 = S.userData.width / 2;
 
   const PULL = 0.92, STOP = 0.82, SWING = 1.82, FLIP = 2.52, DROP = 3.2, LANDG = 3.66, POP = 3.98, PUSH0 = 5.05, PUSH1 = 6.15, SPLIT = 6.12, look = new THREE.Vector3();
-  function update(t) {
+  function update(t, now) {
     // the word stands up letter by letter while the camera eases back, slowly enough to read it all the way
     WL.forEach((l, i) => { const t0 = 0.0 + i * 0.058, k = spring(t, t0 - 0.06, 3.1, 0.52), out = seg(t, SWING + 0.1, SWING + 0.42, E.in2); l.visible = k > 0.01 && out < 1; l.scale.set(1, Math.max(0.01, Math.min(1.25, k)), Math.max(0.02, k * (1 - out))); });
     const sw = seg(t, SWING, SWING + 0.62, E.io4);
@@ -57,13 +58,13 @@ export function s7(stage) {
     ringT.position.x = 2.1; ringT.userData.run(t, DROP, 0.6, 0.8, 8); puff.userData.run(t, DROP, [2.1, FL + 0.1, 0]);
     // ChatGPT lands like it owns the place
     const [gx, gy] = squash(t, LANDG, 0.34, 2.6, 5.5), lean = 0.13 * seg(t, SPLIT, SPLIT + 0.3, E.out2); G.visible = t > LANDG - 0.3; G.scale.set(0.9 * gx, 0.9 * gy, 0.9 * gx);
-    G.position.set(-2.72 + 0.35 * Math.sin(Math.PI * seg(t, 4.3, 4.85)), kf(t, [LANDG - 0.3, 13], [LANDG, FL + 1.9, E.in2]) - 0.9 * (1 - gy) + 0.22 * Math.abs(Math.sin(Math.PI * (t - 4.0) * 1.9)) * (t > 4.0 && t < 5.1 ? 1 : 0), 0.1); G.rotation.set(0, 0.28, kf(t, [4.3, 0], [4.5, -0.16, E.out2], [4.9, 0, E.io2]) + lean + ring(t, SPLIT + 0.1, 0.1, 2.4, 3)); gptTalk(G, t, LANDG + 0.1, 5.1);
+    G.position.set(-2.72 + 0.35 * Math.sin(Math.PI * seg(t, 4.3, 4.85)), kf(t, [LANDG - 0.3, 13], [LANDG, FL + 1.9, E.in2]) - 0.9 * (1 - gy) + 0.22 * Math.abs(Math.sin(Math.PI * (t - 4.0) * 1.9)) * (t > 4.0 && t < 5.1 ? 1 : 0), 0.1); G.rotation.set(0, 0.28, kf(t, [4.3, 0], [4.5, -0.16, E.out2], [4.9, 0, E.io2]) + lean + ring(t, SPLIT + 0.1, 0.1, 2.4, 3)); gptTalk(G, t, LANDG + 0.1, 5.1); speak(G, "gpt", now);
     ringG.position.x = -2.72; ringG.userData.run(t, LANDG, 0.6, 0.8, 7);
     // SUPERPOWER, then the S it was missing
     const sx = kf(t, [PUSH0, 9.6], [PUSH1, 2.58, E.io3]), contact = -0.2 + half + sh2 + 0.06, shove = Math.min(0, sx - contact); SP.visible = t > POP; SP.position.set(-0.2 + shove, FL + 0.27, 3.3); SP.rotation.y = 0.0;
     sp.userData.letters.forEach((l, i) => { const t0 = POP + i * 0.04, k = spring(t, t0, 3.0, 0.5); l.visible = k > 0.01; l.scale.set(1, Math.max(0.01, k), 1); l.position.y = -0.27 * (1 - Math.min(1, k)) + Math.abs(ring(t, PUSH1 - 0.62 + (9 - i) * 0.03, 0.16, 2.6, 7)); });
     S.visible = t > PUSH0; S.position.set(sx, FL + 0.68, 3.3); S.rotation.y = -0.32 + 0.3 * seg(t, PUSH1 - 0.1, PUSH1 + 0.4, E.io2) + 0.1 * Math.sin((t - PUSH1) * 1.5) * (t > PUSH1 ? 1 : 0);
-    const st = seg(t, PUSH1 - 0.05, PUSH1 + 0.6, E.io3); C.visible = t > PUSH0; C.position.set(mix(sx + 2.35, 2.85, st), mix(FL + 1.72, FL + 1.95, st), mix(2.2, 0.1, st)); C.scale.setScalar(0.88); C.rotation.y = mix(-0.5, -0.28, st); claudeWrite(C, t, PUSH0 + 0.35, 0.3);
+    const st = seg(t, PUSH1 - 0.05, PUSH1 + 0.6, E.io3); C.visible = t > PUSH0; C.position.set(mix(sx + 2.35, 2.85, st), mix(FL + 1.72, FL + 1.95, st), mix(2.2, 0.1, st)); C.scale.setScalar(0.88); speak(C, "claude", now, 0.7); C.rotation.y = mix(-0.5, -0.28, st); claudeWrite(C, t, PUSH0 + 0.35, 0.3);
   }
   return { scene, cam, update, blur: (t) => (t > SWING && t < SWING + 0.62) ? 8 : t < 1.35 ? 5 : (t > DROP - 0.3 && t < DROP + 0.03) || (t > LANDG - 0.3 && t < LANDG + 0.03) || (t > FLIP && t < FLIP + 0.36) ? 4 : t > PUSH0 && t < PUSH1 ? 2 : 1 };
 }

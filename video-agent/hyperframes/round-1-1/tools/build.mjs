@@ -1,8 +1,10 @@
 // node tools/build.mjs : bundles the 3D film and writes index.html and compositions/captions.html from src/script.js
+// and src/timing.js (which tools/voices.mjs makes from the recordings)
 import { build } from "esbuild";
-import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { CUES, SFX, HEADROOM, WHO, DURATION, toFilm } from "../src/script.js";
+import { SFX, HEADROOM, WHO, DURATION, toFilm } from "../src/script.js";
+import { SPOKEN } from "../src/timing.js";
 import { sounds } from "./sounds.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -29,23 +31,18 @@ const f = (n) => String(Math.round(n * 1000) / 1000), esc = (s) => s.replace(/&/
 const G = JSON.parse(readFileSync(root + "src/glyphs.json")).text, em = (s) => [...s].reduce((a, c) => a + G[c].w, 0);
 const BOX = 696, PAD = 34; // widest caption that stays clear of the buttons on Shorts and Reels (x 192 to 888)
 
-const groups = CUES.map(([a, b, who, text, fix = {}], n) => {
-  const lines = text.split("/").map((l) => l.trim().split(/\s+/)), size = Math.min(56, Math.floor((BOX - 2 * PAD) / Math.max(...lines.map((l) => em(l.join(" ")) * 1.045))));
+// one card per caption; a card opens with its first word, every word appears as it is spoken, and it closes soon after the last
+const cards = SPOKEN.filter((l) => l.card).flatMap((l) => { let i = 0; return l.text.split("|").map((t) => { const lines = t.split("/").map((x) => x.trim().split(/\s+/)), n = lines.flat().length; return { who: l.who, text: t, lines, words: l.words.slice(i, (i += n)) }; }); });
+cards.forEach((c) => { c.start = Math.max(0, c.words[0][0] - 0.08); });
+cards.forEach((c, n) => { c.end = Math.min(c.words[c.words.length - 1][1] + 0.45, cards[n + 1] ? cards[n + 1].start - 0.02 : DURATION); });
+
+const groups = cards.map(({ who, text, lines, words, start, end }, n) => {
+  const size = Math.min(56, Math.floor((BOX - 2 * PAD) / Math.max(...lines.map((l) => em(l.join(" ")) * 1.045))));
   if (size < 44) throw new Error(`caption too long: ${text}`);
-  // words arrive over the first 72% of the line, by length, unless the table pins them
-  const flat = lines.flat(), len = flat.map((w) => w.length + 1.5), tot = len.reduce((x, y) => x + y, 0), at = []; let c = 0;
-  flat.forEach((w, i) => { at.push(a + 0.06 + ((b - a) * 0.72 * c) / tot); c += len[i]; });
-  let from = 0; // words between two pinned ones keep their order: squeezed in if the second pin comes early
-  Object.entries(fix).forEach(([i, t]) => {
-    const k = +i, shift = t - at[k];
-    if (k > from + 1 && at[k - 1] > t - 0.04) { const t0 = at[from], c0 = at[k]; for (let j = from + 1; j < k; j += 1) at[j] = t0 + ((t - t0) * (at[j] - t0)) / (c0 - t0); }
-    for (let j = k; j < at.length; j += 1) at[j] = Math.min(b - 0.25, at[j] + shift);
-    from = k;
-  });
   let k = 0; const html = lines.map((l) => `<span class="line">${l.map((w) => `<span class="w" id="w${n}-${k++}">${esc(w)}</span>`).join(" ")}</span>`).join("");
-  const [name, team] = WHO[who], s = toFilm(a), e = toFilm(b);
+  const [name, team] = WHO[who], s = start, e = end;
   return { html: `      <div class="cue clip" id="c${n}" data-start="${f(s)}" data-duration="${f(e - s)}" data-track-index="1"><div class="card" id="k${n}"><span class="tag ${team}">${name}</span><span class="txt" style="font-size:${size}px">${html}</span></div></div>`,
-    js: `      [${n}, ${f(s)}, ${f(e)}, [${at.map((x) => f(toFilm(x))).join(", ")}]],` };
+    js: `      [${n}, ${f(s)}, ${f(e)}, [${words.map(([x]) => f(Math.max(s, x - 0.03))).join(", ")}]],` };
 });
 
 mkdirSync(root + "compositions", { recursive: true });
@@ -87,12 +84,15 @@ ${groups.map((g) => g.js).join("\n")}
 
 // each sound starts early enough for its sync point to land one frame after the picture
 const LIB = sounds([...new Set(SFX.map((x) => x[1]))], root + "assets/sfx/"), LAG = 1 / 30;
-const lanes = [], audio = SFX.map(([at, id, loud, { len, stop, rate = 1 } = {}], i) => {
-  const { duration, sync, lufs } = LIB[id]; let s = toFilm(at) + LAG - sync / rate, skip = 0; if (s < 0) { skip = -s * rate; s = 0; }
-  const whole = (duration - skip) / rate, d = Math.min(stop ? toFilm(at) + LAG - s : len || whole, whole, DURATION - s), fade = stop ? 0.02 : d < whole - 0.01 ? Math.min(0.35, d * 0.4) : 0;
+const lanes = [], audio = SFX.map(([at, id, loud, { len, stop, rate = 1, plus = 0, duck } = {}], i) => {
+  const { duration, sync, lufs } = LIB[id]; let s = toFilm(at) + plus + LAG - sync / rate, skip = 0; if (s < 0) { skip = -s * rate; s = 0; }
+  const whole = (duration - skip) / rate, d = Math.min(stop ? toFilm(at) + plus + LAG - s : len || whole, whole, DURATION - s), fade = stop ? 0.02 : d < whole - 0.01 ? Math.min(0.35, d * 0.4) : 0;
   const vol = Math.min(3.98, 10 ** ((loud + HEADROOM - lufs) / 20)); let l = lanes.findIndex((end) => end <= s); if (l < 0) { l = lanes.length; lanes.push(0); } lanes[l] = s + d;
-  return `      <audio id="s${i}" src="assets/sfx/${id}.flac" data-start="${f(s)}" data-duration="${f(d)}"${skip ? ` data-media-start="${f(skip)}"` : ""}${rate !== 1 ? ` data-playback-rate="${rate}"` : ""} data-volume="${vol.toFixed(3)}"${fade ? ` data-fade-out="${f(fade)}"` : ""} data-track-index="${10 + l}"></audio>`;
+  return `      <audio id="s${i}" src="assets/sfx/${id}.flac" data-start="${f(s)}" data-duration="${f(d)}"${skip ? ` data-media-start="${f(skip)}"` : ""}${rate !== 1 ? ` data-playback-rate="${rate}"` : ""} data-volume="${vol.toFixed(3)}"${fade ? ` data-fade-out="${f(fade)}"` : ""}${duck !== undefined ? ` data-duck="${duck}"` : ""} data-track-index="${12 + l}"></audio>`;
 });
+// the voices sit on top; tools/finish.mjs brings the effects down under them
+const lines = SPOKEN.filter((l) => existsSync(`${root}assets/voice/lines/${l.id}.flac`)); if (lines.length < SPOKEN.length) console.log(`note: ${SPOKEN.length - lines.length} of ${SPOKEN.length} voice lines have no sound yet (tools/voices.mjs makes them)`);
+const voices = lines.map((l, i) => { const skip = Math.max(0, -l.from), s = l.from + skip; return `      <audio id="v${i}" data-voice="${l.who}" src="assets/voice/lines/${l.id}.flac" data-start="${f(s)}" data-duration="${f(Math.min(l.length - skip, DURATION - s))}"${skip ? ` data-media-start="${f(skip)}"` : ""} data-volume="${(10 ** (HEADROOM / 20)).toFixed(3)}" data-track-index="${10 + (i % 2)}"></audio>`; });
 
 writeFileSync(root + "index.html", `<!doctype html>
 <!-- built by tools/build.mjs: edit src/ and rebuild -->
@@ -115,7 +115,7 @@ writeFileSync(root + "index.html", `<!doctype html>
     <div id="root" data-composition-id="main" data-start="0" data-duration="${f(DURATION)}" data-width="1080" data-height="1920">
       <canvas id="world" class="clip" data-start="0" data-duration="${f(DURATION)}" data-track-index="0" width="1080" height="1920"></canvas>
       <div id="captions-host" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="${f(DURATION)}" data-track-index="1" data-track-kind="captions" data-width="1080" data-height="1920"></div>
-${audio.join("\n")}
+${[...voices, ...audio].join("\n")}
     </div>
     <script src="assets/vendor/three.min.js"></script>
     <script src="assets/js/world.js"></script>
@@ -126,4 +126,4 @@ ${audio.join("\n")}
   </body>
 </html>
 `);
-console.log(`built: ${CUES.length} captions, ${SFX.length} sounds on ${lanes.length} lanes`);
+console.log(`built: ${f(DURATION)} s, ${cards.length} captions, ${voices.length} voice lines, ${SFX.length} sounds on ${lanes.length} lanes`);

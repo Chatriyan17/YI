@@ -1,5 +1,6 @@
 // 57.4-65 s  THE CLIFFHANGER. One glowing button, one finger, one voice note, and next round's question.
 import { THREE, PAL, E, seg, mix, kf, spring, ring, clamp, hash, camera, CAM_Z, lightRig, rims, mat, mesh, rbox, roundRect, extrude, text3, glow, shock, group } from "./lib.js";
+import { loud } from "./voice.js";
 import { micButton, coin } from "./objects.js";
 import { CY as CY0 } from "./s1.js";
 
@@ -34,7 +35,7 @@ export function s10(stage) {
   card.add(rd, nm, q1, q2, tb, caret, C, b1, b2);
 
   const DOWN = 0.98, UP = 3.0, CUT = 3.98, ED = 4.16, END = 7.24;
-  function update(t) {
+  function update(t, now) {
     const a = t < CUT; [M, halo, hot, finger, bars, dot].forEach((x) => { x.visible = a; }); tun.visible = a && t > UP - 0.12; clock.forEach((c) => { c.visible = false; }); card.visible = t >= ED; waves.forEach((w) => { w.visible = false; });
     if (a) {
       const on = spring(t, 0.02, 2.0, 0.6), press = seg(t, DOWN - 0.1, DOWN, E.in2) * (1 - seg(t, UP - 0.05, UP + 0.08, E.out2)), hold = t > DOWN && t < UP, go = seg(t, UP + 0.02, CUT, E.in3), pulse = 0.5 + 0.5 * Math.sin(t * 5.2);
@@ -44,10 +45,10 @@ export function s10(stage) {
       const f = kf(t, [0.42, 1], [DOWN, 0, E.io3], [UP, 0], [UP + 0.34, 1.1, E.in2]); finger.position.set(0.42 + 3.6 * f, CY + 0.1 - 8.5 * f, 1.28 - 0.3 * press + 1.6 * f); finger.rotation.set(-0.5, 0, 0.44); finger.scale.setScalar(1.12);
       waves.forEach((w, i) => { if (hold) { const c = ((t - DOWN) / 1.0 + i / 4), u = c % 1; if (c >= i / 4 + 0 && t - DOWN > (u) * 0.0) { w.visible = true; w.scale.setScalar(1.7 + 6.0 * u); w.material.opacity = 0.42 * (1 - u) * seg(t, DOWN, DOWN + 0.3); } } });
       const sec = clamp(Math.floor((t - DOWN) / 0.9), 0, 2); clock.forEach((c, i) => { c.visible = t > DOWN && i === sec && t < UP + 0.35; }); dot.visible = t > DOWN && t < UP + 0.35 && Math.floor((t - DOWN) * 3) % 3 !== 2;
-      // bars: ring 0 lives round the button; the others are the note on its way
+      // bars: ring 0 lives round the button and draws what he says, from the top down both sides; the others are the note on its way
       const grow = seg(t, DOWN, DOWN + 0.45, E.out3);
       for (let i = 0; i < N; i += 1) {
-        const th = (i / N) * Math.PI * 2, len = grow * (0.12 + 1.05 * voice(i, Math.min(t, UP) + 1)), rad = 1.98 + len / 2;
+        const th = (i / N) * Math.PI * 2, side = Math.abs(((i / N + 0.25) % 1) * 2 - 1), len = grow * (0.1 + 1.3 * loud("me", now - 0.5 * side) * (0.35 + 0.65 * voice(i, Math.min(t, UP) + 1))), rad = 1.98 + len / 2;
         o.position.set(Math.cos(th) * rad, CY + Math.sin(th) * rad, -0.2); o.rotation.set(0, 0, th - Math.PI / 2); o.scale.set(grow > 0 ? 1 : 0, len, grow > 0 ? 1 : 0); o.updateMatrix(); bars.setMatrixAt(i, o.matrix);
       }
       bars.instanceMatrix.needsUpdate = true;

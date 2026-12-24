@@ -1,5 +1,6 @@
 // 0-5 s  THE SUPERPOWER. Dark set. The year, the burst, the word, and Claude's quiet shove.
 import { THREE, PAL, E, seg, mix, kf, spring, ring, shake, squash, camera, CAM_Z, lightRig, mat, mesh, rbox, text3, glow, shock, burst, tint, group } from "./lib.js";
+import { speak } from "./voice.js";
 import { chatgpt, claude, pin } from "./objects.js";
 import { gptTalk, claudeWrite } from "./acting.js";
 
@@ -37,7 +38,7 @@ export function s1(stage) {
   const P = pin(); scene.add(P);
 
   const HIT = 1.42, PUSH = 3.42;
-  function update(t) {
+  function update(t, now) {
     // cursor blinks twice, then stretches into the light that finds the year
     const on = t < 0.2 || (t > 0.31 && t < 0.78);
     cur.visible = curGlow.visible = on;
@@ -68,7 +69,7 @@ export function s1(stage) {
     g.rotation.x = ring(t, 2.05, 0.16, 2.2, 4);
     const s0 = kf(t, [HIT, 1], [2.1, 1.16], [3.3, 1.16], [3.9, 0.98, E.io2]);
     const [sx, sy] = squash(t, 2.05, 0.12); g.scale.set(s0 * sx, s0 * sy, s0);
-    gptTalk(g, t, 1.5, 2.95);
+    gptTalk(g, t, 1.5, 2.95); speak(g, "gpt", now);
     // SUPER POWER, letter by letter
     letters.forEach((l, i) => {
       const t0 = 1.88 + i * 0.05, p = seg(t, t0, t0 + 0.4, E.outX); l.visible = t > t0;
@@ -78,7 +79,7 @@ export function s1(stage) {
     // Claude: one smooth slide, no hurry, ChatGPT happens to be in the way
     const cx = kf(t, [2.78, 9], [4.0, 1.86, E.io3]);
     CL.visible = t > 2.7; CL.position.set(cx, 2.14, 0.4);
-    c.rotation.y = kf(t, [2.9, -0.55], [4.1, -0.2, E.out2]); c.scale.setScalar(0.98);
+    c.rotation.y = kf(t, [2.9, -0.55], [4.1, -0.2, E.out2]); c.scale.setScalar(0.98); speak(c, "claude", now, 0.7);
     G.position.x = Math.min(0, cx - 3.35) + kf(t, [3.75, 0], [4.35, -0.34, E.out3]);
     g.rotation.z = -ring(t, PUSH, 0.3, 1.5, 2.8);
     claudeWrite(c, t, 3.35, 0.22);
