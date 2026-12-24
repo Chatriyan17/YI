@@ -1,26 +1,31 @@
-# Series bible: Old Tech vs New AI, hosted by Chatriyan
+# Series bible: AI vs AI, a design series by Chatriyan
 
 Every post is a conversational reel: a debate between characters, and the creator, Chatriyan,
 steps in as host to settle it with the lesson. The round number is the book section the post
 comes from (Round 1.1, Round 1.2 …). Format chosen by the creator on 23 Dec 2026, for all 72
 sections. Read this before writing a round, and update the scoreboard after it.
 
+**Names on screen** (the creator's concept, 24 Dec 2026): the series is **AI vs AI**, with the line
+"A design series by Chatriyan". The teams read **OLD AI** and **NEW AI**. Older scripts say "Old
+Tech" for the same team. Rounds the creator has named: 1.1 Communication, 1.2 Intuitiveness, 1.3
+Discoverability, 1.4 Cognitive load, 1.5 Trust, 1.6 Human behaviour.
+
 ## The two teams and the host
 
-- **OLD TECH**: the technology people used before 2022. Members are cast per round from the
+- **OLD AI**: the technology people used before 2022. Members are cast per round from the
   section: GOOGLE MAPS, KEYBOARD, YOUTUBE, OLD COMPUTER (menus, buttons, typed commands),
   TOUCH SCREEN and others. Proud, a bit grumpy, defensive about their place; they lose
   with jokes at their own expense. They are right more often than they get credit for.
 - **NEW AI**: the AI that arrived with the 2022 chat products. Members are cast per round:
   CHATGPT and CLAUDE by default, and later the AI types from the book (generative, agentic, automation, AI in
   the background). Confident, a little smug ("the superpower of 2022"). Not perfect: the book's
-  later sections give Old Tech real wins (prediction and hallucination 6.5, non-determinism 6.6,
+  later sections give Old AI real wins (prediction and hallucination 6.5, non-determinism 6.6,
   bias and sycophancy 6.7, user control 3.3 and 10.4, designing for when the AI is wrong 10.5).
   From chapter 9 on, New AI members can also debate each other.
 - **CHATRIYAN** (the host): the only human, and the creator himself. Lets the debate run, then
   steps in at the deciding moment with the book's lesson and term, sets the round's measure, calls
-  the result and keeps score. Calm, funny, on the viewer's side. Voice: the creator's standard
-  ElevenLabs voice (name still to confirm). Look: an illustrated version of the creator.
+  the result and keeps score. Calm, funny, on the viewer's side. On screen: a referee's coin (see
+  Look) until the creator sends a logo or 3D avatar.
 
 ## Characters and real brands
 
@@ -30,9 +35,8 @@ and YouTube by name, Keyboard as a generic character. Two guardrails keep that s
 1. **Every line a brand character says must be true about that product**: facts from the book,
    or public facts such as launch dates (ChatGPT launched in November 2022, Claude in March 2023).
    No made-up features, no false claims against another product. Banter stays friendly.
-2. **Name tags and the channel's own character designs, never the official logos or app icons**,
-   which are protected artwork. A character can hint at a product's colour, but it isn't a copy
-   of the logo.
+2. **Name tags and the channel's own objects, never the official logos or app icons**, which are
+   protected artwork.
 
 ## Rules for every round
 
@@ -51,20 +55,51 @@ and YouTube by name, Keyboard as a generic character. Two guardrails keep that s
 
 ## Scoreboard
 
-| Round | Section | Measure | Winner | Score (Old Tech–New AI) |
+| Round | Section | Measure | Winner | Score (Old AI–New AI) |
 |---|---|---|---|---|
 | 1.1 | AI before 2022, and the change in communication | things to learn before it helps you: 4 vs 0 | New AI | 0–1 |
 
-## Voices and looks
+## Look
 
-To choose before the first video: Chatriyan (the creator's standard ElevenLabs voice, name still
-to confirm) and one voice per recurring character. Record each `voice_id` here once chosen.
+Set by Round 1.1 (`video-agent/hyperframes/round-1-1`). Keep all of it in every round.
 
-Looks, first test (23 Dec 2026, `video-agent/hyperframes/round-1-1-cast-test`): flat cartoon
-characters on a dark purple stage, each with a name tag in its team colour (Old Tech amber, New AI
-teal, host pink). ChatGPT is a teal-outlined chat bubble, Claude a coral-outlined chat bubble with
-its tail on the other side, Google Maps a red map pin with a face, YouTube a red play-button circle,
-Keyboard a dark keyboard whose space bar is its mouth, Chatriyan a generic illustrated host until
-the creator sends a photo. To fix before the first real episode: give Chatriyan a clear "stop"
-pose (one palm out, not both hands at his head), give YouTube pupils, and draw every character
-about 1.3 to 1.5 times larger so they read on a phone.
+**Objects with a personality, no cartoon faces.** Each app is a 3D object, and its character is in how
+it moves.
+
+| Character | Object | Moves like |
+|---|---|---|
+| ChatGPT | Lavender chat bubble with three dots that talk | Overconfident: arrives too big, lands hard, bounces |
+| Claude | Pale lavender bubble with three lines that write themselves | Calm and sarcastic: one smooth slide, barely moves in a fight |
+| Google Maps | Brick map pin | The veteran: lands on its point, follows paths |
+| Keyboard | Black keyboard, white keys, brick space bar | Fast and argumentative: stuttering steps, rattling keys |
+| YouTube | Black player with a brick play button | Attention seeker: springs up, pumps, crowds the camera |
+| Chatriyan | A referee's coin, black and white stripes with a C | Controlled: one toss, lands square, never wobbles |
+
+**Colour, 60-30-10**, from the UXplained palette. Black and white count as one colour.
+
+| Share | Colour | Means |
+|---|---|---|
+| 60% | `#0B090B` and `#FFFFFF` | The studio, the type, Chatriyan |
+| 30% | Lavender `#A98CC7` | New AI, and the court it plays on |
+| 10% | Brick `#A84F49` | Old AI, and its home court |
+
+Nothing else gets a colour. Measure the split on the finished film (Round 1.1: 60, 28, 12).
+
+**The set** is a sports court with white lines and the round number painted on the floor. It takes the
+colour of the team that holds it, and splits down the middle when they meet. Dark scenes are black
+sets with one light. Type is Mona Sans.
+
+**In every round:** the chrome VS drop; the lights going out on STOP.; the coin-toss entrance; the hanging
+sign with the round and its measure; the scoreboard whose card flips; and the end card (the next round, "To
+be continued.", the series line), which ends on the cursor the film opened with, so the video loops.
+
+**Three signature transitions:** a scene turns into the next object (city, keyboard, player); the measure
+resolves in one move (four blocks, zero, speech bubble); the last object dives into the next episode.
+
+**Sound:** mechanical clicks, short hits, digital pops, and real silence. The argument's build-up stops
+dead just before STOP., and the cut to black is silent. Chatriyan has a two-note signature: it plays when he
+enters and again on the end card.
+
+## Voices
+
+The creator supplies the voiceover for every round (24 Dec 2026).

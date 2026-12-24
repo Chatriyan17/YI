@@ -54,16 +54,16 @@ export const CUES = [
  * Sounds: SFX Kit by Wyzowl, CC0 (see assets/sfx/CREDITS.md).
  */
 const keys = (t0, step, word, loud) => [...word].map((c, i) => [t0 + i * step, c === " " ? "keyboard-space-firm" : i % 2 ? "keyboard-letter-medium" : "keyboard-letter-firm", loud - (i % 2)]);
-/** the whole mix sits this much lower in the render, so nothing clips; tools/master.sh brings it back up behind a limiter */
+/** the whole mix sits this much lower in the render, so nothing clips; tools/finish.mjs brings it back up behind a limiter */
 export const HEADROOM = -6;
 export const SFX = [
   // 01 the cursor blinks, the light finds the year, ChatGPT bursts straight through it
   [0, "digital-blip-subtle", -21], [0.31, "digital-blip-subtle", -23], [0.62, "swish-hard", -23], [1.42, "riser-1s-strong", -19, { stop: 1 }],
-  [1.42, "cinematic-slam-big", -13], [1.42, "impact-heavy-hard", -13], [1.44, "appear-burst", -18], [1.78, "whoosh-medium-medium", -21], [2.05, "pop-large-in", -18],
+  [1.42, "cinematic-slam-big", -15], [1.42, "impact-heavy-hard", -13], [1.44, "appear-burst", -18], [1.78, "whoosh-medium-medium", -21], [2.05, "pop-large-in", -18],
   [2.12, "impact-medium-firm", -20], [2.38, "impact-medium-hard", -18],
   [3.39, "whoosh-slow-soft", -25], [3.42, "foley-plastic-touch", -18], [3.47, "pop-medium-out", -21], [3.52, "writing-pen-write", -27, { len: 0.9 }], [4.95, "whoosh-medium-hard", -19],
   // 02 Google Maps lands and the lights come on; years rewind; city, keyboard, player
-  [5, "impact-deep-hard", -13], [5, "impact-heavy-hard", -14], [5.03, "mechanical-switch-heavy", -18], [5.04, "appear-burst", -23],
+  [5, "impact-deep-hard", -15], [5, "impact-heavy-hard", -14], [5.03, "mechanical-switch-heavy", -18], [5.04, "appear-burst", -23],
   [5.6, "mechanical-ratchet-heavy", -20], [6.2, "mechanical-latch-heavy", -18], [6.42, "whoosh-slow-medium", -24],
   [6.22, "impact-light-firm", -25], [6.3, "impact-light-firm", -26], [6.38, "impact-light-firm", -25], [6.46, "impact-light-firm", -27], [6.54, "impact-light-firm", -26],
   [6.7, "impact-medium-firm", -20], [7.25, "whoosh-slow-soft", -26], [7.66, "tone-ding-mid", -21],
@@ -77,14 +77,14 @@ export const SFX = [
   [14.75, "pop-large-in", -22], [15.09, "pop-medium-bubble", -22], [15.41, "pop-large-in", -21], [15.72, "pop-medium-bubble", -21], [16.01, "pop-large-in", -20], [16.29, "pop-medium-bubble", -20],
   [16.55, "pop-large-in", -19], [16.79, "pop-medium-bubble", -19], [17.02, "pop-large-in", -18], [17.23, "pop-medium-bubble", -18], [17.43, "pop-large-in", -17], [17.61, "pop-medium-bubble", -17], [17.92, "riser-2s-strong", -19, { stop: 1 }],
   // 04 STOP. Lights out. A spot, a coin toss, the referee
-  [18.12, "cinematic-slam-massive", -12, { len: 0.95 }], [18.12, "impact-heavy-hard", -12], [18.14, "digital-power-down", -21, { len: 0.8 }],
+  [18.12, "cinematic-slam-massive", -13, { len: 0.95 }], [18.12, "impact-heavy-hard", -12], [18.14, "digital-power-down", -21, { len: 0.8 }],
   [19.1, "mechanical-switch-heavy", -14], [19.16, "move-spin", -23, { len: 0.95 }], [20.1, "impact-medium-hard", -18], [20.1, "foley-glass-touch", -20],
   [20.44, "whoosh-slow-medium", -24], [20.46, "sting-minimal-short", -17], [21.12, "pop-small-in", -27], [21.2, "pop-small-in", -27], [21.28, "pop-small-in", -27], [21.36, "pop-small-in", -27], [21.44, "pop-small-in", -27],
   // 05 the phone opens and the AI inside powers up; three jobs ping; an empty bubble waits
   [23.26, "whoosh-medium-medium", -21], [24.36, "digital-power-up", -20], [24.88, "whoosh-slow-medium", -24], [24.92, "shimmer-medium-soft", -25], [25.4, "digital-process-subtle", -30],
   [25.74, "tone-step-1", -22], [26.1, "tone-step-3", -22], [26.46, "tone-step-5", -22], [27.22, "whoosh-medium-soft", -23], [27.54, "mechanical-latch-heavy", -17], [27.64, "pop-large-bubble", -16],
   [28.8, "whoosh-fast-hard", -18], [28.9, "impact-heavy-firm", -16], [29.08, "impact-heavy-firm", -15], [29.26, "impact-heavy-hard", -14], [29.26, "boom-hit-medium", -18],
-  [29.9, "whoosh-medium-soft", -23], [30.2, "cinematic-drum-big", -13], [30.2, "impact-heavy-hard", -14],
+  [29.9, "whoosh-medium-soft", -23], [30.2, "cinematic-drum-big", -15], [30.2, "impact-heavy-hard", -14],
   // 06 the experiment: four lessons land one note higher each time, the 4 falls, a friend talks, it all comes to zero
   [31.36, "whoosh-fast-medium", -22], [31.42, "mechanical-latch-heavy", -16], [32.56, "whoosh-fast-medium", -22], [32.62, "impact-heavy-firm", -14], [32.62, "impact-medium-hard", -17], [32.7, "mechanical-ratchet-light", -26],
   [32.8, "digital-blip-clear", -25], [33.24, "digital-blip-clear", -23],
@@ -92,7 +92,7 @@ export const SFX = [
   [33.98, "impact-heavy-firm", -16], [34, "tone-step-2", -18], [34.33, "click-button-firm", -21],
   [34.54, "impact-heavy-firm", -15], [34.56, "tone-step-3", -17], [34.7, "keyboard-typing-quick-short", -25, { len: 0.38 }],
   [35.1, "impact-heavy-hard", -14], [35.12, "tone-step-4", -16], [35.3, "data-tick", -23], [35.42, "data-tick", -23], [35.54, "data-tick", -23],
-  [36.46, "whoosh-fast-hard", -18], [36.55, "cinematic-drum-massive", -12, { len: 1.5 }], [36.55, "impact-heavy-hard", -12],
+  [36.46, "whoosh-fast-hard", -18], [36.55, "cinematic-drum-massive", -14, { len: 1.5 }], [36.55, "impact-heavy-hard", -12],
   [38.02, "whoosh-medium-medium", -21], [38.12, "impact-heavy-hard", -14], [38.12, "pop-large-in", -16], [38.5, "whoosh-medium-soft", -22],
   [38.72, "appear-flip-quick", -24], [38.78, "appear-flip-quick", -23], [38.84, "appear-flip-quick", -22], [38.92, "pop-medium-in", -18], [39.04, "keyboard-typing-quick-short", -20],
   [39.82, "notification-message-out-clear", -17], [39.96, "notification-message-in-clear", -19],
@@ -114,6 +114,6 @@ export const SFX = [
   // the voice note: press, record, let go, dive, black. Silence. Next round
   [57.5, "pop-medium-bubble", -18], [58.38, "click-rocker-firm", -18], [58.44, "digital-blip-clear", -18], [58.5, "data-progress-long", -26], [59.28, "data-tick", -24], [60.18, "data-tick", -24],
   [60.42, "notification-message-out-soft", -18], [61.08, "whoosh-slow-hard", -19, { len: 0.66 }], [61.38, "riser-1s-strong", -16, { stop: 1 }],
-  [61.74, "impact-heavy-hard", -15], [61.94, "cinematic-slam-big", -12], [61.94, "impact-heavy-hard", -13], [62.18, "keyboard-typing-quick-medium", -25, { len: 1.0 }],
+  [61.74, "impact-heavy-hard", -15], [61.94, "cinematic-slam-big", -14], [61.94, "impact-heavy-hard", -13], [62.18, "keyboard-typing-quick-medium", -25, { len: 1.0 }],
   [63.04, "sting-minimal-short", -18], [63.28, "keyboard-typing-quick-short", -26], [64.64, "digital-blip-subtle", -23],
 ];
