@@ -1,8 +1,8 @@
 // node tools/render.mjs <picture | captions | join | all> [from,to] : renders the film in two layers and lays one over the other
 //   picture   the 3D film without captions, in 3-second pieces, three at a time (slow: about 45 frames a minute here)
-//   captions  the captions alone, see-through (about two minutes)
+//   captions  the captions alone, see-through (about a minute; always drawn afresh)
 //   join      both together: renders/master.mp4, still silent. tools/finish.mjs adds the sound
-// Pieces that exist are kept, so a stopped render carries on where it was. After a change, name the film seconds that
+// Picture pieces that exist are kept, so a stopped render carries on where it was. After a change, name the film seconds that
 // changed ("picture 24,31") and only those pieces are drawn again. A new voice line that moves nothing needs only captions + join.
 import { execFileSync, spawn } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
@@ -30,7 +30,7 @@ const render = (dir, [a, b], out, log, more) => new Promise((ok) => {
 async function draw(kind, list, ext, more) {
   const dir = work + kind + "/", t0 = Date.now(); mkdirSync(dir, { recursive: true });
   for (const f of readdirSync(dir)) if (!list.some((p) => f.startsWith(name(p)))) rmSync(dir + f, { recursive: true }); // pieces of an older cut
-  const [x, y] = (span || "").split(",").map(Number), again = (p) => span && p[0] < y * FPS && p[1] > x * FPS, queue = list.filter((p) => again(p) || !existsSync(dir + name(p) + ext)); let bad = 0, done = 0;
+  const [x, y] = (span || "").split(",").map(Number), again = (p) => kind === "captions" || (span && p[0] < y * FPS && p[1] > x * FPS), queue = list.filter((p) => again(p) || !existsSync(dir + name(p) + ext)); let bad = 0, done = 0;
   await Promise.all(Array.from({ length: Math.min(LANES, queue.length) }, async (_, lane) => {
     const proj = layer(kind, lane);
     for (let p = queue.shift(); p; p = queue.shift()) {
