@@ -35,7 +35,13 @@ const groups = CUES.map(([a, b, who, text, fix = {}], n) => {
   // words arrive over the first 72% of the line, by length, unless the table pins them
   const flat = lines.flat(), len = flat.map((w) => w.length + 1.5), tot = len.reduce((x, y) => x + y, 0), at = []; let c = 0;
   flat.forEach((w, i) => { at.push(a + 0.06 + ((b - a) * 0.72 * c) / tot); c += len[i]; });
-  Object.entries(fix).forEach(([i, t]) => { const k = +i, shift = t - at[k]; for (let j = k; j < at.length; j += 1) at[j] = Math.min(b - 0.25, at[j] + shift); });
+  let from = 0; // words between two pinned ones keep their order: squeezed in if the second pin comes early
+  Object.entries(fix).forEach(([i, t]) => {
+    const k = +i, shift = t - at[k];
+    if (k > from + 1 && at[k - 1] > t - 0.04) { const t0 = at[from], c0 = at[k]; for (let j = from + 1; j < k; j += 1) at[j] = t0 + ((t - t0) * (at[j] - t0)) / (c0 - t0); }
+    for (let j = k; j < at.length; j += 1) at[j] = Math.min(b - 0.25, at[j] + shift);
+    from = k;
+  });
   let k = 0; const html = lines.map((l) => `<span class="line">${l.map((w) => `<span class="w" id="w${n}-${k++}">${esc(w)}</span>`).join(" ")}</span>`).join("");
   const [name, team] = WHO[who], s = toFilm(a), e = toFilm(b);
   return { html: `      <div class="cue clip" id="c${n}" data-start="${f(s)}" data-duration="${f(e - s)}" data-track-index="1"><div class="card" id="k${n}"><span class="tag ${team}">${name}</span><span class="txt" style="font-size:${size}px">${html}</span></div></div>`,
