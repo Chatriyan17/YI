@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design for AI · post 1 hook test</title>
+<style>
+@font-face{font-family:"Baloo 2";font-weight:800;src:url(assets/baloo2-800.woff2) format("woff2")}
+html,body{margin:0;height:100%;background:#120a2c;overflow:hidden}
+body{display:grid;place-items:center;font-family:"Baloo 2"}
+canvas{display:block}
+#dbg{position:fixed;left:16px;right:16px;bottom:14px;display:none;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;background:#120a2ce0;color:#fff;font:600 14px/1 system-ui,sans-serif}
+#dbg button{font:inherit;color:inherit;background:#4a2b96;border:0;border-radius:7px;padding:9px 13px;min-width:62px;cursor:pointer}
+#dbg input{flex:1}
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<audio id="vo" preload="auto"></audio>   <!-- src="audio/vo.mp3" once the ElevenLabs audio arrives -->
+<audio id="sfx" preload="auto"></audio>  <!-- src="audio/sfx.wav" -->
+<div id="dbg"><button>Pause</button><input type="range" min="0" max="1000" value="0" aria-label="Time"><button>1x</button><span></span></div>
+<script src="engine.js"></script>
+<script src="cast.js"></script>
+<script src="story.js"></script>
+<script src="player.js"></script>
+<script>document.fonts.load('800 40px "Baloo 2"').then(() => OPENER.seek && OPENER.tl.time(OPENER.tl.time()));</script>
+</body>
+</html>
