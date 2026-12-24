@@ -7,7 +7,7 @@ sections. Read this before writing a round, and update the scoreboard after it.
 
 **Names on screen** (the creator's concept, 24 Dec 2026): the series is **AI vs AI**, with the line
 "A design series by Chatriyan". The teams read **OLD AI** and **NEW AI**. Older scripts say "Old
-Tech" for the same team. Rounds the creator has named: 1.1 Communication, 1.2 Intuitiveness, 1.3
+Tech" for the same team. The channel's own name is still to come from the creator: never invent one. Rounds the creator has named: 1.1 Communication, 1.2 Intuitiveness, 1.3
 Discoverability, 1.4 Cognitive load, 1.5 Trust, 1.6 Human behaviour.
 
 ## The two teams and the host
@@ -61,48 +61,47 @@ and YouTube by name, Keyboard as a generic character. Two guardrails keep that s
 
 ## Look
 
-Set by Round 1.1 (`video-agent/hyperframes/round-1-1`). Keep all of it in every round.
+The creator asked on 24 Dec 2026 for the whole round in the style of one reel. Round 1.1 (`video-agent/hyperframes/round-1-1`) is
+that look, and `STORYBOARD.md` there says what was taken from the reel (techniques only: not its character, road, words or branding).
+Keep all of it in every round.
 
-**Objects with a personality, no cartoon faces.** Each app is a 3D object, and its character is in how
-it moves.
+**One endless sand-coloured space, no hard cuts.** Every scene is a set on the same floor, and the camera flies from one to the next
+in 0.15 to 0.3 s, blurred. Something moves in every frame.
+
+**Objects with a personality, no cartoon faces.** Each app is a soft clay object, and its character is in how it moves.
 
 | Character | Object | Moves like |
 |---|---|---|
-| ChatGPT | Lavender chat bubble with three dots that talk | Overconfident: arrives too big, lands hard, bounces |
-| Claude | Pale lavender bubble with three lines that write themselves | Calm and sarcastic: one smooth slide, barely moves in a fight |
-| Google Maps | Brick map pin | The veteran: lands on its point, follows paths |
-| Keyboard | Black keyboard, white keys, brick space bar | Fast and argumentative: stuttering steps, rattling keys |
-| YouTube | Black player with a brick play button | Attention seeker: springs up, pumps, crowds the camera |
-| Chatriyan | A referee's coin, black and white stripes with a C | Controlled: one toss, lands square, never wobbles |
+| ChatGPT | Lavender chat bubble with three dots that talk | Overconfident: drops in, flexes, bounces |
+| Claude | Pale lavender bubble with three lines that write themselves | Calm and dry: one neat hop, then fixes the others' spelling |
+| Google Maps | Black map pin | The veteran: slams down on its point, then leads the way |
+| Keyboard | Black keyboard, white keys | Fast and argumentative: keys rattle with every syllable |
+| YouTube | Black player with a white play button | Attention seeker: fans out videos, plays before anybody asked |
+| Chatriyan | A referee's coin, black and white stripes with a C | Controlled: comes level, lands on the tip |
+| **You** | A small brick-coloured cursor | The viewer. Thrown about by all of them, and in every shot |
 
-**Colour, 60-30-10**, from the UXplained palette. Black and white count as one colour.
+**Lettering:** Gantari Black for headlines, captions and 3D words, JetBrains Mono for small labels. (The reel's own font, Avenir Next
+Heavy, is a paid Apple font. If the creator buys a licence, it can replace Gantari.)
 
-| Share | Colour | Means |
-|---|---|---|
-| 60% | `#0B090B` and `#FFFFFF` | The studio, the type, Chatriyan |
-| 30% | Lavender `#A98CC7` | New AI, and the court it plays on |
-| 10% | Brick `#A84F49` | Old AI, and its home court |
+**Colour:** sand `#F7E8D5` for the space, black `#0B090B` and white for type, Old AI and Chatriyan, lavender `#A98CC7` for New AI, brick
+`#A84F49` for you and for whatever counts against you. Lavender and brick are the UXplained palette. Nothing else gets a colour. The
+creator's 60-30-10 rule holds inside the set: black and white most, lavender second, brick least.
 
-Nothing else gets a colour. Measure the split on the finished film (Round 1.1: 61.5, 27.6, 10.8).
+**On top of the picture,** always in the same places: a headline in two steps (a big black line, then the second line on a black
+label), captions in a black pill with the spoken word on a lavender chip and the speaker's name above, and a progress line that
+plants a flag for every fact (some start as a question and turn into the answer).
 
-**The set** is a sports court with white lines and the round number painted on the floor. It takes the
-colour of the team that holds it, and splits down the middle when they meet. Dark scenes are black
-sets with one light. Type is Mona Sans.
+**The intro** comes right after the hook, never before it. The host says "Stop.", everybody freezes, and two doors slam shut on the p:
+AI, VS, AI, the round, the series line, all in 2.8 s with the series' own sting. They open on the host's first sentence.
 
-**No strobing.** Flashing can trigger seizures in photosensitive viewers, so nothing may flash more than three
-times a second over a quarter of the view. Impacts are one heavy swing, not a rattle. Things that spin or
-rush past go dim, slow down, or hold still on screen. `tools/flash.py` in the round's project measures it.
+**Two versions of every round:** YouTube ends on a SUBSCRIBE button, Instagram on FOLLOW. The whole cast stands behind it, and you
+press it. Only that button differs. The channel's name goes in `CHANNEL` (`src/script.js`) and shows in the intro, by the progress
+line and at the foot of the button.
 
-**In every round:** the chrome VS drop; the lights going out on STOP.; the coin-toss entrance; the hanging
-sign with the round and its measure; the scoreboard whose card flips; and the end card (the next round, "To
-be continued.", the series line), which ends on the cursor the film opened with, so the video loops.
+**No strobing.** Flashing can trigger seizures in photosensitive viewers, so nothing may flash more than three times a second over a
+quarter of the view. `tools/flash.py` in the round's project measures it.
 
-**Three signature transitions:** a scene turns into the next object (city, keyboard, player); the measure
-resolves in one move (four blocks, zero, speech bubble); the last object dives into the next episode.
-
-**Sound:** mechanical clicks, short hits, digital pops, and real silence. The argument's build-up stops
-dead just before STOP., and the cut to black is silent. Chatriyan has a two-note signature: it plays when he
-enters and again on the end card.
+**Sound:** one sound per thing that moves, big hits just after the key word, a sting in the intro and one on the button.
 
 ## Voices
 
@@ -118,5 +117,5 @@ ElevenLabs voices, asked for by the creator on 24 Dec 2026. Keep the same voice 
 | YouTube | Liam | The showman |
 
 These are the channel's own readings, not imitations of the products' real voices. Whoever speaks moves with their
-own voice: bubbles, pin and player swell with each syllable, the keyboard's space bar goes down, and the light round
-Chatriyan's coin pulses. If the creator records a part, the recording replaces that voice.
+own voice: bubbles, pin and player swell with each syllable, the keyboard's keys go down, and a line across the
+scene moves with Chatriyan's. If the creator records a part, the recording replaces that voice.

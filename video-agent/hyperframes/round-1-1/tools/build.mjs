@@ -89,7 +89,7 @@ const heads = HEADS(), SMALL = 87, hud = [], move = [];
 heads.forEach(([t0, one, two, t2, { steps = [] } = {}], n) => {
   if (!one) return; const end = heads[n + 1] ? heads[n + 1][0] : DURATION, big = Math.min(148, Math.floor(BOX / em(one, "head", -0.022))), small = Math.min(SMALL, big), at2 = Math.max(t2, t0 + 0.3);
   const words = [[at2, two], ...steps], size = Math.min(106, Math.floor((BOX - 64) / Math.max(...words.map(([, w]) => em(w, "head", -0.008))))), h = Math.round(size * 0.668 + 48);
-  hud.push(`      <div class="head clip" id="h${n}" data-start="${f(t0)}" data-duration="${f(end - t0)}" data-track-index="0"><div class="in" id="n${n}"><div class="one" id="o${n}" style="font-size:${big}px;top:${Math.round(317 - big / 2)}px">${esc(one)}</div>${words.map(([, w], k) => `<div class="two" id="t${n}-${k}"><span style="font-size:${size}px;height:${h}px;line-height:${h}px">${esc(w)}</span></div>`).join("")}</div></div>`);
+  hud.push(`      <div class="head clip" id="h${n}" data-start="${f(t0)}" data-duration="${f(end - t0)}" data-track-index="0"><div class="in" id="n${n}"><div class="one" id="o${n}" style="font-size:${big}px;top:${(319 - big * 0.36).toFixed(1)}px">${esc(one)}</div>${words.map(([, w], k) => `<div class="two" id="t${n}-${k}"><span style="font-size:${size}px;height:${h}px;line-height:${h}px">${esc(w)}</span></div>`).join("")}</div></div>`);
   move.push(`      [${n}, ${f(t0)}, ${f(end)}, ${(small / big).toFixed(3)}, [${words.map(([t]) => f(Math.max(at2, t))).join(", ")}]],`);
 });
 const px = (t) => Math.round(X0 + (BOX * t) / DURATION), clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`, flags = [], plant = [];
@@ -106,7 +106,7 @@ writeFileSync(root + "compositions/hud.html", `<!-- built by tools/build.mjs fro
       #hud { position: absolute; inset: 0; font-family: "Gantari", sans-serif; font-weight: 900; color: ${C.black}; }
       #hud .fog { position: absolute; left: 0; right: 0; top: 1096px; bottom: 0; background: linear-gradient(to bottom, rgba(247, 232, 213, 0) 0, rgba(247, 232, 213, 0.5) 80px, ${C.cream} 170px); }
       #hud .head, #hud .in { position: absolute; left: 0; top: 0; width: 1080px; height: 560px; }
-      #hud .one { position: absolute; left: 0; width: 1080px; text-align: center; line-height: 1; letter-spacing: -0.022em; white-space: nowrap; -webkit-text-stroke: 3.4px ${C.black}; paint-order: stroke fill; }
+      #hud .one { position: absolute; left: 0; width: 1080px; text-align: center; line-height: 0.72; letter-spacing: -0.022em; white-space: nowrap; -webkit-text-stroke: 3.4px ${C.black}; paint-order: stroke fill; }
       #hud .two { position: absolute; left: 0; top: 362px; width: 1080px; text-align: center; opacity: 0; }
       #hud .two span { display: inline-block; padding: 0 28px; border-radius: 15px; background: ${C.black}; color: ${C.white}; letter-spacing: -0.008em; white-space: nowrap; -webkit-text-stroke: 2.6px ${C.white}; paint-order: stroke fill; }
       #hud .bar { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }

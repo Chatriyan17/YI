@@ -1,24 +1,23 @@
 // The hook: ChatGPT claims 2022, Claude shows up right after, and three older AIs object, one place further back in time each.
 import { THREE, PAL, E, seg, mix, kf, clamp, ring, rng, spring, tint, label, blob, card, decal, print, rr, face, pop, drop, hop, jolt, put, shock, burst, floor, mesh, group, extrude, mat } from "./lib.js";
 import * as O from "./objects.js";
-import { at } from "./script.js";
+import { CUE } from "./script.js";
 
 const WORDS = ["soon", "there", "later", "tomorrow", "tonight", "again"];
 export function hook(scene, { cam }) {
   const root = new THREE.Group(); scene.add(root); const add = (o) => (root.add(o), o);
   // moments
-  const LAND = 0.22, SUPER = at("gpt1", 2), Y22 = at("gpt1", 4), CL = at("claude1", 3) + 0.12, PIN = at("maps1", 0.35), FLY = at("maps1", 1) - 0.04, TRAF = at("maps1", 4), Y18 = at("maps1", 6);
-  const KB = at("kb1"), GUESS = at("kb1", 2), WORD = at("kb1", 5) + 0.06, YT = at("yt1"), PICK = at("yt1", 1), NEXTV = at("yt1", 3), VID = at("yt1", 4) + 0.1, WE = at("maps2"), AI1 = at("maps2", 2), FIRST = at("maps2", 3) + 0.12, WHY = at("kb2"), LOVE = at("kb2", 4), END = at("stop") + 0.35;
+  const { LAND, SUPER, Y22, CL, PIN, FLY, TRAF, Y18, KB, GUESS, WORD, YT, PICK, NEXTV, VID, WE, AI1, FIRST, WHY, LOVE, STOP } = CUE.hook, END = CUE.intro.SLAM;
 
   add(floor(0, -60, 96, 200)); add(O.cord([[-9, 0.05, 34], [-2, 0.05, 14], [0, 0.05, 0], [2, 0.05, -20], [-0.9, 0.05, -41], [0.5, 0.05, -56], [4, 0.05, -72], [0, 0.05, -86], [-4, 0.05, -98], [-0.5, 0.05, -104], [2.4, 0.05, -112]]));
   // ---- 2022
   const y22 = add(O.standing("2022", 1.5, { track: 0.05, depth: 0.7 })), g = add(O.chatgpt()), c = add(O.claude()), lg = add(label("CHATGPT", { h: 0.5 })), lc = add(label("CLAUDE", { h: 0.5 })), sh = add(blob(9, 3.4, 0.36)); sh.position.z = 0.2;
   const s1 = add(shock(PAL.white)), b1 = add(burst(26, 3, { size: 0.17, speed: 8, up: 4, colors: [PAL.white, PAL.white, PAL.lav] })), s2 = add(shock(PAL.white)), s3 = add(shock(PAL.white, { w: 0.06 })), halo = add(shock(PAL.white, { flat: false, w: 0.05 })), halo2 = add(shock(PAL.lav, { flat: false, w: 0.05 }));
   // ---- the years on the way back
-  ["2021", "2020", "2019"].forEach((y, i) => { const d = add(decal(8, 3.4, (x, w, h) => print(x, y, w / 2, h - 0.5, 2.4, { set: "head", color: "#DCC7AE" }), { ppu: 60 })); d.rotation.x = -Math.PI / 2; d.scale.y = 1.7; d.position.set([1.4, 1.6, 0.4][i], 0.02, [-12, -21, -30][i]); });
+  const years = ["2021", "2020", "2019"].map((y, i) => { const d = add(decal(8, 3.4, (x, w, h) => print(x, y, w / 2, h - 0.5, 2.4, { set: "head", color: "#DCC7AE" }), { ppu: 60 })); d.rotation.x = -Math.PI / 2; d.scale.y = 1.7; d.position.set([1.4, 1.6, 0.4][i], 0.02, [-12, -21, -30][i]); return d; });
   // ---- 2018: the map, the jam, the way around it
   const M = [0, -46], AV = -0.9, tile = add(card(8.4, 8.4, 0.5, (x) => {
-    x.fillStyle = "#EFE1D2"; [[0.25, 0.25, 2.75, 1.35], [0.25, 1.85, 2.75, 2.5], [0.25, 4.6, 2.75, 1.6], [0.25, 6.45, 2.75, 1.7], [3.95, 0.25, 1.8, 1.45], [6.25, 0.25, 1.9, 1.45], [3.95, 2.2, 1.8, 2.0], [6.25, 2.2, 1.9, 2.6], [3.95, 4.4, 1.8, 1.9], [6.25, 5.0, 1.9, 1.3], [3.95, 6.8, 1.8, 1.35], [6.25, 6.8, 1.9, 1.35]].forEach(([a, b, w, h]) => { rr(x, a, b, w, h, 0.14); x.fill(); });
+    x.fillStyle = PAL.bg; [[0.25, 0.25, 2.75, 1.35], [0.25, 1.85, 2.75, 2.5], [0.25, 4.6, 2.75, 1.6], [0.25, 6.45, 2.75, 1.7], [3.95, 0.25, 1.8, 1.45], [6.25, 0.25, 1.9, 1.45], [3.95, 2.2, 1.8, 2.0], [6.25, 2.2, 1.9, 2.6], [3.95, 4.4, 1.8, 1.9], [6.25, 5.0, 1.9, 1.3], [3.95, 6.8, 1.8, 1.35], [6.25, 6.8, 1.9, 1.35]].forEach(([a, b, w, h]) => { rr(x, a, b, w, h, 0.14); x.fill(); });
     x.fillStyle = PAL.black; x.fillRect(4.2 + AV - 0.36, 0, 0.72, 8.4); x.strokeStyle = "#fff"; x.lineWidth = 0.05; x.setLineDash([0.22, 0.2]); x.beginPath(); x.moveTo(4.2 + AV, 0); x.lineTo(4.2 + AV, 8.4); x.stroke();
   }, { ppu: 95 })); tile.rotation.x = -Math.PI / 2; tile.position.set(M[0], 0.16, M[1]); const tsh = add(blob(13, 12, 0.3)); tsh.position.z = M[1] + 0.4;
   const cars = Array.from({ length: 8 }, (_, i) => { const q = add(group(mesh(new THREE.BoxGeometry(0.46, 0.26, 0.78), mat.white(), { x: 0, y: 0.17, z: 0 }), mesh(new THREE.BoxGeometry(0.4, 0.2, 0.4), mat.black(), { x: 0, y: 0.36, z: 0.04 }))); q.userData.z = 2.05 - i * 0.98; return q; });
@@ -49,9 +48,10 @@ export function hook(scene, { cam }) {
       [KB + 0.16, { look: [4, 2.45, -72], d: 31, yaw: -0.24, pitch: 0.09 }, E.io4], [YT - 0.2, { look: [4, 2.45, -72], d: 30, yaw: -0.06, pitch: 0.11 }, E.sine],
       [YT + 0.18, { look: [-4, 2.55, -98], d: 31.5, yaw: 0.26, pitch: 0.09 }, E.io4], [WE - 0.28, { look: [-4, 2.55, -98], d: 30, yaw: 0.1, pitch: 0.11 }, E.sine],
       [WE + 0.12, { look: [-3.95, 1.75, -97.4], d: 30, yaw: 0.02, pitch: 0.12 }, E.io3], [WHY - 0.12, { look: [-3.95, 1.75, -97.4], d: 28.8, yaw: -0.1, pitch: 0.13 }, E.sine],
-      [WHY + 0.7, { look: [-2.0, 2.2, -103], d: 34, yaw: -0.16, pitch: 0.3 }, E.io3], [END, { look: [-2.35, 2.35, -103], d: 35, yaw: -0.24, pitch: 0.29 }, E.sine],
+      [WHY + 0.7, { look: [-2.0, 2.2, -103], d: 34, yaw: -0.16, pitch: 0.3 }, E.io3], [STOP, { look: [-2.35, 2.35, -103], d: 35, yaw: -0.24, pitch: 0.29 }, E.sine], [STOP + 0.12, { look: [-1.9, 2.45, -103], d: 30, yaw: -0.24, pitch: 0.29, roll: 0.035 }, E.out3],
     ],
-    update(T) {
+    update(now) {
+      const T = Math.min(now, STOP + 0.03); // "Stop.": everybody freezes
       const show = (o, a, b) => { o.visible = T >= a && T < b; return o.visible; };
       // 2022
       if ([y22, g, c, lg, lc, sh].map((o) => show(o, -1, FLY + 0.5))[0]) {
@@ -59,7 +59,8 @@ export function hook(scene, { cam }) {
         put(g, x, 1.5 + d.y + j * 1.1, 0, 0.74 * f, d.s); g.rotation.z = ring(T, CL, 0.16, 2.2, 5) - ring(T, PIN, 0.12, 2.4, 5) + 0.05 * Math.sin(T * 2.2); g.rotation.y = 0.12 * Math.sin(T * 1.3); g.userData.talk(T, 1);
         y22.userData.letters.forEach((l, i) => { const a = Y22 + i * 0.085, p = seg(T, a, a + 0.36, E.out3); l.rotation.y = Math.PI * 2 * p; l.position.y = jolt(T, a, 0.35, 0.36) + jolt(T, PIN + 0.02 * i, 0.4) - 0.1 * Math.exp(-9 * Math.max(0, T - LAND)) * (T > LAND ? 1 : 0); tint(l.userData.mesh.material.color, "#1D191E", "#A083C2", seg(T, a + 0.05, a + 0.13)); });
         const q = hop(T, CL - 0.46, CL, [6.4, 1.5, 2.5], [1.5, 1.5, 0], 1.6); c.visible = T > CL - 0.46; put(c, q.x, q.y + jolt(T, PIN, 0.45, 0.3), q.z, 0.74, q.s); c.rotation.z = -0.35 * (1 - seg(T, CL - 0.46, CL)) + ring(T, CL, -0.06, 2, 5) + ring(T, PIN, 0.1, 2.4, 5); c.rotation.y = -0.16; c.userData.write(T, CL + 0.05); c.userData.talk(T);
-        lg.position.set(x - 0.05, 1.62 + j, 1.2); lg.scale.setScalar(pop(T, LAND + 0.12, FLY - 0.2)); face(lg, cam); lc.position.set(1.62, 1.62 + j, 1.2); lc.scale.setScalar(pop(T, CL + 0.12, FLY - 0.2)); face(lc, cam); sh.userData.lift(0);
+        const sink = seg(T, FLY - 0.03, FLY + 0.2, E.in2); y22.position.y = -3 * sink; g.position.y -= 5.4 * sink; c.position.y -= 5.4 * sink; // the claim drops away as the pin takes off
+        lg.position.set(x - 0.05, 1.62 + j, 1.2); lg.scale.setScalar(pop(T, LAND + 0.12, FLY - 0.2)); face(lg, cam); lc.position.set(1.62, 1.62 + j, 1.2); lc.scale.setScalar(pop(T, CL + 0.12, FLY - 0.2)); face(lc, cam); sh.userData.lift(9 * sink);
       }
       s1.position.y = 1.54; s1.userData.run(T, LAND, { from: 1, to: 6.5 }); b1.userData.run(T, LAND, [0, 1.6, 0.2]); s2.position.set(1.5, 1.54, 0); s2.userData.run(T, CL, { to: 4 }); [halo, halo2].forEach((h, i) => { h.position.set(0, 2.9, -1.6); h.userData.run(T, SUPER + 0.12 + i * 0.16, { from: 1.4, to: 5.2, dur: 0.55 }); });
       // Google Maps drops in front of them, then leads the way to 2018
@@ -70,9 +71,10 @@ export function hook(scene, { cam }) {
         pin.userData.talk(T, 1); psh.visible = true; psh.position.set(pin.position.x, T > FLY + 0.3 && T < WE - 0.35 ? 0.185 : 0.01, pin.position.z + 0.1); psh.userData.lift(pin.position.y);
       } else psh.visible = false;
       s3.position.set(0, 0.03, 2.6); s3.userData.run(T, PIN, { from: 0.6, to: 7 });
-      // the map
+      // the map (the years fade while the camera races over them: at that speed they would only flicker)
+      years.forEach((d) => { d.material.opacity = 1 - 0.75 * seg(T, FLY, FLY + 0.16); });
       if ([tile, tsh, lt, y18, way, ...cars].map((o) => show(o, FLY, KB + 0.1))[0]) {
-        cars.forEach((q, i) => { q.position.set(M[0] + AV, 0.16, M[1] + q.userData.z + 0.05 * Math.sin(T * 9 + i * 2)); q.rotation.x = 0.03 * Math.sin(T * 13 + i); }); const u = seg(T, FLY + 0.42, Y18 + 0.12, E.io2); way.userData.line((s) => along(Math.max(0.002, u) * s)); way.visible = u > 0.01;
+        cars.forEach((q, i) => { q.position.set(M[0] + AV, 0.16, M[1] + q.userData.z + 0.05 * Math.sin(T * 9 + i * 2)); q.rotation.x = 0.03 * Math.sin(T * 13 + i); q.scale.setScalar(pop(T, FLY + 0.47 + 0.035 * (7 - i))); }); const u = seg(T, FLY + 0.42, Y18 + 0.12, E.io2); way.userData.line((s) => along(Math.max(0.002, u) * s)); way.visible = u > 0.01;
         lt.position.set(M[0] + AV - 0.4, 1.5, M[1] + 0.3); lt.scale.setScalar(pop(T, TRAF)); face(lt, cam); const e = drop(T, Y18 + 0.06, 0, { amp: 0.35 }), up = seg(T, Y18 - 0.12, Y18 + 0.06, E.out3); y18.position.set(2.35, 0.17 - 1.6 * (1 - up), M[1] - 3.2); y18.scale.set(1 - 0.4 * e.s * up, 1 + e.s * up, 1); y18.visible = up > 0;
       }
       s4.position.set(M[0] + AV, 0.19, M[1] - 3.1); s4.userData.run(T, FLY + 0.6, { from: 0.4, to: 3.4 });

@@ -1,14 +1,14 @@
 // Why it is zero: you have been talking since you were one. Then the answer to the round's question: 2022 made it go both ways.
 import { THREE, PAL, E, seg, mix, clamp, ring, label, blob, print, face, pop, hop, jolt, put, shock, burst, floor, mesh, group, mat } from "./lib.js";
 import * as O from "./objects.js";
-import { at } from "./script.js";
+import { CUE } from "./script.js";
 import { loud } from "./voice.js";
-import { ZP, TAU, DIVE } from "./d-measure.js";
+import { ZP, TAU } from "./d-measure.js";
 
 export const P = [ZP[0], 0, -104], R = [P[0] + 18, 0, -104];
 export function talk(scene, { cam }) {
   const root = new THREE.Group(); scene.add(root); const add = (o) => (root.add(o), o);
-  const GO = DIVE(), ONE = at("me7", 1) - 0.05, FOUR = at("me7", 2) + 0.02, NOW = at("me7", 5) - 0.02, THATS = at("me8"), CHANGED = at("me8", 2), Y22 = at("me8", 4), COMM = at("me8", 5), OUT = at("win") - 0.1;
+  const { GO, ONE, FOUR, NOW, THATS, CHANGED, Y22, COMM, OUT } = CUE.talk;
   add(floor(P[0] + 14, P[2], 100, 60));
   // ---- growing up
   const age = [[-2.5, 0.4, "mama", 0.7, "AGE 1", ONE], [-0.42, 0.62, "why?", 0.86, "AGE 4", FOUR], [2.08, 0.88, "hey!", 1.12, "NOW", NOW]].map(([x, k, w, h, l, t], i) => ({ x, k, h, t, c: i < 2 ? add(O.cursor()) : null, b: add(O.bubble(w, { h, fill: i === 2 ? PAL.brick : PAL.white, ink: i === 2 ? PAL.white : PAL.black, edge: i === 2 ? 0 : 0.055, side: -1 })), l: add(label(l, { h: 0.46 })), s: add(blob(1.9 * k, 0.9 * k, 0.4)) }));

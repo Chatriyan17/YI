@@ -26,8 +26,13 @@ conversational reel: characters debate, and the creator (Chatriyan) steps in as 
 with the book's lesson; the round number is the book section. Read the series bible
 `video-agent/series/rivalry.md` before writing a round, follow its rules (the section decides
 the winner, every round has a checkable measure, brand characters only say true things and never
-use official logos) and its look (objects with a personality instead of cartoon faces, the 60-30-10
-palette, the same set, referee entrance and ending), and update its scoreboard.
+use official logos) and its look (the style of the reel the creator chose: one sand-coloured space
+without hard cuts, clay objects with a personality instead of cartoon faces, headline, captions and
+progress line in fixed places, the intro right after the hook), and update its scoreboard.
+
+**Every video is made twice:** YouTube ends on SUBSCRIBE, Instagram on FOLLOW, before the video ends.
+The channel's name goes in `CHANNEL` in the round's `src/script.js`; the creator still has to send it.
+Never invent a name or a handle.
 
 **The creator's content** is the PDF *Designing AI Products: Interaction* (UX Gym Blaze, 353
 pages): 72 numbered sections in 13 chapters (1.1 to 13.4), plus an appendix A.1 to A.14. Each
@@ -89,30 +94,34 @@ material or that they have permission to turn it into posts.
   `HYPERFRAMES_NO_TELEMETRY=1 node /root/.claude/plugins/cache/hyperframes/hyperframes/<version>/hyperframes/scripts/plugin-cli.mjs <command>`.
 - **Start each round from `video-agent/hyperframes/round-1-1`**, the series' 3D kit (three.js inside
   HyperFrames). `npm ci` and `pip install pocketsphinx numpy`, then:
-  - `src/script.js` is the one table: who says what, which word lands on which moment of the picture, and every sound
-    (moment, sound, loudness). `src/lib.js`, `objects.js`, `acting.js` and `voice.js` are the studio, the characters, how
-    they move and how they react to their own voice; `src/s*.js` are the scenes and `src/film.js` the running order.
+  - `src/script.js` is the one table: who says what, `CUE` (which word sets off which moment; the scenes and the sounds
+    both read it), the headlines, the flags on the progress line, and every sound (moment, sound, loudness). `src/lib.js`,
+    `objects.js` and `voice.js` are the kit, the characters and how they react to their own voice; `src/a-hook.js` to
+    `src/g-next.js` are the scenes, and `src/film.js` the running order, the camera and the motion blur.
+    `STORYBOARD.md` says what each shot is for.
   - **Voices:** one recording per character in `assets/voice/` (`me`, `gpt`, `claude`, `maps`, `kb`, `yt`), then
     `python3 tools/align.py` (when every word is spoken), `node tools/voices.mjs` (cuts the lines, evens them out and fits the
     film to them; `--dry` only shows the timing) and `node tools/build.mjs`. Pictures, captions, sounds and the
     characters' movement follow the recording.
-  - `node tools/build.mjs` writes `index.html`, the captions and `assets/js/world.js`, and fetches the sounds. Never edit
-    those, or `src/timing.js`, by hand.
-  - `node tools/render.mjs all` renders the 3D picture and the captions as two layers and joins them in
-    `renders/master.mp4`. The picture is slow (about 45 minutes for 70 seconds, in the background); the captions take a minute.
-    A stopped render carries on. After a change, `picture 24,31` draws only those seconds again; for the captions, `captions`.
-  - `node tools/finish.mjs renders/master.mp4 <out.mp4>` mixes voices and effects from the lossless files (−14 LUFS, effects
-    8 dB down while someone speaks) and joins them to the picture without re-encoding it.
+  - `node tools/build.mjs` writes `index.html`, `compositions/` (captions; headline and progress line) and
+    `assets/js/world.js`, and fetches the sounds. Never edit those, or `src/timing.js`, by hand.
+  - `node tools/render.mjs all` renders the 3D picture and the text as two layers and joins them into
+    `renders/master-youtube.mp4` and `renders/master-instagram.mp4` (about 9 minutes, in the background; the end is drawn once
+    for each). A stopped render carries on. After a change, `picture 24,31` draws only those seconds again; for headlines and
+    captions, `overlay`; then `join`.
+  - `node tools/finish.mjs renders/master-youtube.mp4 <out.mp4>`, and again for Instagram, mixes voices and effects from the
+    lossless files (−14 LUFS, effects 8 dB down while someone speaks) and joins them to the picture without re-encoding it.
 - Work loop: `check --json` (safe zones `shorts` and `reels`), `snapshot --at …` (look at the frames, with the
   captions on), render, finish, then `ffprobe`, `audio --json` and `python3 tools/flash.py <file>` on the final file.
   The flash test is a must-pass: no more than three flashes a second (WCAG 2.3.1). Fast streams of
-  high-contrast objects, spinning type and fast camera shakes all failed it in Round 1.1.
+  high-contrast objects, spinning type and fast camera shakes all failed it in Round 1.1, and so did camera flights past
+  striped or lettered things: let those drop or shrink away as the camera leaves, and let small parts appear on arrival.
+  Test the joined picture before you finish the sound.
 - HyperFrames notes for this sandbox:
   - The scaffold loads GSAP from a CDN that is blocked here, so each project ships
     `assets/vendor/gsap.min.js` (from `npm pack gsap@3.15.0`, free under GSAP's standard license).
-  - 3D draws in software here: about 0.3 s per pass, and motion blur takes 5 to 16 passes. That's why
-    `tools/render.mjs` works in short pieces, three at a time. Run it in the background: a render stops when the shell
-    that started it exits.
+  - 3D draws in software here, and motion blur takes up to 14 passes a frame. That's why `tools/render.mjs` works in short
+    pieces, three at a time. Run it in the background: a render stops when the shell that started it exits.
   - Shorts are 1080×1920; keep text and characters inside the safe zone (288 to 1248 px down, 120 to
     888 px across, 780 px below 840 px down).
 - Remotion is the backup renderer; it's free for individuals and teams of up to 3, and bigger

@@ -1,7 +1,7 @@
 // The verdict, and the last word: ChatGPT gets its superpower back, and Claude corrects the spelling.
 import { THREE, PAL, E, seg, mix, clamp, ring, rng, spring, label, blob, text3, face, pop, hop, jolt, put, shock, burst, floor, mesh, group, rbox, mat } from "./lib.js";
 import * as O from "./objects.js";
-import { at } from "./script.js";
+import { CUE } from "./script.js";
 import { TAU } from "./d-measure.js";
 import { R } from "./e-talk.js";
 
@@ -14,7 +14,7 @@ function confetti(n, seed, w = 9) {
 }
 export function win(scene, { cam }) {
   const root = new THREE.Group(); scene.add(root); const add = (o) => (root.add(o), o);
-  const IN = at("win") - 0.1, GOES = at("win", 2), NEW = at("win", 4), AI = at("win", 5) + 0.04, TOLD = at("gpt3"), SUPER = at("gpt3", 2) + 0.04, CORR = at("claude2"), ESS = at("claude2", 0) + 1.02, PLUR = at("claude2", 1), OUT = at("me9") - 0.12;
+  const { IN, GOES, NEW, AI, TOLD, SUPER, ESS, PLUR, OUT } = CUE.win;
   add(floor(V[0] + 12, V[2], 100, 60));
   // ---- the podium
   const box = (m) => add(group(mesh(rbox(3.7, 1, 2.6, 0.16, 4), m, { x: 0, y: -0.5, z: 0 }))), bo = box(mat.black()), bn = box(mat.white()), lo = add(label("OLD AI", { h: 0.52 })), ln = add(label("NEW AI", { h: 0.52, fill: PAL.lav, ink: PAL.black, edge: PAL.black })), psh = add(blob(10, 3.6, 0.36));

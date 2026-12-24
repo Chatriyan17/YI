@@ -2,14 +2,12 @@
 // The old interface weighs four. Then you slip out from under it, stand on the New AI's scale, and the needle falls to zero.
 import { THREE, PAL, E, seg, mix, kf, clamp, ring, spring, label, blob, text3, face, pop, drop, hop, jolt, put, shock, burst, floor, mesh, group, mat } from "./lib.js";
 import * as O from "./objects.js";
-import { at } from "./script.js";
+import { CUE } from "./script.js";
 
 export const C1 = [318, 0, -68], C2 = [336, 0, -68], ZP = [C2[0] - 0.2, 2.75, C2[2] + 9], TAU = Math.PI * 2;
-/** the moment the camera starts through the zero, and where you fly while it does */
-export const DIVE = () => at("me7") - 0.3;
 export function measure(scene, { cam }) {
   const root = new THREE.Group(); scene.add(root); const add = (o) => (root.add(o), o);
-  const IN = at("me5") - 0.12, DROP = at("me5", 1) + 0.03, MUST = at("me5", 4), LEARN = at("me5", 5), HIT = [at("kb3", 2), at("kb3", 3), at("kb3", 4), at("kb3", 7)].map((t) => t + 0.07), FOUR = at("me6", 1), SLIP = at("gpt2") - 0.24, TALK = at("gpt2", 1), LIKE = at("gpt2", 4), FRIEND = at("gpt2", 6), ZERO = at("zero"), GO = DIVE();
+  const { IN, DROP, MUST, LEARN, HIT, FOUR, SLIP, TALK, LIKE, FRIEND, ZERO, GO } = CUE.measure;
   add(floor(C1[0] + 14, C1[2], 100, 60));
   const s1 = add(O.scale()), s1h = add(blob(6.6, 3.2, 0.4)), slabs = [0, 1, 2, 3].map((i) => add(O.slab(i))), kb = add(O.keyboard()), ksh = add(blob(3.2, 1.3, 0.36)), wave = add(shock(PAL.white)), dust = add(burst(22, 8, { size: 0.16, speed: 8, up: 2, spread: [1, 0.35, 0.8], colors: [PAL.white] })), sweat = Array.from({ length: 8 }, () => add(mesh(new THREE.SphereGeometry(0.09, 12, 10), mat.flat(PAL.white))));
   const s2 = add(O.scale(mat.lav())), s2h = add(blob(5.6, 2.8, 0.36)), g = add(O.chatgpt()), gsh = add(blob(4.4, 2, 0.38)), hi = add(O.bubble("hi!", { h: 0.95, fill: PAL.brick, ink: PAL.white, side: 1 })), hey = add(O.bubble("hey!", { h: 1.1, fill: PAL.lav, side: 1, edge: 0.05 }));
@@ -19,11 +17,11 @@ export function measure(scene, { cam }) {
   const TALL = [1, 0.74, 0.54, 0.4, 0.27], tall = (T) => { let v = 1; HIT.forEach((t, i) => { if (T >= t) v = TALL[i + 1] - (TALL[i] - TALL[i + 1]) * 0.75 * Math.exp(-9 * (T - t)) * Math.cos(22 * (T - t)); }); return v; };
   const needle = (T) => { let v = 4 * Math.sin(Math.PI * seg(T, DROP + 0.05, DROP + 0.62)) ** 0.8; if (T > LEARN) v = 0.9 * Math.exp(-6 * (T - LEARN)) * Math.abs(Math.sin(13 * (T - LEARN))); HIT.forEach((t, i) => { if (T >= t) v = i + spring(T, t, 3.1, 0.32); }); if (T > FOUR) v += 0.09 * Math.sin(T * 38) * (1 - seg(T, FOUR + 0.7, FOUR + 1)); return clamp(v, -0.15, 4.35); };
 
-  return { root, from: IN - 0.3, to: GO + 0.62, shakes: [[DROP, 1.1], ...HIT.map((t, i) => [t, 0.5 + 0.12 * i]), [ZERO, 0.6]], quick: [[DROP - 0.16, DROP + 0.08, 4], ...HIT.map((t) => [t - 0.14, t + 0.06, 4]), [SLIP, SLIP + 0.45, 6], [ZERO, ZERO + 0.16, 5]],
+  return { root, from: IN - 0.3, to: GO + 0.62, shakes: [[DROP, 1.1], ...HIT.map((t, i) => [t, 0.5 + 0.12 * i]), [ZERO + 0.42, 0.7]], quick: [[DROP - 0.16, DROP + 0.08, 4], ...HIT.map((t) => [t - 0.14, t + 0.06, 4]), [SLIP, SLIP + 0.45, 6], [ZERO, ZERO + 0.16, 5]],
     views: [
       [IN + 0.3, { look: [C1[0], 1.78, C1[2]], d: 27, yaw: TAU - 0.2, pitch: 0.1 }, E.io3], [LEARN, { look: [C1[0], 1.72, C1[2]], d: 25, yaw: TAU - 0.04, pitch: 0.13 }, E.sine], [HIT[0] - 0.1, { look: [C1[0] - 0.25, 2.15, C1[2]], d: 30, yaw: TAU, pitch: 0.12 }, E.io2],
       [HIT[2], { look: [C1[0] - 0.2, 2.65, C1[2]], d: 33, yaw: TAU + 0.12, pitch: 0.1 }, E.sine], [HIT[3], { look: [C1[0] - 0.15, 3.0, C1[2]], d: 38, yaw: TAU + 0.16, pitch: 0.09 }, E.sine], [SLIP - 0.02, { look: [C1[0], 3.0, C1[2]], d: 37.5, yaw: TAU - 0.08, pitch: 0.08 }, E.sine],
-      [SLIP + 0.46, { look: [C2[0] + 0.3, 2.3, C2[2]], d: 33, yaw: TAU + 0.14, pitch: 0.09 }, E.io3], [FRIEND + 0.38, { look: [C2[0] + 0.3, 2.3, C2[2]], d: 31.5, yaw: TAU + 0.02, pitch: 0.1 }, E.sine], [ZERO - 0.1, { look: [S2[0], 1.45, S2[2] + 1], d: 11.5, yaw: TAU, pitch: 0.05 }, E.io3],
+      [SLIP + 0.46, { look: [C2[0] + 0.3, 2.3, C2[2]], d: 33, yaw: TAU + 0.14, pitch: 0.09 }, E.io3], [FRIEND + 0.38, { look: [C2[0] + 0.3, 2.3, C2[2]], d: 31.5, yaw: TAU + 0.02, pitch: 0.1 }, E.sine], [ZERO - 0.1, { look: [S2[0], 1.4, S2[2] + 1], d: 19, yaw: TAU, pitch: 0.05 }, E.io3],
       [ZERO + 0.24, { look: Z0, d: 22.5, yaw: TAU, pitch: 0.02 }, E.out3], [GO, { look: Z0, d: 20, yaw: TAU, pitch: 0 }, E.sine],
     ],
     update(T) {
@@ -45,8 +43,8 @@ export function measure(scene, { cam }) {
         hi.position.set(S2[0] - 1.25, 4.15, S2[2] + 0.6); hi.scale.setScalar(Math.max(0.001, pop(T, LIKE, FRIEND + 0.42))); hey.position.set(C2[0] + 1.0, 4.35, C2[2] + 0.4); hey.scale.setScalar(Math.max(0.001, pop(T, FRIEND - 0.02, FRIEND + 0.46))); face(hi, cam); face(hey, cam);
       } else { hi.scale.setScalar(0.001); hey.scale.setScalar(0.001); }
       // zero: out of the dial, in front of everything, and the camera goes through it
-      if (show(T > ZERO - 0.02 && T < GO + 0.6, nil)) { const p = seg(T, ZERO - 0.02, ZERO + 0.2, E.out4), k = mix(0.12, 3.35, p) * (1 + 0.07 * Math.exp(-8 * Math.max(0, T - ZERO - 0.14)) * Math.sin(24 * Math.max(0, T - ZERO - 0.14))); nil.position.set(mix(S2[0], Z0[0], p), mix(1.2, Z0[1], p), mix(S2[2] + 1.4, Z0[2], p)); nil.scale.setScalar(k); nil.rotation.y = -2 * Math.PI * (1 - seg(T, ZERO, ZERO + 0.42, E.out3)); }
-      ringZ.position.set(Z0[0], Z0[1], Z0[2] - 1); ringZ.userData.run(T, ZERO + 0.08, { from: 2, to: 7 }); bz.userData.run(T, ZERO + 0.06, [Z0[0], Z0[1], Z0[2]]);
+      if (show(T > ZERO - 0.02 && T < GO + 0.6, nil)) { const p = seg(T, ZERO - 0.02, ZERO + 0.2, E.out4), k = mix(0.12, 3.35, p) * (1 + 0.07 * Math.exp(-8 * Math.max(0, T - ZERO - 0.14)) * Math.sin(24 * Math.max(0, T - ZERO - 0.14))); nil.position.set(mix(S2[0], Z0[0], p), mix(1.2, Z0[1], p), mix(S2[2] + 1.4, Z0[2], p)); nil.scale.setScalar(k); nil.rotation.y = -1.9 * (1 - seg(T, ZERO, ZERO + 0.42, E.out3)); }
+      ringZ.position.set(Z0[0], Z0[1], Z0[2] - 1); ringZ.userData.run(T, ZERO + 0.42, { from: 2, to: 7 }); bz.userData.run(T, ZERO + 0.42, [Z0[0], Z0[1], Z0[2]]);
       // you
       let q; const L2 = [S2[0], TOP * K2, S2[2] + 0.1], LAND = SLIP + 0.52;
       if (T < LEARN - 0.02) q = T < DROP + 0.12 ? (T < DROP - 0.16 ? hop(T, IN - 0.06, IN + 0.24, [C1[0] + 5, 0, C1[2] + 1], [C1[0], 0, C1[2] + 1], 1.2) : hop(T, DROP - 0.16, DROP + 0.12, [C1[0], 0, C1[2] + 1], [C1[0] + 2.75, 0, C1[2] + 2], 1.0)) : T < MUST + 0.1 ? hop(T, DROP + 0.12, DROP + 0.44, [C1[0] + 2.75, 0, C1[2] + 2], [C1[0] + 2.65, 0, C1[2] + 2.1], 0.7) : hop(T, MUST + 0.12, LEARN, [C1[0] + 2.65, 0, C1[2] + 2.1], [C1[0], TOP, C1[2] + 0.2], 1.5);

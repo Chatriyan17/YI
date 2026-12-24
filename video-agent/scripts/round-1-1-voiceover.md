@@ -7,29 +7,29 @@ The approved script, word for word, with where each line sits in the film
 |---|---|---|---|---|
 | 1 | 0:00.3 to 0:02.7 | ChatGPT | I'm the superpower of 2022. | Certain, a little too big |
 | 2 | 0:02.8 to 0:04.6 | Claude | And I showed up right after. | Calm, dry |
-| 3 | 0:04.8 to 0:08.2 | Google Maps | Superpower? I predicted your traffic in 2018. | The veteran, unimpressed |
-| 4 | 0:08.3 to 0:09.7 | Keyboard | I was guessing your next word. | Fast, clipped |
-| 5 | 0:10.1 to 0:11.6 | YouTube | I picked your next video. | The showman |
-| 6 | 0:12.3 to 0:13.8 | Google Maps | We were AI first. | Flat fact. The VS lands just after "first" |
-| 7 | 0:14.8 to 0:16.8 | Keyboard | So why do people love you? | Annoyed; the shouting builds under it |
-| 8 | 0:17.6 to 0:18.2 | Chatriyan | Stop. | One word. The lights go out on it |
-| 9 | 0:19.9 to 0:22.1 | Chatriyan | I'm Chatriyan, and both teams are right. | Unhurried |
-| 10 | 0:22.4 to 0:24.7 | Chatriyan | AI wasn't born in 2022. | A big 2018 jumps out of the phone on "2022" |
-| 11 | 0:24.9 to 0:27.3 | Chatriyan | They were AI, working in the background. | The phone opens here |
-| 12 | 0:27.8 to 0:29.4 | Chatriyan | But nobody ever talked to them. | Then a gap: an empty bubble waits, and the screen says "AI was always there. The conversation wasn't." |
-| 13 | 0:31.8 to 0:34.4 | Chatriyan | Today's measure: what you must learn first. | The scale lands just after "first" |
-| 14 | 0:34.8 to 0:38.0 | Keyboard | Learn our menus, buttons, commands and the right order. | A block lands on each: menus, buttons, commands, order |
-| 15 | 0:38.4 to 0:39.8 | Chatriyan | That's four things to learn. | The giant 4 lands on "four" |
-| 16 | 0:40.3 to 0:41.6 | ChatGPT | Just talk to me like a friend. | Easy, friendly |
-| 17 | 0:43.4 to 0:43.8 | Chatriyan | Zero. | The hero moment: the giant 0 lands on it |
-| 18 | 0:44.2 to 0:45.8 | Chatriyan | You already know how to talk. | The zero turns into a speech bubble on "talk" |
-| 19 | 0:46.1 to 0:48.8 | Chatriyan | That's what changed in 2022: communication. | The bubble types while he sets up the word, then the word fills the screen |
-| 20 | 0:49.4 to 0:51.7 | Chatriyan | Round 1.1 goes to New AI. | The card flips on "AI", the trophy lands just after it |
-| 21 | 0:51.8 to 0:53.3 | ChatGPT | Told you. Superpower. | Smug |
-| 22 | 0:53.5 to 0:55.6 | Claude | Superpowers. Plural. | Deadpan. The missing S docks just after the word |
-| 23 | 0:55.9 to 0:58.7 | Chatriyan | Designing that conversation is now a designer's job. |  |
-| 24 | 0:58.9 to 1:01.6 | Keyboard | Your parents needed lessons just to open WhatsApp. | One last jab |
-| 25 | 1:02.2 to 1:05.1 | Chatriyan | Next round: why nobody taught them voice notes. | The ring round the button is drawn from this recording. After it, the end card is silent |
+| 3 | 0:05.0 to 0:08.4 | Google Maps | Superpower? I predicted your traffic in 2018. | The veteran, unimpressed. The pin slams down just before the first word |
+| 4 | 0:08.5 to 0:10.0 | Keyboard | I was guessing your next word. | Fast, clipped |
+| 5 | 0:10.1 to 0:11.7 | YouTube | I picked your next video. | The showman |
+| 6 | 0:12.0 to 0:13.5 | Google Maps | We were AI first. | Flat fact. The three land just after "first" |
+| 7 | 0:13.8 to 0:15.8 | Keyboard | So why do people love you? | Annoyed |
+| 8 | 0:15.9 to 0:16.5 | Chatriyan | Stop. | One word. Everybody freezes, and the doors of the intro shut on its p |
+| 9 | 0:18.2 to 0:20.5 | Chatriyan | I'm Chatriyan, and both teams are right. | Unhurried. The doors open on "and", the seesaw comes level on "right" |
+| 10 | 0:20.8 to 0:23.0 | Chatriyan | AI wasn't born in 2022. | The candles go out on "wasn't", the numbers fall on "2022" |
+| 11 | 0:23.3 to 0:25.6 | Chatriyan | They were AI, working in the background. | The camera goes behind the wall |
+| 12 | 0:25.9 to 0:27.5 | Chatriyan | But nobody ever talked to them. | The gears stop on "But" |
+| 13 | 0:28.0 to 0:30.8 | Chatriyan | Today's measure: what you must learn first. | The scale lands just after "measure" |
+| 14 | 0:31.0 to 0:34.2 | Keyboard | Learn our menus, buttons, commands and the right order. | A slab lands on each: menus, buttons, commands, order |
+| 15 | 0:34.5 to 0:35.8 | Chatriyan | That's four things to learn. | The needle trembles on "four" |
+| 16 | 0:36.2 to 0:37.5 | ChatGPT | Just talk to me like a friend. | Easy, friendly |
+| 17 | 0:38.0 to 0:38.4 | Chatriyan | Zero. | The hero moment: the 0 comes out on it, the hit lands just after it |
+| 18 | 0:39.0 to 0:40.6 | Chatriyan | You already know how to talk. | One, four, now: a bubble on "already", "know" and "talk" |
+| 19 | 0:40.9 to 0:43.5 | Chatriyan | That's what changed in 2022: communication. | Words fly to and fro while he sets it up. The line across the scene moves with this recording |
+| 20 | 0:44.0 to 0:46.3 | Chatriyan | Round 1.1 goes to New AI. | New AI goes up on "New", the cup lands just after "AI" |
+| 21 | 0:47.1 to 0:48.6 | ChatGPT | Told you. Superpower. | Smug |
+| 22 | 0:48.8 to 0:50.9 | Claude | Superpowers. Plural. | Deadpan. The missing S clicks in between the two words |
+| 23 | 0:51.3 to 0:54.2 | Chatriyan | Designing that conversation is now a designer's job. | Three bubbles are dragged into place; the cursor gets its name tag on "designer's" |
+| 24 | 0:54.5 to 0:57.2 | Keyboard | Your parents needed lessons just to open WhatsApp. | One last jab. One step of the lesson for each word |
+| 25 | 0:57.6 to 1:00.5 | Chatriyan | Next round: why nobody taught them voice notes. | The lessons blow away on "Next". After it, the button is silent |
 
 ## The cast
 
