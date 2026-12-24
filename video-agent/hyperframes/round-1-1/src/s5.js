@@ -28,10 +28,10 @@ function videoCard() {
   return g;
 }
 function keysCard() {
-  const g = group(mesh(rbox(3.0, 1.62, 0.14, 0.07, 4), mat.gloss(PAL.brick)));
+  const g = group(mesh(rbox(3.0, 1.62, 0.14, 0.07, 4), mat.gloss(PAL.black, { roughness: 0.3 })));
   const k = mat.flat(PAL.white);
   [8, 7, 6].forEach((n, r) => { for (let i = 0; i < n; i += 1) g.add(mesh(rbox(0.27, 0.29, 0.1, 0.045, 2), k, { x: (i - (n - 1) / 2) * 0.345, y: 0.5 - r * 0.37, z: 0.1 })); });
-  g.add(mesh(rbox(1.7, 0.24, 0.1, 0.045, 2), k, { y: -0.58, z: 0.1 }));
+  g.add(mesh(rbox(1.7, 0.24, 0.1, 0.045, 2), mat.flat(PAL.brick), { y: -0.58, z: 0.1 }));
   return g;
 }
 /** five sheets of nodes behind the glass; every node talks to its nearest on the next sheet */

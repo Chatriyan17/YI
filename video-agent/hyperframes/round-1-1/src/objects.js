@@ -66,12 +66,12 @@ export function pin() {
 }
 /** Keyboard: keys face +z so it can stand up and argue. */
 export function keyboard() {
-  const g = group(mesh(rbox(4.55, 2.12, 0.5, 0.24, 6), mat.gloss(PAL.brick)));
-  const white = mat.satin(PAL.white, { roughness: 0.42 }), black = mat.gloss(PAL.black);
+  const g = group(mesh(rbox(4.55, 2.12, 0.5, 0.24, 6), mat.gloss(PAL.black, { roughness: 0.3 })));
+  const white = mat.satin(PAL.white, { roughness: 0.42 }), accent = mat.satin(PAL.brick, { roughness: 0.42 });
   const keys = [];
   const add = (x, y, w = 0.35, m = white) => { const k = mesh(rbox(w, 0.35, 0.3, 0.075, 4), m, T(x, y, 0.32)); k.userData = { z: 0.32 }; g.add(k); keys.push(k); };
-  [10, 9, 8].forEach((n, r) => { for (let i = 0; i < n; i += 1) add((i - (n - 1) / 2) * 0.415, 0.68 - r * 0.43, 0.35, r === 1 && i === n - 1 ? black : white); });
-  add(-1.68, -0.61, 0.5); add(0, -0.61, 2.55); add(1.68, -0.61, 0.5);
+  [10, 9, 8].forEach((n, r) => { for (let i = 0; i < n; i += 1) add((i - (n - 1) / 2) * 0.415, 0.68 - r * 0.43, 0.35, r === 1 && i === n - 1 ? accent : white); });
+  add(-1.68, -0.61, 0.5); add(0, -0.61, 2.55, accent); add(1.68, -0.61, 0.5);
   g.userData = { keys };
   return g;
 }

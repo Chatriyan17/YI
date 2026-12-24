@@ -1,9 +1,9 @@
 // node tools/build.mjs : bundles the 3D film and writes index.html and compositions/captions.html from src/script.js
 import { build } from "esbuild";
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, copyFileSync } from "node:fs";
-import { homedir } from "node:os";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { CUES, SFX, WHO, DURATION, toFilm } from "../src/script.js";
+import { CUES, SFX, HEADROOM, WHO, DURATION, toFilm } from "../src/script.js";
+import { sounds } from "./sounds.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 // three.js goes into its own file, with only the parts the film uses, so the film's own code stays small enough to read and lint
@@ -50,7 +50,7 @@ writeFileSync(root + "compositions/captions.html", `<!-- built by tools/build.mj
       #captions { position: absolute; inset: 0; font-family: "Mona Sans", sans-serif; }
       #captions .cue { position: absolute; left: ${540 - BOX / 2}px; top: 984px; width: ${BOX}px; height: 260px; display: flex; align-items: flex-end; justify-content: center; }
       #captions .card { position: relative; padding: 40px ${PAD}px 26px; border-radius: 34px; background: #0b090b; color: #ffffff; text-align: center; transform-origin: 50% 100%; }
-      #captions .tag { position: absolute; left: 50%; top: -26px; transform: translateX(-50%); height: 52px; padding: 0 24px; border-radius: 26px; font-size: 30px; line-height: 52px; font-weight: 750; white-space: nowrap; }
+      #captions .tag { position: absolute; left: 50%; top: -26px; transform: translateX(-50%); height: 52px; padding: 0 24px; border-radius: 26px; font-size: 30px; line-height: 52px; font-weight: 750; white-space: nowrap; box-shadow: 0 0 0 7px #0b090b; }
       #captions .new { background: #a98cc7; color: #0b090b; }
       #captions .old { background: #a84f49; color: #ffffff; }
       #captions .ref { background: #ffffff; color: #0b090b; }
@@ -79,19 +79,13 @@ ${groups.map((g) => g.js).join("\n")}
 </template>
 `);
 
-// the sounds ship with the HyperFrames CLI (Pixabay licence: fine inside a video, not as loose files in a public repo)
-const need = [...new Set(SFX.map((x) => x[1]))].filter((n) => !existsSync(`${root}assets/sfx/${n}.mp3`));
-if (need.length) {
-  const npx = homedir() + "/.npm/_npx/", dir = readdirSync(npx).map((d) => `${npx}${d}/node_modules/hyperframes/dist/skills/media-use/audio/assets/sfx/`).find((d) => existsSync(d));
-  if (!dir) throw new Error("sounds missing: run any hyperframes command once, then build again");
-  need.forEach((n) => copyFileSync(`${dir}${n}.mp3`, `${root}assets/sfx/${n}.mp3`));
-}
-const have = new Set(readdirSync(root + "assets/sfx").filter((x) => x.endsWith(".mp3")).map((x) => x.slice(0, -4))), LEN = JSON.parse(readFileSync(root + "assets/sfx/lengths.json"));
-// lay the sounds on as few lanes as possible, so none overlaps another on its own lane
-const lanes = [], audio = SFX.map(([t, name, vol, skip = 0, len], i) => {
-  if (!have.has(name)) throw new Error("no sound " + name);
-  const s = toFilm(t), d = Math.min(len || LEN[name] - skip, DURATION - s); let l = lanes.findIndex((end) => end <= s); if (l < 0) { l = lanes.length; lanes.push(0); } lanes[l] = s + d;
-  return `      <audio id="s${i}" src="assets/sfx/${name}.mp3" data-start="${f(s)}" data-duration="${f(d)}"${skip ? ` data-media-start="${f(skip)}"` : ""} data-volume="${vol}" data-track-index="${10 + l}"></audio>`;
+// each sound starts early enough for its sync point to land one frame after the picture
+const LIB = sounds([...new Set(SFX.map((x) => x[1]))], root + "assets/sfx/"), LAG = 1 / 30;
+const lanes = [], audio = SFX.map(([at, id, loud, { len, stop, rate = 1 } = {}], i) => {
+  const { duration, sync, lufs } = LIB[id]; let s = toFilm(at) + LAG - sync / rate, skip = 0; if (s < 0) { skip = -s * rate; s = 0; }
+  const whole = (duration - skip) / rate, d = Math.min(stop ? toFilm(at) + LAG - s : len || whole, whole, DURATION - s), fade = stop ? 0.02 : d < whole - 0.01 ? Math.min(0.35, d * 0.4) : 0;
+  const vol = Math.min(3.98, 10 ** ((loud + HEADROOM - lufs) / 20)); let l = lanes.findIndex((end) => end <= s); if (l < 0) { l = lanes.length; lanes.push(0); } lanes[l] = s + d;
+  return `      <audio id="s${i}" src="assets/sfx/${id}.flac" data-start="${f(s)}" data-duration="${f(d)}"${skip ? ` data-media-start="${f(skip)}"` : ""}${rate !== 1 ? ` data-playback-rate="${rate}"` : ""} data-volume="${vol.toFixed(3)}"${fade ? ` data-fade-out="${f(fade)}"` : ""} data-track-index="${10 + l}"></audio>`;
 });
 
 writeFileSync(root + "index.html", `<!doctype html>

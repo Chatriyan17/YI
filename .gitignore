@@ -23,5 +23,6 @@ video-agent/edits/*/output/
 video-agent/hyperframes/*/.hyperframes/
 video-agent/hyperframes/*/node_modules/
 
-# bundled sound effects (Pixabay licence: use in videos, do not redistribute as files); tools/build.mjs copies them in
+# sound effects (CC0); each project's tools/build.mjs fetches the ones it uses
 video-agent/hyperframes/*/assets/sfx/*.mp3
+video-agent/hyperframes/*/assets/sfx/*.flac

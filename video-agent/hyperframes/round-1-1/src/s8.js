@@ -11,7 +11,7 @@ export function cursor(name) {
 }
 /** a chat message as an object: rounded slab, little tail */
 export function message(str, mine, size = 0.36) {
-  const t = text3(str, mat.flat(mine ? PAL.white : PAL.black), { size, set: "text", track: 0.004 }), w = t.userData.width + 1.05, m = mat.gloss(mine ? PAL.black : PAL.lav, { side: THREE.DoubleSide });
+  const t = text3(str, mat.flat(mine ? PAL.white : PAL.black), { size, set: "text", track: 0.004 }), w = t.userData.width + 1.05, m = mat.gloss(mine ? PAL.black : PAL.white, { side: THREE.DoubleSide });
   const g = group(mesh(extrude(roundRect(w, 1.24, 0.55), { depth: 0.42, bevel: 0.13, seg: 5, curve: 12, crease: 1.2 }), m), t); t.position.z = 0.22;
   const s = new THREE.Shape(); s.moveTo(-0.1, 0.2); s.lineTo(0.55, 0.2); s.lineTo(-0.28, -0.42); s.closePath(); const tl = mesh(extrude(s, { depth: 0.24, bevel: 0.05, seg: 3 }), m); tl.scale.x = mine ? -1 : 1; tl.position.set((mine ? 1 : -1) * (w / 2 - 0.42), -0.42, 0); g.add(tl);
   g.userData = { w }; return g;
@@ -32,15 +32,15 @@ export function s8(stage) {
   const cv = document.createElement("canvas"); cv.width = stage.gl.width; cv.height = stage.gl.height; cv.getContext("2d").drawImage(stage.gl, 0, 0);
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.generateMipmaps = true; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.anisotropy = 4;
 
-  const scene = new THREE.Scene(); scene.background = new THREE.Color(PAL.white);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(PAL.lav);
   const cam = camera(), rig = lightRig(scene, stage, { dir: [-6, 14, 18], area: 14, soft: 7 });
-  const wall = new THREE.Mesh(new THREE.PlaneGeometry(120, 80), new THREE.ShadowMaterial({ opacity: 0.2, color: "#25142f", depthWrite: false })); wall.position.z = -0.9; wall.receiveShadow = true; scene.add(wall);
-  const nx = 48, ny = 30, dots = new THREE.InstancedMesh(new THREE.CircleGeometry(0.045, 10), line, nx * ny), o = new THREE.Object3D(); for (let i = 0; i < nx; i += 1) for (let j = 0; j < ny; j += 1) { o.position.set((i - 14) * 1.05, (j - 17) * 1.05, -0.95); o.updateMatrix(); dots.setMatrixAt(i * ny + j, o.matrix); } scene.add(dots);
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(120, 80), new THREE.ShadowMaterial({ opacity: 0.3, color: "#25142f", depthWrite: false })); wall.position.z = -0.9; wall.receiveShadow = true; scene.add(wall);
+  const nx = 48, ny = 30, dots = new THREE.InstancedMesh(new THREE.CircleGeometry(0.055, 12), mat.flat("#C3AEDA"), nx * ny), o = new THREE.Object3D(); for (let i = 0; i < nx; i += 1) for (let j = 0; j < ny; j += 1) { o.position.set((i - 14) * 1.05, (j - 17) * 1.05, -0.95); o.updateMatrix(); dots.setMatrixAt(i * ny + j, o.matrix); } scene.add(dots);
 
   // the artboard: exactly the frame we were just watching
   const AW = W / 100, AH = H / 100, A = new THREE.Group(); scene.add(A); A.add(new THREE.Mesh(new THREE.PlaneGeometry(AW, AH), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })));
-  const sel = new THREE.Group(); A.add(sel); const sm = mat.flat(PAL.lav), th = 0.16; [[0, AH / 2, AW + th, th], [0, -AH / 2, AW + th, th], [AW / 2, 0, th, AH + th], [-AW / 2, 0, th, AH + th]].forEach(([x, y, w, h]) => sel.add(mesh(new THREE.PlaneGeometry(w, h), sm, { x, y, z: 0.02, cast: false })));
-  [-1, 1].forEach((x) => [-1, 1].forEach((y) => { sel.add(mesh(new THREE.PlaneGeometry(0.72, 0.72), sm, { x: (x * AW) / 2, y: (y * AH) / 2, z: 0.03, cast: false }), mesh(new THREE.PlaneGeometry(0.46, 0.46), mat.flat(PAL.white), { x: (x * AW) / 2, y: (y * AH) / 2, z: 0.04, cast: false })); }));
+  const sel = new THREE.Group(); A.add(sel); const sm = mat.flat(PAL.white), sk = mat.flat(PAL.black), th = 0.16; [[0, AH / 2, AW + th, th], [0, -AH / 2, AW + th, th], [AW / 2, 0, th, AH + th], [-AW / 2, 0, th, AH + th]].forEach(([x, y, w, h]) => sel.add(mesh(new THREE.PlaneGeometry(w, h), sm, { x, y, z: 0.02, cast: false })));
+  [-1, 1].forEach((x) => [-1, 1].forEach((y) => { sel.add(mesh(new THREE.PlaneGeometry(0.78, 0.78), sk, { x: (x * AW) / 2, y: (y * AH) / 2, z: 0.03, cast: false }), mesh(new THREE.PlaneGeometry(0.46, 0.46), mat.flat(PAL.white), { x: (x * AW) / 2, y: (y * AH) / 2, z: 0.04, cast: false })); }));
   const tag = text3("Round 1.1", mat.flat(PAL.black), { size: 0.62, set: "text", align: "left" }); tag.position.set(-AW / 2, AH / 2 + 0.75, 0.02); sel.add(tag);
 
   // components on one side, messages on the other
@@ -49,7 +49,7 @@ export function s8(stage) {
   });
   const cur = cursor("Chatriyan"); scene.add(cur);
   function update(t) {
-    const z = seg(t, 0.02, 0.62, E.io3), pan = seg(t, 0.8, 1.28, E.io4); A.position.set(-0.95 * z, mix(-3, -0.25, z), 0); A.scale.setScalar(mix(1, 0.345, z)); sel.visible = z > 0.02; A.rotation.z = 0; A.visible = pan < 1;
+    const z = seg(t, 0.02, 0.62, E.io3), pan = seg(t, 0.8, 1.28, E.io4); A.position.set(-0.95 * z, mix(-3, 0.85, z), 0); A.scale.setScalar(mix(1, 0.29, z)); sel.visible = z > 0.02; A.rotation.z = 0; A.visible = pan < 1;
     rig.key.position.x = -6 + X * pan; rig.key.target.position.x = X * pan; cam.position.set(X * pan, 0, CAM_Z + kf(t, [1.28, 0], [3, -1.6, E.io2]));
     ROW.forEach((g, i) => {
       const { c, m, w, mine, t0 } = g.userData, f = seg(t, t0, t0 + 0.34, E.io3), side = mine ? 3.3 - w / 2 : -4.0 + w / 2, inn = spring(t, 0.86 + i * 0.05, 2.0, 0.7);
@@ -57,8 +57,8 @@ export function s8(stage) {
     });
     // the cursor: pulls the corner, walks to the parts, taps each one once
     const taps = ROW.map((g, i) => [g.userData.t0 - 0.05, X + 0.9 - 0.2 * i, 2.72 - i * 1.5]);
-    const cx = kf(t, [0.1, 6.5], [0.55, 1.0, E.out3], [0.8, 1.0], [1.3, taps[0][1], E.io3], [taps[1][0], taps[1][1], E.io3], [taps[2][0], taps[2][1], E.io3], [taps[3][0], taps[3][1], E.io3], [2.52, taps[3][1]], [2.9, X + 7.4, E.in2]);
-    const cy = kf(t, [0.1, -8], [0.55, -3.45, E.out3], [0.8, -3.45], [1.3, taps[0][2], E.io3], [taps[1][0], taps[1][2], E.io3], [taps[2][0], taps[2][2], E.io3], [taps[3][0], taps[3][2], E.io3], [2.52, taps[3][2]], [2.9, 0.6, E.in2]);
+    const cx = kf(t, [0.06, 7.5], [0.55, 0.6, E.out3], [0.8, 0.6], [1.3, taps[0][1], E.io3], [taps[1][0], taps[1][1], E.io3], [taps[2][0], taps[2][1], E.io3], [taps[3][0], taps[3][1], E.io3], [2.52, taps[3][1]], [2.9, X + 7.4, E.in2]);
+    const cy = kf(t, [0.06, 1.5], [0.55, 3.38, E.out3], [0.8, 3.38], [1.3, taps[0][2], E.io3], [taps[1][0], taps[1][2], E.io3], [taps[2][0], taps[2][2], E.io3], [taps[3][0], taps[3][2], E.io3], [2.52, taps[3][2]], [2.9, 0.6, E.in2]);
     let press = 0; taps.forEach(([a]) => { press += Math.sin(Math.PI * seg(t, a - 0.05, a + 0.13)); }); cur.position.set(cx, cy, 2.6 - 0.5 * press); cur.scale.setScalar(0.92 * (1 - 0.14 * press));
   }
   return { scene, cam, update, blur: (t) => (t < 0.6 || (t > 0.8 && t < 1.28)) ? 5 : t > 1.35 && t < 2.8 ? 3 : 1 };

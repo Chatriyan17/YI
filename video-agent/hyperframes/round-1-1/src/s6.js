@@ -62,16 +62,16 @@ export function s6(stage) {
   const rnd = src.map(() => [r(), r(), r()]), cubes = new THREE.InstancedMesh(rbox(cs * 0.97, cs * 0.97, cs * 0.97, 0.07, 2), mat.gloss(PAL.white), src.length); cubes.castShadow = true; cubes.receiveShadow = true; cubes.frustumCulled = false; scene.add(cubes);
   const o = new THREE.Object3D(), col = new THREE.Color(), cb = new THREE.Color(PAL.brick), cl = new THREE.Color(PAL.lav);
   const flash = shock(scene, PAL.lav, { w: 0.05 });
-  const ZY = 0.84, FOUR = 5.55, BUMP = 7.12, FOLD = 7.3, SEND = 8.78, ZERO = 9.0, FUSE = 10.45, MORPH = 12.05, FILL = 12.5;
+  const SCALE = 1.62, ZY = 0.84, FOUR = 5.55, BUMP = 7.12, FOLD = 7.3, SEND = 8.78, ZERO = 9.0, FUSE = 10.45, MORPH = 12.05, FILL = 12.5;
 
   function update(t) {
     // the sign drops and swings itself still
-    const sy = kf(t, [0.05, 9], [0.42, 3.32, E.in2]); sign.position.set(0, sy + ring(t, 0.42, 0.28, 2.2, 5) - kf(t, [12.3, 0], [12.7, -6, E.in3]), 0.2); sign.rotation.z = ring(t, 0.42, 0.05, 1.3, 1.7) + ring(t, FOUR, 0.035, 1.5, 2.2);
+    const up = seg(t, SCALE - 0.06, SCALE + 0.36, E.outX), sy = kf(t, [0.05, 9], [0.42, 0.95, E.in2]); sign.position.set(0, mix(sy, 3.32, up) + ring(t, 0.42, 0.28, 2.2, 5) - kf(t, [12.3, 0], [12.7, -6, E.in3]), mix(6.4, 0.2, up)); sign.scale.setScalar(mix(1.06, 1, up)); sign.rotation.z = ring(t, 0.42, 0.05, 1.3, 1.7) + ring(t, SCALE, 0.03, 1.8, 3) + ring(t, FOUR, 0.035, 1.5, 2.2);
     // the scale lands, then settles under each block
     const n = LANDS.filter((x) => t >= x).length, live = t >= ZERO ? Math.max(0, 4 - Math.floor((t - ZERO) / 0.11)) : n;
-    const sc = kf(t, [0.42, 13], [0.78, 0, E.in2]); const [ax, ay] = squash(t, 0.78, 0.16); S.scale.set(ax, ay, ax); S.position.y = FL + 0.625 * ay + sc;
+    const sc = kf(t, [SCALE - 0.34, 13], [SCALE, 0, E.in2]); const [ax, ay] = squash(t, SCALE, 0.16); S.visible = t > SCALE - 0.34; S.scale.set(ax, ay, ax); S.position.y = FL + 0.625 * ay + sc;
     let sink = 0; LANDS.forEach((x) => { sink += 0.075 * (t > x ? 1 : 0) * (1 + 1.1 * Math.exp(-7 * (t - x)) * Math.cos((t - x) * 26)); }); sink *= 1 - spring(t, ZERO + 0.1, 2.3, 0.3); sink += ring(t, FOUR, 0.06, 5, 7);
-    S.userData.plate.position.y = 0.98 - sink; S.userData.digits.forEach((d, i) => { d.visible = i === live && !(t > 0.9 && t < 1.5 && Math.floor(t * 16) % 2) && t > 0.9; }); S.userData.digits.forEach((d, i) => { d.scale.setScalar(1 + 0.5 * Math.exp(-9 * Math.max(0, t - (LANDS[i - 1] ?? 9e9))) * (t >= (LANDS[i - 1] ?? 9e9) ? 1 : 0)); });
+    S.userData.plate.position.y = 0.98 - sink; S.userData.digits.forEach((d, i) => { d.visible = i === live && !(t > SCALE + 0.1 && t < SCALE + 0.62 && Math.floor(t * 16) % 2) && t > SCALE + 0.1; }); S.userData.digits.forEach((d, i) => { d.scale.setScalar(1 + 0.5 * Math.exp(-9 * Math.max(0, t - (LANDS[i - 1] ?? 9e9))) * (t >= (LANDS[i - 1] ?? 9e9) ? 1 : 0)); });
     // the blocks: four things you had to learn
     const thud = Math.abs(ring(t, FOUR, 0.42, 1.9, 5.5)), dead = seg(t, FOLD, FOLD + 0.35, E.in2);
     B.forEach((b, i) => {
@@ -112,8 +112,8 @@ export function s6(stage) {
     zero.visible = t >= FUSE; zero.userData.set(mp); const bob = 0.13 * Math.sin((t - FUSE) * 2.6) * (1 - fl);
     zero.position.set(0, mix(ZY + bob, 0.6, fl), 31.2 * fl); zero.scale.setScalar(Math.max(0.001, zk + ring(t, MORPH + 0.36, 0.08, 3, 7))); zero.rotation.set(0.03 * Math.sin(t * 1.7) * (1 - mp), (0.34 * Math.sin((t - FUSE) * 1.9)) * (1 - mp) * seg(t, FUSE, FUSE + 0.4), 0); zeroM.emissiveIntensity = 0.55 * fl + 0.5 * Math.exp(-7 * Math.max(0, t - FUSE)) * (t >= FUSE ? 1 : 0);
     flash.position.set(0, ZY, 0.9); flash.userData.run(t, FUSE, 0.7, 2.2, 8.5, 0.8);
-    const sh = [[0.78, 0.3, 0.14], ...LANDS.map((x, i) => [x, 0.26, 0.07 + i * 0.035]), [FOUR, 0.55, 0.62], [BUMP, 0.35, 0.3], [FUSE, 0.3, 0.12]].map(([a, d, m]) => shake(t, a, d, m)).reduce((a, b) => [a[0] + b[0], a[1] + b[1]], [0, 0]);
+    const sh = [[SCALE, 0.3, 0.2], ...LANDS.map((x, i) => [x, 0.26, 0.07 + i * 0.035]), [FOUR, 0.55, 0.62], [BUMP, 0.35, 0.3], [FUSE, 0.3, 0.12]].map(([a, d, m]) => shake(t, a, d, m)).reduce((a, b) => [a[0] + b[0], a[1] + b[1]], [0, 0]);
     cam.position.set(sh[0], sh[1], CAM_Z + kf(t, [0, 1.2], [4.2, -0.8, E.io2], [FOUR, -0.8], [7.0, -1.8, E.out2], [7.6, 0, E.io3], [9, -0.4], [12, -2.0, E.io2]));
   }
-  return { scene, cam, update, blur: (t) => (t < 0.8 || (t > 5.26 && t < 5.62) || (t > 6.86 && t < 7.8) || t > FILL) ? 8 : LANDS.some((x) => t > x - 0.34 && t < x + 0.03) || (t > 9.1 && t < 10.3) ? 5 : 1 };
+  return { scene, cam, update, blur: (t) => (t < 0.45 || (t > SCALE - 0.34 && t < SCALE + 0.2) || (t > 5.26 && t < 5.62) || (t > 6.86 && t < 7.8) || t > FILL) ? 8 : LANDS.some((x) => t > x - 0.34 && t < x + 0.03) || (t > 9.1 && t < 10.3) ? 5 : 1 };
 }

@@ -34,7 +34,7 @@ export function s2(stage) {
     if (k && k.ch !== " ") { cap = text3(k.ch, mat.flat(PAL.black, { transparent: true, opacity: 0 }), { size: 0.3, set: "text" }); cap.rotation.x = -Math.PI / 2; scene.add(cap); }
     return { m, k, cap, x: c[0], z: c[1], h, bw, bd, d: Math.hypot(c[0], c[1]), i: n };
   });
-  const base = mesh(rbox(11.0, 0.62, 5.0, 0.3, 5), mat.gloss(PAL.brick), { y: -0.05 }); scene.add(base);
+  const base = mesh(rbox(11.0, 0.62, 5.0, 0.3, 5), mat.gloss(PAL.black, { roughness: 0.3 }), { y: -0.05 }); scene.add(base);
 
   // ---- the route: along the streets, around the jam
   const S = 1.05, path = [[-S, 6.5], [-S, 2.1], [S * 3, 2.1], [S * 3, -4.2], [S, -4.2], [S, -6.4]];
@@ -50,7 +50,7 @@ export function s2(stage) {
   const carM = mat.gloss(PAL.white), cars = [];
   for (let i = 0; i < 9; i += 1) { const c = group(mesh(rbox(0.42, 0.26, 0.72, 0.1, 3), carM, { y: 0.16 }), mesh(rbox(0.34, 0.2, 0.36, 0.08, 3), carM, { y: 0.36, z: 0.02 })); c.userData.z = 1.1 - i * 0.84; scene.add(c); cars.push(c); }
 
-  const P = pin(), wave = shock(scene, PAL.brick, { flat: true, w: 0.1 }), dust = burst(scene, mat.satin(PAL.white), 46, 5, { size: 0.24, speed: 7, up: 5, gravity: 11, spread: [1, 0.3, 1], life: 0.9 });
+  const P = pin(), wave = shock(scene, PAL.white, { flat: true, w: 0.1 }), dust = burst(scene, mat.satin(PAL.white), 46, 5, { size: 0.24, speed: 7, up: 5, gravity: 11, spread: [1, 0.3, 1], life: 0.9 });
   wave.position.y = 0.06; scene.add(P);
 
   // ---- the year wheel: a mechanical counter that spins back from 2022 to 2018
@@ -66,7 +66,7 @@ export function s2(stage) {
   const done = text3("omorrow", mat.flat(PAL.brick), { size: 0.46, set: "text", align: "left" }); done.position.set(-3.85 + line.userData.width + 0.03, 0, 0.23); face.add(done);
   const caret = mesh(rbox(0.06, 0.74, 0.04, 0.02, 2), mat.flat(PAL.brick), { z: 0.24 }); face.add(caret);
   const chips = ["tomorrow", "today", "there"].map((w, i) => {
-    const g = group(mesh(rbox([3.1, 2.3, 2.3][i], 0.92, 0.36, 0.17, 6), mat.gloss(i ? PAL.white : PAL.brick))); const l = text3(w, mat.flat(i ? PAL.black : PAL.white), { size: 0.33, set: "text" }); l.position.z = 0.2; g.add(l);
+    const g = group(mesh(rbox([3.1, 2.3, 2.3][i], 0.92, 0.36, 0.17, 6), mat.gloss(i ? PAL.white : PAL.black))); const l = text3(w, mat.flat(i ? PAL.black : PAL.white), { size: 0.33, set: "text" }); l.position.z = 0.2; g.add(l);
     g.position.set([-2.75, 0.2, 2.75][i], -1.35, 0); face.add(g); return g;
   });
 
@@ -79,7 +79,7 @@ export function s2(stage) {
   const typed = [...("See you t")], tt = (i) => 3.45 + i * 0.12;
   function update(t) {
     // the pin lands and the arena lights come on
-    tint(floor.userData.floor.color, "#1B1420", PAL.lav, seg(t, HIT, HIT + 0.22, E.out2)); tint(floor.userData.lines.color, "#4A424D", PAL.white, seg(t, HIT, HIT + 0.22, E.out2));
+    tint(floor.userData.floor.color, "#1B1113", PAL.brick, seg(t, HIT, HIT + 0.22, E.out2)); tint(floor.userData.lines.color, "#4A424D", PAL.white, seg(t, HIT, HIT + 0.22, E.out2));
     tint(scene.background, PAL.black, PAL.white, seg(t, HIT, HIT + 0.22, E.out2));
     const cu = seg(t, 1.05, 1.75, E.io3);                  // front view -> model-city view
     const kv = seg(t, KEY, KEY + 0.75, E.io3);             // city view -> over the keyboard
@@ -110,6 +110,7 @@ export function s2(stage) {
         const idx = typed.findIndex((c, i) => c.toUpperCase() === q.k.ch && t >= tt(i) - 0.05 && t < tt(i) + 0.12);
         const tp = idx >= 0 ? Math.sin(Math.PI * clamp((t - tt(idx) + 0.05) / 0.17)) : 0;
         const h = mix(Math.max(0.02, q.h * rise), 0.62, p), w = mix(q.bw, q.k.w, p), d = mix(q.bd, 0.86, p);
+        if (q.k.ch === " ") tint(m.material.color, PAL.white, PAL.brick, seg(p, 0.3, 0.9));
         m.position.set(mix(q.x, q.k.kx, p), h / 2 + mix(0, 0.12, p) + arc - 0.2 * tp, mix(q.z, q.k.kz, p)); m.scale.set(w, h, d);
         const lift = q.k.ch === "Y" ? seg(t, VID - 0.12, VID + 0.02) : 0;
         const away = q.k.ch === "Y" ? 0 : seg(t, VID + 0.03 * hash(q.i), VID + 0.42 + 0.03 * hash(q.i), E.in2);

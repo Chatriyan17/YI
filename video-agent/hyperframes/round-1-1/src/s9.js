@@ -18,7 +18,7 @@ export function s9(stage) {
   });
   const PX = 1.05, PYAW = -0.2, arrowM = mat.gloss(PAL.brick, { roughness: 0.4 });
   const arrows = aim.map(([ax, ay], i) => {
-    const a = new THREE.Vector3(-1.3, Y[i], 1.35), b = new THREE.Vector3(PX + ax * Math.cos(PYAW), ay, 0.55 - ax * Math.sin(PYAW)), m1 = a.clone().add(new THREE.Vector3(0.7, i % 2 ? -0.7 : 0.7, 0.9)), m2 = b.clone().add(new THREE.Vector3(-1.0, i % 2 ? -0.75 : 0.75, 0.75));
+    const a = new THREE.Vector3(-1.16, Y[i], 1.35), b = new THREE.Vector3(PX + ax * Math.cos(PYAW), ay, 0.55 - ax * Math.sin(PYAW)), m1 = a.clone().add(new THREE.Vector3(0.7, i % 2 ? -0.7 : 0.7, 0.9)), m2 = b.clone().add(new THREE.Vector3(-1.0, i % 2 ? -0.75 : 0.75, 0.75));
     const cv = new THREE.CubicBezierCurve3(a, m1, m2, b.clone().add(new THREE.Vector3(-0.16, i % 2 ? -0.12 : 0.12, 0.36))), geo = new THREE.TubeGeometry(cv, 60, 0.075, 10), tube = mesh(geo, arrowM), head = mesh(new THREE.ConeGeometry(0.27, 0.56, 28), arrowM), g = group(tube, head); scene.add(g);
     return { g, geo, head, cv, n: geo.index.count };
   });
@@ -27,7 +27,7 @@ export function s9(stage) {
   const T0 = [0.22, 0.72, 1.18, 1.6], up = new THREE.Vector3(0, 1, 0);
   function update(t) {
     const e = seg(t, -0.02, 0.4, E.out4); P.position.set(PX, mix(-11, -0.08, e), 0); P.rotation.set(0, mix(1.6, PYAW, e) + 0.03 * Math.sin(t * 1.6), 0);
-    cards.forEach((c, i) => { const p = seg(t, T0[i], T0[i] + 0.26, E.out4), k = ring(t, T0[i] + 0.16, 0.07, 3.2, 6); c.visible = p > 0; c.position.set(mix(-9, -3.05, p), Y[i], 1.2); c.rotation.set(0, 0.16, (hash(i + 4) - 0.5) * 0.09 + k); });
+    cards.forEach((c, i) => { const p = seg(t, T0[i], T0[i] + 0.26, E.out4), k = ring(t, T0[i] + 0.16, 0.07, 3.2, 6); c.visible = p > 0; c.position.set(mix(-9, -2.9, p), Y[i], 1.2); c.rotation.set(0, 0.16, (hash(i + 4) - 0.5) * 0.09 + k); });
     arrows.forEach((a, i) => { const p = seg(t, T0[i] + 0.2, T0[i] + 0.55, E.io2); a.g.visible = p > 0; a.geo.setDrawRange(0, Math.floor((a.n * p) / 60) * 60); const u = Math.min(0.999, Math.max(0.01, p)), pt = a.cv.getPointAt(u); a.head.position.copy(pt); a.head.quaternion.setFromUnitVectors(up, a.cv.getTangentAt(u)); });
     // the cursor tries three wrong doors
     const wrong = [[1.72, 4], [2.2, 11], [2.66, 6]], at = (k) => { const m = tiles[k].position; return [PX + m.x * Math.cos(PYAW) + 0.05, m.y - 0.1]; }, pts = wrong.map(([, k]) => at(k));

@@ -269,8 +269,11 @@ export class Stage {
   }
   /** average n renders across the shutter (true motion blur), then show the frame */
   draw(scene, cam, update, t, n = 1, shutter = 1 / 55) {
+    // shadows cost as much as the picture and are soft already: a blurred frame redraws them twice, not on every pass
+    const sm = this.renderer.shadowMap, hold = n > 4 ? Math.ceil(n / 2) : n; sm.autoUpdate = false;
     for (let i = 0; i < n; i += 1) {
       update(n === 1 ? t : t + ((i + 0.5) / n - 0.5) * shutter);
+      if (i % hold === 0) sm.needsUpdate = true;
       this.renderer.render(scene, cam);
       this.ctx.globalAlpha = 1 / (i + 1);
       this.ctx.drawImage(this.gl, 0, 0);
@@ -355,18 +358,19 @@ export const tint = (target, from, to, p) => target.copy(_a.set(from)).lerp(_b.s
  * Lavender is the 30 of 60-30-10; the wall behind stays white. The floor is unlit so it
  * shows the exact brand colour; shadows are laid over it.
  */
-export function court(scene, { y = 0, back = -13, color = PAL.lav, w = 0.16, shade = 0.3, num = "1.1", numZ = 17.2, numSize = 2.7, stretch = 2.3 } = {}) {
+export function court(scene, { y = 0, back = -13, color = PAL.lav, w = 0.16, shade = 0.3, num = "1.1", numZ = 17.2, numSize = 2.7, stretch = 2.3, half = null } = {}) {
   const g = new THREE.Group(); g.position.y = y; scene.add(g);
   const add = (geo, m, x, z, h, o) => { const q = new THREE.Mesh(geo, m); q.rotation.x = -Math.PI / 2; q.position.set(x, h, z); q.renderOrder = o; g.add(q); return q; };
   const fm = mat.flat(color), lm = mat.flat(PAL.white, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
   add(new THREE.PlaneGeometry(240, 90), fm, 0, back + 45, 0, 0);
+  const hm = half && mat.flat(half, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }), hp = half && add(new THREE.PlaneGeometry(240, 90), hm, -120, back + 45, 0.002, 0.5);
   add(new THREE.RingGeometry(4.6 - w, 4.6, 128), lm, 0, 0, 0.004, 1);
   add(new THREE.PlaneGeometry(w, -back - 4.6), lm, 0, (back - 4.6) / 2, 0.004, 1); add(new THREE.PlaneGeometry(200, w), lm, 0, back + 0.9, 0.004, 1);
   const sh = new THREE.ShadowMaterial({ opacity: shade, color: "#25142f", depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
   const sp = add(new THREE.PlaneGeometry(240, 90), sh, 0, back + 45, 0.008, 2); sp.receiveShadow = true;
   const nm = mat.flat(PAL.white, { transparent: true, opacity: 0.2, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
   if (num) { const n = text3(num, nm, { size: numSize, set: "slim", track: 0.1 }); n.rotation.x = -Math.PI / 2; n.scale.y = stretch; n.position.set(0, 0.004, numZ); n.traverse((o) => { o.renderOrder = 1; }); g.add(n); }
-  g.userData = { floor: fm, lines: lm, shadow: sh, num: nm };
+  g.userData = { floor: fm, lines: lm, shadow: sh, num: nm, half: hm, split: (x) => { hp.position.x = x - 120; } };
   return g;
 }
 /** a name as a standing sign: extruded letters on the floor */

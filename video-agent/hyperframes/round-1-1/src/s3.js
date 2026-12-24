@@ -15,7 +15,7 @@ function shout(str, old, side) {
 export function s3(stage) {
   const scene = new THREE.Scene(); scene.background = new THREE.Color(PAL.white);
   const cam = camera(), rig = lightRig(scene, stage, { dir: [-8, 17, 13], area: 13, soft: 7 });
-  const floor = court(scene, { y: -4.0, back: -13 });
+  const floor = court(scene, { y: -4.0, back: -13, half: PAL.brick });
 
   // teams, centred on their own middles so they can tilt and jump
   const mid = (o, dy = 0) => { o.position.y = dy; return group(o); };
@@ -88,7 +88,7 @@ export function s3(stage) {
     // STOP. One word lands and takes the lights with it; the argument hangs behind it in the dark
     stop.visible = tt > SLAM - 0.16 && tt < OUT + 0.06; stop.position.set(0, -0.1, kf(tt, [SLAM - 0.16, 26], [SLAM, 6.4, E.in2])); stop.rotation.x = -0.03;
     // lights out, one light on
-    tint(scene.background, PAL.white, PAL.black, dark); tint(floor.userData.floor.color, PAL.lav, "#0F0B10", dark); tint(floor.userData.lines.color, PAL.white, "#1A151B", dark); floor.userData.shadow.opacity = 0.3 * (1 - dark); floor.userData.num.opacity = mix(0.2, 0.025, dark);
+    tint(scene.background, PAL.white, PAL.black, dark); floor.userData.split(kf(tt, [0.14, 11], [0.78, 0, E.io3])); tint(floor.userData.floor.color, PAL.lav, "#0F0B10", dark); tint(floor.userData.half.color, PAL.brick, "#0F0B10", dark); tint(floor.userData.lines.color, PAL.white, "#1A151B", dark); floor.userData.shadow.opacity = 0.3 * (1 - dark); floor.userData.num.opacity = mix(0.2, 0.025, dark);
     const back = seg(tt, ORB - 0.1, ORB + 0.7, E.io2), low = mix(0.2, 0.045, seg(tt, OUT, OUT + 0.08)), lv = mix(1, mix(low, 0.9, back), dark);
     rig.key.intensity = 2.2 * lv; rig.hemi.intensity = 0.95 * lv; scene.environmentIntensity = 0.95 * mix(1, mix(low * 1.1, 0.8, back), dark);
     const r = kf(tt, [LIT, 0.001], [LIT + 0.55, 2.82, E.outX]); spotDisc.visible = tt > LIT; spotDisc.scale.setScalar(r); spotDisc.position.y = CY;
