@@ -90,11 +90,11 @@ export const SFX = [
   [12.02, "reverse-whoosh-long-soft", -24], [12.08, "swish-medium", -23], [12.24, "swish-soft", -25], [12.4, "swish-hard", -23], [12.5, "whoosh-slow-hard", -21], [12.56, "swish-soft", -24], [12.72, "swish-medium", -22], [12.86, "swish-hard", -21],
   // 03 everyone arrives in character, VS lands, the shouting gets faster and louder, then stops dead
   [13.16, "mechanical-ratchet-light", -25], [13.2, "pop-medium-in", -20], [13.36, "pop-large-bubble", -20], [13.5, "whoosh-medium-soft", -25], [13.75, "impact-medium-firm", -20], [14.05, "whoosh-fast-hard", -19],
-  [14.12, "cinematic-metal-big", -13], [14.12, "impact-heavy-hard", -13],
+  [14.12, "cinematic-metal-big", -13, { duck: 1 }], [14.12, "impact-heavy-hard", -13, { duck: 1 }],
   [14.75, "pop-large-in", -22], [15.09, "pop-medium-bubble", -22], [15.41, "pop-large-in", -21], [15.72, "pop-medium-bubble", -21], [16.01, "pop-large-in", -20], [16.29, "pop-medium-bubble", -20],
   [16.55, "pop-large-in", -19], [16.79, "pop-medium-bubble", -19], [17.02, "pop-large-in", -18], [17.23, "pop-medium-bubble", -18], [17.43, "pop-large-in", -17], [17.61, "pop-medium-bubble", -17], [17.92, "riser-2s-strong", -19, { stop: 1 }],
   // 04 STOP. Lights out. A spot, a coin toss, the referee
-  [18.12, "cinematic-slam-massive", -13, { len: 0.95 }], [18.12, "impact-heavy-hard", -12], [18.14, "digital-power-down", -21, { len: 0.8 }],
+  [18.12, "cinematic-slam-massive", -13, { len: 0.95, duck: 4 }], [18.12, "impact-heavy-hard", -12, { duck: 4 }], [18.14, "digital-power-down", -21, { len: 0.8 }],
   [19.1, "mechanical-switch-heavy", -14], [19.16, "move-spin", -23, { len: 0.95 }], [20.1, "impact-medium-hard", -18], [20.1, "foley-glass-touch", -20],
   [20.44, "whoosh-slow-medium", -24], [20.46, "sting-minimal-short", -17], [21.12, "pop-small-in", -27], [21.2, "pop-small-in", -27], [21.28, "pop-small-in", -27], [21.36, "pop-small-in", -27], [21.44, "pop-small-in", -27],
   // 05 the phone opens and the AI inside powers up; three jobs ping; an empty bubble waits
@@ -103,13 +103,13 @@ export const SFX = [
   [28.8, "whoosh-fast-hard", -18], [28.9, "impact-heavy-firm", -16], [29.08, "impact-heavy-firm", -15], [29.26, "impact-heavy-hard", -14], [29.26, "boom-hit-medium", -18],
   [29.9, "whoosh-medium-soft", -23], [30.2, "cinematic-drum-big", -15], [30.2, "impact-heavy-hard", -14],
   // 06 the experiment: four lessons land one note higher each time, the 4 falls, a friend talks, it all comes to zero
-  [31.36, "whoosh-fast-medium", -22], [31.42, "mechanical-latch-heavy", -16], [32.56, "whoosh-fast-medium", -22], [32.62, "impact-heavy-firm", -14], [32.62, "impact-medium-hard", -17], [32.7, "mechanical-ratchet-light", -26],
+  [31.36, "whoosh-fast-medium", -22], [31.42, "mechanical-latch-heavy", -16], [32.56, "whoosh-fast-medium", -22], [32.62, "impact-heavy-firm", -14, { duck: 1 }], [32.62, "impact-medium-hard", -17, { duck: 1 }], [32.7, "mechanical-ratchet-light", -26],
   [32.8, "digital-blip-clear", -25], [33.24, "digital-blip-clear", -23],
   [33.42, "impact-heavy-firm", -17], [33.44, "tone-step-1", -19], [33.68, "appear-flip-quick", -25],
   [33.98, "impact-heavy-firm", -16], [34, "tone-step-2", -18], [34.33, "click-button-firm", -21],
   [34.54, "impact-heavy-firm", -15], [34.56, "tone-step-3", -17], [34.54, "keyboard-typing-quick-short", -25, { len: 0.38, plus: 0.16 }],
   [35.1, "impact-heavy-hard", -14], [35.12, "tone-step-4", -16], [35.3, "data-tick", -23], [35.42, "data-tick", -23], [35.54, "data-tick", -23],
-  [36.46, "whoosh-fast-hard", -18], [36.55, "cinematic-drum-massive", -14, { len: 1.5 }], [36.55, "impact-heavy-hard", -12],
+  [36.46, "whoosh-fast-hard", -18], [36.55, "cinematic-drum-massive", -14, { len: 1.5, duck: 6 }], [36.55, "impact-heavy-hard", -12, { duck: 6 }],
   [38.02, "whoosh-medium-medium", -21], [38.12, "impact-heavy-hard", -14], [38.12, "pop-large-in", -16], [38.5, "whoosh-medium-soft", -22],
   [38.72, "appear-flip-quick", -24], [38.78, "appear-flip-quick", -23], [38.84, "appear-flip-quick", -22], [38.92, "pop-medium-in", -18], [39.04, "keyboard-typing-quick-short", -20],
   [39.82, "notification-message-out-clear", -17], [39.96, "notification-message-in-clear", -19],
@@ -117,11 +117,11 @@ export const SFX = [
   [41.45, "reverse-whoosh-medium-strong", -19, { stop: 1 }], [41.45, "sting-bright-short", -14, { duck: 11 }], [41.45, "boom-hit-medium", -15], [41.45, "pop-large-in", -16, { duck: 11 }],
   [43.06, "transform-morph", -21, { duck: 12 }], [43.42, "pop-large-bubble", -18, { duck: 13 }], [43.47, "pop-small-in", -21, { plus: 0.16 }], [43.47, "pop-small-in", -21, { plus: 0.34, rate: 1.08 }], [43.47, "pop-small-in", -21, { plus: 0.52, rate: 1.16 }], [43.8, "whoosh-medium-hard", -17],
   // 07 communication; the card flips; the trophy lands; one S too many
-  ...keys(43.92, 0.058, "COMMUNICATION.", -21, { duck: 12 }), [44.72, "impact-deep-firm", -15], [44.72, "impact-medium-hard", -17], [46.03, "whoosh-medium-hard", -18],
+  ...keys(43.92, 0.058, "COMMUNICATION.", -21, { duck: 12 }), [44.72, "impact-deep-firm", -15, { duck: 1 }], [44.72, "impact-medium-hard", -17, { duck: 1 }], [46.03, "whoosh-medium-hard", -18],
   [46.76, "appear-flip-quick", -18, { duck: 10 }], [46.76, "mechanical-latch-heavy", -15, { duck: 11 }], [46.74, "celebration-popper", -17, { duck: 11 }], [46.8, "data-number-land", -17, { duck: 11 }], [46.9, "celebration-confetti", -26],
-  [47.1, "impact-heavy-hard", -14], [47.1, "foley-glass-touch", -20], [47.18, "notification-success-fanfare", -16], [47.56, "impact-heavy-soft", -15], [47.56, "pop-large-in", -16],
+  [47.1, "impact-heavy-hard", -14, { duck: 1 }], [47.1, "foley-glass-touch", -20, { duck: 1 }], [47.18, "notification-success-fanfare", -16, { duck: 5 }], [47.56, "impact-heavy-soft", -15], [47.56, "pop-large-in", -16],
   [47.92, "pop-small-in", -25], [48, "pop-small-in", -24], [48.08, "pop-small-in", -24], [48.16, "pop-small-in", -23], [48.24, "pop-small-in", -23], [48.5, "whoosh-fast-soft", -25], [48.7, "foley-glass-touch", -23],
-  [50.05, "mechanical-slider-heavy", -20], [50.05, "impact-medium-firm", -16], [50.08, "foley-glass-touch", -21], [50.1, "notification-success-soft", -18], [50.52, "foley-glass-touch", -23],
+  [50.05, "mechanical-slider-heavy", -20], [50.05, "impact-medium-firm", -16, { duck: 1 }], [50.08, "foley-glass-touch", -21], [50.1, "notification-success-soft", -18], [50.52, "foley-glass-touch", -23],
   // 08 zoom out: it was a frame on a canvas; parts become messages
   [51.04, "move-zoom-out", -19], [51.56, "click-mouse-firm", -22], [52.04, "whoosh-fast-soft", -22],
   [52.37, "click-mouse-firm", -19], [52.7, "notification-message-in-soft", -19], [52.69, "click-mouse-firm", -19], [53.04, "notification-message-out-soft", -19], [53.01, "click-mouse-firm", -19], [53.36, "notification-message-in-soft", -19], [53.33, "click-mouse-firm", -19], [53.68, "notification-message-out-soft", -19],
