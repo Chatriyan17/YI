@@ -2,8 +2,9 @@
 
 Every post is a conversational reel: a debate between characters, and the creator, Chatriyan,
 steps in as host to settle it with the lesson. The round number is the book section the post
-comes from (Round 1.1, Round 1.2 …). Format chosen by the creator on 23 Dec 2026, for all 72
-sections. Read this before writing a round, and update the scoreboard after it.
+comes from (Round 1.1, Round 1.2 …), and it's for our own files only: see rule 7. Format chosen by
+the creator on 23 Dec 2026, for all 72 sections. Read this before writing a round, and update the
+scoreboard after it.
 
 **Names on screen** (the creator's, 24 Dec 2026): the channel is **UXplained**, the series is **Design for AI**, "by Chatriyan".
 **AI vs AI** is the title of the debate, on the two doors of the intro. The teams read **OLD AI** and **NEW AI**. Older scripts say "Old
@@ -36,6 +37,8 @@ and YouTube by name, Keyboard as a generic character. Two guardrails keep that s
 1. **Every line a brand character says must be true about that product**: facts from the book,
    or public facts such as launch dates (ChatGPT launched in November 2022, Claude in March 2023).
    No made-up features, no false claims against another product. Banter stays friendly.
+   Neither of the two chatbots may say or show that babies or children use it, even where the book says AI is that easy:
+   ChatGPT is for people of 13 and older, Claude for adults only (their terms of use, checked on 25 Dec 2026).
 2. **The real logos, exactly as they are** (the creator asked for them on 24 Dec 2026; before that, stand-ins played the apps):
    ChatGPT's app icon, Claude's logo by itself without a tile, the Google Maps pin, YouTube's red play button. The keyboard is the
    channel's own object. The logos belong to those companies, so: the current version, from the company's own files, in the exact
@@ -56,6 +59,11 @@ and YouTube by name, Keyboard as a generic character. Two guardrails keep that s
 5. Jokes come from the characters, mostly at the losing team's expense; never at the viewer or a
    real person.
 6. The characters, lines and look are the channel's own. Nothing is copied from Goofygen.
+7. **No section numbers in a post.** The creator's standing reminder of 23 Dec 2026, in their words: "Anywhere you don't
+   have to mention that section 1.1 in any of the posts." So nothing the viewer hears or sees says "Section 1.2" or
+   "Round 1.2": no line, headline, flag, door, ending, title or caption. Say "this round" and "next round", or name the
+   topic. The film of Round 1.1 still shows its number, because it follows the creator's concept from just before that
+   reminder. Don't copy that, and take it out when the film is changed next.
 
 ## Scoreboard
 
@@ -98,7 +106,7 @@ label), captions in a black pill with the spoken word on a lavender chip and the
 plants a flag for every fact (some start as a question and turn into the answer).
 
 **The intro** comes right after the hook, never before it. The host says "Stop.", everybody freezes, and two doors slam shut on the p:
-AI, VS, AI, the round, the series line, all in 2.8 s with the series' own sting. They open on the host's first sentence. From the next
+AI, VS, AI, the round (without its number from now on, rule 7), the series line, all in 2.8 s with the series' own sting. They open on the host's first sentence. From the next
 cut on, the host also says where you are, right after their name: "This is the Design for AI series, on our channel, UXplained." The label
 turns into the series' name and the channel's logo comes together on the doors (`video-agent/brand/README.md`).
 

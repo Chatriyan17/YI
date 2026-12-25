@@ -24,7 +24,8 @@ fake and the rehook, with the line that carries each step named under the script
 **The channel is UXplained, the series is "Design for AI", by Chatriyan** (the creator's names, 24 Dec
 2026). The format is a debate, "AI vs AI" (Old AI vs New AI). Every post is a
 conversational reel: characters debate, and the creator (Chatriyan) steps in as host to settle it
-with the book's lesson; the round number is the book section. Read the series bible
+with the book's lesson; the round number is the book section, for our own files only (the creator
+wants no section numbers in the posts). Read the series bible
 `video-agent/series/rivalry.md` before writing a round, follow its rules (the section decides
 the winner, every round has a checkable measure, brand characters are the companies' real logos,
 kept exactly as they are, and only say true things) and its look (the style of the reel the creator
@@ -47,6 +48,11 @@ pages): 72 numbered sections in 13 chapters (1.1 to 13.4), plus an appendix A.1 
 numbered section is one post. The PDF is not in this repo, which is public: in a new session, ask
 the creator to attach it again. On 23 Dec 2026 the creator confirmed the book is their own
 material or that they have permission to turn it into posts.
+
+**Each post gets its own chat** (the creator, 23 Dec 2026). The chat that opens the next one hands over
+what isn't in this repo: the text of the section, what the section after it is about (for the teaser), and
+what the creator still has to decide. Every chat works on its own branch, so when a post is finished, ask
+the creator whether to merge it: the next chat starts from the main branch.
 
 ## Voice and sound
 
