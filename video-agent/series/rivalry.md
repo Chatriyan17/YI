@@ -70,6 +70,7 @@ and YouTube by name, Keyboard as a generic character. Two guardrails keep that s
 | Round | Section | Measure | Winner | Score (Old AI–New AI) |
 |---|---|---|---|---|
 | 1.1 | AI before 2022, and the change in communication | things to learn before it helps you: 4 vs 0 | New AI | 0–1 |
+| 1.2 | the learning curve | wrong letters until nothing happens: 1 vs still answering at 4 | New AI | 0–2 |
 
 ## Look
 
