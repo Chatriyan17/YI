@@ -54,3 +54,9 @@
 | canvas-design | github.com/anthropics/skills | c82f95b | Apache-2.0 |
 | theme-factory | github.com/anthropics/skills | c82f95b | Apache-2.0 |
 | youtube | github.com/AgriciDaniel/claude-youtube | 6b4b9d9 | MIT |
+
+## Plugins (enabled in `.claude/settings.json`, not copied here)
+
+| Plugin | Upstream | Version tested | License |
+|---|---|---|---|
+| hyperframes | github.com/heygen-com/hyperframes | 0.10.66 (0e5dcb2) | Apache-2.0 |
