@@ -13,7 +13,7 @@ function plate() {
 }
 export function words(scene, { cam }) {
   const root = new THREE.Group(); scene.add(root); const add = (o) => (root.add(o), o), W = CUE.words, { IN, FALL, BETTER, PLATES, LIGHT, OUT } = W, at = (x, y, z) => [F[0] + x, y, F[2] + z];
-  const beast = herd(add, [F[0] + 0.15, F[2]], { k: K, covered: false }), P = [-2.35, -0.1, 2.15].map((x) => ({ a: actor(add, plate(), { k: 0.86, sh: 2.4 }), x })), you = add(O.cursor()), rings = P.map(() => add(shock(PAL.white))), dust = FALL.map(() => add(shock(PAL.white)));
+  const beast = herd(add, [F[0] - 0.1, F[2]], { k: K, covered: false }), P = [-2.35, -0.1, 2.15].map((x) => ({ a: actor(add, plate(), { k: 0.86, sh: 2.4 }), x })), you = add(O.cursor()), rings = P.map(() => add(shock(PAL.white))), dust = FALL.map(() => add(shock(PAL.white)));
   const v = (t, x, y, z, d, yaw, pitch, e = E.io4) => [t, { look: at(x, y, z), d, yaw, pitch }, e];
   return { root, from: IN - 0.1, to: DURATION, shakes: PLATES.map((t, i) => [t, 0.4 + 0.1 * i]), quick: [[FALL[0], FALL[4] + 0.6, 3], ...PLATES.map((t) => [t - 0.2, t + 0.03, 3])],
     views: [v(IN + 0.42, 0, 2.55, 0, 37, -0.14, 0.07), v(BETTER - 0.2, -0.1, 2.55, 0, 34.5, 0.06, 0.08, E.sine), v(BETTER + 0.4, -0.85, 2.95, 0.6, 31, 0.02, 0.04, E.io3), v(PLATES[0] - 0.45, -0.85, 2.95, 0.6, 29.5, -0.03, 0.05, E.sine), v(PLATES[0], 0, 2.35, 1.5, 35, -0.05, 0.08), v(OUT, 0, 2.3, 1.5, 32, 0.06, 0.09, E.sine)],
