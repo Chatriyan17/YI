@@ -20,11 +20,11 @@ export function hook(scene, { cam }) {
       // the strips: over they go, then every jump turns them one notch back, until it's decided
       s.position.set(A[0], Y - 0.4 * seg(T, HOPS[0] - 0.55, HOPS[0] - 0.05, E.io2) * (1 - seg(T, HOPS[6] + 0.1, GPT, E.io2)) + 0.06 * Math.sin(T * 1.9), A[2] - 0.6); s.rotation.y = 0.03 * Math.sin(T * 1.3); ssh.position.set(A[0], 0.012, A[2] - 0.5);
       s.userData.strips.forEach((_, i) => { const p = seg(T, FOLD + i * STEP, FOLD + i * STEP + 0.34, E.back(1.3)), back = hits.reduce((v, [t]) => v + 0.043 * seg(T, t + 0.03 * i, t + 0.03 * i + 0.24, E.back(2)), 0) * (1 - seg(T, MARK - 0.05, MARK + 0.04)); s.userData.turn(i, p - back); });
-      const far = seg(T, HOPS[0] - 0.5, HOPS[0] - 0.1, E.io2);
+      // first the keys, because whoever stands on them needs to know how deep they are now
+      keys.forEach((k, i) => k.userData.push(Math.max(push(T, i), i ? 0 : seg(T, GPT - 0.02, GPT + 0.05))));
       g.at(A[0] - 2.3, 2.15 + 0.12 * Math.sin(T * 2.2) + jolt(T, NOW, 0.6), A[2] + 1.9).sway(T, 0.18).u.talk(T, 1); g.u.float(T); g.o.rotation.z += 0.12 * seg(T, KB, KB + 0.3);
       kb.show(T > KB - 0.45); kb.walk(T, [[0, [A[0] + 7, 0, A[2] + 1.9]], [KB - 0.05, [A[0] + 1.75, 1.95, A[2] + 1.9], 2.2]], 0.42).sway(T, -0.15, 1); kb.u.talk(T, 1); const pr = Math.max(push(T, 0), push(T, 1)); if (pr > 0.02) { kb.u.press(T, 1, 9); kb.u.keys.forEach((k, i) => { if (i % 2 === (push(T, 0) > 0.02 ? 0 : 1)) k.position.z = 0.3 - 0.17 * pr; }); kb.o.position.y += 0.25 * pr; }
       const aside = seg(T, GPT - 0.5, GPT - 0.05, E.in2); g.o.position.x -= 5.5 * aside; g.s.position.x -= 5.5 * aside; g.show(aside < 1); const G = keys[0].userData.stand(-0.1, -0.35); gpt.drop(T, GPT, G, 8).sway(T, 0.05, 2); if (T > GPT) { gpt.u.talk(T, 1); gpt.u.turn(T, [GPT + 0.1, MARK]); }
-      keys.forEach((k, i) => k.userData.push(Math.max(push(T, i), i ? 0 : seg(T, GPT - 0.02, GPT + 0.05))));
       // you: proud, then shocked, then hammering, then knocked off
       const a = keys[0].userData.stand(1.1, 0.2), b = keys[1].userData.stand(1.0, 0.2), c = keys[1].userData.stand(-0.85, 0.2), q = jumps(T, [[0, a], [KB + 0.35, a, 0.6], ...HOPS.map((t, i) => [t, i % 2 ? b : a, 1.25 + 0.12 * i]), [GPT + 0.33, c, 0.8], [MARK + 0.3, c, 0.5]], 0.33);
       put(you, q.x, q.y, q.z, 0.86, q.s + 0.05 * Math.sin(T * 6) * (T < FOLD ? 1 : 0)); you.userData.pose(0, kf(T, [0, 0.1 * Math.sin(T * 7)], [NOW, 0.1], [NOW + 0.12, -0.28, E.out3], [HOPS[0] - 0.4, -0.18], [HOPS[0], 0], [MARK, 0], [MARK + 0.3, -0.3])); face(you, cam); ysh.position.set(q.x, 0.02, q.z); ysh.visible = q.y < 1.2;
