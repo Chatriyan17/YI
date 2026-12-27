@@ -11,11 +11,11 @@ Lines, moments, headlines, flags and sounds: `src/script.js`. The timing is esti
 | 7 | The doors, the host, the series | Standard |
 | 8, 9 | A blank slide as big as a wall. Seven blocks slam down, one per word, and each one changes the slide: dashed boxes, a rectangle, pulled larger by you, lavender poured in, a word, a larger word, a guide line that snaps it straight. | The test, and the star of the film |
 | 10 | The host's coin arrives, the seven blocks jump in a row | How many surprises? |
-| 11 | A 0 as big as the wall slams down. Old Computer stands next to it, you look through the hole. | The answer |
+| 11 | A 0 as big as the wall slams down. Old Computer stands next to it, you sit in the hole. | The answer |
 | 12, 13 | ChatGPT slides a giant sunset over the finished slide. Silence: only the sun goes down. The coin flicks it off the wall. | The joke, and what a surprise would look like |
-| 14 | The term card. On a staircase you take three steps, Old Computer takes exactly the same three. Then it waits. | The lesson: you decide, it does exactly that |
+| 14 | The term card. Then two tracks: you take three steps below, Old Computer takes exactly the same three above, and the pads light up in the same pattern. You stop, it stops, its cursor blinks. | The lesson: you decide, it does exactly that |
 | 15, 16 | The scoreboard: Old AI turns from 0 to 1 | The result |
-| 17 | A menu, a row of buttons and a filter panel land. You try the filter: 2,893 places, one tick, 1,044, the budget pulled in, 925. Then all three are lists of commands, but the menu is folded away. You tap it open. | The lesson for designers: make them easy to find |
+| 17 | A menu, a row of buttons and a filter panel land. You try the filter: 2,893 places, one tick, 1,044, the budget pulled in, 925. Then all three are lists of commands, but the menu is folded away. You tap it open: DISCOVERABILITY. | The lesson for designers: make them easy to find |
 | 18, 19 | Claude reads the tower of seven blocks with one small slide on top. Then a sentence pops up and eight slides jump out. | Leads to the next post |
 | | The button: SUBSCRIBE or FOLLOW | |
 

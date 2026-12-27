@@ -18,7 +18,7 @@ export function hook(scene, { cam }) {
       [FLY + 0.42, { look: [B[0], 1.85, B[2]], d: 32, yaw: -0.14, pitch: 0.1 }, E.io4], [G - 0.3, { look: [B[0], 1.85, B[2]], d: 30, yaw: 0.06, pitch: 0.11 }, E.sine], [STOP, { look: [B[0], 1.85, B[2]], d: 30.5, yaw: 0.12, pitch: 0.12 }, E.sine], [STOP + 0.12, { look: [B[0] - 0.35, 1.95, B[2]], d: 27, yaw: 0.12, pitch: 0.12, roll: 0.03 }, E.out3],
     ],
     update(now) {
-      const T = Math.min(now, STOP + 0.03), one = T < FLY + 0.1, go = seg(T, FLY - 0.22, FLY, E.in3) * 8; // "Stop.": everybody freezes
+      const T = Math.min(now, STOP + 0.03), one = T < FLY + 0.1, go = seg(T, FLY - 0.14, FLY + 0.08, E.in3) * 8; // "Stop.": everybody freezes
       // the pile: block i lands at SWIPES[i - 1] + FLY_T, under a computer that jumps out of its way
       let high = BH, n = 1; SWIPES.forEach((t) => { high += BH * seg(T, t + FLY_T - 0.14, t + FLY_T, E.out2); n += T >= t + FLY_T ? 1 : 0; });
       pile.forEach((b, i) => {

@@ -38,7 +38,7 @@ export function wall(scene, { cam }) {
       [BACK + 0.42, { look: at(0, 3.0), d: 36, yaw: 0.12, pitch: 0.07 }, E.io4], [SUN + 0.1, { look: at(0, 3.0), d: 35.5, yaw: 0.02, pitch: 0.07 }, E.sine], [HOST, { look: at(0, 3.0), d: 34.6, yaw: 0, pitch: 0.07 }, E.lin], [OUT, { look: at(0, 3.0), d: 36, yaw: -0.1, pitch: 0.08 }, E.sine],
     ],
     update(T) {
-      const go = 8 * seg(T, OUT - 0.26, OUT, E.in3), hits = (h, dur) => HITS.reduce((v, t) => v + jolt(T, t, h, dur), 0), first = T < FLY + 0.2, H = HITS, away = T > FLY + 0.28 && T < BACK - 0.02;
+      const go = 8 * seg(T, OUT - 0.18, OUT + 0.08, E.in3), hits = (h, dur) => HITS.reduce((v, t) => v + jolt(T, t, h, dur), 0), first = T < FLY + 0.2, H = HITS, away = T > FLY + 0.28 && T < BACK + 0.1;
       // the slide falls into place, and every command lets it tremble
       const d = drop(T, SLIDE, 9, { fall: 0.3, bounce: 0.12, amp: 0.05 }); wallG.visible = wsh.visible = T > SLIDE - 0.3 && !away; wallG.position.set(A[0] + CX, CY + d.y - go, A[2] + CZ); wallG.rotation.set(0, 0, ring(T, SLIDE, 0.02, 2.4, 5) + H.reduce((v, t, i) => v + ring(T, t, i % 2 ? 0.012 : -0.012, 3, 8), 0) + ring(T, SUN, 0.03, 2.4, 5) + ring(T, FLICK, -0.02, 3, 6)); wsh.position.set(A[0] + CX, 0.012, A[2] + CZ - 0.2); wsh.userData.lift(d.y + go);
       const lay = pop(T, H[0] + 0.08, 1e9, 0.3); [dh, db, title].forEach((o) => { size(o, lay); }); db.material.opacity = 1 - seg(T, H[2] + 0.1, H[2] + 0.5); dh.material.opacity = 1 - seg(T, SNAP, SNAP + 0.3); title.material.opacity = mix(0.4, 1, seg(T, SNAP, SNAP + 0.2));
@@ -48,7 +48,7 @@ export function wall(scene, { cam }) {
       size(hello, pop(T, H[4] + 0.1, 1e9, 0.24) * mix(0.3, 1, seg(T, H[5] + 0.08, H[5] + 0.4, E.back(2.6)))); guide.visible = T > H[6] + 0.08 && T < SNAP + 0.55; guide.scale.y = Math.max(0.01, seg(T, H[6] + 0.08, H[6] + 0.26, E.out3) * (1 - seg(T, SNAP + 0.35, SNAP + 0.55, E.in2)));
       size(ok, pop(T, SNAP + 0.08, WAVE + 0.2)); ok.position.set(A[0] + CX + SW / 2 - 0.5, CY + SH / 2 - 0.55, A[2] + 0.2); face(ok, cam);
       // each block slams down in front, then climbs onto the pile when the next one comes
-      const sink = 8 * seg(T, FLY - 0.2, FLY, E.in3); bsh.visible = T > H[0] && first && sink < 1; bsh.position.set(...at(CX + 0.5, 0.013, 0.9));
+      const sink = 8 * seg(T, FLY - 0.12, FLY + 0.1, E.in3); bsh.visible = T > H[0] && first && sink < 1; bsh.position.set(...at(CX + 0.5, 0.013, 0.9));
       blocks.forEach((o, i) => {
         const t = H[i], leave = i < 6 ? H[i + 1] - 0.34 : DONE - 0.1, on = T > t - 0.24 && first; o.visible = on; if (!on) return; const from = [CX + 0.5, 0.06, 3.0], q = slot(i); let s = 1, P, sq = 0, r = 0;
         if (T < leave) { const e = drop(T, t, 6, { fall: 0.24, bounce: 0.08, amp: 0.3 }); P = [from[0], from[1] + e.y, from[2]]; sq = e.s; } else { const e = hop(T, leave, leave + 0.28, from, q, 0.7); P = [e.x, e.y, e.z]; s = mix(1, K, seg(T, leave, leave + 0.28)); sq = e.s * 0.5; r = i % 2 ? -0.02 : 0.02; }
@@ -58,8 +58,8 @@ export function wall(scene, { cam }) {
       // PowerPoint calls them out, proud
       if (ppt.show(T > PP - 0.28 && !away)) { ppt.drop(T, PP, at(-3.12, 0, 0.8), 6); ppt.o.position.y += hits(0.14, 0.24) - go - (first ? sink : 0); ppt.o.rotation.set(0, 0.14 + 0.05 * Math.sin(T * 1.8), 0.04 * Math.sin(T * 2.6) + 0.1 * seg(T, SUN, SUN + 0.2)); ppt.u.talk(T, 1); if (sink + go > 1) ppt.s.visible = false; }
       // the zero
-      const z = drop(T, ZERO, 9, { fall: 0.3, bounce: 0.1, amp: 0.12 }), zg = 8 * seg(T, BACK - 0.24, BACK - 0.02, E.in3), zon = T > ZERO - 0.3 && T < BACK + 0.05; zero.visible = zon; zsh.visible = zon && zg < 1; zero.position.set(Z[0] - 1.25, z.y - zg, Z[2]); zero.scale.set(1 - z.s * 0.4, 1 + z.s, 1); zero.rotation.y = 0.1 * Math.sin(T * 1.4) + 0.12; zsh.position.set(Z[0] - 1.25, 0.012, Z[2] + 0.2); zsh.userData.lift(z.y); z1.position.set(Z[0] - 1.25, 0.03, Z[2]); z1.userData.run(T, ZERO, { from: 1.5, to: 7 }); z2.userData.run(T, ZERO, [Z[0] - 1.25, 0.2, Z[2] + 1]); if (!zon) z1.visible = z2.visible = false;
-      if (p2.show(T > FLY && T < BACK + 0.1)) { p2.at(Z[0] + 1.55, jolt(T, ZERO, 0.6, 0.4) + jolt(T, TOLD, 0.3) - zg, Z[2] + 0.6).sway(T, -0.2); p2.u.show(T > TOLD ? "told" : T > ZERO ? "zero" : "idle"); p2.u.talk(T, 1); if (zg > 1) p2.s.visible = false; }
+      const z = drop(T, ZERO, 9, { fall: 0.3, bounce: 0.1, amp: 0.12 }), zg = 8 * seg(T, BACK - 0.14, BACK + 0.1, E.in3), zon = T > ZERO - 0.3 && T < BACK + 0.12; zero.visible = zon; zsh.visible = zon && zg < 1; zero.position.set(Z[0] - 1.25, z.y - zg, Z[2]); zero.scale.set(1 - z.s * 0.4, 1 + z.s, 1); zero.rotation.y = 0.1 * Math.sin(T * 1.4) + 0.12; zsh.position.set(Z[0] - 1.25, 0.012, Z[2] + 0.2); zsh.userData.lift(z.y); z1.position.set(Z[0] - 1.25, 0.03, Z[2]); z1.userData.run(T, ZERO, { from: 1.5, to: 7 }); z2.userData.run(T, ZERO, [Z[0] - 1.25, 0.2, Z[2] + 1]); if (!zon) z1.visible = z2.visible = false;
+      if (p2.show(T > FLY && T < BACK + 0.12)) { p2.at(Z[0] + 1.55, jolt(T, ZERO, 0.6, 0.4) + jolt(T, TOLD, 0.3) - zg, Z[2] + 0.6).sway(T, -0.2); p2.u.show(T > TOLD ? "told" : T > ZERO ? "zero" : "idle"); p2.u.talk(T, 1); if (zg > 1) p2.s.visible = false; }
       if (pc.show(T > BACK)) { pc.at(...at(1.12, jolt(T, SUN, 0.3) - go, 1.0)); pc.o.rotation.set(0, -0.12, 0.02 * Math.sin(T * 2) + 0.06 * seg(T, SUN + 0.3, SUN + 0.6)); pc.u.show("idle"); if (go > 1) pc.s.visible = false; }
       pc.u.talk(T, 1);
       // ChatGPT means well: a sunset, over everything. Then nobody says a word, only the sun goes down

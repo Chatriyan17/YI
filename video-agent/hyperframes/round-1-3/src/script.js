@@ -74,9 +74,9 @@ const { hook: H, intro: I, titles: C, wall: S, steps: T, verdict: V, lists: M, n
 /** The headline: [from, first line, second line, when the second line slides in, options]. steps = [[when, words]]: the second line changes. null clears the space. */
 export const HEADS = () => [
   [0, "ALL DAY YOU", "GIVE COMMANDS", J("p1", 2, -0.05)],
-  [J("y1", 0, -0.05), "THIS IS", "JUST A SWIPE", J("y1", 3, -0.05)],
+  [J("y1", 0, -0.05), "THIS IS", "JUST A SWIPE", J("y1", 2, -0.05)],
   [J("p2", 0, -0.05), "1 SWIPE", "1 COMMAND", J("p2", 4, -0.05)],
-  [J("o1", 0, -0.05), "NOT ME", "I HAVE BUTTONS", J("o1", 4, -0.05)],
+  [J("o1", 0, -0.05), "NOT ME", "I HAVE BUTTONS", J("o1", 2, -0.05)],
   [J("p3", 0, -0.05), "COMMANDS IN", "NICE CLOTHES", J("p3", 4, -0.05)],
   [J("g1", 0, -0.05), "SO YOU", "JUST OBEY ?", J("g1", 3, -0.05)],
   // STANDARD
@@ -90,7 +90,7 @@ export const HEADS = () => [
   [J("z3", 0, -0.05), "NOBODY", "ASKED", J("z3", 1, -0.05)],
   [J("t1", 0, -0.05), "THIS HAS", "A NAME", J("t1", 1, -0.05)],
   [J("t1", 3, -0.05), "YOU DECIDE", "EVERY STEP", J("t1", 5, -0.05)],
-  [J("t1", 7, -0.05), "IT DOES", "EXACTLY THAT", J("t1", 10, -0.05), { steps: [[T.MORE - 0.05, "NOTHING MORE"]] }],
+  [J("t1", 7, -0.05), "IT DOES", "EXACTLY THAT", J("t1", 8, -0.05), { steps: [[T.MORE - 0.05, "NOTHING MORE"]] }],
   [J("win", 0, -0.05), "THIS ROUND", "OLD AI WINS", J("win", 2, -0.03)],
   [J("v1", 0, -0.05), "60 YEARS", "NO SURPRISES", J("v1", 2, -0.05)],
   [J("m1", 0, -0.05), "THREE", "LISTS", J("m1", 2, -0.05)],
