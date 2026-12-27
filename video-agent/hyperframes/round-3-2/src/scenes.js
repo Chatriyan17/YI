@@ -2,13 +2,18 @@
 import { hook } from "./a-hook.js";
 import { intro } from "./b-doors.js";
 import { titles } from "./c-titles.js";
-import { story } from "./d-story.js";
+import { room } from "./d-room.js";
+import { wall } from "./e-wall.js";
+import { twin } from "./f-twin.js";
 import { verdict } from "./y-verdict.js";
+import { seat } from "./g-chair.js";
+import { undo } from "./h-undo.js";
 import { button } from "./z-button.js";
 import * as O from "./objects.js";
 
 export const SCENES = [
-  hook, intro, titles, story,
-  verdict({ won: [O.computer, O.powerpoint], lost: [O.chatgpt, O.gamma], before: [0, 2], after: [1, 2], x: 100 }),
-  button([O.powerpoint, O.chatgpt, O.computer, O.claude, O.swiggy], { x: 122 }),
+  hook, intro, titles, room, wall, twin,
+  verdict({ won: [O.gamma, O.chatgpt], lost: [O.keyboard, O.powerpoint], before: [4, 4], after: [4, 5], x: 178 }),
+  seat, undo,
+  button([O.powerpoint, O.gamma, O.computer, O.chatgpt, O.keyboard], { x: 256 }),
 ];

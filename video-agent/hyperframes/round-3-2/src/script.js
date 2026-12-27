@@ -101,7 +101,7 @@ export const HEADS = () => [
 export const DOORS = () => [I.SLAM - 0.14, I.OPEN + 0.12];
 /** flags on the progress line: [word, the moment it stands on, planted at, { row: 0 high, 1 low; open: 1 = an outlined question; side: -1 = hangs to the left; becomes: [when, word] }] */
 export const FLAGS = () => [
-  ["OFF: 3 JOBS", R.JOBS[2], R.JOBS[2], { row: 0, side: -1 }], ["ON: 0 JOBS", R.ZERO, R.ZERO, { row: 1 }], ["SAME SERVICE", X.SAME, X.SAME, { row: 0, side: -1 }],
+  ["OFF: 3 JOBS", R.JOBS[2], R.JOBS[2], { row: 0, side: -1 }], ["ON: 0 JOBS", R.ZERO, R.ZERO, { row: 0 }], ["SAME JOB", X.SAME, X.SAME, { row: 0, side: -1 }],
   ["WHO WINS ?", V.FLIP, C.UX, { row: 1, open: 1, side: -1, becomes: [V.FLIP + 0.2, "NEW AI"] }], ["NEXT ?", DURATION - 0.6, J("next", 0), { row: 0, side: -1 }],
 ];
 
@@ -120,15 +120,15 @@ const BUTTON_SOUNDS = [[N.GO + 0.16, "whoosh-medium-hard", -18], [N.GO + 0.4, "i
 export const SFX = [
   // hook: the boxes hop, a look inside, the tower on your head, the switch
   [0.12, "impact-heavy-firm", -17], ...row(0.3, 0.09, 8, "pop-small-in", -23), [H.PEEK, "impact-medium-firm", -18], ...row(H.ECHO, 0.24, 3, "pop-medium-bubble", -18, -3),
-  ...H.FILL.map((t, i) => [t, "impact-medium-firm", -21 + i * 0.6]), ...tones(H.FILL[0], (H.FILL[7] - H.FILL[0]) / 7, [1, 2, 3, 4, 5, 6, 7, 8], -24), [H.WORK, "impact-heavy-firm", -15],
+  ...H.FILL.map((t, i) => [t, "impact-medium-firm", -21 + i * 0.6]), ...tones(H.FILL[0], (H.FILL[7] - H.FILL[0]) / 7, [1, 1, 2, 2, 3, 3, 4, 5], -24), [H.WORK, "impact-heavy-firm", -15],
   [H.SW - 0.16, "whoosh-fast-hard", -18], ...hit(H.SW, -12), [H.LEAN, "pop-large-in", -20],
   // the room: a sign, three jobs, the switch, the light, the outline
   [R.SIGN, "impact-medium-hard", -17], [R.OFF0, "mechanical-latch-heavy", -17], ...row(R.OFF0 + 0.05, 0.04, 6, "pop-small-in", -25),
   ...R.JOBS.flatMap((t, i) => [[t, "impact-heavy-hard", -15 + i], [t, "tone-step-" + (3 - i), -21]]), [R.ON - 0.55, "whoosh-medium-hard", -19], ...clack(R.ON), [R.ON + 0.12, "riser-1s-soft", -21, { len: 0.9 }],
-  [R.WRITE, "keyboard-typing-quick-short", -19, { len: 0.9 }], [R.WRITE + 0.1, "whoosh-medium-hard", -21], [R.SPLIT, "impact-medium-firm", -18], ...tones(R.EIGHT, 0.06, [1, 2, 3, 4, 5, 6, 7, 8], -21), [R.ZERO + 0.05, "tone-ding-high", -17], [R.ZERO + 0.05, "impact-heavy-firm", -17],
+  [R.WRITE, "keyboard-typing-quick-short", -19, { len: 0.9 }], [R.WRITE + 0.1, "whoosh-medium-hard", -21], [R.SPLIT, "impact-medium-firm", -18], ...tones(R.EIGHT, 0.06, [1, 1, 2, 2, 3, 3, 4, 5], -21), [R.ZERO + 0.05, "tone-ding-high", -17], [R.ZERO + 0.05, "impact-heavy-firm", -17],
   // PowerPoint's wall, the sentence, the template
   [Q.OFF - 0.14, "whoosh-fast-hard", -18], ...hit(Q.OFF, -13), ...clack(Q.OFF + 0.16, -4), ...Q.OPT.flatMap((t, i) => [[t, "impact-heavy-firm", -17 + i], [t + 0.05, "mechanical-latch-heavy", -21]]),
-  [Q.ON - 0.5, "whoosh-medium-hard", -19], ...clack(Q.ON), ...row(Q.ON + 0.34, 0.07, 4, "foley-card-touch", -18), [Q.TYPE, "keyboard-typing-quick-short", -18, { len: 1 }], [Q.SEND, "click-mouse-firm", -16], ...tones(Q.DONE, 0.07, [1, 3, 5, 8], -19), [Q.DONE + 0.3, "tone-ding-high", -18],
+  [Q.ON - 0.5, "whoosh-medium-hard", -19], ...clack(Q.ON), ...row(Q.ON + 0.34, 0.07, 4, "foley-card-touch", -18), [Q.TYPE, "keyboard-typing-quick-short", -18, { len: 1 }], [Q.SEND, "click-mouse-firm", -16], ...tones(Q.DONE, 0.07, [1, 2, 3, 5], -19), [Q.DONE + 0.3, "tone-ding-high", -18],
   [Q.BOX + 0.1, "impact-heavy-firm", -17], [Q.LID, "foley-card-touch", -15], [Q.LID + 0.16, "impact-light-firm", -18], [Q.LID + 0.5, "pop-medium-bubble", -22],
   // two rooms, one sign
   [X.IN + 0.15, "whoosh-medium-hard", -19], [X.OFF, "mechanical-latch-heavy", -17], ...row(X.ON + 0.1, 0.17, 3, "impact-medium-firm", -18, 1), [X.ON, "mechanical-latch-heavy", -16], [X.SAY, "pop-large-in", -18], [X.SAME, "impact-medium-hard", -15], [X.WHO, "whoosh-medium-hard", -20], [X.WORK, "impact-medium-firm", -18],
