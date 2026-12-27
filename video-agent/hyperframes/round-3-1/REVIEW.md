@@ -15,3 +15,27 @@ Design for AI, tenth post, 1080×1920, 30 fps, one version for YouTube (SUBSCRIB
 - **You somersault across** the empty space whenever one set has gone and the next isn't there yet (`src/t-travel.js`).
 - No line was changed.
 
+
+## Measured on the finished files
+
+| | YouTube | Instagram |
+|---|---|---|
+| Picture | 1080×1920, 2134 of 2134 frames, 71.1 s, 40 MB | the same |
+| Sound | -14.6 LUFS, peak -1.6 dB | the same |
+| Flashing, brightness (limit 25%) | 24.3%, passed | 24.3%, passed |
+| Flashing, red (limit 25%) | 0.6%, passed | 0.7%, passed |
+| Last button | SUBSCRIBE | FOLLOW |
+
+- `hyperframes check`: passed, no errors. Its warnings are 16 outside_safe_zone, 5 escaped_container, 4 line_unread, 2 timeline_track_too_dense,
+  1 canvas_content_at_edge and 1 text_below_floor.
+- No black or frozen stretch (looked for in the YouTube file). Both endings and a frame every 1.25 seconds of the YouTube film were looked at.
+- **The flash result is close to the limit**, at about 39 seconds, when the plug goes back in. Test it again after any change there, and when the
+  voices move the timing.
+- **Nobody has listened to the sound.** It's only measured.
+- The film is about 9 seconds longer than the script's estimate, because of the pauses around the pull and the jokes.
+
+## Changed in this copy of the kit
+
+- `tools/look.mjs` waits 90 seconds for a page instead of 30. With 30 it gave up three times on a busy machine.
+- `src/y-verdict.js`: both sides jump on "Four all" (cue `ALL`).
+- `src/t-travel.js` is new: it fills the empty floor between two sets.
