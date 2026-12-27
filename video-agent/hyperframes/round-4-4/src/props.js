@@ -38,10 +38,10 @@ export function specks(n, w, h, seed = 3) {
 
 // ------------------------------------------------------------------ the museum
 /** two rows of columns that run away from you, with an arch at the end. Origin on the floor at the front, the hall runs to -z */
-export function hall({ n = 9, gap = 8, half = 7.4, H = 30, z0 = 2 } = {}) {
+export function hall({ n = 9, gap = 8, half = 7.4, H = 30, z0 = 2, rug: carpet = true } = {}) {
   const stone = mat.solid("#8E7780", { roughness: 0.9 }), g = new THREE.Group(), d = new THREE.Object3D(), add = (geo, y, f = 1) => { const im = new THREE.InstancedMesh(geo, stone, n * 2); im.frustumCulled = false; for (let i = 0; i < n * 2; i += 1) { d.position.set((i % 2 ? 1 : -1) * half, y, z0 - Math.floor(i / 2) * gap); d.updateMatrix(); im.setMatrixAt(i, d.matrix); } g.add(im); };
   add(new THREE.CylinderGeometry(0.78, 0.92, H, 28), H / 2); add(rbox(2.5, 0.5, 2.5, 0.12, 2), 0.25); add(new THREE.TorusGeometry(0.98, 0.2, 10, 32).rotateX(Math.PI / 2), 0.66);
-  const L = n * gap, run = mat.solid("#5E4B56", { roughness: 1 }), rug = mesh(new THREE.PlaneGeometry(4.6, L + 8), run, at(0, 0.004, z0 - L / 2 + 2)); rug.rotation.x = -Math.PI / 2; g.add(rug); return g;
+  const L = n * gap, run = mat.solid("#5E4B56", { roughness: 1 }), rug = mesh(new THREE.PlaneGeometry(4.6, L + 8), run, at(0, 0.004, z0 - L / 2 + 2)); rug.rotation.x = -Math.PI / 2; if (carpet) g.add(rug); return g;
 }
 /** lines of letters on a small board, for the plates */
 export function plate(lines, { w = 2.6, h = 0.62, k = 0.24, bg = PAL.white, ink = PAL.black, gap = 1.5 } = {}) {
@@ -49,7 +49,7 @@ export function plate(lines, { w = 2.6, h = 0.62, k = 0.24, bg = PAL.white, ink 
 }
 /** a glass case on a black foot with a plate. The thing inside stands at y = foot. light(p) turns its lamp on. Origin on the floor */
 export function glassCase(thing, lines, { w = 2.8, h = 2.7, d = 1.8, foot = 1.55, lamp = 9, glow, cone: withCone = true } = {}) {
-  const g = group(mesh(rbox(w + 0.2, foot, d + 0.2, 0.12, 4), mat.black(), at(0, foot / 2, 0)), mesh(rbox(w + 0.3, 0.12, d + 0.3, 0.05, 2), mat.white(), at(0, foot, 0))), p = plate(lines, { w: w - 0.2, h: 0.86, k: 0.4 }); p.position.set(0, foot - 0.62, d / 2 + 0.115); g.add(p);
+  const g = group(mesh(rbox(w + 0.2, foot, d + 0.2, 0.12, 4), mat.black(), at(0, foot / 2, 0)), mesh(rbox(w + 0.3, 0.12, d + 0.3, 0.05, 2), mat.white(), at(0, foot, 0))), p = plate(lines, { w: w - 0.2, h: 0.86, k: 0.4 }); p.visible = lines.length > 0; p.position.set(0, foot - 0.62, d / 2 + 0.115); g.add(p);
   if (thing) { thing.position.y += foot + 0.07; g.add(thing); }
   const edge = mat.flat(PAL.white), e = 0.05, bar = (a, b, c, x, y, z) => g.add(mesh(new THREE.BoxGeometry(a, b, c), edge, at(x, foot + y, z))); [-1, 1].forEach((s) => { [-1, 1].forEach((q) => { bar(e, h, e, s * w / 2, h / 2, q * d / 2); bar(w, e, e, 0, s > 0 ? h : 0.06, q * d / 2); bar(e, e, d, s * w / 2, q > 0 ? h : 0.06, 0); }); });
   const pane = mesh(new THREE.PlaneGeometry(w, h), mat.flat(PAL.white, { transparent: true, opacity: 0.07, depthWrite: false }), at(0, foot + h / 2, d / 2)), sh = decal(w, h, (x) => { x.fillStyle = "rgba(255,255,255,.2)"; [[0.12, 0.2], [0.4, 0.07]].forEach(([a, b]) => { x.beginPath(); x.moveTo(w * a + 0.5, 0); x.lineTo(w * (a + b) + 0.5, 0); x.lineTo(w * (a + b) - 0.35, h); x.lineTo(w * a - 0.35, h); x.fill(); }); }, { ppu: 60 }); sh.position.set(0, foot + h / 2, d / 2 + 0.005); pane.renderOrder = 9; sh.renderOrder = 10; g.add(pane, sh);

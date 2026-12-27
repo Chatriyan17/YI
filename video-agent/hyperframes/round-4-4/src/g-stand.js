@@ -23,7 +23,7 @@ export function stand(scene, { cam }) {
       // the cloth goes over the plate, three times, slowly
       const w = T - F.WIPE, wp = seg(T, F.WIPE - 0.25, F.WIPE); rag.visible = two && T > F.WIPE - 0.3; const q = seg(T, F.WIPE, F.ONE + 0.1), end = seg(T, F.ONE + 0.1, F.ONE + 0.4, E.io2); rag.position.set(X + mix(mix(-1.9, -1.25 + 1.25 * (1 - Math.cos(w * 7.2)) * (q > 0 ? 1 : 0), wp), -1.85, end), mix(1.4 + 0.34 * Math.sin(w * 3.6), 0.5, end), Z + 1.18 + 0.3 * end); rag.rotation.z = 0.2 * Math.sin(w * 7.2);
       const s = seg(T, F.ONE + 0.15, F.ONE + 0.65, E.io2); shine.visible = s > 0 && s < 1; shine.position.set(X + mix(-1.45, 1.45, s), H - 0.93, Z + 0.9); shine.scale.set(0.8, 0.86, 1); shine.material.opacity = 0.55 * Math.sin(Math.PI * s);
-      you.show(T < OUT + 0.1 || (two && T < F.OUT - 0.1)); const y = jolt(T, PUT, 0.5) + jolt(T, GLOW, 0.55) + jolt(T, GLOW + 0.36, 0.3) + jolt(T, F.ONE + 0.05, 0.4); you.at(X + 1.95, y, Z + 2.4); you.u.pose(0, 0.09 * Math.sin(T * 5)); face(you.o, cam);
+      you.show(T < OUT - 0.1 || (two && T < F.OUT - 0.1)); const y = jolt(T, PUT, 0.5) + jolt(T, GLOW, 0.55) + jolt(T, GLOW + 0.36, 0.3) + jolt(T, F.ONE + 0.05, 0.4); you.at(X + 1.95, y, Z + 2.4); you.u.pose(0, 0.09 * Math.sin(T * 5)); face(you.o, cam);
       ring.position.set(X, TOP + 0.02, Z); ring.userData.run(T, PUT, { from: 1, to: 3.4 }); bits.userData.run(T, GLOW, [X, TOP + 2.2, Z - 0.4]);
     },
   };

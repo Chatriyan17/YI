@@ -5,7 +5,8 @@
 //   words               the start of every spoken line, plus a moment later
 //   same <file>         does this finished film show what the project says now? Draws six pictures a second afresh, compares them with the file
 //                       and names the film seconds that are old (picture pieces kept by mistake). Half a minute; deliver.mjs does it too
-//   flash               the whole film small, at full frame rate: renders/draft.mp4, and the flash test on it (about two minutes)
+//   flash               the whole film small, at full frame rate: renders/draft.mp4, and the flash test on it (under a minute)
+//   flash 5-14          only these film seconds, quicker while you fix something (renders/part.mp4). The whole film must pass before you deliver
 // Pictures go to renders/look/, twelve to a sheet; the lines show the safe zone (characters and text belong inside).
 //   --big = three to a sheet, --clean = without the lines, --world = without headline and captions, --nobuild = keep the last build
 import { build } from "esbuild";
@@ -31,15 +32,15 @@ const pages = {}; // written once: a second write while another page is reading 
 const open = async (b, pr) => { const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: pr }); const bad = new Promise((_, no) => p.on("pageerror", (e) => no(new Error("in the film: " + e.stack)))); bad.catch(() => {}); p.bad = bad; p.setDefaultTimeout(60000); const f = `${out}page-${PF}-${pr}.html`; if (!pages[f]) { writeFileSync(f, page(pr)); pages[f] = 1; } await p.goto(pathToFileURL(f).href); await Promise.race([p.waitForFunction("window.ready"), bad]); await p.evaluate("document.fonts.ready"); return p; };
 
 if (flash) {
-  const n = Math.round(DURATION * FPS), LANES = 3, size = Math.ceil(n / LANES), t0 = Date.now(), parts = [];
+  const [f0, f1] = (what[1] || "0-9999").split("-").map(Number), n0 = Math.round(f0 * FPS), n = Math.round(Math.min(DURATION, f1) * FPS) - n0, file = what[1] ? "renders/part.mp4" : "renders/draft.mp4", LANES = 3, size = Math.ceil(n / LANES), t0 = Date.now(), parts = [];
   await Promise.all(Array.from({ length: LANES }, async (_, k) => {
     const b = await chromium.launch(), p = await open(b, 0.2), f = `${out}part-${k}.mp4`; parts[k] = f;
     const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-framerate", String(FPS), "-c:v", "mjpeg", "-i", "-", "-c:v", "libx264", "-crf", "12", "-pix_fmt", "yuv420p", "-r", String(FPS), f], { stdio: ["pipe", "inherit", "inherit"] }), end = new Promise((ok) => ff.on("close", ok));
-    for (let i = k * size; i < Math.min(n, (k + 1) * size); i += 1) { await p.evaluate((t) => go(t), i / FPS); const j = await p.screenshot({ type: "jpeg", quality: 92 }); if (!ff.stdin.write(j)) await new Promise((ok) => ff.stdin.once("drain", ok)); }
+    for (let i = k * size; i < Math.min(n, (k + 1) * size); i += 1) { await p.evaluate((t) => go(t), (i + n0) / FPS); const j = await p.screenshot({ type: "jpeg", quality: 92 }); if (!ff.stdin.write(j)) await new Promise((ok) => ff.stdin.once("drain", ok)); }
     ff.stdin.end(); await end; await b.close();
   }));
-  writeFileSync(out + "parts.txt", parts.map((f) => `file '${f}'`).join("\n")); execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", out + "parts.txt", "-c", "copy", root + "renders/draft.mp4"]);
-  console.log(`renders/draft.mp4: ${n} frames in ${((Date.now() - t0) / 60000).toFixed(1)} min`); process.exitCode = spawnSync("python3", ["tools/flash.py", "renders/draft.mp4"], { cwd: root, stdio: "inherit" }).status;
+  writeFileSync(out + "parts.txt", parts.map((f) => `file '${f}'`).join("\n")); execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", out + "parts.txt", "-c", "copy", root + file]);
+  console.log(`${file}: ${n} frames in ${((Date.now() - t0) / 60000).toFixed(1)} min`); process.exitCode = spawnSync("python3", ["tools/flash.py", file, String(f0)], { cwd: root, stdio: "inherit" }).status;
 } else if (same) {
   const STEP = 5, w = 108, h = 192, P = 6, LIMIT = 11, size = w * h * 3, ROWS = [0, 6, 12, 18, ...Array.from({ length: 10 }, (_, i) => 48 + 6 * i)], // headline, captions and progress line are always drawn afresh: only the space between them counts
     all = Array.from({ length: Math.ceil(Math.round(DURATION * FPS) / STEP) }, (_, i) => i * STEP), LANES = 3, share = Math.ceil(all.length / LANES), t0 = Date.now();

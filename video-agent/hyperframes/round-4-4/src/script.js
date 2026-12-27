@@ -75,7 +75,7 @@ export const NIGHT = "#43363F";
 export function dusk(T) {
   const s = (a, b) => { const p = Math.min(1, Math.max(0, (T - a) / (b - a))); return p < 0.5 ? 2 * p * p : 1 - 2 * (1 - p) ** 2; };
   if (T < I.OPEN - 0.3) return 1 - s(I.SLAM + 0.2, I.SLAM + 0.5);
-  return s(D.OUT - 0.1, D.OUT + 0.4) * (1 - s(F.OUT - 0.05, F.OUT + 0.45)) + s(K.OUT - 0.05, K.OUT + 0.4) * (1 - 0.3 * s(Q.UP[1], Q.UP[1] + 0.4) - 0.7 * s(Q.UP[3], Q.UP[3] + 0.45));
+  return s(D.OUT - 0.1, D.OUT + 0.4) * (1 - s(F.OUT - 0.05, F.OUT + 0.45)) + s(K.OUT - 0.05, K.OUT + 0.4) * (1 - 0.12 * s(Q.UP[1], Q.UP[1] + 0.4) - 0.88 * s(Q.UP[3], Q.UP[3] + 0.45));
 }
 /** The headline: [from, first line, second line, when the second line slides in, options]. steps = [[when, words]]: the second line changes. null clears the space. */
 export const HEADS = () => [
