@@ -26,7 +26,7 @@ Design for AI, post 11, 69.5 s, 1080×1920, 30 fps, one version for YouTube (SUB
 - 2,084 of 2,084 frames, 69.5 s, about 40 MB each.
 - Flashing (`tools/flash.py`): worst patch 18.0%, limit 25%; red 1.0%.
 - Sound: -14.8 LUFS, true peak -1.6 dBTP, effects only. Measured, not listened to by a person.
-- `hyperframes check`: no errors. It ran just before one last small change: the two rooms now rise 0.26 s earlier.
+- `hyperframes check`: no errors. Run again on the final version.
 
 ## To do
 
