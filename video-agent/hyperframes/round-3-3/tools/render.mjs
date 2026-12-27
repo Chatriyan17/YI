@@ -5,7 +5,8 @@
 //   join      both together, once per platform: renders/master-youtube.mp4 and renders/master-instagram.mp4, still silent.
 //             tools/finish.mjs adds the sound
 // Picture pieces that exist are kept, so a stopped render carries on where it was. After a change, name the film seconds that
-// changed ("picture 24,31") and only those pieces are drawn again. A new caption or headline needs only overlay + join.
+// changed ("picture 24,31" = from 24 to 31, "picture 24-31,45,60-62" = several places) and only those pieces are drawn again.
+// A new caption or headline needs only overlay + join.
 import { execFileSync, spawn } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
@@ -37,7 +38,7 @@ const render = (dir, [a, b], out, log, more) => new Promise((ok) => {
 async function draw(kind, jobs, ext, more) {
   const t0 = Date.now(), dirs = [...new Set(jobs.map((j) => where(kind, j.platform)))]; let bad = 0, done = 0;
   for (const dir of dirs) { mkdirSync(dir, { recursive: true }); for (const f of readdirSync(dir)) if (!jobs.some((j) => where(kind, j.platform) === dir && f.startsWith(name(j.p)))) rmSync(dir + f, { recursive: true }); } // pieces of an older cut
-  const [x, y] = (span || "").split(",").map(Number), again = ({ p }) => kind === "overlay" || (span && p[0] < y * FPS && p[1] > x * FPS), queue = jobs.filter((j) => again(j) || !existsSync(where(kind, j.platform) + name(j.p) + ext));
+  const spans = !span ? [] : /^[\d.]+,[\d.]+$/.test(span) ? [span.split(",").map(Number)] : span.split(",").map((s) => { const [x, y = x] = s.split("-").map(Number); return [x, y + 0.001]; }), again = ({ p }) => kind === "overlay" || spans.some(([x, y]) => p[0] < y * FPS && p[1] > x * FPS), queue = jobs.filter((j) => again(j) || !existsSync(where(kind, j.platform) + name(j.p) + ext));
   await Promise.all(Array.from({ length: Math.min(LANES, queue.length) }, async (_, lane) => {
     const made = {};
     for (let j = queue.shift(); j; j = queue.shift()) {

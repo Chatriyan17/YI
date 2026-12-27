@@ -16,6 +16,8 @@ estimated, with captions and effects only. The lines are the script's, word for 
 ## Measured on the finished files
 
 - 1,877 of 1,877 frames each. `deliver`: ALL TESTS PASSED. No black or frozen stretch in the YouTube file. Last second: SUBSCRIBED / FOLLOWING.
+- `look.mjs same` (new in the kit) found three pictures between 8.0 and 9.0 s: ChatGPT's height on CTRL depended on the picture before, because it
+  was worked out before the key sank. Put right, and that part drawn again.
 - Flashing: worst patch 21.7% (limit 25%), red 0%. The first draft failed with 27.1% at second 7, when the strips swung back and forth with
   every jump. Now they turn one notch and stay.
 - Sound: −14.5 LUFS, true peak −2 dBTP. Measured, not listened to by a person.
