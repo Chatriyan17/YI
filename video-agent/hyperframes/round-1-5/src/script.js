@@ -40,7 +40,7 @@ export const LINES = [
   ["c2", "pc", "In the rain? | No.", { gap: 0.5, hold: { 2: 0.35 } }],
   ["c3", "me", "Times | you'd go back: | zero.", { gap: 0.4, hold: { 3: 0.1 } }],
   // the arrow gets the most room of all: five ways to operate a computer go by after "decades", and it turns after "2022"
-  ["d1", "me", "For decades, | you adjusted | to the computer. | Since 2022, | it adjusts | to you.", { gap: 1.3, hold: { 1: 1.75, 6: 0.45, 8: 0.75 } }],
+  ["d1", "me", "For decades, | you adjusted | to the computer. | Since 2022, | it adjusts | to you.", { gap: 1.6, hold: { 1: 2.6, 6: 0.45, 8: 1.15 } }],
   ["win", "me", "New AI | wins. | Nobody | goes back to | the harder way.", { gap: 1.5, hold: { 2: 0.3 } }],
   ["e1", "ppt", "That's why | I have | Copilot now.", { gap: 0.6 }],
   ["e2", "pc", "Traitor.", { gap: 0.5 }],
@@ -62,10 +62,10 @@ export const CUE = {
   titles: { IN: J("me1", 0, -0.05), DESIGN: J("me1", 5), FORAI: J("me1", 6), UX: J("me1", 12), GO: J("b1", 0, -0.3) }, // STANDARD, but GO belongs to the line after me1
   test: { IN: J("b1", 0, -0.3), TEST: J("b1", 1), YOU: J("b1", 4, 0.05), PHONE: J("b2", 0, 0.05), PAID: J("b2", 3, 0.1), COINS: J("b2", 4, 0.05), PC: J("b3", 0, -0.2), SLIP: J("b3", -1, 0.05), OUT: J("c1", 0, -0.35) },
   rain: { IN: J("c1", 0, -0.35), PHONE: J("c1", 1, 0.05), CAR: J("c1", 5), AUTO: J("c1", 6), UMB: J("c2", 0), NO: J("c2", 3, 0.05), CAB: J("c3", 0, 0.1), ZERO: J("c3", 4, 0.1), OUT: J("d1", 0, -0.75) },
-  arrow: { IN: J("d1", 0, -0.75), LAND: J("d1", 0, 0.05), PARTS: [0, 1, 2, 3, 4].map((i) => J("d1", 1, 0.1 + i * 0.52)), COMP: J("d1", 6), DATE: J("d1", 8, 0.12), GPT: J("d1", 8, 0.5), TURN: J("d1", 9, -0.4), THERE: J("d1", 12, 0.12), OUT: J("win", 0, -0.35) },
+  arrow: { IN: J("d1", 0, -0.75), LAND: J("d1", 0, 0.05), PARTS: [0, 1, 2, 3, 4].map((i) => J("d1", 1, 0.1 + i * 0.7)), COMP: J("d1", 6), DATE: J("d1", 8, 0.12), GPT: J("d1", 8, 0.5), TURN: J("d1", 9, -0.7), THERE: J("d1", 12, 0.12), OUT: J("win", 0, -0.35) },
   verdict: { IN: J("win", 0, -0.35), WIN: J("win", 0, 0.1), FLIP: J("win", 2, 0.45), OUT: J("e1", 0, -0.45) }, // STANDARD: FLIP lands just after "wins"
   traitor: { IN: J("e1", 0, -0.45), HOP: J("e1", 2), BLOCK: J("e1", 4, -0.02), TRAITOR: J("e2", 0), AWAY: J("e2", -1, 0.5), OUT: J("f1", 0, -0.3) },
-  tools: { IN: J("f1", 0, -0.3), SWAP: [J("f1", 0, 0.15), J("f1", 1, 0.1), J("f1", 2, 0.12), J("f1", 3, 0.2)], RAM: J("f1", 6, 0.08), GIFT: J("next", 0, -0.3), LAND: J("next", 1, 0.1), WHAT: J("next", 2), DO: J("next", 6), YOU: J("next", 8, 0.05) },
+  tools: { IN: J("f1", 0, -0.3), SWAP: [0, 1, 2, 3].map((i) => J("f1", 0, 0.12) + i * (at("f1", 3) + 0.25 - J("f1", 0, 0.12)) / 3), RAM: J("f1", 6, 0.08), GIFT: J("next", 0, -0.3), LAND: J("next", 1, 0.1), WHAT: J("next", 2), DO: J("next", 6), YOU: J("next", 8, 0.05) },
   button: { GO: CTA0, PRESS: CTA0 + 1.05 }, // STANDARD
 };
 const { hook: H, intro: I, titles: C, test: X, rain: R, arrow: W, traitor: K, tools: Q, verdict: V, button: N } = CUE;
@@ -122,7 +122,7 @@ export const SFX = [
   // the test, one: PAID, or a hill of coins
   [X.IN + 0.15, "whoosh-medium-hard", -19], [X.TEST, "impact-medium-firm", -18], [X.YOU, "impact-heavy-firm", -15], [X.YOU, "pop-large-in", -18], [X.PHONE - 0.1, "whoosh-fast-medium", -20], [X.PHONE, "impact-medium-hard", -17], [X.PAID, "notification-success-ding-ding", -15], [X.COINS, "money-coins-pour", -15], [X.COINS + 0.45, "impact-heavy-soft", -17], [X.PC + 0.2, "impact-heavy-firm", -17], [X.SLIP, "money-coin-drop", -18], [X.SLIP + 0.12, "transform-deflate", -20],
   // the test, two: rain, an auto, a cab
-  [R.IN + 0.15, "whoosh-medium-hard", -19], ...row(R.IN + 0.6, 0.9, 5, "props-drip", -26), [R.PHONE, "impact-medium-hard", -17], [R.CAR, "notification-message-in-clear", -17], [R.AUTO + 0.25, "whoosh-slow-hard", -17], [R.AUTO + 0.6, "props-splash", -17], [R.UMB, "foley-fabric-slide", -17], [R.UMB + 0.1, "pop-large-in", -18], [R.NO, "impact-heavy-firm", -16], [R.CAB + 0.1, "whoosh-medium-hard", -19], [R.CAB + 0.55, "props-shop-bell", -20], ...hit(R.ZERO, -12), [R.ZERO + 0.02, "props-splash", -17],
+  [R.IN + 0.15, "whoosh-medium-hard", -19], ...row(R.IN + 0.6, 0.9, 5, "props-drip", -26), [R.PHONE, "impact-medium-hard", -17], [R.CAR, "notification-message-in-clear", -17], [R.AUTO + 0.25, "whoosh-slow-hard", -17], [R.AUTO + 0.75, "foley-plastic-slide", -22], [R.AUTO + 1.3, "whoosh-medium-hard", -18], [R.AUTO + 1.35, "props-splash", -17], [R.UMB, "foley-fabric-slide", -17], [R.UMB + 0.1, "pop-large-in", -18], [R.NO, "impact-heavy-firm", -16], [R.CAB + 0.1, "whoosh-medium-hard", -19], [R.CAB + 0.55, "props-shop-bell", -20], ...hit(R.ZERO, -12), [R.ZERO + 0.02, "props-splash", -17],
   // the arrow
   [W.IN + 0.15, "whoosh-medium-hard", -19], [W.LAND, "cinematic-slam-massive", -13, { len: 1.8 }], ...hit(W.LAND, -12), ...W.PARTS.flatMap((t, i) => [[t, "impact-medium-firm", -15 - i], [t + 0.02, "tone-step-" + (5 - i), -20]]), [W.COMP, "mechanical-latch-heavy", -17],
   [W.DATE - 0.1, "whoosh-fast-hard", -18], ...hit(W.DATE, -11, { duck: 1 }), [W.DATE, "cinematic-metal-big", -17, { len: 1.4 }], [W.GPT, "impact-medium-firm", -17], [W.TURN, "mechanical-ratchet-heavy", -18], [W.TURN + 0.25, "whoosh-slow-hard", -14], [W.TURN + 0.05, "bass-rumble-short", -20], [W.THERE, "cinematic-slam-massive", -11, { len: 1.8, duck: 1 }], [W.THERE, "impact-heavy-hard", -11, { duck: 1 }], [W.THERE + 0.12, "sting-warm-short", -16], [W.THERE + 0.35, "mechanical-slider-heavy", -20],
