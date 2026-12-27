@@ -8,8 +8,8 @@ export function travel(scene) {
   const JUMPS = [CUE.pull.OUT, CUE.gap.OUT, CUE.verdict.OUT, CUE.over.OUT, CUE.apps.OUT];
   return { root, from: 0, to: DURATION, views: [],
     update(T, cam) {
-      const t = JUMPS.find((j) => T > j - 0.17 && T < j + 0.27); you.visible = t !== undefined; if (!you.visible) return;
-      const p = seg(T, t - 0.17, t + 0.27); v.set(mix(-1.1, 1.5, p), -2.6 + 4 * 3.0 * p * (1 - p), -24).applyQuaternion(cam.quaternion).add(cam.position); you.position.copy(v); you.quaternion.copy(cam.quaternion); you.scale.setScalar(0.85);
+      const t = JUMPS.find((j) => T > j - 0.1 && T < j + 0.25); you.visible = t !== undefined; if (!you.visible) return;
+      const p = seg(T, t - 0.1, t + 0.25); v.set(mix(-1.1, 1.5, p), -2.6 + 4 * 3.0 * p * (1 - p), -24).applyQuaternion(cam.quaternion).add(cam.position); you.position.copy(v); you.quaternion.copy(cam.quaternion); you.scale.setScalar(0.85);
       you.userData.pose(0.12 * Math.sin(Math.PI * p), 0.3 - Math.PI * 2 * p);
     },
   };
