@@ -28,8 +28,8 @@ export function herd(add, [x, z], { k = 1, covered = true } = {}) {
   g.position.set(x, 0, z); g.scale.setScalar(k); const ez = new V(0, 0, 1), q = new THREE.Quaternion(), M = new THREE.Matrix4(), mp = new V(), mq = new THREE.Quaternion(), ms = new V();
   return { g, e, c, S, sh, at: (i) => ANSWERS[i][3].map((v, j) => v * k + [x, 0, z][j]),
     run(T, { pose = {}, pull = 1e9, dents, lift, signs = [], y = 0, stretch = 0, breath = 1, grow = 1 } = {}) {
-      const open = !c || T > pull - 0.02; e.visible = open; U.pose(T, open ? pose : REST); if (c) c.userData.run(T, pull, { dents, lift, breath }); g.position.y = y; e.scale.set(1 - 0.5 * stretch, 1 + stretch, 1 - 0.5 * stretch).multiplyScalar(grow); sh.userData.o = 0.4; sh.material.opacity = 0.4 * clamp(1 + y / 3); U.head.updateMatrix(); U.inn.updateMatrix(); e.updateMatrix(); M.multiplyMatrices(e.matrix, U.inn.matrix).multiply(U.head.matrix); M.decompose(mp, mq, ms);
-      S.forEach((a, i) => { const o = signs[i] || {}, t = o.in ?? -9, p = seg(T, t - 0.3, t, E.in3), s = a.s; s.visible = T > t - 0.3; if (!s.visible) return;
+      const open = !c || T > pull - 0.02; e.visible = open; U.pose(T, open ? pose : REST); if (c) c.userData.run(T, pull, { dents, lift, breath }); g.position.y = y; e.scale.set(1 - 0.5 * stretch, 1 + stretch, 1 - 0.5 * stretch).multiplyScalar(grow); sh.userData.o = 0.4; sh.material.opacity = 0.4 * clamp(1 + y / 3); U.head.updateMatrix(); U.inn.updateMatrix(); e.updateMatrix(); M.copy(e.matrix).scale(ms.setScalar(1 / grow)).multiply(U.inn.matrix).multiply(U.head.matrix); M.decompose(mp, mq, ms);
+      S.forEach((a, i) => { const o = signs[i] || {}, t = o.in ?? -9, p = seg(T, t - 0.3, t, E.in3), s = a.s; s.visible = T > t - 0.3 && !(o.gone >= 1); if (!s.visible) return;
         s.position.copy(a.p0); if (a.t0) s.position.add(U.onTrunk(TU)).sub(a.t0); if (a.on !== "body") s.position.applyMatrix4(M); const up = 1.3 * (1 - p); s.position.y += up; s.scale.setScalar(mix(0.7, 1, p));
         if (o.gone) s.scale.multiplyScalar(Math.max(0.001, 1 - o.gone)); const w = ring(T, t, 0.22, 3.6, 6) + (o.shake || 0) + (1 - p) * 0.5; q.setFromAxisAngle(ez, w); s.quaternion.copy(a.q0).multiply(q); if (a.on !== "body") s.quaternion.premultiply(mq);
         if (o.off !== undefined && T > o.off) { const u = T - o.off; s.position.y -= 9 * u * u * 1.4; s.position.z += 1.6 * u; q.setFromAxisAngle(ez, (i % 2 ? -1 : 1) * 2.2 * u); s.quaternion.multiply(q); }
@@ -37,7 +37,7 @@ export function herd(add, [x, z], { k = 1, covered = true } = {}) {
     } };
 }
 /** the five who answer, each at its side of the thing: [name of the maker, scale, place, shadow] */
-export const CAST = [[O.gamma, 0.4, [-3.75, 0, 3.6], 2], [O.chatgpt, 0.36, [2.1, 5.2, 0.4], 0.01], [O.claude, 0.38, [-1.95, 0, 4.4], 1.9], [O.keyboard, 0.4, [0.75, 0, 4.5], 2.4], [O.powerpoint, 0.4, [3.35, 0, 3.7], 2]];
+export const CAST = [[O.gamma, 0.4, [-3.75, 0, 3.6], 2], [O.chatgpt, 0.36, [2.45, 5.2, 0.4], 0.01], [O.claude, 0.38, [-1.95, 0, 4.4], 1.9], [O.keyboard, 0.4, [0.75, 0, 4.5], 2.4], [O.powerpoint, 0.4, [3.35, 0, 3.7], 2]];
 export const cast = (add) => CAST.map(([make, k, p, sh]) => { const a = actor(add, make(), { k, sh }); a.p = p; return a; });
 /** they talk, float, press keys and click, each in its own way */
 export const alive = (a, T, beats = []) => { const u = a.u; u.talk(T, 1); if (u.float) u.float(T); if (u.turn) u.turn(T, beats); if (u.spark) u.spark(T, { flares: beats }); };

@@ -48,10 +48,22 @@ const headF = (() => {
   const P = [ell(0, 0.18, -0.05, 1.62, 1.5, 1.42), ell(-0.5, 0.95, 0.05, 0.85, 0.78, 0.85), ell(0.5, 0.95, 0.05, 0.85, 0.78, 0.85), ell(-0.82, -0.6, 0.5, 0.8, 0.72, 0.78), ell(0.82, -0.6, 0.5, 0.8, 0.72, 0.78), ell(0, -1.12, 0.55, 0.62, 0.45, 0.6)], T = limb([0, -0.25, 0.7], [0, -0.45, 1.3], 0.86, 0.66);
   return (x, y, z) => { let d = P[0](x, y, z); for (let i = 1; i < P.length; i += 1) d = smin(d, P[i](x, y, z), 0.55); return smin(d, T(x, y, z), 0.7); };
 })();
-// an ear lies in the xy plane, its root at x = 0, and reaches to x = 2.4; s = how much smaller (the lavender inside)
-const earF = (s, dz, th) => { const A = ell(1.3, 0.42, dz, 1.45 * s, 1.42 * s, th), B = ell(1.05, -0.95, dz, 1.02 * s, 1.4 * s, th), C = ell(0.25, 0.0, dz, 0.7 * s, 1.05 * s, th); return (x, y, z) => smin(smin(A(x, y, z), B(x, y, z), 0.35), C(x, y, z), 0.3); };
+// an ear lies in the xy plane, its root at x = 0, and reaches to x = 2.4; s = how much smaller (the lavender painted on it)
+const earF = (s, dz, th, soft = 1) => { const A = ell(1.3, 0.42, dz, 1.45 * s, 1.42 * s, th), B = ell(1.05, -0.95, dz, 1.02 * s, 1.4 * s, th), C = ell(0.25, 0.0, dz, 0.7 * s, 1.05 * s, th); return (x, y, z) => smin(smin(A(x, y, z), B(x, y, z), 0.35 * soft), C(x, y, z), 0.3 * soft); };
 const bodyG = keep("body", () => sculpt(bodyF, [-2.6, -0.1, -2.1], [3.8, 5.3, 2.1], 0.085)), headG = keep("head", () => sculpt(headF, [-2, -1.9, -1.8], [2, 2.1, 2.5], 0.07));
-const earG = keep("ear", () => sculpt(earF(1, 0, 0.15), [-0.6, -2.6, -0.3], [2.95, 2.1, 0.3], 0.05)), innG = keep("inn", () => sculpt(earF(0.78, 0.135, 0.07), [-0.4, -2.3, -0.12], [2.7, 1.9, 0.3], 0.04));
+const earG = keep("ear", () => sculpt(earF(1, 0, 0.15), [-0.6, -2.6, -0.3], [2.95, 2.1, 0.3], 0.05));
+/** the ear with two sides: 0 = the front, which carries the lavender as a painted shape with a clean edge; 1 = the back and the rim */
+const EAR = [-0.6, -2.6, 3.55, 4.7], earSides = keep("sides", () => {
+  const g = earG().clone(), P = g.attributes.position.array, N = g.attributes.normal.array, I = g.index.array, F = [], B = [], uv = new Float32Array((P.length / 3) * 2);
+  for (let i = 0; i < uv.length / 2; i += 1) { uv[i * 2] = (P[i * 3] - EAR[0]) / EAR[2]; uv[i * 2 + 1] = (P[i * 3 + 1] - EAR[1]) / EAR[3]; }
+  for (let t = 0; t < I.length; t += 3) (N[I[t] * 3 + 2] + N[I[t + 1] * 3 + 2] + N[I[t + 2] * 3 + 2] > 0 ? F : B).push(I[t], I[t + 1], I[t + 2]);
+  g.setAttribute("uv", new THREE.BufferAttribute(uv, 2)); g.setIndex([...F, ...B]); g.addGroup(0, F.length, 0); g.addGroup(F.length, B.length, 1); return g;
+});
+function earPaint(skin, inner) {
+  const w = 768, h = Math.round((w * EAR[3]) / EAR[2]), c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d"), im = x.createImageData(w, h), f = earF(0.74, 0, 0.3, 2.6), px = EAR[2] / w, hex = (q) => [1, 3, 5].map((i) => parseInt(q.slice(i, i + 2), 16)), A = hex(skin), B = hex(inner);
+  for (let j = 0; j < h; j += 1) for (let i = 0; i < w; i += 1) { const a = clamp(0.5 - f(EAR[0] + (i + 0.5) * px, EAR[1] + (h - j - 0.5) * px, 0) / (2 * px)), k = (j * w + i) * 4; for (let n = 0; n < 3; n += 1) im.data[k + n] = mix(A[n], B[n], a); im.data[k + 3] = 255; }
+  x.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
 
 /** a soft tube whose line changes with every picture. set(points, radii) */
 function tube(material, n, sides) {
@@ -80,6 +92,7 @@ function bender(geo, material) {
 export const REST = { yaw: -0.5, pitch: 0.02, roll: 0, ear: [0.5, 0.65], trunk: [48, 100, -40], side: -0.55, tail: 0, look: 0 };
 /** the elephant. pose(T, { yaw, pitch, roll: of the head; ear: [left, right] 0 = lying back, 1 = wide open; trunk: [angle at the root, the middle, the tip]
  *  in degrees, 0 = straight ahead, 90 = down, -90 = up; side: how far the trunk swings to one side; tail: -1 to 1; blink: 0 to 1; lift: [front foot, back foot] }).
+ *  oneEye: hides the far eye when the head is turned so far back that it would poke out of the shoulder.
  *  Whatever isn't given stays as in REST. userData.head takes things that move with the head */
 export function elephant({ skin = "#F3EFF2", inner = "#A083C2" } = {}) {
   const S = mat.solid(skin, { roughness: 0.8 }), I = mat.solid(inner, { roughness: 0.8 }), K = mat.black({ roughness: 0.35 }), W = mat.flat(PAL.white), g = new THREE.Group(), inn = new THREE.Group(); g.add(inn);
@@ -90,8 +103,8 @@ export function elephant({ skin = "#F3EFF2", inner = "#A083C2" } = {}) {
   const on = (d) => { const l = len(...d), u = d.map((v) => v / l), t = hitAt(headF, [0, 0, 0], u, 4); return u.map((v) => v * t); };
   const eyes = [-1, 1].map((s) => { const p = on([s * 0.74, 0.1, 1.2]), e = group(mesh(new THREE.SphereGeometry(1, 28, 20), K), mesh(new THREE.SphereGeometry(1, 14, 10), W, { x: -0.3, y: 0.42, z: 0.78 }), mesh(new THREE.SphereGeometry(1, 12, 8), W, { x: 0.36, y: -0.36, z: 0.86 })); e.children[1].scale.setScalar(0.27); e.children[2].scale.setScalar(0.13); e.position.set(...p); e.rotation.y = s * 0.5; e.scale.set(0.26, 0.33, 0.14); head.add(e); return e; });
   [-1, 1].forEach((s) => { const p = on([s * 1.02, -0.5, 1.0]), c = mesh(new THREE.SphereGeometry(1, 24, 14), I, { x: p[0], y: p[1], z: p[2] }); c.scale.set(0.27, 0.18, 0.06); c.lookAt(...p.map((v, i) => v + normal(headF, p)[i])); head.add(c); });
-  [-1, 1].forEach((s) => { const c = new THREE.CatmullRomCurve3([[s * 0.72, -0.8, 0.85], [s * 0.84, -1.08, 1.4], [s * 0.86, -1.08, 1.8]].map((p) => new V(...p))), t = tube(mat.white({ color: "#FFFFFF", roughness: 0.4 }), 12, 14); t.userData.set(c.getPoints(12), (u) => mix(0.2, 0.13, u)); head.add(t); });
-  const ears = [-1, 1].map((s) => { const h = new THREE.Group(), a = bender(earG(), S), b = bender(innG(), I), q = group(a, b); h.add(q); h.position.set(s * 1.3, 0.3, -0.05); q.scale.x = s; q.scale.y = 1; if (s < 0) [a, b].forEach((m) => { m.material = m.material.clone(); m.material.side = THREE.DoubleSide; }); head.add(h); return { h, a, b, s }; });
+  [-1, 1].forEach((s) => { const c = new THREE.CatmullRomCurve3([[s * 0.7, -0.62, 0.75], [s * 0.8, -0.92, 1.15], [s * 0.87, -1.08, 1.55], [s * 0.9, -1.1, 1.95]].map((p) => new V(...p))), t = tube(mat.white({ color: "#FFFFFF", roughness: 0.4 }), 12, 14); t.userData.set(c.getPoints(12), (u) => mix(0.2, 0.12, u)); head.add(t); });
+  const paint = mat.solid("#FFFFFF", { roughness: 0.8, map: earPaint(skin, inner) }), ears = [-1, 1].map((s) => { const h = new THREE.Group(), a = bender(earSides(), [paint, S]), q = group(a); h.add(q); h.position.set(s * 1.3, 0.3, -0.05); q.scale.x = s; q.scale.y = 1; if (s < 0) a.material = a.material.map((m) => { const c = m.clone(); c.side = THREE.DoubleSide; return c; }); head.add(h); return { h, a, s }; });
   const N = 64, trunk = tube(S, N, 30), tp = Array.from({ length: N + 1 }, () => new V()), tip = mesh(new THREE.SphereGeometry(1, 22, 14), I), holes = [-1, 1].map(() => mesh(new THREE.SphereGeometry(1, 12, 8), K)); head.add(trunk, tip, ...holes);
   const tail = tube(S, 18, 12), lp = Array.from({ length: 19 }, () => new V()), tuft = mesh(new THREE.SphereGeometry(1, 20, 14), K); inn.add(tail, tuft); const rad = (u) => mix(0.72, 0.3, u ** 0.75) * (1 + 0.022 * Math.cos(u * 58) * seg(u, 0.12, 0.3) * (1 - seg(u, 0.85, 1))), LEN = 3.7, q = new V(), up = new V(0, 1, 0);
   const D = Math.PI / 180;
@@ -99,16 +112,16 @@ export function elephant({ skin = "#F3EFF2", inner = "#A083C2" } = {}) {
     pose(T, o = {}) {
       const p = { ...REST, ...o }, br = Math.sin(T * 2.1); inn.scale.set(1 + 0.004 * br, 1 + 0.008 * br, 1 + 0.006 * br);
       head.rotation.set(p.pitch + 0.014 * Math.sin(T * 1.9 + 0.6), p.yaw + 0.02 * Math.sin(T * 1.3), p.roll + 0.012 * Math.sin(T * 1.6), "YXZ");
-      ears.forEach(({ h, a, b, s }, i) => { const e = p.ear[i] + 0.05 * Math.sin(T * 2.3 + i), k = mix(-0.5, 0.05, e); h.rotation.set(0, s * mix(0.95, 0.05, e), s * mix(-0.1, 0.1, e)); a.userData.bend(k, p.wave || 0); b.userData.bend(k, p.wave || 0); });
+      ears.forEach(({ h, a, s }, i) => { const e = p.ear[i] + 0.05 * Math.sin(T * 2.3 + i), k = mix(-0.5, 0.05, e); h.rotation.set(0, s * mix(0.95, 0.05, e), s * mix(-0.1, 0.1, e)); a.userData.bend(k, p.wave || 0); });
       // the trunk: walk along it, turning a little at every step
       const at = (u) => { const [x, y, z] = p.trunk; return (x * (1 - u) * (1 - 2 * u) + 4 * y * u * (1 - u) + z * u * (2 * u - 1)) * D; }; tp[0].set(0, -0.42, 0.95);
       for (let i = 1; i <= N; i += 1) { const u = (i - 0.5) / N, al = at(u) + 0.05 * Math.sin(T * 1.8 - u * 3) * u, be = p.side * E.sine(u) * 1.25 + 0.07 * Math.sin(T * 1.4 - u * 2) * u; tp[i].set(tp[i - 1].x + (Math.cos(al) * Math.sin(be) * LEN) / N, tp[i - 1].y - (Math.sin(al) * LEN) / N, tp[i - 1].z + (Math.cos(al) * Math.cos(be) * LEN) / N); }
       const t = trunk.userData.set(tp, rad); tip.position.copy(tp[N]).addScaledVector(t, 0.1); tip.quaternion.setFromUnitVectors(up, t); tip.scale.set(0.225, 0.085, 0.225);
-      q.crossVectors(t, up).normalize(); holes.forEach((h, i) => { h.position.copy(tip.position).addScaledVector(t, 0.05).addScaledVector(q, (i ? 1 : -1) * 0.085); h.scale.setScalar(0.05); });
+      q.crossVectors(t, up).normalize(); holes.forEach((h, i) => { h.position.copy(tip.position).addScaledVector(t, 0.075).addScaledVector(q, (i ? 1 : -1) * 0.085); h.scale.set(0.055, 0.028, 0.055); h.quaternion.copy(tip.quaternion); });
       // the tail
       for (let i = 0; i <= 18; i += 1) { const u = i / 18, sw = p.tail * 1.15 + 0.12 * Math.sin(T * 2.4), a = mix(0.35, 1.45, E.out2(u)) - Math.abs(p.tail) * 0.75 * u; if (!i) lp[0].set(TAIL[0] - 0.12, TAIL[1], TAIL[2]); else lp[i].set(lp[i - 1].x + Math.cos(a) * 0.1, lp[i - 1].y - Math.sin(a) * 0.1, lp[i - 1].z + Math.sin(sw * u * 1.6) * 0.1); }
       const l = tail.userData.set(lp, (u) => mix(0.17, 0.085, u), [0, 0, 1]); tuft.position.copy(lp[18]).addScaledVector(l, 0.2); tuft.quaternion.setFromUnitVectors(up, l); tuft.scale.set(0.2, 0.34, 0.2);
-      const bl = Math.max(p.blink || 0, (T % 3.1) < 0.13 ? 1 : 0); eyes.forEach((e) => { e.scale.y = mix(0.33, 0.035, bl); });
+      const bl = Math.max(p.blink || 0, (T % 3.1) < 0.13 ? 1 : 0); eyes.forEach((e) => { e.scale.y = mix(0.33, 0.035, bl); }); eyes[1].visible = !p.oneEye;
     },
     /** a point on the trunk (0 root, 1 tip), for things that stick to it: in the head's own space */
     onTrunk: (u) => tp[Math.round(clamp(u) * N)] };
