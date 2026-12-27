@@ -26,7 +26,8 @@ rm -rf node_modules renders README.md && sed -i 's/"kit"/"round-X-Y"/' package.j
 
 - Run `draft-timing` again after **every** change to the lines or their pauses, then `look`. `look` builds by itself.
 - Look at the pictures, not only at the commands: open the sheets in `renders/look/`. First `all`, then `--big` for every shot. Fix, look again.
-- After a change in a scene: `node tools/deliver.mjs <slug> --changed 24,31` (film seconds). After a change in timing or length: `--fresh`.
+- After a change in a scene: `node tools/deliver.mjs <slug> --changed 24,31` (from second 24 to 31; several places: `24-31,45,60-62`). After a change in
+  timing or length: `--fresh`. Pieces you don't name are kept as they are, so the last test compares the finished film with the project, picture by picture.
 - `check` always warns about the headline's top edge, the progress line, short counters and many timed elements. That's by design. Errors aren't.
 - `deliver` must end in ALL TESTS PASSED. Then watch for black, empty or frozen frames in the finished file with a contact sheet of it.
 
