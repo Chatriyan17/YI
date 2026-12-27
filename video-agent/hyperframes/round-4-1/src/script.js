@@ -105,7 +105,7 @@ export const HEADS = () => [
 export const DOORS = () => [I.SLAM - 0.14, I.OPEN + 0.12];
 /** flags on the progress line: [word, the moment it stands on, planted at, { row: 0 high, 1 low; open: 1 = an outlined question; side: -1 = hangs to the left; becomes: [when, word] }] */
 export const FLAGS = () => [
-  ["MILK ?", H.HUM, J("a5", 4), { row: 0, open: 1, becomes: [K.TAKES[0] + 0.6, "AI"] }], ["4 JOBS", K.FALLS[3], K.FALLS[3] + 0.1, { row: 1 }], ["STILL 4", K.SAG, K.SAG, { row: 0 }], ["SWEAT", K.FOUND + 0.35, K.FOUND + 0.35, { row: 1 }],
+  ["MILK ?", H.HUM, J("a5", 4), { row: 0, open: 1, becomes: [K.TAKES[0] + 0.6, "AI"] }], ["STILL 4", K.SAG, K.SAG, { row: 0 }], ["SWEAT", K.FOUND + 0.35, K.FOUND + 0.35, { row: 1 }],
   ["1 YES", K.PRESS, K.PRESS, { row: 0 }], ["6 : 5", V.FLIP, V.FLIP + 0.1, { row: 1 }], ["NEXT ?", DURATION - 0.6, J("next", 0), { row: 0, side: -1 }],
 ];
 
