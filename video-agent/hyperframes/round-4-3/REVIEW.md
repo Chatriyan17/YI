@@ -16,7 +16,10 @@ estimated, with captions and effects only. The lines are the script's, word for 
 
 ## Measured on the finished files
 
-Not measured yet: the final render is still running.
+- 2,340 of 2,340 frames each. `deliver`: ALL TESTS PASSED. No black or frozen stretch in the Instagram file. Last second: SUBSCRIBED / FOLLOWING.
+- Flashing: worst patch 17.9% (limit 25%), red under 1%. The first draft failed with 35.3% at second 24 and 30% on the shelf run (see below).
+- Sound: −14.5 LUFS, true peak −2 dBTP. Measured, not listened to by a person.
+- `hyperframes check`: no errors. Its warnings are the series' usual ones: small flags on the progress line, and things that leave the frame on purpose.
 
 ## For the kit
 
