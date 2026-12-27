@@ -17,6 +17,7 @@ Design for AI, fourth post, 73.3 s, 1080×1920, 30 fps, one version for YouTube 
 - 2,199 of 2,199 frames. Flashing: worst patch 13.9% (limit 25%), red 0.8%.
 - Sound: -14.6 LUFS, true peak -1.3 dBTP. Measured, not listened to by a person.
 - `hyperframes check`: no errors. The warnings are about safe zones, short counters and dense tracks.
+- Compared with the project picture by picture (`look.mjs same`): 440 pictures per file, both SAME.
 - Looked at as a contact sheet, with the first and last pictures of the film in large. No black or frozen stretches found.
 
 ## Changed in this copy of the kit
