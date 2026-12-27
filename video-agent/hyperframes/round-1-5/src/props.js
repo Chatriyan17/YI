@@ -42,11 +42,11 @@ export const SCREENS = {
 /** one word that fills the screen of the old computer */
 export const shout = (t) => (x, w, h) => { x.fillStyle = PAL.black; x.fillRect(0, 0, w, h); const k = Math.min(0.75, (cap("head") * (w - 0.5)) / em(t, "head")); print(x, t, w / 2, h / 2 + k / 2, k, { set: "head" }); };
 /** a hill of coins, matt and quiet. pour(T, t): they fall into a heap at t; sag from 0 to 1 lets the top slide down. Origin on the floor */
-export function coins(n = 150, R = 1.7, H = 1.95) {
+export function coins(n = 190, R = 1.7, H = 1.95) {
   const c = 0.36, t = 0.055, prof = [[0.0001, -t], [c - 0.02, -t], [c, -t + 0.02], [c, t - 0.02], [c - 0.02, t], [c - 0.065, t], [c - 0.085, t - 0.025], [0.0001, t - 0.025]].map((p) => new THREE.Vector2(...p)), geo = new THREE.LatheGeometry(prof, 28).toNonIndexed(), q0 = geo.attributes.position, tone = new Float32Array(q0.count * 3);
   for (let i = 0; i < q0.count; i += 3) { const far = Math.max(...[0, 1, 2].map((j) => Math.hypot(q0.getX(i + j), q0.getZ(i + j)))), v = far < c - 0.06 ? 0.74 : 1; for (let j = 0; j < 9; j += 1) tone[i * 3 + j] = v; } geo.setAttribute("color", new THREE.BufferAttribute(tone, 3)); // the face is a little darker than its rim
   const N = n + 27, im = new THREE.InstancedMesh(geo, mat.white({ side: THREE.DoubleSide, vertexColors: true }), N), r = rng(9), o = new THREE.Object3D(), col = new THREE.Color(), P = [];
-  for (let i = 0; i < n; i += 1) { const u = i / n, y = H * (1 - Math.sqrt(1 - u * 0.985)), a = i * 2.39996 + r() * 0.5, q = (R * (1 - y / H)) ** 0.9 * (0.88 + 0.2 * r()); P.push({ x: Math.cos(a) * q, z: Math.sin(a) * q * 0.85, y: y + 0.07, rx: 0.62 * Math.sin(a) + (r() - 0.5) * 0.7, rz: -0.62 * Math.cos(a) + (r() - 0.5) * 0.7, d: 0.42 * (y / H) + 0.12 * r() }); }
+  for (let i = 0; i < n; i += 1) { const u = i / n, y = H * (1 - Math.sqrt(1 - u * 0.985)), a = r() * 6.283, q = (R * (1 - y / H)) ** 0.9 * (0.88 + 0.2 * r()); P.push({ x: Math.cos(a) * q, z: Math.sin(a) * q * 0.85, y: y + 0.07, rx: 0.55 * Math.sin(a) + (r() - 0.5) * 1.5, rz: -0.55 * Math.cos(a) + (r() - 0.5) * 1.5, d: 0.42 * (y / H) + 0.12 * r() }); }
   [[-1.62, 1.15, 9], [-0.8, 1.62, 12], [0.1, 1.75, 6]].forEach(([x, z, k]) => { for (let i = 0; i < k; i += 1) P.push({ x: x + 0.03 * Math.sin(i * 5), z: z + 0.03 * Math.cos(i * 3), y: 0.055 + i * 0.112, rx: 0, rz: 0, d: 0.3 + 0.02 * i, stack: 1 }); }); P.forEach((_, i) => im.setColorAt(i, col.set(["#DDBF8E", "#CFAF7E", "#E6CDA2"][Math.floor(r() * 3)])));
   im.frustumCulled = false; const core = mesh(new THREE.ConeGeometry(R * 0.94, H * 0.95, 40), mat.solid("#A88A62")), g = group(core, im); g.userData = { H, pour(T, t0, sag = 0) { g.visible = T > t0 - 0.3; if (!g.visible) return; const s = seg(T, t0, t0 + 0.55, E.out2), k = 1 - 0.32 * sag, wide = 1 + 0.16 * sag; core.scale.set(wide, Math.max(0.001, s * k), 0.85 * wide); core.position.y = (H * 0.95 * s * k) / 2; P.forEach((p, i) => { const f = seg(T, t0 - 0.25 + p.d, t0 + p.d), up = 5 * (1 - f * f), a = p.stack ? 1 : wide; o.position.set(p.x * a, p.y * (p.stack ? 1 : k) + up, p.z * a); o.rotation.set(p.rx + up * 0.3, 0, p.rz + up * 0.2); o.scale.setScalar(f > 0 ? 1 : 0.0001); o.updateMatrix(); im.setMatrixAt(i, o.matrix); }); im.instanceMatrix.needsUpdate = true; } }; return g;
 }
@@ -84,10 +84,10 @@ export function cab() {
 /** as heavy as a crane: it lies on a turntable on a mast. Its front is black and says what people did for decades, its back is lavender.
  *  aim(turn, tilt): turn 0 = it points right, 1 = it has swung round through the picture and points left; tilt = how far its tip is up.
  *  jib = what rides along on it; its top edge is at TOP, the shaft runs from X0 to X1. Origin on the floor */
-export const ARM = { Y: 3.45, TOP: 0.86, X0: -3.4, X1: 0.75, TIP: 3.4 };
+export const ARM = { Y: 3.95, TOP: 1.12, X0: -3.95, X1: 0.8, TIP: 3.95 };
 export function arrow() {
-  const { Y, TOP: a, X0, X1, TIP } = ARM, hh = 1.95, sh = (e) => soft([[X0 - e, -a - e, 0.16], [X1 - e, -a - e, 0.02], [X1 - e, -hh - e * 2, 0.24], [TIP + e * 1.5, 0, 0.3], [X1 - e, hh + e * 2, 0.24], [X1 - e, a + e, 0.02], [X0 - e, a + e, 0.16]]);
-  const half = (m, z) => mesh(extrude(sh(0), { depth: 0.56, bevel: 0.08, seg: 4, crease: 0.5 }), m, at(0, 0, z)), say = (t, ink, back) => { const s = 0.5, w = em(t, "head") * (s / cap("head")) + 0.2, d = decal(w, 0.9, (x) => print(x, t, w / 2, 0.7, s, { set: "head", color: ink }), { ppu: 200 }); d.position.set(back ? 0.35 : 0.0, 0, back ? -0.603 : 0.603); if (back) d.rotation.y = Math.PI; return d; };
+  const { Y, TOP: a, X0, X1, TIP } = ARM, hh = 2.5, sh = (e) => soft([[X0 - e, -a - e, 0.16], [X1 - e, -a - e, 0.02], [X1 - e, -hh - e * 2, 0.24], [TIP + e * 1.5, 0, 0.3], [X1 - e, hh + e * 2, 0.24], [X1 - e, a + e, 0.02], [X0 - e, a + e, 0.16]]);
+  const half = (m, z) => mesh(extrude(sh(0), { depth: 0.56, bevel: 0.08, seg: 4, crease: 0.5 }), m, at(0, 0, z)), say = (t, ink, back) => { const s = 0.62, w = em(t, "head") * (s / cap("head")) + 0.2, d = decal(w, 1.0, (x) => print(x, t, w / 2, 0.81, s, { set: "head", color: ink }), { ppu: 200 }); d.position.set(back ? 0.35 : 0.0, 0, back ? -0.603 : 0.603); if (back) d.rotation.y = Math.PI; return d; };
   const jib = group(half(mat.black(), 0.32), half(mat.lav(), -0.32), mesh(extrude(sh(0.09), { depth: 0.16, bevel: 0.03, seg: 2, crease: 0.5 }), mat.white()), say("YOU ADJUST", PAL.white), say("IT ADJUSTS", PAL.black, 1)), slew = group(jib); slew.position.y = Y;
   const k = mat.black(), mh = Y - a - 0.32, ringm = mesh(new THREE.CylinderGeometry(0.95, 0.95, 0.2, 48), mat.lav(), at(0, mh + 0.02, 0)), g = group(mesh(new THREE.CylinderGeometry(1.5, 1.7, 0.42, 56), k, at(0, 0.21, 0)), mesh(new THREE.CylinderGeometry(1.28, 1.28, 0.12, 56), mat.white(), at(0, 0.47, 0)), mesh(new THREE.CylinderGeometry(0.52, 0.72, mh, 40), k, at(0, mh / 2, 0)), ringm, slew);
   const hub = group(mesh(new THREE.CylinderGeometry(0.72, 0.72, 0.36, 40), k)); hub.position.y = mh + 0.26; g.add(hub); for (let i = 0; i < 6; i += 1) hub.add(mesh(new THREE.SphereGeometry(0.085, 12, 8), mat.white(), at(0.72 * Math.sin(i * 1.047), 0, 0.72 * Math.cos(i * 1.047))));
@@ -103,7 +103,7 @@ export function way(i) {
 }
 /** the date, as a calendar page as heavy as a safe. Origin on the floor */
 export function date() {
-  const w = 3.5, h = 2.15, f = decal(w - 0.24, h - 0.24, (x, a, b) => { rr(x, 0, 0, a, b, 0.16); x.fillStyle = PAL.white; x.fill(); print(x, "30 NOV", a / 2, 0.92, 0.64, { set: "head", color: PAL.black }); print(x, "2022", a / 2, 1.72, 0.64, { set: "head", color: PAL.black }); }, { ppu: 220 }); f.position.set(0, h / 2, 0.41);
+  const w = 3.5, h = 2.15, f = decal(w - 0.24, h - 0.24, (x, a, b) => { rr(x, 0, 0, a, b, 0.16); x.fillStyle = PAL.white; x.fill(); print(x, "30 NOV", a / 2, 0.87, 0.56, { set: "head", color: PAL.black }); print(x, "2022", a / 2, 1.64, 0.56, { set: "head", color: PAL.black }); }, { ppu: 220 }); f.position.set(0, h / 2, 0.41);
   return group(mesh(rbox(w, h, 0.8, 0.2, 5), mat.black(), at(0, h / 2, 0)), f, ...[-1, 1].map((s) => { const r = mesh(new THREE.TorusGeometry(0.17, 0.05, 10, 28), mat.black(), at(s * 0.95, h + 0.03, 0.1)); r.rotation.y = Math.PI / 2; return r; }));
 }
 /** a tower that carries somebody; to(h) = how high it stands */

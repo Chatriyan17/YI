@@ -5,6 +5,8 @@ import { titles } from "./c-titles.js";
 import { test } from "./d-test.js";
 import { rain } from "./e-rain.js";
 import { arrow } from "./f-arrow.js";
+import { traitor } from "./g-traitor.js";
+import { tools } from "./h-tools.js";
 import { verdict } from "./y-verdict.js";
 import { button } from "./z-button.js";
 import * as O from "./objects.js";
@@ -12,5 +14,6 @@ import * as O from "./objects.js";
 export const SCENES = [
   hook, intro, titles, test, rain, arrow,
   verdict({ won: [O.claude, O.chatgpt], lost: [O.computer, O.powerpoint], before: [1, 3], after: [1, 4], x: 185 }),
-  button([O.computer, O.chatgpt, O.claude, O.powerpoint], { x: 272 }),
+  traitor, tools,
+  button([O.powerpoint, O.chatgpt, O.computer, O.claude], { x: 274 }),
 ];
