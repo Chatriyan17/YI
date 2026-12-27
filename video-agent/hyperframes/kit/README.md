@@ -68,12 +68,26 @@ The floor is about 2.3 below `look`. The captions cover everything lower than 3.
 - **Props:** `slide(kind, { theme })` with `DECK` (eight cards), `SLIDES`, `THEME` (plain, dark, bubblegum); `promptBox(lines)` with `type` and `press`;
   `plank(word)`, `keycap(word)`, `tally([1, 2, 3], size)` with `run(T, beats)`, `standing(word, size)` + `rain`, `term("Term 03/70", …)`,
   `scoreboard(before, after)`, `bubble(text)`, `phone(draws)`, `trophy`, `badge("check" or "cross")`, `gear`, `slab`, `scale`, `cord`, `liveLine`, `crowd`, `cake`.
-- **Whole scenes:** `b-doors.js` (AI VS AI), `c-titles.js` (the host, Design for AI, UXplained), `y-verdict.js` (the scoreboard; `won: []` is a draw),
-  `z-button.js` (SUBSCRIBE or FOLLOW).
+- **Whole scenes:** `b-doors.js` (AI VS AI), `c-titles.js` (the host, Design for AI, UXplained), `y-verdict.js` (the scoreboard; `won: []` is a draw,
+  `apart` and `away` give big characters more room, the cue `ALL` makes both sides jump again), `z-button.js` (SUBSCRIBE or FOLLOW).
+- **A light that goes down:** export `dusk(T)` (0 to 1) and `NIGHT` (a colour) from `src/script.js`: the haze behind the progress line follows. The room
+  itself follows with `room()` from `round-1-4/src/props.js`.
 - **Moves** (`src/lib.js`): `actor(add, object, { k, sh })` = a thing with its shadow: `drop`, `hop`, `walk`, `at`, `sway`. Also `pop`, `stamp`, `jolt`, `seg`, `mix`, `kf`,
   `size`, `show`, `shock`, `burst`, `card(w, h, r, draw)` for anything flat with an edge, `decal` for print on a thing, `rbox` + `mat.black()` for a thing.
 
-New things for a round go into its own scene file, or into its own `src/props.js` if two scenes use them.
+New things for a round go into its own scene file, or into its own `src/props.js` if two scenes use them. **Look here first**: the finished rounds
+have these, each with a line in the file that says where its origin is. Copy the function with what it needs, and change it enough to fit your story.
+
+| Round | Where | Things |
+|---|---|---|
+| 1.3 | `props.js` | `block` (a heavy word), `bowtie`, `button2` (a button with a command on its back), `feedPhone` (a feed you can swipe) |
+| 1.4 | `props.js` | `fan` (eight slides in an arch), `moon`, `jobs`, `chair`, `clicker` (a counter with a button), `seesaw`, `box` (closed, with three doors), `calendar`, `room` |
+| 1.5 | `props.js` | `sign`, `book`, `door`, `coins`, `cloud`, `rainfall`, `umbrella`, `auto`, `cab`, `arrow` (a huge one that swings round), `date`, `tower`, `present` |
+| 2.1 | `elephant.js`, `props.js` | `elephant` (it blinks, waves, walks), `cloth` (falls, is pulled off, shows what's below), `sign` (a board on a stick), `asDiagram`, `twoSided` |
+| 2.2 | `props.js` | `biryani`, `steam`, `lid`, `cloud` (a thought), `bag`, `mapBoard`, `miniMap`, `house`, `restaurant`, `bell`, `tag` |
+| 2.3 | `props.js` | `gate` (a scanner with a belt), `app` (a window with buttons), `picker` (the paint roller), `secCap`, `heart`, `pass` (a boarding pass), `stamper`, `wipe` (print that appears) |
+| 3.1 | `props.js`, `t-travel.js` | `theatre` (a stage with a curtain), `plug`, `socket`, `cable`, `screen`, `tape` (measures), `tile`, `wallSwitch`; `travel`: the cursor somersaults over the empty floor between two sets |
+| 3.2 | `props.js` | `wallSwitch` with `lever`, `emptyBox`, `typed` (text that writes itself), `lightCord`, `pool` (light on the floor), `panel`, `chair`, `desk`, `undoKey` |
 
 ## Rules
 
@@ -87,10 +101,12 @@ New things for a round go into its own scene file, or into its own `src/props.js
 ## What went wrong before
 
 - **Flashing.** Flying past bubbles, confetti, stripes, letters or a wall of tiles fails the test. Let a set drop away (`- 7 * go`) before the camera
-  leaves, and let small parts appear after it has arrived. No rain of small black things, no spinning words, no rattling camera.
+  leaves, and let small parts appear after it has arrived. Not too early, or the floor stands empty: `go = seg(T, OUT - 0.1, OUT + 0.26, E.in3)`, then `look flash`. No rain of small black things, no spinning words, no rattling camera.
 - **A logo with a soft edge larger than its smallest curve** closes its own gaps. Compare a front view with the file, always.
 - **Two things in the same place** cut into each other: stagger them by 0.7 in z.
 - **A label under the headline** disappears. Keep things below the "top" of the table.
+- **Print on a card** vanishes behind its face from some angles: give the decal a `renderOrder`.
+- **Things that aren't there:** `mergeVertices` in this three.js, and `tone-step-6` in the sound kit (1 to 5 only).
 - **A render dies** with the shell that started it: run `deliver` as a background job and wait for its message. Finished pieces are kept.
 - **A bass hit alone** is silent on a phone. Every hit needs something above 300 Hz.
 
@@ -98,4 +114,5 @@ New things for a round go into its own scene file, or into its own `src/props.js
 
 One recording per character in `assets/voice/`, named like the keys in `WHO` (`me.mp3`, `gpt.mp3`, `gamma.mp3` …), then `pip install pocketsphinx numpy`,
 `python3 tools/align.py`, `node tools/voices.mjs --dry`, `node tools/voices.mjs`, and `node tools/deliver.mjs <slug> --fresh`. Pictures, captions and sounds
-follow the voices. A word the tool doesn't know gets its sounds in `PHONES` in `tools/align.py`.
+follow the voices. A word the tool doesn't know gets its sounds in `PHONES` in `tools/align.py`. Rounds 1.3 to 3.3 were made
+before the last fixes: copy `src/c-titles.js` from here into the round first (a shorter empty moment after the host's name), and run `look flash` on the new timing.
