@@ -14,7 +14,7 @@ export function counter(scene, { cam }) {
   return { root, from: IN - 0.1, to: OUT + 0.3, shakes: [[GIVE, 0.35], ...SWAPS.map((t) => [t, 0.45])], quick: SWAPS.map((t) => [t - 0.12, t + 0.04, 3]),
     views: [[IN + 0.42, { look: [X - 0.95, 2.35, Z], d: 33, yaw: -0.14, pitch: 0.1 }, E.io4], [BELL + 0.1, { look: [X - 1.05, 2.3, Z], d: 30, yaw: -0.04, pitch: 0.11 }, E.sine], [GIVE + 0.2, { look: [X - 0.8, 2.35, Z], d: 31, yaw: 0.06, pitch: 0.11 }, E.io2], [SWAPS[1] + 0.3, { look: [X - 0.8, 2.4, Z], d: 32, yaw: 0.0, pitch: 0.1 }, E.sine], [STAYS + 0.1, { look: [X - 0.7, 2.4, Z], d: 30, yaw: 0.08, pitch: 0.12 }, E.io3], [OUT, { look: [X - 0.7, 2.4, Z], d: 29, yaw: 0.12, pitch: 0.12 }, E.sine]],
     update(T) {
-      const go = 8 * seg(T, OUT - 0.08, OUT + 0.19, E.in3); set.position.set(X, -go, Z); bell.userData.ring(T, BELL);
+      const go = 8 * seg(T, OUT - 0.06, OUT + 0.4, E.in3); set.position.set(X, -go, Z); bell.userData.ring(T, BELL);
       // you hop onto the counter and hit the bell
       const tap = T > BELL - 0.34 ? 0.75 * Math.sin(Math.PI * clamp((T - BELL + 0.34) / 0.68)) : 0, near = seg(T, IN + 0.5, IN + 1.0, E.io2), happy = 0.35 * Math.abs(Math.sin((T - GIVE) * 6.4)) * seg(T, GIVE, GIVE + 0.05) * (1 - seg(T, GIVE + 0.8, GIVE + 1.0)), hit = T > BELL - 0.34 && T < BELL ? 1 : 0; you.position.set(X - mix(4.9, 3.3, near), mix(TOP, TOP + 0.92, seg(T, IN + 0.6, IN + 0.9)) + tap * hit + (1 - hit) * tap + happy + jolt(T, SWAPS[0], 0.25) + jolt(T, SWAPS[1], 0.25) + 0.03 * Math.sin(T * 5) - go, Z + 1.3); you.scale.setScalar(0.72); you.userData.pose(0, 0.12 * Math.sin(T * 4)); face(you, cam);
       // what delivers it: a restaurant, then a friend, then the app. Each lands where the last one stood

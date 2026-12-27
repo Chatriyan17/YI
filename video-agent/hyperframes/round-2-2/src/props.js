@@ -9,9 +9,9 @@ function wisp(n = 26, sides = 8) {
   const geo = new THREE.BufferGeometry(), pos = new Float32Array((n + 1) * sides * 3), nor = new Float32Array(pos.length), idx = [];
   for (let i = 0; i < n; i += 1) for (let j = 0; j < sides; j += 1) { const a = i * sides + j, b = i * sides + ((j + 1) % sides); idx.push(a, a + sides, b, b, a + sides, b + sides); }
   geo.setAttribute("position", new THREE.BufferAttribute(pos, 3)); geo.setAttribute("normal", new THREE.BufferAttribute(nor, 3)); geo.setIndex(idx);
-  const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: "#F4EEF2", emissive: "#FFFFFF", emissiveIntensity: 0.1, roughness: 1, transparent: true, opacity: 0.94, side: THREE.DoubleSide })); m.frustumCulled = false;
-  m.userData.run = (T, { h = 1.7, r = 0.13, sway = 0.24, k = 0, speed = 0.55 }) => {
-    const u = (T * speed + k) % 1, a = 0.55 * u, b = a + 0.62 * Math.sin(Math.PI * Math.min(1, u * 1.05)) ** 0.7 * 0.75; // the piece of the path that is there now
+  const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: "#F4EEF2", emissive: "#FFFFFF", emissiveIntensity: 0.1, roughness: 1, transparent: true, opacity: 0.8, side: THREE.DoubleSide })); m.frustumCulled = false;
+  m.userData.run = (T, { h = 1.7, r = 0.13, sway = 0.17, k = 0, speed = 0.55 }) => {
+    const u = (T * speed + k) % 1, a = 0.62 * u * u, b = a + 0.66 * Math.sin(Math.PI * Math.min(1, u * 1.02)) ** 0.6; // the piece of the path that is there now
     for (let i = 0; i <= n; i += 1) { const p = i / n, y = mix(a, b, p), x = sway * Math.sin(y * 7.5 - T * 2.2 + k * 9) * (0.35 + y), w = r * Math.sin(Math.PI * p) ** 0.75 * Math.sin(Math.PI * clamp(u * 1.02, 0, 1)) ** 0.5; for (let j = 0; j < sides; j += 1) { const q = (j / sides) * Math.PI * 2, o = (i * sides + j) * 3; pos[o] = x + Math.cos(q) * w; pos[o + 1] = y * h; pos[o + 2] = Math.sin(q) * w; nor[o] = Math.cos(q); nor[o + 2] = Math.sin(q); } }
     geo.attributes.position.needsUpdate = geo.attributes.normal.needsUpdate = true;
   };
@@ -55,7 +55,7 @@ export function biryani({ grains = 1900, seed = 7, wisps = 3 } = {}) {
   const green = mat.solid(WARM.leaf, { side: THREE.DoubleSide, roughness: 0.55 }), bay = mesh(leafGeo(1.0, 0.2, 0.2), mat.solid(WARM.bay, { side: THREE.DoubleSide }), at(-0.38, HH * 0.8, -0.25)); bay.rotation.set(-0.12, 0.2, 0.42); heap.add(bay); extras.push(bay);
   const mint = new THREE.Group(); [[0, 0.62, 0.2], [2.1, 0.56, 0.75], [4.2, 0.56, 0.75], [1.1, 0.42, 1.0], [3.3, 0.42, 1.05], [5.3, 0.4, 0.95]].forEach(([a, l, tilt]) => { const o = mesh(leafGeo(l, l * 0.42), green), h = group(o); o.rotation.x = tilt; h.rotation.y = a; mint.add(h); }); mint.position.set(0.02, HH - 0.03, 0.08); mint.rotation.x = 0.15; heap.add(mint); extras.push(mint);
   [[-0.35, 0.86, 0.4], [0.42, 0.5, 2.4], [1.1, 0.88, 4]].forEach(([a, b, tu]) => { const o = mesh(leafGeo(0.36, 0.15), green); o.rotation.x = -Math.PI / 2 + 0.35; lay(group(o), F + a, b, 0.08, tu); });
-  const st = steam(wisps, { h: 2.0, r: 0.16, w: 1.5 }); st.position.y = RIM + HH * 0.86; const g = group(group(pot, heap), st);
+  const st = steam(wisps, { h: 2.1, r: 0.085, w: 1.9 }); st.position.y = RIM + HH * 0.86; const g = group(group(pot, heap), st);
   g.userData = { heap, body: g.children[0], TOP: RIM + HH, steam(T, k = 1) { st.userData.run(T, k); }, eat(p) { heap.scale.set(1 - 0.12 * p, mix(1, 0.1, p), 1 - 0.12 * p); heap.position.y = RIM - 0.42 * p; heap.visible = p < 0.99; extras.forEach((o, i) => { o.visible = p < 0.15 + (0.75 * i) / extras.length; }); }, wobble(v) { heap.scale.set(1 - 0.4 * v, 1 + v, 1 - 0.4 * v); }, float(T) { st.userData.run(T, 1); } };
   return g;
 }

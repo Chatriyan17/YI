@@ -121,7 +121,7 @@ const em2 = (s, set) => { const c = document.createElement("canvas").getContext(
 export function trophy() {
   const P = [[0.0001, 0.62], [0.52, 0.62], [0.5, 0.74], [0.24, 0.92], [0.17, 1.25], [0.3, 1.5], [0.82, 1.78], [1.1, 2.25], [1.2, 2.85], [1.24, 3.35], [1.3, 3.42], [1.24, 3.48], [1.12, 3.4], [1.05, 2.85], [0.9, 2.3], [0.5, 1.95], [0.0001, 1.85]], curve = new THREE.SplineCurve(P.map((p) => new THREE.Vector2(p[0], p[1]))), prof = curve.getPoints(56).map((p) => new THREE.Vector2(Math.max(0.0001, p.x), p.y)), m = mat.black({ side: THREE.DoubleSide, roughness: 0.42 });
   const g = group(mesh(new THREE.LatheGeometry(prof, 56), m), mesh(rbox(1.75, 0.62, 1.75, 0.1, 3), mat.white(), at(0, 0.31, 0))); [-1, 1].forEach((s) => { const h = mesh(new THREE.TorusGeometry(0.5, 0.1, 12, 32, Math.PI * 1.12), m, at(s * 1.12, 2.62, 0)); h.rotation.z = s > 0 ? -Math.PI * 0.56 : Math.PI * 0.44; g.add(h); });
-  const n = text3("1", mat.white(), { size: 0.85, depth: 0.12, bevel: 0.02 }); n.position.set(0, 2.72, 1.17); n.rotation.x = -0.12; g.add(n); return g;
+  const n = text3("1", mat.white(), { size: 0.85, depth: 0.12, bevel: 0.02 }); n.position.set(0, 2.72, 1.25); n.rotation.x = -0.12; g.add(n); return g;
 }
 // ------------------------------------------------------------------ since post two
 /** Old Computer: a black monitor with a white frame. Its screen shows lines of text: computer({ name: ["C:\\>copy", "..."] }) adds screens

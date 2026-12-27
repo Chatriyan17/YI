@@ -20,7 +20,7 @@ export function hook(scene, { cam }) {
       // Swiggy is already in the air at second 0, its bag right behind it
       const sx = mix(-3.0, -3.5, seg(T, PIN - 0.4, PIN, E.io3));
       if (T < 1) s.hop(T, -0.2, 0.24, [-4.4, 0.5, Z + 0.4], [-3.0, 0, Z + 0.4], 0.9); else { const w = jumps(T, [[0, [sx, 0, Z + 0.4]], [at("a1", 5), [sx, 0, Z + 0.4], 0.5]], 0.3); s.at(sx, w.y + jolt(T, PIN, 0.5), Z + 0.4, w.s); } s.sway(T, 0.12 + 0.35 * look, 1).u.talk(T, 1); s.o.rotation.z += 0.1 * look - 0.16 * sad;
-      if (T < PIN) bag.hop(T, -0.1, BAG, [-3.4, 0.6, Z + 1.3], [-1.76, 0, Z + 1.3], 0.9); else { const w = seg(T, PIN, PIN + 0.6); bag.at(-1.76 - 6 * w, 7.5 * w * (1 - w), Z + 1.3); bag.show(w < 1); } bag.o.rotation.set(0, 0.25, T > PIN ? 3.4 * seg(T, PIN, PIN + 0.6) : 0); // the slam throws it off the stage
+      if (T < PIN) bag.hop(T, -0.1, BAG, [-2.5, 0.75, Z + 1.3], [-1.76, 0, Z + 1.3], 0.9); else { const w = seg(T, PIN, PIN + 0.6); bag.at(-1.76 - 6 * w, 7.5 * w * (1 - w), Z + 1.3); bag.show(w < 1); } bag.o.rotation.set(0, 0.25, T > PIN ? 3.4 * seg(T, PIN, PIN + 0.6) : 0); // the slam throws it off the stage
       // Keyboard says no
       kb.show(T > KB - 0.4); kb.hop(T, KB - 0.36, KB, [4.8, 0, Z + 1.3], [0.72, 0, Z + 1.3], 1.3); kb.o.position.y += jolt(T, PIN, 0.3) + jolt(T, at("a4", 0, 0), 0.3); kb.sway(T, -0.22).u.talk(T, 1);
       // the pin slams its road into the floor
@@ -36,8 +36,8 @@ export function hook(scene, { cam }) {
       // the cloud and what's in it. At the end all three wishes, and no app
       cl.position.set(-0.35, CY, Z - 1.6); cl.userData.run(T); cl.scale.setScalar(1 + 0.05 * Math.exp(-6 * Math.abs(T - BIRYANI)) + 0.05 * Math.exp(-6 * Math.abs(T - HOUSE)));
       const wish = (o, a, b, dx, y, k, k2, dy = 0) => { const last = seg(T, LOOK, LOOK + 0.3, E.io3), one = pop(T, a, b), all = pop(T, LOOK + 0.12 + 0.1 * (dx + 2) / 2); const v = T < LOOK ? one * k : all * k2; size(o, v); o.position.set(-0.35 + (T < LOOK ? 0 : dx), y + (T < LOOK ? 0 : dy), Z - 0.35); return v; };
-      wish(dish, -9, HOUSE - 0.3, -1.85, CY - 1.15, 0.86, 0.5, 0.42); dish.userData.steam(T, T > BIRYANI ? 1 : 0); dish.userData.heap.children.forEach((o, i) => { if (i > 1) o.visible = T > BIRYANI - 0.08; }); dish.userData.wobble(wobble(T, BIRYANI, 0.12, 3, 5)); dish.rotation.y = 0.15 * Math.sin(T * 1.3);
-      const up = seg(T, BIRYANI - 0.1, BIRYANI + 0.35, E.out3), jig = T < BIRYANI - 0.1 ? 0.13 + 0.07 * Math.max(0, Math.sin(T * 7)) : 0.13; lid.visible = up < 1; lid.scale.setScalar(0.86); lid.position.set(-0.35 + 2.6 * up, CY - 0.18 + jig + 4.4 * up, Z - 0.35 + 1.5 * up); lid.rotation.z = -1.3 * up - 0.9 * jig; leak.position.set(-0.35, CY + 0.0, Z + 0.95); leak.userData.run(T, T < BIRYANI - 0.1 ? 1 : 0);
+      wish(dish, -9, HOUSE - 0.3, -1.85, CY - 1.2, 0.82, 0.5, 0.42); dish.userData.steam(T, T > BIRYANI ? 1 : 0); dish.userData.heap.children.forEach((o, i) => { if (i > 1) o.visible = T > BIRYANI - 0.08; }); dish.userData.wobble(wobble(T, BIRYANI, 0.12, 3, 5)); dish.rotation.y = 0.15 * Math.sin(T * 1.3);
+      const up = seg(T, BIRYANI - 0.1, BIRYANI + 0.35, E.out3), jig = T < BIRYANI - 0.1 ? 0.13 + 0.07 * Math.max(0, Math.sin(T * 7)) : 0.13; lid.visible = up < 1; lid.scale.setScalar(0.82); lid.position.set(-0.35 + 2.6 * up, CY - 0.29 + jig + 4.4 * up, Z - 0.35 + 1.5 * up); lid.rotation.z = -1.3 * up - 0.9 * jig; leak.position.set(-0.35, CY + 0.0, Z + 0.95); leak.userData.run(T, T < BIRYANI - 0.1 ? 1 : 0);
       wish(home, HOUSE - 0.05, SLIDE - 0.1, 0.05, CY - 1.0, 0.66, 0.42, 0.35); home.rotation.y = -0.3 + 0.06 * Math.sin(T * 2); home.userData.light(T > HOUSE + 0.25 ? 1 : 0);
       wish(sl, SLIDE, 1e9, 1.85, CY + 0.05, 0.86, 0.5, 0); face(sl, cam);
       r2.visible = false;

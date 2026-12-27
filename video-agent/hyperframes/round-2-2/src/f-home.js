@@ -13,7 +13,7 @@ export function home(scene, { cam }) {
   return { root, from: IN - 0.1, to: OUT + 0.3, shakes: [[M[0], 0.3], [M[1], 0.35], [IN_DOOR + 0.24, 0.3]],
     views: [[IN + 0.42, { look: [X - 0.9, 2.25, Z], d: 35, yaw: -0.12, pitch: 0.13 }, E.io4], [IN_DOOR - 0.3, { look: [X - 0.75, 2.2, Z], d: 31.5, yaw: 0.02, pitch: 0.12 }, E.sine], [LIGHT + 0.1, { look: [X - 0.7, 2.2, Z], d: 29.5, yaw: 0.1, pitch: 0.11 }, E.io2], [OUT, { look: [X - 0.7, 2.2, Z], d: 28.8, yaw: 0.13, pitch: 0.11 }, E.sine]],
     update(T) {
-      const go = 7 * seg(T, OUT - 0.08, OUT + 0.19, E.in3), hum = T > IN_DOOR ? 0.05 * Math.exp(-7 * Math.max(0, T - IN_DOOR - 0.24)) * Math.cos(20 * (T - IN_DOOR - 0.24)) * (T > IN_DOOR + 0.24 ? 1 : 0) : 0;
+      const go = 7 * seg(T, OUT - 0.06, OUT + 0.4, E.in3), hum = T > IN_DOOR ? 0.05 * Math.exp(-7 * Math.max(0, T - IN_DOOR - 0.24)) * Math.cos(20 * (T - IN_DOOR - 0.24)) * (T > IN_DOOR + 0.24 ? 1 : 0) : 0;
       h.at(HX, -go, Z, hum).show(true); h.o.rotation.y = -0.06; h.u.door(seg(T, IN_DOOR - 0.75, IN_DOOR - 0.4, E.out3) * (1 - seg(T, IN_DOOR + 0.06, IN_DOOR + 0.24, E.in2))); h.u.light(seg(T, LIGHT, LIGHT + 0.06));
       const rp = seg(T, IN - 0.05, IN + 0.6, E.out3) * (1 - seg(T, OUT - 0.1, OUT + 0.12, E.in2)); road.visible = rp > 0.001; road.scale.x = 15 * rp + 0.001; road.position.set(X - 9 + 7.5 * rp, 0.006, RZ); path.scale.y = Math.max(0.001, rp); path.position.set(door[0], 0.007, Z + 1.9); path.visible = road.visible; dash.forEach((d, i) => { const x = X - 8 + i * 1.7; d.position.set(x, 0.011, RZ); d.visible = x < X - 9 + 15 * rp - 0.4 && rp > 0.05; });
       // it leads, you follow
