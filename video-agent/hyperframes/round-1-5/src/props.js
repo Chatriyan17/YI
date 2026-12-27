@@ -1,7 +1,6 @@
 // What only this round has: the dare, the heavy websites, the door, coins, weather, an auto and a cab, the arrow, the date, the present.
 import { THREE, PAL, E, seg, clamp, hash, rng, mat, mesh, group, rbox, extrude, text3, decal, blob, print, rr, card, em, cap } from "./lib.js";
 
-import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 const at = (x, y, z = 0) => ({ x, y, z }), poly = (pts) => { const s = new THREE.Shape(); pts.forEach(([x, y], i) => (i ? s.lineTo(x, y) : s.moveTo(x, y))); s.closePath(); return s; };
 const bar = (x, a, b, w, h, c) => { rr(x, a, b, w, h, h / 2); x.fillStyle = c; x.fill(); };
@@ -64,8 +63,8 @@ export function rainfall(n = 44, w = 9, top = 5.6) {
 /** open(p) from 0 to 1. Origin at the foot of its stick */
 export function umbrella(H = 3.7, R = 1.85) {
   const top = group(), n = 8, k = mat.black({ side: THREE.DoubleSide }), pos = [], N = 48, M = 10, dome = (u, a) => { const rr2 = R * Math.sin((u * Math.PI) / 2.15), lobe = 1 - 0.09 * u * u * Math.abs(Math.sin((a * n) / 2)) ** 0.7; return [rr2 * Math.cos(a) * lobe, 0.95 * Math.cos((u * Math.PI) / 2.15) + 0.1 * u ** 3 * Math.abs(Math.sin((a * n) / 2)), rr2 * Math.sin(a) * lobe]; };
-  for (let i = 0; i < M; i += 1) for (let j = 0; j < N; j += 1) { const a = dome(i / M, (j / N) * 2 * Math.PI), b = dome((i + 1) / M, (j / N) * 2 * Math.PI), c = dome((i + 1) / M, ((j + 1) / N) * 2 * Math.PI), d = dome(i / M, ((j + 1) / N) * 2 * Math.PI); pos.push(...a, ...c, ...b, ...a, ...d, ...c); } // one skin, smooth from rib to rib
-  let geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo = mergeVertices(geo, 1e-3); geo.computeVertexNormals(); top.add(mesh(geo, k), mesh(new THREE.SphereGeometry(0.1, 16, 12), mat.white(), at(0, 1.0, 0))); top.position.y = H - 0.95;
+  const idx = []; for (let i = 0; i <= M; i += 1) for (let j = 0; j < N; j += 1) { pos.push(...dome(i / M, (j / N) * 2 * Math.PI)); if (i < M) { const a = i * N + j, d = i * N + ((j + 1) % N), b = a + N, c = d + N; idx.push(a, c, b, a, d, c); } } // one skin, smooth from rib to rib
+  const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals(); top.add(mesh(geo, k), mesh(new THREE.SphereGeometry(0.1, 16, 12), mat.white(), at(0, 1.0, 0))); top.position.y = H - 0.95;
   const g = group(mesh(new THREE.CylinderGeometry(0.055, 0.055, H, 14), mat.white(), at(0, H / 2, 0)), top); g.userData = { open(p) { top.scale.set(0.12 + 0.88 * p, 1.7 - 0.7 * p, 0.12 + 0.88 * p); top.position.y = H - 0.95 * (1.7 - 0.7 * p); } }; return g;
 }
 const wheel = (R, z) => { const g = group(mesh(new THREE.CylinderGeometry(R, R, 0.26, 36).rotateX(Math.PI / 2), mat.black()), mesh(new THREE.CylinderGeometry(R * 0.55, R * 0.55, 0.3, 28).rotateX(Math.PI / 2), mat.white()), mesh(rbox(R * 0.85, 0.09, 0.34, 0.03, 2), mat.black())); g.position.z = z; return g; };
