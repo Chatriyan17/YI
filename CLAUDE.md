@@ -56,6 +56,7 @@ the creator whether to merge it: the next chat starts from the main branch.
 
 **Ten posts side by side** (the creator, 27 Dec 2026): posts 3 to 12, sections 1.3 to 3.3, each in its own chat on its own branch, from script to
 finished video without stopping for approval, and without voices for now (they come later). The chat that opened them merges them.
+How such a chat works, from the script to the handover: `video-agent/series/one-post.md`.
 
 ## Voice and sound
 
