@@ -145,8 +145,8 @@ export function lens(r = 0.52) { const rim = mesh(new THREE.TorusGeometry(r, 0.0
 export const BOARD = 2.35;
 export function shelf(len) {
   const g = group(mesh(rbox(len, 6.6, 0.3, 0.1, 2), mat.solid("#CDB9A6", { roughness: 0.95 }), P(len / 2, 3.3, -0.75))), b = mat.solid("#BFA893", { roughness: 0.9 }); [0.35, BOARD - 0.1, 4.35].forEach((y) => g.add(mesh(rbox(len, 0.2, 1.5, 0.06, 2), b, P(len / 2, y, 0))));
-  // boxes nobody wants, almost the colour of the shelf
-  const q = mat.solid("#C3AD99", { roughness: 0.95 }), sizes = [[1.3, 1.0], [0.9, 1.25], [1.6, 0.8], [1.1, 1.1], [0.8, 0.9]]; [0.45, 4.45].forEach((y, r) => { let x = 0.8 + r; for (let i = 0; x < len - 1; i += 1) { const [w, h] = sizes[(i + r * 2) % 5]; g.add(mesh(rbox(w, h, 0.9, 0.08, 2), q, P(x + w / 2, y + h / 2, 0))); x += w + 0.35; } }); return g;
+  // a few wide boxes nobody wants (many narrow ones flicker when you run past), almost the colour of the shelf
+  const q = mat.solid("#C3AD99", { roughness: 0.95 }), sizes = [[3.4, 0.9], [4.2, 1.2], [3.0, 0.75], [3.8, 1.05], [4.6, 0.85]]; [0.45, 4.45].forEach((y, r) => { let x = 0.8 + r; for (let i = 0; x < len - 1; i += 1) { const [w, h] = sizes[(i + r * 2) % 5]; g.add(mesh(rbox(w, h, 0.9, 0.08, 2), q, P(x + w / 2, y + h / 2, 0))); x += w + 2.2; } }); return g;
 }
 /** four corners that close round something: set(w, h, p) */
 export function corners(color = PAL.black) { const m = mat.flat(color), C = [[-1, 1], [1, 1], [1, -1], [-1, -1]].map(([x, y]) => { const c = group(mesh(new THREE.PlaneGeometry(0.72, 0.13), m, P(-x * 0.3, 0, 0)), mesh(new THREE.PlaneGeometry(0.13, 0.72), m, P(0, -y * 0.3, 0))); c.userData = { x, y }; return c; }), g = group(...C); C.forEach((c) => { c.traverse((o) => { o.renderOrder = 12; }); }); g.userData = { set(w, h) { C.forEach((c) => c.position.set((c.userData.x * w) / 2, (c.userData.y * h) / 2, 0)); } }; return g; }
