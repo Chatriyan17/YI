@@ -28,6 +28,7 @@ Design for AI, tenth post, 1080×1920, 30 fps, one version for YouTube (SUBSCRIB
 
 - `hyperframes check`: passed, no errors. Its warnings are 16 outside_safe_zone, 5 escaped_container, 4 line_unread, 2 timeline_track_too_dense,
   1 canvas_content_at_edge and 1 text_below_floor.
+- `look.mjs same`: 427 pictures of each finished film compared with the project, both SAME. No old scene was left in.
 - No black or frozen stretch (looked for in the YouTube file). Both endings and a frame every 1.25 seconds of the YouTube film were looked at.
 - **The flash result is close to the limit**, at about 39 seconds, when the plug goes back in. Test it again after any change there, and when the
   voices move the timing.
@@ -36,6 +37,6 @@ Design for AI, tenth post, 1080×1920, 30 fps, one version for YouTube (SUBSCRIB
 
 ## Changed in this copy of the kit
 
-- `tools/look.mjs` waits 90 seconds for a page instead of 30. With 30 it gave up three times on a busy machine.
+- `tools/look.mjs`, `render.mjs` and `deliver.mjs` are the kit's newer ones, taken over after the films were finished.
 - `src/y-verdict.js`: both sides jump on "Four all" (cue `ALL`).
 - `src/t-travel.js` is new: it fills the empty floor between two sets.
