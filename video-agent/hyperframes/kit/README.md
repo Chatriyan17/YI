@@ -20,7 +20,7 @@ rm -rf node_modules renders README.md && sed -i 's/"kit"/"round-X-Y"/' package.j
 | 1. The table: lines, moments, headlines, flags, sounds | write `src/script.js`, then `node tools/draft-timing.mjs` | 1 s |
 | 2. The scenes | write `src/a-hook.js`, `src/d-….js` and so on, list them in `src/scenes.js` | |
 | 3. Look | `node tools/look.mjs words`, `all`, `12-18/0.4`, `3.2 7.9 --big` | 5 s |
-| 4. Flashing, before you render | `node tools/look.mjs flash` | under a minute |
+| 4. Flashing, before you render | `node tools/look.mjs flash`; `flash 5-14` = only these seconds, while you fix something | under a minute |
 | 5. HyperFrames' own check | `HYPERFRAMES_NO_TELEMETRY=1 npx --yes hyperframes@0.10.66 check --json > renders/check.json` | 40 s |
 | 6. Render, sound, every last test | `node tools/deliver.mjs <slug>` in the background | about 5 min for a minute of film |
 
@@ -71,8 +71,9 @@ The floor is about 2.3 below `look`. The captions cover everything lower than 3.
   `scoreboard(before, after)`, `bubble(text)`, `phone(draws)`, `trophy`, `badge("check" or "cross")`, `gear`, `slab`, `scale`, `cord`, `liveLine`, `crowd`, `cake`.
 - **Whole scenes:** `t-travel.js` (you somersault over the empty floor between two sets, by itself), `b-doors.js` (AI VS AI), `c-titles.js` (the host, Design for AI, UXplained), `y-verdict.js` (the scoreboard; `won: []` is a draw,
   `apart` and `away` give big characters more room, the cue `ALL` makes both sides jump again), `z-button.js` (SUBSCRIBE or FOLLOW).
-- **A light that goes down:** export `dusk(T)` (0 to 1) and `NIGHT` (a colour) from `src/script.js`: the haze behind the progress line follows. The room
-  itself follows with `room()` from `round-1-4/src/props.js`.
+- **A light that goes down:** export `dusk(T)` (0 to 1) and `NIGHT` (a colour) from `src/script.js`: the space and the haze behind the progress line
+  follow by themselves. One scene alone can do it too, with `scene.userData.dusk(q)` in its update; `scene.userData.grid.visible = false` hides the lines
+  on the floor there.
 - **Moves** (`src/lib.js`): `actor(add, object, { k, sh })` = a thing with its shadow: `drop`, `hop`, `walk`, `at`, `sway`. Also `pop`, `stamp`, `jolt`, `seg`, `mix`, `kf`,
   `size`, `show`, `shock`, `burst`, `card(w, h, r, draw)` for anything flat with an edge, `decal` for print on a thing, `rbox` + `mat.black()` for a thing.
 
@@ -87,7 +88,8 @@ have these, each with a line in the file that says where its origin is. Copy the
 | 2.1 | `elephant.js`, `props.js` | `elephant` (it blinks, waves, walks), `cloth` (falls, is pulled off, shows what's below), `sign` (a board on a stick), `asDiagram`, `twoSided` |
 | 2.2 | `props.js` | `biryani`, `steam`, `lid`, `cloud` (a thought), `bag`, `mapBoard`, `miniMap`, `house`, `restaurant`, `bell`, `tag` |
 | 2.3 | `props.js` | `gate` (a scanner with a belt), `app` (a window with buttons), `picker` (the paint roller), `secCap`, `heart`, `pass` (a boarding pass), `stamper`, `wipe` (print that appears) |
-| 3.1 | `props.js`, `t-travel.js` | `theatre` (a stage with a curtain), `plug`, `socket`, `cable`, `screen`, `tape` (measures), `tile`, `wallSwitch`; `travel`: the cursor somersaults over the empty floor between two sets |
+| 2.4 | `map.js`, `e-year.js`, `f-photos.js`, `g-plug.js` | `country` (a land from above that opens in terraces), `cities`, `streets`, `house` (a door that opens, a lamp), `flag`, `clouds`, `path` and `rider` (a long camera dive with the cast along), a photo album on a phone, `2005` as an armchair, a plug and a socket |
+| 3.1 | `props.js` | `theatre` (a stage with a curtain), `plug`, `socket`, `cable`, `screen`, `tape` (measures), `tile`, `wallSwitch` |
 | 3.2 | `props.js` | `wallSwitch` with `lever`, `emptyBox`, `typed` (text that writes itself), `lightCord`, `pool` (light on the floor), `panel`, `chair`, `desk`, `undoKey` |
 | 3.3 | `props.js` | `turning` (a slide that turns strip by strip), `bigKey` (keys as big as cars), `undoIcon`, `doorway` (a door with a sign that lights up), `cart` (a slide on wheels), `stone` (a tablet), `dust`, `ropes` (a boxing ring), `towel`, `dial`, `tea`, `shopping` (a list on paper), `sticker` (AI) |
 
@@ -110,6 +112,9 @@ have these, each with a line in the file that says where its origin is. Copy the
 - **Print on a card** vanishes behind its face from some angles: give the decal a `renderOrder`.
 - **Things that aren't there:** `mergeVertices` in this three.js, and `tone-step-6` in the sound kit (1 to 5 only).
 - **A render dies** with the shell that started it: run `deliver` as a background job and wait for its message. Finished pieces are kept.
+- **The picture test names the same single picture again and again:** two surfaces at the same depth flicker there (the cab's tyres in 1.5). Drawing it
+  again doesn't help, move one of them by 0.02.
+- **A long dive is slow to draw:** motion blur takes up to 14 passes a picture. Round 2.4 needed 43 minutes. Trees and houses that are away during the dive save time too.
 - **A bass hit alone** is silent on a phone. Every hit needs something above 300 Hz.
 
 ## When the voices come
@@ -117,4 +122,5 @@ have these, each with a line in the file that says where its origin is. Copy the
 One recording per character in `assets/voice/`, named like the keys in `WHO` (`me.mp3`, `gpt.mp3`, `gamma.mp3` …), then `pip install pocketsphinx numpy`,
 `python3 tools/align.py`, `node tools/voices.mjs --dry`, `node tools/voices.mjs`, and `node tools/deliver.mjs <slug> --fresh`. Pictures, captions and sounds
 follow the voices. A word the tool doesn't know gets its sounds in `PHONES` in `tools/align.py`. Rounds 1.3 to 3.3 were made
-before the last fixes: copy `src/c-titles.js` from here into the round first (a shorter empty moment after the host's name), and run `look flash` on the new timing.
+before the last fixes: copy `src/c-titles.js` from here into the round first (a shorter empty moment after the host's name) and `src/t-travel.js` (not in 3.1), add
+`travel()` as the last entry of `src/scenes.js` (you somersault where the floor stood empty), look at every change of set, and run `look flash` on the new timing.
