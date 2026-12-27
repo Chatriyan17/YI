@@ -20,12 +20,17 @@ Design for AI, 66.7 s, 1080×1920, 30 fps, one version for YouTube (SUBSCRIBE) a
 
 ## Measured on the finished files
 
-Pending: the final render is still running.
+- `tools/deliver.mjs`: ALL TESTS PASSED on both. 2,002 frames, 38 MB each.
+- Flashing: worst patch 21.2% (limit 25%), red 0.8%.
+- Sound: −14.5 LUFS, true peak −1.9 dBTP, effects only. Measured, not listened to by a person.
+- `hyperframes check`: no errors, warnings only.
+- Looked at both endings (SUBSCRIBE, FOLLOW) and at a picture of every second: no black frames, nothing cut off at rest.
 
 ## Known
 
 - Between sets the stage is empty for a few tenths of a second (about 27.5, 51.5 and 56.5 s) while the camera flies, as in the kit.
-- The falling date passes behind the headline for about a tenth of a second (43.4 s).
+- The falling phone (27.5 s), zero (35 s) and date (43.4 s) pass behind the headline for a moment as they drop in.
+- `deliver.mjs --changed` takes a range (from,to), not a list of seconds.
 
 ## To do
 
