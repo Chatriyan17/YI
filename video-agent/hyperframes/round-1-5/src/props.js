@@ -78,7 +78,7 @@ export function auto() {
 export function cab() {
   const cabin = soft([[-1.02, 0.98, 0.05], [-0.55, 1.72, 0.22], [0.85, 1.72, 0.26], [1.42, 0.98, 0.05]]); cabin.holes.push(soft([[-0.78, 1.04, 0.06], [-0.4, 1.58, 0.12], [0.12, 1.58, 0.05], [0.12, 1.04, 0.05]], THREE.Path), soft([[0.28, 1.04, 0.05], [0.28, 1.58, 0.05], [0.76, 1.58, 0.14], [1.14, 1.04, 0.06]], THREE.Path));
   const s = decal(1.1, 0.36, (x, w, h) => { rr(x, 0, 0, w, h, h / 2); x.fillStyle = PAL.lav; x.fill(); print(x, "CAB", w / 2, h / 2 + 0.09, 0.18, { set: "head", color: PAL.black }); }, { ppu: 260 }); s.position.set(0.2, 0.68, 0.87); const b = group(mesh(extrude(soft([[-2.05, 0.34, 0.12], [-2.05, 0.86, 0.22], [-1.05, 1.06, 0.2], [1.55, 1.06, 0.2], [2.05, 0.94, 0.2], [2.05, 0.34, 0.12]]), { depth: 1.7, bevel: 0.1, seg: 4 }), mat.white()), mesh(extrude(cabin, { depth: 1.45, bevel: 0.06, seg: 3 }), mat.black()), s, mesh(new THREE.SphereGeometry(0.13, 18, 12), mat.lav(), at(-2.0, 0.74, 0.5)));
-  const W = [[-1.25, 0.72], [1.25, 0.72], [-1.25, -0.72], [1.25, -0.72]].map(([x, z]) => { const w = wheel(0.4, z); w.position.x = x; w.position.y = 0.4; return w; }), g = group(b, ...W); g.userData = { TOP: 1.74, body: b, roll(x) { W.forEach((w) => { w.rotation.z = -x / 0.4; }); } }; return g;
+  const W = [[-1.25, 0.77], [1.25, 0.77], [-1.25, -0.77], [1.25, -0.77]].map(([x, z]) => { const w = wheel(0.4, z); w.position.x = x; w.position.y = 0.4; return w; }), g = group(b, ...W); g.userData = { TOP: 1.74, body: b, roll(x) { W.forEach((w) => { w.rotation.z = -x / 0.4; }); } }; return g;
 }
 
 // ------------------------------------------------------------------ the arrow
