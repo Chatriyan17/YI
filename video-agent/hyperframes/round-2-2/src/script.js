@@ -81,7 +81,7 @@ export const HEADS = () => [
   [J("b2", 0, -0.05), "BUT I HAVE", "LIVE TRACKING", J("b2", 3, -0.05)],
   [J("b3", 0, -0.05), "HUNGRY ?", "NO", X.NO1 - 0.05],
   [J("b3", 3, -0.05), "MISSED THE APP ?", "NO", X.NO2 - 0.05],
-  [J("c1", 0, -0.05), "SERVICE", "FOOD GETS TO YOU", P.SERVICE - 0.3],
+  [J("c1", 0, -0.05), "SERVICE", "FOOD GETS TO YOU", J("c1", 1, -0.05)],
   [J("c1", 6, -0.05), "PRODUCT", "SWIGGY", P.PRODUCT - 0.3],
   [J("c1", 10, -0.05), "FEATURE", "LIVE TRACKING", P.FEATURE - 0.3],
   [J("d1", 0, -0.05), "THEY WANT", "TO ARRIVE", J("d1", 7, -0.05)],
