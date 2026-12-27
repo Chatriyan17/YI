@@ -12,7 +12,7 @@ on a real map. The cast falls with the camera (`src/map.js`, "the rig"), so the 
 | One. | ChatGPT rams a flag into the country: 1 | A sure answer |
 | One? Zoom in. | The pin slams down next to it, and everybody drops out of the sky, through clouds | Loop 1 opens |
 | Fine … Three. | Two cities grow: OUTLINE is built of lines, SLIDES of slides. Flags 2 and 3 | It's right, for this level |
-| Zoom in more / How deep | The next fall. ChatGPT loses its footing, you hang on to it | The big question |
+| Zoom in more / How deep | The next fall: the ground opens under them in terraces that get darker and darker. ChatGPT loses its footing, you hang on to it | The big question |
 | Stop. I'm Chatriyan | The doors, the coin, the series and the channel | Who's speaking |
 | Same app. Who finds more? | ChatGPT and the pin on either side of the same country | The duel |
 | Three. Final answer. | Three lavender flags, and ChatGPT leans back | Head fake |
