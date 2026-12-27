@@ -35,7 +35,7 @@ export const LINES = [
   ["stop", "me", "Stop.", { gap: 0.5, loud: 2, card: false }],
   ["me1", "me", "I'm | Chatriyan. | This is the | Design for AI | series, | on our | channel, | UXplained.", { gap: 1.7 }],
   ["c1", "me", "Let's count | the commands | in one slide.", { gap: 0.75 }],
-  ["c2", "ppt", "Layout. | Box. | Drag. | Colour. | Text. | Size. | Line it up.", { gap: 0.45, hold: { 0: 0.2, 1: 0.2, 2: 0.32, 3: 0.32, 4: 0.2, 5: 0.32 } }],
+  ["c2", "ppt", "Layout. | Box. | Drag. | Colour. | Text. | Size. | Line it up.", { gap: 0.45, hold: { 0: 0.2, 1: 0.2, 2: 0.32, 3: 0.32, 4: 0.2, 5: 0.32 }, card: false }], // the blocks say it, larger than a caption could,
   ["c3", "me", "Seven commands. | How many | surprises?", { gap: 0.55, hold: { 1: 0.1 } }],
   ["z1", "pc", "Zero. | I do exactly | what I'm told.", { gap: 0.45, hold: { 0: 0.4 } }],
   ["z2", "gpt", "I would have | added a | sunset.", { gap: 0.5 }],
@@ -106,7 +106,7 @@ export const HEADS = () => [
 export const DOORS = () => [I.SLAM - 0.14, I.OPEN + 0.12];
 /** flags on the progress line: [word, the moment it stands on, planted at, { row: 0 high, 1 low; open: 1 = an outlined question; side: -1 = hangs to the left; becomes: [when, word] }] */
 export const FLAGS = () => [
-  ["1 SWIPE = 1 COMMAND", H.SAY, H.SAY, { row: 0 }], ["7 COMMANDS", S.HITS[6], S.HITS[6], { row: 0 }], ["SURPRISES ?", S.ZERO, J("c3", 4), { row: 1, open: 1, becomes: [S.ZERO + 0.1, "0 SURPRISES"] }],
+  ["COMMAND", H.SAY, H.SAY, { row: 0 }], ["SURPRISES ?", S.ZERO, J("c3", 4), { row: 1, open: 1, becomes: [S.ZERO + 0.1, "0 SURPRISES"] }],
   ["WHO WINS ?", V.FLIP, C.UX, { row: 0, open: 1, side: -1, becomes: [V.FLIP + 0.2, "OLD AI"] }], ["EASY TO FIND", M.FIND, M.FIND, { row: 1, side: -1 }], ["NEXT ?", DURATION - 0.6, J("next", 0), { row: 0, side: -1 }],
 ];
 
