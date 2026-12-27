@@ -4,7 +4,7 @@ import * as O from "./objects.js";
 import * as P from "./props.js";
 import { CUE } from "./script.js";
 
-const A = [0, 0, -82], BIG = 1.12;
+const A = [0, 0, -82], BIG = 1.06;
 export function hook(scene, { cam }) {
   const root = new THREE.Group(); scene.add(root); const add = (o) => (root.add(o), o), { START, CHAT, KB, BOT, BOTH, DROP, PC, CLAUDE, PICK, STOP } = CUE.hook, END = CUE.intro.SLAM, HITS = [CHAT, BOT, BOTH], LAND = DROP + 0.34;
   const bill = actor(add, P.bill(), { k: 1, sh: 5.4, deep: 0.3 }), watch = add(P.stopwatch()), chat = add(P.chat()), bot = add(P.robot()), two = add(P.both()), shade = add(O.blob(6.5, 2.6, 0.36)), screw = add(P.screw());
@@ -16,11 +16,11 @@ export function hook(scene, { cam }) {
     views: [[0, { look: [A[0], 2.5, A[2]], d: 36, yaw: -0.13, pitch: 0.03 }], [CHAT - 0.3, { look: [A[0], 2.5, A[2]], d: 34.5, yaw: 0.02, pitch: 0.04 }, E.sine], [BOTH, { look: [A[0], 2.45, A[2]], d: 33.5, yaw: 0.13, pitch: 0.05 }, E.sine], [DROP, { look: [A[0], 2.45, A[2]], d: 34, yaw: 0.05, pitch: 0.06 }, E.sine], [PC + 0.1, { look: [A[0] - 0.1, 2.0, A[2]], d: 30, yaw: -0.06, pitch: 0.12 }, E.io3], [CLAUDE, { look: [A[0], 2.0, A[2]], d: 29, yaw: -0.1, pitch: 0.12 }, E.sine], [STOP, { look: [A[0] + 0.3, 2.05, A[2]], d: 26.5, yaw: 0.04, pitch: 0.11 }, E.io2], [STOP + 0.12, { look: [A[0] + 0.3, 2.1, A[2]], d: 24, yaw: 0.04, pitch: 0.11, roll: 0.03 }, E.out3]],
     update(now) {
       const T = Math.min(now, STOP + 0.03), sway = HITS.reduce((v, t, i) => v + wobble(T, t, [0.05, -0.06, 0.09][i], 1.6, 2.6), 0) + 0.012 * Math.sin(T * 1.6) + (T > BOTH ? 0.018 * Math.sin(T * 13) * seg(T, BOTH + 0.3, DROP) : 0), d = seg(T, DROP, LAND, E.in2);
-      bill.at(A[0] - 0.3, mix(0.35 + 0.06 * Math.sin(T * 1.8), 0.02, d), A[2] - 1.1, 0, BIG); bill.o.rotation.z = sway * (1 - d); bill.u.fold(0.97 * seg(T, DROP + 0.06, LAND + 0.03, E.in2));
+      bill.at(A[0] - 0.3, mix(0.28 + 0.06 * Math.sin(T * 1.8), 0.02, d), A[2] - 1.1, 0, BIG); bill.o.rotation.z = sway * (1 - d); bill.u.fold(0.97 * seg(T, DROP + 0.06, LAND + 0.03, E.in2));
       thrown(chat, T, CHAT, [5, 4.5, 3, -1.2], [-1.35, 2.9, -0.55, 0.2], { x: -1.05, y0: 0.4, y: 0.32, z: 0.5, r: 0.95, dur: 0.75 }, 0.92);
       thrown(bot, T, BOT, [-5, 3.5, 3, 1.4], [0.95, 1.75, -0.4, -0.22, -0.2], { x: 1.7, y0: 0.0, y: 0.5, z: -0.9, r: -1.5, ry: -0.3, dur: 0.95 }, 0.74);
       thrown(two, T, BOTH, [-5, 6, 3, 1.2], [-0.25, 0.75, 0.15, 0.06], { x: 0.35, y0: 0.0, y: 0.42, z: 0.35, r: 1.12, ry: 0.25, dur: 1.1 }, 0.72);
-      const w = seg(T, DROP + 0.05, LAND + 0.1, E.in2), wb = T > LAND + 0.1 ? 0.16 * Math.exp(-6 * (T - LAND - 0.1)) * Math.abs(Math.sin(12 * (T - LAND - 0.1))) : 0; watch.scale.setScalar(0.78); watch.position.set(A[0] + mix(2.35, 1.75, w), mix(3.95 + 0.05 * Math.sin(T * 2.4), 0.76, w) + wb, A[2] + mix(0.4, 1.3, w)); watch.rotation.set(-0.1 * w, -0.12, -0.35 * w + 0.03 * Math.sin(T * 6.28) * (1 - w)); watch.userData.left(10 - Math.max(0, Math.min(T, LAND) - START));
+      const w = seg(T, DROP + 0.05, LAND + 0.1, E.in2), wb = T > LAND + 0.1 ? 0.16 * Math.exp(-6 * (T - LAND - 0.1)) * Math.abs(Math.sin(12 * (T - LAND - 0.1))) : 0; watch.scale.setScalar(0.78); watch.position.set(A[0] + mix(2.35, 2.05, w), mix(3.95 + 0.05 * Math.sin(T * 2.4), 0.76, w) + wb, A[2] + mix(0.4, 0.5, w)); watch.rotation.set(-0.1 * w, -0.12, -0.35 * w + 0.03 * Math.sin(T * 6.28) * (1 - w)); watch.userData.left(10 - Math.max(0, Math.min(T, LAND) - START));
       shade.position.set(A[0] + 0.6, 0.012, A[2] + 0.2); shade.visible = T > LAND - 0.05;
       ring.position.set(A[0], 0.03, A[2]); ring.userData.run(T, LAND, { from: 1.5, to: 6 }); dust.userData.run(T, LAND, [A[0], 0.3, A[2] + 0.6]); sparks.forEach((s, i) => s.o.userData.run(T, s.t, [A[0] + [-0.9, 1.0, 0.1][i], [3.2, 2.2, 3.4][i], A[2] - 0.2]));
       const jump = (k) => HITS.reduce((v, t) => v + jolt(T, t, k), 0) + jolt(T, LAND, k * 1.5);
@@ -33,7 +33,7 @@ export function hook(scene, { cam }) {
       // it takes one screw out of the heap and looks at it
       const s = seg(T, PICK - 0.35, PICK + 0.1, E.out3); size(screw, 0.95 * pop(T, PICK - 0.38)); screw.position.set(A[0] + mix(0.9, 1.35, s), mix(0.6, 2.35, s) + 0.05 * Math.sin(T * 3), A[2] + mix(0.6, 3.0, s)); screw.rotation.set(0.25, T * 1.6, -0.35);
       // you stand under it all, duck at every hit, and get out just in time
-      const run = hop(T, DROP - 0.12, LAND, [A[0] + 0.35, 0, A[2] + 1.9], [A[0] + 1.7, 0, A[2] + 3.4], 0.9), duck = HITS.reduce((v, t) => v - 0.42 * Math.exp(-5 * Math.max(0, T - t)) * (T > t), 0); you.at(run.x, run.y, run.z, run.s + duck * 0.7); face(you.o, cam); you.u.pose(0, (T < DROP ? 0.12 : 0.06) * Math.sin(T * 6));
+      const run = hop(T, DROP - 0.12, LAND, [A[0] + 0.35, 0, A[2] + 1.9], [A[0] + 1.55, 0, A[2] + 3.6], 0.9), duck = HITS.reduce((v, t) => v - 0.42 * Math.exp(-5 * Math.max(0, T - t)) * (T > t), 0); you.at(run.x, run.y, run.z, run.s + duck * 0.7); face(you.o, cam); you.u.pose(0, (T < DROP ? 0.12 : 0.06) * Math.sin(T * 6));
     },
   };
 }

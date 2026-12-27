@@ -41,7 +41,7 @@ export const LINES = [
   ["k", "me", "Lighter, | even with | the checking? | Keep it.", { gap: 0.75, hold: { 4: 0.45 } }],
   ["s4", "me", "Four: | design it, | so people | can find it, | use it | and trust it.", { gap: 0.7, hold: { 2: 0.2, 7: 0.3, 9: 0.3 } }],
   ["fw", "me", "That's | the framework.", { gap: 0.8 }],
-  ["r1", "pc", "We found | the work.", { gap: 0.95 }],
+  ["r1", "pc", "We found | the work.", { gap: 1.3 }],
   ["r2", "claude", "We took | it away.", { gap: 0.3 }],
   ["r3", "me", "And you | design it. | This round | goes to you.", { gap: 0.45, hold: { 3: 0.45 } }],
   ["g", "gamma", "And my | chatbot?", { gap: 1.45 }],
