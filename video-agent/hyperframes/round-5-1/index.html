@@ -1,0 +1,209 @@
+<!doctype html>
+<!-- built by tools/build.mjs: edit src/ and rebuild. data-platform: youtube or instagram (only the button at the end differs) -->
+<html lang="en" data-platform="youtube">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Design for AI: four steps</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Gantari"; src: url("assets/fonts/Gantari-Black.woff2") format("woff2"); font-weight: 900; }
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-Bold.woff2") format("woff2"); font-weight: 700; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #F7E8D5; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .clip { position: absolute; }
+      #world { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="73.667" data-width="1080" data-height="1920">
+      <canvas id="world" class="clip" data-start="0" data-duration="73.667" data-track-index="0" width="1080" height="1920"></canvas>
+      <div id="hud-host" data-composition-id="hud" data-composition-src="compositions/hud.html" data-start="0" data-duration="73.667" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="captions-host" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="73.667" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920"></div>
+      <audio id="s0" src="assets/sfx/click-tap-firm.flac" data-start="0.374" data-duration="0.024" data-volume="0.631" data-track-index="12"></audio>
+      <audio id="s1" src="assets/sfx/click-tap-firm.flac" data-start="0.874" data-duration="0.024" data-volume="0.631" data-track-index="12"></audio>
+      <audio id="s2" src="assets/sfx/click-tap-firm.flac" data-start="1.374" data-duration="0.024" data-volume="0.631" data-track-index="12"></audio>
+      <audio id="s3" src="assets/sfx/click-tap-firm.flac" data-start="1.874" data-duration="0.024" data-volume="0.631" data-track-index="12"></audio>
+      <audio id="s4" src="assets/sfx/click-tap-firm.flac" data-start="2.374" data-duration="0.024" data-volume="0.631" data-track-index="12"></audio>
+      <audio id="s5" src="assets/sfx/click-tap-firm.flac" data-start="2.874" data-duration="0.024" data-volume="0.631" data-track-index="12"></audio>
+      <audio id="s6" src="assets/sfx/pop-medium-bubble.flac" data-start="0.472" data-duration="0.126" data-volume="0.668" data-track-index="13"></audio>
+      <audio id="s7" src="assets/sfx/tone-ding-high.flac" data-start="2.658" data-duration="0.812" data-volume="0.794" data-track-index="13"></audio>
+      <audio id="s8" src="assets/sfx/whoosh-fast-hard.flac" data-start="3.757" data-duration="0.252" data-volume="0.355" data-track-index="12"></audio>
+      <audio id="s9" src="assets/sfx/impact-heavy-firm.flac" data-start="3.938" data-duration="0.3" data-volume="0.794" data-track-index="13"></audio>
+      <audio id="s10" src="assets/sfx/pop-large-in.flac" data-start="3.968" data-duration="0.112" data-volume="0.708" data-track-index="14"></audio>
+      <audio id="s11" src="assets/sfx/keyboard-space-firm.flac" data-start="4.807" data-duration="0.116" data-volume="1.122" data-track-index="12"></audio>
+      <audio id="s12" src="assets/sfx/whoosh-fast-hard.flac" data-start="4.927" data-duration="0.252" data-volume="0.355" data-track-index="12"></audio>
+      <audio id="s13" src="assets/sfx/impact-heavy-hard.flac" data-start="5.109" data-duration="0.3" data-volume="0.891" data-track-index="13"></audio>
+      <audio id="s14" src="assets/sfx/cinematic-metal-big.flac" data-start="5.089" data-duration="0.8" data-volume="0.447" data-fade-out="0.32" data-track-index="14"></audio>
+      <audio id="s15" src="assets/sfx/whoosh-fast-hard.flac" data-start="6.549" data-duration="0.252" data-volume="0.398" data-track-index="12"></audio>
+      <audio id="s16" src="assets/sfx/impact-heavy-hard.flac" data-start="6.731" data-duration="0.3" data-volume="1.122" data-track-index="13"></audio>
+      <audio id="s17" src="assets/sfx/cinematic-drum-big.flac" data-start="6.73" data-duration="1.1" data-volume="0.891" data-fade-out="0.35" data-track-index="14"></audio>
+      <audio id="s18" src="assets/sfx/pop-large-in.flac" data-start="6.76" data-duration="0.112" data-volume="0.708" data-track-index="15"></audio>
+      <audio id="s19" src="assets/sfx/click-toggle-on-firm.flac" data-start="7.116" data-duration="0.038" data-volume="0.891" data-track-index="12"></audio>
+      <audio id="s20" src="assets/sfx/click-toggle-on-firm.flac" data-start="7.336" data-duration="0.038" data-volume="0.891" data-track-index="12"></audio>
+      <audio id="s21" src="assets/sfx/click-toggle-on-firm.flac" data-start="7.556" data-duration="0.038" data-volume="0.891" data-track-index="12"></audio>
+      <audio id="s22" src="assets/sfx/foley-paper-touch.flac" data-start="7.919" data-duration="0.31" data-volume="1.413" data-track-index="12"></audio>
+      <audio id="s23" src="assets/sfx/whoosh-medium-hard.flac" data-start="7.76" data-duration="0.55" data-volume="0.447" data-track-index="13"></audio>
+      <audio id="s24" src="assets/sfx/impact-heavy-hard.flac" data-start="8.271" data-duration="0.3" data-volume="1.122" data-track-index="12"></audio>
+      <audio id="s25" src="assets/sfx/cinematic-drum-big.flac" data-start="8.27" data-duration="1.1" data-volume="0.891" data-fade-out="0.35" data-track-index="14"></audio>
+      <audio id="s26" src="assets/sfx/impact-heavy-firm.flac" data-start="8.35" data-duration="0.3" data-volume="0.708" data-track-index="13"></audio>
+      <audio id="s27" src="assets/sfx/cinematic-metal-big.flac" data-start="8.531" data-duration="0.8" data-volume="0.447" data-fade-out="0.32" data-track-index="15"></audio>
+      <audio id="s28" src="assets/sfx/impact-heavy-firm.flac" data-start="8.73" data-duration="0.3" data-volume="0.708" data-track-index="12"></audio>
+      <audio id="s29" src="assets/sfx/impact-medium-firm.flac" data-start="10.607" data-duration="0.175" data-volume="0.794" data-track-index="12"></audio>
+      <audio id="s30" src="assets/sfx/money-coin-spin.flac" data-start="9.502" data-duration="2.065" data-volume="0.708" data-track-index="13"></audio>
+      <audio id="s31" src="assets/sfx/pop-small-in.flac" data-start="11.164" data-duration="0.04" data-volume="0.891" data-track-index="12"></audio>
+      <audio id="s32" src="assets/sfx/impact-heavy-hard.flac" data-start="21.902" data-duration="0.3" data-volume="1.000" data-duck="1" data-track-index="12"></audio>
+      <audio id="s33" src="assets/sfx/cinematic-drum-big.flac" data-start="21.901" data-duration="1.1" data-volume="0.794" data-fade-out="0.35" data-duck="1" data-track-index="13"></audio>
+      <audio id="s34" src="assets/sfx/impact-heavy-firm.flac" data-start="21.901" data-duration="0.3" data-volume="0.794" data-track-index="14"></audio>
+      <audio id="s35" src="assets/sfx/mechanical-slider-heavy.flac" data-start="20.877" data-duration="0.42" data-volume="0.596" data-fade-out="0.168" data-track-index="15"></audio>
+      <audio id="s36" src="assets/sfx/tone-step-1.flac" data-start="21.962" data-duration="0.513" data-volume="1.585" data-track-index="15"></audio>
+      <audio id="s37" src="assets/sfx/impact-heavy-hard.flac" data-start="26.354" data-duration="0.3" data-volume="1.047" data-duck="1" data-track-index="12"></audio>
+      <audio id="s38" src="assets/sfx/cinematic-drum-big.flac" data-start="26.353" data-duration="1.1" data-volume="0.832" data-fade-out="0.35" data-duck="1" data-track-index="13"></audio>
+      <audio id="s39" src="assets/sfx/impact-heavy-firm.flac" data-start="26.353" data-duration="0.3" data-volume="0.832" data-track-index="14"></audio>
+      <audio id="s40" src="assets/sfx/mechanical-slider-heavy.flac" data-start="25.329" data-duration="0.42" data-volume="0.596" data-fade-out="0.168" data-track-index="15"></audio>
+      <audio id="s41" src="assets/sfx/tone-step-2.flac" data-start="26.414" data-duration="0.445" data-volume="1.585" data-track-index="15"></audio>
+      <audio id="s42" src="assets/sfx/impact-heavy-hard.flac" data-start="32.069" data-duration="0.3" data-volume="1.096" data-duck="1" data-track-index="12"></audio>
+      <audio id="s43" src="assets/sfx/cinematic-drum-big.flac" data-start="32.068" data-duration="1.1" data-volume="0.871" data-fade-out="0.35" data-duck="1" data-track-index="13"></audio>
+      <audio id="s44" src="assets/sfx/impact-heavy-firm.flac" data-start="32.068" data-duration="0.3" data-volume="0.871" data-track-index="14"></audio>
+      <audio id="s45" src="assets/sfx/mechanical-slider-heavy.flac" data-start="31.044" data-duration="0.42" data-volume="0.596" data-fade-out="0.168" data-track-index="15"></audio>
+      <audio id="s46" src="assets/sfx/tone-step-3.flac" data-start="32.129" data-duration="0.403" data-volume="1.585" data-track-index="15"></audio>
+      <audio id="s47" src="assets/sfx/impact-heavy-hard.flac" data-start="44.392" data-duration="0.3" data-volume="1.148" data-duck="1" data-track-index="12"></audio>
+      <audio id="s48" src="assets/sfx/cinematic-drum-big.flac" data-start="44.391" data-duration="1.1" data-volume="0.912" data-fade-out="0.35" data-duck="1" data-track-index="13"></audio>
+      <audio id="s49" src="assets/sfx/impact-heavy-firm.flac" data-start="44.391" data-duration="0.3" data-volume="0.912" data-track-index="14"></audio>
+      <audio id="s50" src="assets/sfx/mechanical-slider-heavy.flac" data-start="43.367" data-duration="0.42" data-volume="0.596" data-fade-out="0.168" data-track-index="15"></audio>
+      <audio id="s51" src="assets/sfx/tone-step-4.flac" data-start="44.452" data-duration="0.372" data-volume="1.585" data-track-index="15"></audio>
+      <audio id="s52" src="assets/sfx/foley-paper-touch.flac" data-start="23.642" data-duration="0.31" data-volume="1.413" data-track-index="16"></audio>
+      <audio id="s53" src="assets/sfx/whoosh-medium-medium.flac" data-start="23.555" data-duration="0.517" data-volume="0.596" data-track-index="17"></audio>
+      <audio id="s54" src="assets/sfx/pop-medium-in.flac" data-start="24.758" data-duration="0.06" data-volume="1.059" data-track-index="16"></audio>
+      <audio id="s55" src="assets/sfx/notification-success-warm.flac" data-start="24.769" data-duration="0.68" data-volume="0.750" data-track-index="17"></audio>
+      <audio id="s56" src="assets/sfx/keyboard-space-firm.flac" data-start="26.907" data-duration="0.116" data-volume="1.259" data-track-index="16"></audio>
+      <audio id="s57" src="assets/sfx/whoosh-fast-hard.flac" data-start="28.539" data-duration="0.252" data-volume="0.398" data-track-index="16"></audio>
+      <audio id="s58" src="assets/sfx/impact-heavy-hard.flac" data-start="28.741" data-duration="0.3" data-volume="1.000" data-track-index="17"></audio>
+      <audio id="s59" src="assets/sfx/cinematic-drum-big.flac" data-start="28.74" data-duration="1.1" data-volume="0.794" data-fade-out="0.35" data-track-index="18"></audio>
+      <audio id="s60" src="assets/sfx/cinematic-metal-big.flac" data-start="28.721" data-duration="0.9" data-volume="0.562" data-fade-out="0.35" data-track-index="19"></audio>
+      <audio id="s61" src="assets/sfx/whoosh-fast-hard.flac" data-start="30.297" data-duration="0.252" data-volume="0.398" data-track-index="16"></audio>
+      <audio id="s62" src="assets/sfx/impact-heavy-hard.flac" data-start="30.499" data-duration="0.3" data-volume="1.122" data-track-index="17"></audio>
+      <audio id="s63" src="assets/sfx/cinematic-drum-big.flac" data-start="30.498" data-duration="1.1" data-volume="0.891" data-fade-out="0.35" data-track-index="18"></audio>
+      <audio id="s64" src="assets/sfx/cinematic-metal-big.flac" data-start="30.479" data-duration="0.9" data-volume="0.562" data-fade-out="0.35" data-track-index="19"></audio>
+      <audio id="s65" src="assets/sfx/impact-medium-firm.flac" data-start="33.162" data-duration="0.175" data-volume="0.891" data-track-index="16"></audio>
+      <audio id="s66" src="assets/sfx/whoosh-medium-medium.flac" data-start="34.558" data-duration="0.517" data-volume="0.668" data-track-index="16"></audio>
+      <audio id="s67" src="assets/sfx/transform-stretch.flac" data-start="35.617" data-duration="0.599" data-volume="0.794" data-track-index="16"></audio>
+      <audio id="s68" src="assets/sfx/tone-ding-high.flac" data-start="35.737" data-duration="0.812" data-volume="1.000" data-track-index="17"></audio>
+      <audio id="s69" src="assets/sfx/tone-ding-high.flac" data-start="35.897" data-duration="0.812" data-volume="1.000" data-track-index="18"></audio>
+      <audio id="s70" src="assets/sfx/tone-ding-high.flac" data-start="36.057" data-duration="0.812" data-volume="1.000" data-track-index="19"></audio>
+      <audio id="s71" src="assets/sfx/whoosh-medium-medium.flac" data-start="36.503" data-duration="0.517" data-volume="0.668" data-track-index="16"></audio>
+      <audio id="s72" src="assets/sfx/shimmer-short-soft.flac" data-start="36.93" data-duration="0.478" data-volume="1.122" data-track-index="17"></audio>
+      <audio id="s73" src="assets/sfx/impact-light-firm.flac" data-start="38.773" data-duration="0.099" data-volume="1.585" data-track-index="16"></audio>
+      <audio id="s74" src="assets/sfx/pop-small-in.flac" data-start="38.774" data-duration="0.04" data-volume="1.259" data-track-index="17"></audio>
+      <audio id="s75" src="assets/sfx/whoosh-medium-hard.flac" data-start="39.466" data-duration="0.55" data-volume="0.398" data-track-index="16"></audio>
+      <audio id="s76" src="assets/sfx/impact-heavy-hard.flac" data-start="40.157" data-duration="0.3" data-volume="0.891" data-track-index="16"></audio>
+      <audio id="s77" src="assets/sfx/cinematic-metal-big.flac" data-start="40.137" data-duration="0.9" data-volume="0.501" data-fade-out="0.35" data-track-index="17"></audio>
+      <audio id="s78" src="assets/sfx/impact-light-firm.flac" data-start="41.651" data-duration="0.099" data-volume="1.585" data-track-index="16"></audio>
+      <audio id="s79" src="assets/sfx/tone-step-3.flac" data-start="41.712" data-duration="0.403" data-volume="1.122" data-track-index="17"></audio>
+      <audio id="s80" src="assets/sfx/impact-heavy-hard.flac" data-start="42.887" data-duration="0.3" data-volume="1.000" data-track-index="16"></audio>
+      <audio id="s81" src="assets/sfx/cinematic-drum-big.flac" data-start="42.886" data-duration="1.1" data-volume="0.794" data-fade-out="0.35" data-track-index="17"></audio>
+      <audio id="s82" src="assets/sfx/notification-success-warm.flac" data-start="42.947" data-duration="0.68" data-volume="0.944" data-track-index="18"></audio>
+      <audio id="s83" src="assets/sfx/whoosh-fast-hard.flac" data-start="46.353" data-duration="0.252" data-volume="0.316" data-track-index="12"></audio>
+      <audio id="s84" src="assets/sfx/click-toggle-on-firm.flac" data-start="46.58" data-duration="0.038" data-volume="1.778" data-track-index="13"></audio>
+      <audio id="s85" src="assets/sfx/impact-medium-firm.flac" data-start="46.593" data-duration="0.175" data-volume="0.891" data-track-index="14"></audio>
+      <audio id="s86" src="assets/sfx/tone-step-1.flac" data-start="46.635" data-duration="0.513" data-volume="1.585" data-track-index="12"></audio>
+      <audio id="s87" src="assets/sfx/whoosh-fast-hard.flac" data-start="47.408" data-duration="0.252" data-volume="0.316" data-track-index="12"></audio>
+      <audio id="s88" src="assets/sfx/click-toggle-on-firm.flac" data-start="47.635" data-duration="0.038" data-volume="1.778" data-track-index="13"></audio>
+      <audio id="s89" src="assets/sfx/impact-medium-firm.flac" data-start="47.648" data-duration="0.175" data-volume="0.891" data-track-index="14"></audio>
+      <audio id="s90" src="assets/sfx/tone-step-3.flac" data-start="47.69" data-duration="0.403" data-volume="1.585" data-track-index="12"></audio>
+      <audio id="s91" src="assets/sfx/whoosh-fast-hard.flac" data-start="48.342" data-duration="0.252" data-volume="0.316" data-track-index="12"></audio>
+      <audio id="s92" src="assets/sfx/click-toggle-on-firm.flac" data-start="48.569" data-duration="0.038" data-volume="1.778" data-track-index="13"></audio>
+      <audio id="s93" src="assets/sfx/impact-medium-firm.flac" data-start="48.582" data-duration="0.175" data-volume="0.891" data-track-index="14"></audio>
+      <audio id="s94" src="assets/sfx/tone-step-5.flac" data-start="48.624" data-duration="0.347" data-volume="1.585" data-track-index="12"></audio>
+      <audio id="s95" src="assets/sfx/whoosh-medium-hard.flac" data-start="49.516" data-duration="0.55" data-volume="0.447" data-track-index="12"></audio>
+      <audio id="s96" src="assets/sfx/impact-heavy-hard.flac" data-start="50.557" data-duration="0.3" data-volume="0.891" data-track-index="12"></audio>
+      <audio id="s97" src="assets/sfx/cinematic-drum-big.flac" data-start="50.556" data-duration="1.1" data-volume="0.708" data-fade-out="0.35" data-track-index="13"></audio>
+      <audio id="s98" src="assets/sfx/sting-bright-short.flac" data-start="50.478" data-duration="1.53" data-volume="1.000" data-track-index="14"></audio>
+      <audio id="s99" src="assets/sfx/impact-heavy-firm.flac" data-start="51.688" data-duration="0.3" data-volume="0.708" data-track-index="12"></audio>
+      <audio id="s100" src="assets/sfx/whoosh-medium-medium.flac" data-start="51.79" data-duration="0.517" data-volume="0.531" data-track-index="13"></audio>
+      <audio id="s101" src="assets/sfx/impact-medium-hard.flac" data-start="53.894" data-duration="0.162" data-volume="1.000" data-track-index="12"></audio>
+      <audio id="s102" src="assets/sfx/impact-heavy-firm.flac" data-start="54.393" data-duration="0.3" data-volume="0.708" data-track-index="12"></audio>
+      <audio id="s103" src="assets/sfx/impact-heavy-firm.flac" data-start="54.563" data-duration="0.3" data-volume="0.708" data-track-index="13"></audio>
+      <audio id="s104" src="assets/sfx/impact-medium-firm.flac" data-start="55.42" data-duration="0.175" data-volume="0.794" data-track-index="12"></audio>
+      <audio id="s105" src="assets/sfx/riser-1s-soft.flac" data-start="55.677" data-duration="0.982" data-volume="0.794" data-fade-out="0.02" data-track-index="12"></audio>
+      <audio id="s106" src="assets/sfx/whoosh-fast-hard.flac" data-start="56.917" data-duration="0.252" data-volume="0.398" data-track-index="12"></audio>
+      <audio id="s107" src="assets/sfx/whoosh-fast-hard.flac" data-start="57.217" data-duration="0.252" data-volume="0.398" data-track-index="12"></audio>
+      <audio id="s108" src="assets/sfx/impact-heavy-hard.flac" data-start="58.231" data-duration="0.3" data-volume="1.259" data-duck="2" data-track-index="12"></audio>
+      <audio id="s109" src="assets/sfx/cinematic-drum-big.flac" data-start="58.23" data-duration="1.1" data-volume="1.000" data-fade-out="0.35" data-duck="2" data-track-index="13"></audio>
+      <audio id="s110" src="assets/sfx/celebration-popper.flac" data-start="58.261" data-duration="0.953" data-volume="1.000" data-track-index="14"></audio>
+      <audio id="s111" src="assets/sfx/notification-success-fanfare.flac" data-start="58.321" data-duration="0.524" data-volume="1.334" data-track-index="15"></audio>
+      <audio id="s112" src="assets/sfx/celebration-confetti.flac" data-start="58.225" data-duration="2.05" data-volume="0.708" data-track-index="16"></audio>
+      <audio id="s113" src="assets/sfx/whoosh-medium-hard.flac" data-start="59.158" data-duration="0.55" data-volume="0.398" data-track-index="12"></audio>
+      <audio id="s114" src="assets/sfx/pop-medium-bubble.flac" data-start="59.798" data-duration="0.126" data-volume="0.944" data-track-index="12"></audio>
+      <audio id="s115" src="assets/sfx/whoosh-fast-hard.flac" data-start="61.112" data-duration="0.252" data-volume="0.398" data-track-index="12"></audio>
+      <audio id="s116" src="assets/sfx/impact-heavy-firm.flac" data-start="61.573" data-duration="0.3" data-volume="0.891" data-track-index="12"></audio>
+      <audio id="s117" src="assets/sfx/transform-stretch.flac" data-start="61.724" data-duration="0.599" data-volume="0.891" data-track-index="13"></audio>
+      <audio id="s118" src="assets/sfx/impact-medium-firm.flac" data-start="62.242" data-duration="0.175" data-volume="0.891" data-track-index="12"></audio>
+      <audio id="s119" src="assets/sfx/impact-medium-hard.flac" data-start="63.089" data-duration="0.162" data-volume="1.000" data-track-index="12"></audio>
+      <audio id="s120" src="assets/sfx/tone-step-1.flac" data-start="63.099" data-duration="0.513" data-volume="1.413" data-track-index="13"></audio>
+      <audio id="s121" src="assets/sfx/impact-medium-hard.flac" data-start="64.754" data-duration="0.162" data-volume="1.000" data-track-index="12"></audio>
+      <audio id="s122" src="assets/sfx/tone-step-2.flac" data-start="64.764" data-duration="0.445" data-volume="1.413" data-track-index="13"></audio>
+      <audio id="s123" src="assets/sfx/impact-medium-hard.flac" data-start="65.632" data-duration="0.162" data-volume="1.000" data-track-index="12"></audio>
+      <audio id="s124" src="assets/sfx/tone-step-3.flac" data-start="65.642" data-duration="0.403" data-volume="1.413" data-track-index="13"></audio>
+      <audio id="s125" src="assets/sfx/whoosh-medium-hard.flac" data-start="65.891" data-duration="0.55" data-volume="0.398" data-track-index="12"></audio>
+      <audio id="s126" src="assets/sfx/impact-medium-firm.flac" data-start="67.328" data-duration="0.175" data-volume="0.891" data-track-index="12"></audio>
+      <audio id="s127" src="assets/sfx/click-toggle-on-firm.flac" data-start="68.28" data-duration="0.038" data-volume="1.585" data-track-index="12"></audio>
+      <audio id="s128" src="assets/sfx/tone-step-1.flac" data-start="68.305" data-duration="0.513" data-volume="1.995" data-track-index="13"></audio>
+      <audio id="s129" src="assets/sfx/click-toggle-on-firm.flac" data-start="68.55" data-duration="0.038" data-volume="1.585" data-track-index="12"></audio>
+      <audio id="s130" src="assets/sfx/tone-step-2.flac" data-start="68.575" data-duration="0.445" data-volume="1.995" data-track-index="14"></audio>
+      <audio id="s131" src="assets/sfx/click-toggle-on-firm.flac" data-start="68.82" data-duration="0.038" data-volume="1.585" data-track-index="12"></audio>
+      <audio id="s132" src="assets/sfx/tone-step-3.flac" data-start="68.845" data-duration="0.403" data-volume="1.995" data-track-index="13"></audio>
+      <audio id="s133" src="assets/sfx/click-toggle-on-firm.flac" data-start="69.09" data-duration="0.038" data-volume="1.585" data-track-index="12"></audio>
+      <audio id="s134" src="assets/sfx/tone-step-4.flac" data-start="69.115" data-duration="0.372" data-volume="1.995" data-track-index="14"></audio>
+      <audio id="s135" src="assets/sfx/notification-attention-soft.flac" data-start="69.857" data-duration="0.328" data-volume="1.122" data-track-index="12"></audio>
+      <audio id="s136" src="assets/sfx/riser-1s-soft.flac" data-start="11.507" data-duration="0.982" data-volume="0.708" data-fade-out="0.02" data-duck="4" data-track-index="20"></audio>
+      <audio id="s137" src="assets/sfx/whoosh-fast-hard.flac" data-start="12.707" data-duration="0.252" data-volume="0.501" data-duck="2" data-track-index="20"></audio>
+      <audio id="s138" src="assets/sfx/impact-heavy-hard.flac" data-start="12.859" data-duration="0.3" data-volume="1.413" data-duck="1" data-track-index="21"></audio>
+      <audio id="s139" src="assets/sfx/cinematic-slam-massive.flac" data-start="12.785" data-duration="1.6" data-volume="0.841" data-fade-out="0.35" data-duck="1" data-track-index="22"></audio>
+      <audio id="s140" src="assets/sfx/mechanical-latch-heavy.flac" data-start="12.791" data-duration="0.191" data-volume="1.059" data-duck="1" data-track-index="23"></audio>
+      <audio id="s141" src="assets/sfx/impact-heavy-firm.flac" data-start="13.058" data-duration="0.3" data-volume="1.000" data-duck="1" data-track-index="20"></audio>
+      <audio id="s142" src="assets/sfx/pop-large-in.flac" data-start="13.218" data-duration="0.112" data-volume="0.708" data-track-index="21"></audio>
+      <audio id="s143" src="assets/sfx/impact-heavy-hard.flac" data-start="13.419" data-duration="0.3" data-volume="1.122" data-track-index="20"></audio>
+      <audio id="s144" src="assets/sfx/cinematic-metal-big.flac" data-start="13.399" data-duration="1.2" data-volume="0.562" data-fade-out="0.35" data-track-index="21"></audio>
+      <audio id="s145" src="assets/sfx/sting-bold-short.flac" data-start="13.405" data-duration="1.708" data-volume="0.944" data-track-index="23"></audio>
+      <audio id="s146" src="assets/sfx/pop-small-in.flac" data-start="13.799" data-duration="0.04" data-volume="0.708" data-track-index="20"></audio>
+      <audio id="s147" src="assets/sfx/pop-medium-bubble.flac" data-start="13.938" data-duration="0.126" data-volume="0.750" data-track-index="20"></audio>
+      <audio id="s148" src="assets/sfx/mechanical-latch-heavy.flac" data-start="14.526" data-duration="0.191" data-volume="0.944" data-track-index="20"></audio>
+      <audio id="s149" src="assets/sfx/whoosh-medium-hard.flac" data-start="14.623" data-duration="0.55" data-volume="0.447" data-track-index="21"></audio>
+      <audio id="s150" src="assets/sfx/money-coin-spin.flac" data-start="13.362" data-duration="2.065" data-volume="0.631" data-track-index="24"></audio>
+      <audio id="s151" src="assets/sfx/impact-medium-hard.flac" data-start="16.299" data-duration="0.162" data-volume="0.891" data-track-index="20"></audio>
+      <audio id="s152" src="assets/sfx/impact-medium-hard.flac" data-start="16.669" data-duration="0.162" data-volume="1.000" data-track-index="20"></audio>
+      <audio id="s153" src="assets/sfx/impact-heavy-hard.flac" data-start="18.872" data-duration="0.3" data-volume="1.000" data-track-index="20"></audio>
+      <audio id="s154" src="assets/sfx/impact-light-firm.flac" data-start="18.911" data-duration="0.099" data-volume="0.562" data-track-index="21"></audio>
+      <audio id="s155" src="assets/sfx/impact-light-firm.flac" data-start="18.961" data-duration="0.099" data-volume="0.562" data-track-index="22"></audio>
+      <audio id="s156" src="assets/sfx/impact-light-firm.flac" data-start="19.011" data-duration="0.099" data-volume="0.562" data-track-index="21"></audio>
+      <audio id="s157" src="assets/sfx/impact-light-firm.flac" data-start="19.061" data-duration="0.099" data-volume="0.562" data-track-index="22"></audio>
+      <audio id="s158" src="assets/sfx/impact-light-firm.flac" data-start="19.111" data-duration="0.099" data-volume="0.562" data-track-index="21"></audio>
+      <audio id="s159" src="assets/sfx/impact-light-firm.flac" data-start="19.161" data-duration="0.099" data-volume="0.562" data-track-index="22"></audio>
+      <audio id="s160" src="assets/sfx/sting-bright-short.flac" data-start="18.843" data-duration="1.53" data-volume="0.891" data-track-index="23"></audio>
+      <audio id="s161" src="assets/sfx/whoosh-medium-hard.flac" data-start="20.013" data-duration="0.55" data-volume="0.398" data-track-index="20"></audio>
+      <audio id="s162" src="assets/sfx/whoosh-medium-hard.flac" data-start="70.946" data-duration="0.55" data-volume="0.447" data-track-index="12"></audio>
+      <audio id="s163" src="assets/sfx/impact-heavy-firm.flac" data-start="71.376" data-duration="0.3" data-volume="0.891" data-track-index="13"></audio>
+      <audio id="s164" src="assets/sfx/impact-deep-firm.flac" data-start="71.377" data-duration="1.145" data-volume="0.631" data-track-index="14"></audio>
+      <audio id="s165" src="assets/sfx/tone-step-1.flac" data-start="71.407" data-duration="0.513" data-volume="1.000" data-track-index="15"></audio>
+      <audio id="s166" src="assets/sfx/tone-step-3.flac" data-start="71.477" data-duration="0.403" data-volume="1.000" data-track-index="16"></audio>
+      <audio id="s167" src="assets/sfx/tone-step-5.flac" data-start="71.547" data-duration="0.347" data-volume="1.000" data-track-index="12"></audio>
+      <audio id="s168" src="assets/sfx/pop-medium-in.flac" data-start="71.396" data-duration="0.06" data-volume="0.668" data-track-index="17"></audio>
+      <audio id="s169" src="assets/sfx/pop-medium-in.flac" data-start="71.466" data-duration="0.06" data-volume="0.668" data-track-index="17"></audio>
+      <audio id="s170" src="assets/sfx/pop-medium-in.flac" data-start="71.536" data-duration="0.06" data-volume="0.668" data-track-index="17"></audio>
+      <audio id="s171" src="assets/sfx/click-mouse-firm.flac" data-start="72.028" data-duration="0.094" data-volume="2.239" data-track-index="12"></audio>
+      <audio id="s172" src="assets/sfx/impact-heavy-hard.flac" data-start="72.027" data-duration="0.3" data-volume="1.000" data-track-index="13"></audio>
+      <audio id="s173" src="assets/sfx/celebration-popper.flac" data-start="72.047" data-duration="0.953" data-volume="1.000" data-track-index="15"></audio>
+      <audio id="s174" src="assets/sfx/sting-playful-short.flac" data-start="71.956" data-duration="1.237" data-volume="1.334" data-track-index="16"></audio>
+      <audio id="s175" src="assets/sfx/tone-ding-high.flac" data-start="72.137" data-duration="0.812" data-volume="0.891" data-track-index="12"></audio>
+      <audio id="s176" src="assets/sfx/celebration-confetti.flac" data-start="72.071" data-duration="1.595" data-volume="0.794" data-fade-out="0.35" data-track-index="17"></audio>
+    </div>
+    <script src="assets/vendor/three.min.js"></script>
+    <script src="assets/js/world.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
