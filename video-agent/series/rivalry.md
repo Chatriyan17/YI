@@ -71,12 +71,29 @@ and YouTube by name, Keyboard as a generic character. Two guardrails keep that s
 |---|---|---|---|---|
 | 1.1 | AI before 2022, and the change in communication | things to learn before it helps you: 4 vs 0 | New AI | 0–1 |
 | 1.2 | the learning curve | wrong letters until nothing happens: 1 vs still answering at 4 | New AI | 0–2 |
+| 1.3 | command based interaction | surprises after 7 commands: 0 | Old AI | 1–2 |
+| 1.4 | intent based interaction | what you have to say for eight slides: at least 56 commands vs 1 sentence | New AI | 1–3 |
+| 1.5 | why nobody goes back | times you'd go back to the harder way: 0 of 2 | New AI | 1–4 |
+| 2.1 | what an AI product does for a human | right answers: 5 of 5 | draw | 1–4 |
+| 2.2 | service, product, product feature | times you missed the app when a friend brought the food: 0 | nobody (dinner) | 1–4 |
+| 2.3 | where the AI sits | features where the AI does the work: 2 of 3, not all | Old AI | 2–4 |
+| 2.4 | large, smaller and very small services | services found in one app: 8 vs 3 | Old AI | 3–4 |
+| 3.1 | reverse engineering | what's left without the AI: the need, and 4 jobs for you | Old AI | 4–4 |
+| 3.2 | the same service, AI off and on | jobs left for you: 3 vs 0 | New AI | 4–5 |
+| 3.3 | user control and freedom | ways out when the AI gets it wrong: 4 | Old AI | 5–5 |
+
+The scripts of 1.3 to 3.3 are in `video-agent/scripts/week-2027-01-04.md`, `week-2027-01-11.md` and `week-2027-01-18.md`. The last line of 3.3 leads
+to section 4.1. On screen the score stands on a scoreboard with flip cards (`verdict` in the kit), and the winner's card turns when the
+host calls the result: the one moment every round has.
 
 ## Look
 
 The creator asked on 24 Dec 2026 for the whole round in the style of one reel. Round 1.1 (`video-agent/hyperframes/round-1-1`) is
 that look, and `STORYBOARD.md` there says what was taken from the reel (techniques only: not its character, road, words or branding).
 Keep all of it in every round.
+
+**Every round starts as a copy of the kit** (`video-agent/hyperframes/kit`, read its `README.md`): the space, the logos, the props, the doors, the host's
+titles, the scoreboard and the button are in it, so that all rounds look like one series.
 
 **One endless sand-coloured space, no hard cuts.** Every scene is a set on the same floor, and the camera flies from one to the next
 in 0.15 to 0.3 s, blurred. Something moves in every frame.
@@ -91,6 +108,12 @@ project), and its character is in how it moves.
 | Google Maps | Its pin with the blended colours (the version of March 2026) | The veteran: slams down on its point, then leads the way |
 | Keyboard | Black keyboard, white keys | Fast and argumentative: keys rattle with every syllable |
 | YouTube | Its red play button | Attention seeker: fans out videos, presses its own triangle before anybody asked |
+| WhatsApp | Its symbol, the green bubble with the phone | Cheerful, a little hurt that nobody calls it special |
+| Old Computer | Our own: a black monitor with a white frame and a blinking cursor | The stubborn elder. Does exactly what it's told, says so, and is right more often than people expect |
+| PowerPoint | Its logo of 2025: the round slice with the P plate in front | The office veteran: heavy landings, proud of every button. Always shown "by hand"; it has Copilot today, so it never says it can't |
+| Gamma | Its blue tile with the G floating over its shadow | New on stage and very pleased with itself: glides in, floats, never sweats |
+| Swiggy | Its orange pin with the S | Always on its way: hops in with food, sure that you want it |
+| Theme Picker | Our own: a tiny paint roller with a palette | Small, polite, happy to be of use |
 | Chatriyan | A referee's coin, black and white stripes with a C | Controlled: comes level, lands on the tip |
 | **You** | A small brick-coloured cursor | The viewer. Thrown about by all of them, and in every shot |
 
@@ -136,6 +159,7 @@ ElevenLabs voices, asked for by the creator on 24 Dec 2026. Keep the same voice 
 | Google Maps | Bill | The veteran, unimpressed |
 | Keyboard | Laura | Quick, annoyed, clipped |
 | YouTube | Liam | The showman |
+| WhatsApp, Old Computer, PowerPoint, Gamma, Swiggy, Theme Picker | not chosen yet | Choose them with the creator, one voice each, before the first take |
 
 These are the channel's own readings, not imitations of the products' real voices. Whoever speaks moves with their
 own voice: the logos swell with each syllable, Claude's rays quiver, the keyboard's keys go down, and a line across the

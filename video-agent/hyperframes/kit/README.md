@@ -1,0 +1,101 @@
+# The kit: start every round here
+
+Everything the rounds of Design for AI share: the space, the camera, the logos in 3D, the props, the doors, the host's titles, the
+scoreboard, the button, the sounds and the tools. The example in it (26 s) only shows how the parts work: replace its lines and scenes.
+
+## Start
+
+```bash
+cp -r video-agent/hyperframes/kit video-agent/hyperframes/round-X-Y && cd video-agent/hyperframes/round-X-Y
+```
+
+```bash
+rm -rf node_modules renders README.md && sed -i 's/"kit"/"round-X-Y"/' package.json package-lock.json meta.json && npm ci
+```
+
+## The order of work
+
+| Step | Command | Takes |
+|---|---|---|
+| 1. The table: lines, moments, headlines, flags, sounds | write `src/script.js`, then `node tools/draft-timing.mjs` | 1 s |
+| 2. The scenes | write `src/a-hook.js`, `src/d-….js` and so on, list them in `src/scenes.js` | |
+| 3. Look | `node tools/look.mjs words`, `all`, `12-18/0.4`, `3.2 7.9 --big` | 5 s |
+| 4. Flashing, before you render | `node tools/look.mjs flash` | under a minute |
+| 5. HyperFrames' own check | `HYPERFRAMES_NO_TELEMETRY=1 npx --yes hyperframes@0.10.66 check --json > renders/check.json` | 40 s |
+| 6. Render, sound, every last test | `node tools/deliver.mjs <slug>` in the background | about 5 min for a minute of film |
+
+- Run `draft-timing` again after **every** change to the lines or their pauses, then `look`. `look` builds by itself.
+- Look at the pictures, not only at the commands: open the sheets in `renders/look/`. First `all`, then `--big` for every shot. Fix, look again.
+- After a change in a scene: `node tools/deliver.mjs <slug> --changed 24,31` (film seconds). After a change in timing or length: `--fresh`.
+- `check` always warns about the headline's top edge, the progress line, short counters and many timed elements. That's by design. Errors aren't.
+- `deliver` must end in ALL TESTS PASSED. Then watch for black, empty or frozen frames in the finished file with a contact sheet of it.
+
+## What you write
+
+**`src/script.js`** is the one table. Parts marked STANDARD stay as they are: the "stop" and "me1" lines, `intro`, `titles`, `verdict`,
+`button`, the doors' space, their sounds and the last headline. The line after `me1` sets `titles.GO`. The last line is called `next`.
+- Captions: `|` starts the next one. One to three words, **20 letters at most**, or the build stops. Break where a person would breathe.
+- Every moment hangs on a word: `J("a1", 2, 0.05)` is just after the third word of line a1. Never type film seconds by hand.
+- Headlines: two short lines, the second slides in on its word. Line one up to about 11 letters, line two up to about 14. A counter = `steps`.
+- Put big hits just after the key word, not on it. One sound for each thing that moves; sound names are in SFX Kit by Wyzowl.
+
+**A scene** is a function that makes its things once and returns `{ root, from, to, views, shakes, quick, jump, update(T) }`:
+- `from`, `to`: the film seconds in which it exists. `update(T)` puts everything in place for any second, in any order: no memory, no
+  `Math.random` (use `hash`, `rng`), no timers.
+- `views`: `[second, { look: [x, y, z], d, yaw, pitch, roll }, ease]`. The camera travels from each to the next, also between scenes. The
+  first view of a set belongs 0.42 s after its IN with `E.io4`. `jump: true` = no flight, it's simply there (only behind the shut doors).
+- `shakes`: `[second, 0.3 to 0.7]` for big landings. `quick`: `[from, to, passes]` where small things move very fast and need blur.
+- Nothing stands still: at least a `sway`, a hop on a beat, somebody reacting to the speaker.
+
+**The stage.** Sets stand on one floor at z = −82, 20 units apart along x: hook 0, titles 60, your story 80 to 300, `button` 20 further than
+your last set. What the camera looks at sits at px (540, 795).
+
+| Distance `d` | px per unit | room left and right of `look` | under 840 px (YouTube's buttons) | top, under the headline |
+|---|---|---|---|---|
+| 26 | 138 | −3.0 to +2.5 | to +1.7 | +1.9 |
+| 32 | 112 | −3.7 to +3.1 | to +2.1 | +2.4 |
+| 38 | 94 | −4.4 to +3.7 | to +2.5 | +2.8 |
+
+The floor is about 2.3 below `look`. The captions cover everything lower than 3.1 below it (at d = 32). So put crowded shots a little to the left.
+
+## What is there already
+
+- **Logos** (`src/logos.js`, re-exported by `objects.js`): `chatgpt`, `claude`, `pin` (Google Maps), `youtube`, `whatsapp`, `gamma`, `powerpoint`,
+  `swiggy`. Each is the company's own current file as a solid object, and a front view of it was laid over that file: 0.1 to 1.3% of the pixels
+  differ, all at the edges. `userData.talk(T, 1)` moves it with its voice; `chatgpt` also `turn(T, beats)`, `claude` `spark(T, { in, flares })`, `gamma` `float(T)`.
+- **The cast without a logo:** `computer({ screenName: ["line", "line"] })` with `show(name)`, `keyboard()` with `press(T, 1)`, `coin()` = the host,
+  `cursor(color)` = you, in every shot, `face()` it to the camera.
+- **Props:** `slide(kind, { theme })` with `DECK` (eight cards), `SLIDES`, `THEME` (plain, dark, bubblegum); `promptBox(lines)` with `type` and `press`;
+  `plank(word)`, `keycap(word)`, `tally([1, 2, 3], size)` with `run(T, beats)`, `standing(word, size)` + `rain`, `term("Term 03/70", …)`,
+  `scoreboard(before, after)`, `bubble(text)`, `phone(draws)`, `trophy`, `badge("check" or "cross")`, `gear`, `slab`, `scale`, `cord`, `liveLine`, `crowd`, `cake`.
+- **Whole scenes:** `b-doors.js` (AI VS AI), `c-titles.js` (the host, Design for AI, UXplained), `y-verdict.js` (the scoreboard; `won: []` is a draw),
+  `z-button.js` (SUBSCRIBE or FOLLOW).
+- **Moves** (`src/lib.js`): `actor(add, object, { k, sh })` = a thing with its shadow: `drop`, `hop`, `walk`, `at`, `sway`. Also `pop`, `stamp`, `jolt`, `seg`, `mix`, `kf`,
+  `size`, `show`, `shock`, `burst`, `card(w, h, r, draw)` for anything flat with an edge, `decal` for print on a thing, `rbox` + `mat.black()` for a thing.
+
+New things for a round go into its own scene file, or into its own `src/props.js` if two scenes use them.
+
+## Rules
+
+- The series bible, `video-agent/series/rivalry.md`, decides. In short: no section or round numbers in anything seen or heard; only true lines;
+  no number nobody measured; the logos stay exactly as they are, with nothing drawn on them, never folded, hidden or covered.
+- Sand, black, white, lavender (New AI), brick (you, and what counts against you). Only logos bring other colours. Small food or weather may have a little.
+- Everything important inside px 120 to 888 across and 288 to 1248 down, and left of 780 below 840. `look` draws the line.
+- No voices, no music, nothing from ElevenLabs without the creator's yes. Effects come from the CC0 kit and cost nothing.
+- Sound files, voices and videos never go into git (the repo is public). `.gitignore` takes care of it.
+
+## What went wrong before
+
+- **Flashing.** Flying past bubbles, confetti, stripes, letters or a wall of tiles fails the test. Let a set drop away (`- 7 * go`) before the camera
+  leaves, and let small parts appear after it has arrived. No rain of small black things, no spinning words, no rattling camera.
+- **A logo with a soft edge larger than its smallest curve** closes its own gaps. Compare a front view with the file, always.
+- **Two things in the same place** cut into each other: stagger them by 0.7 in z.
+- **A label under the headline** disappears. Keep things below the "top" of the table.
+- **A render dies** with the shell that started it: run `deliver` as a background job and wait for its message. Finished pieces are kept.
+- **A bass hit alone** is silent on a phone. Every hit needs something above 300 Hz.
+
+## When the voices come
+
+One recording per character in `assets/voice/`, named like the keys in `WHO` (`me.mp3`, `gpt.mp3`, `gamma.mp3` …), then `pip install pocketsphinx numpy`,
+`python3 tools/align.py`, `node tools/voices.mjs --dry`, `node tools/voices.mjs`, and `node tools/deliver.mjs <slug> --fresh`. Pictures, captions and sounds
+follow the voices. A word the tool doesn't know gets its sounds in `PHONES` in `tools/align.py`.

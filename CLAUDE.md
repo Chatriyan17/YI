@@ -54,6 +54,9 @@ what isn't in this repo: the text of the section, what the section after it is a
 what the creator still has to decide. Every chat works on its own branch, so when a post is finished, ask
 the creator whether to merge it: the next chat starts from the main branch.
 
+**Ten posts side by side** (the creator, 27 Dec 2026): posts 3 to 12, sections 1.3 to 3.3, each in its own chat on its own branch, from script to
+finished video without stopping for approval, and without voices for now (they come later). The chat that opened them merges them.
+
 ## Voice and sound
 
 - **Voices come from ElevenLabs** (the creator asked for it on 24 Dec 2026). Keep credits low: write the whole round
@@ -106,27 +109,21 @@ the creator whether to merge it: the next chat starts from the main branch.
   in `video-agent/hyperframes/<name>/`. Run the CLI through the plugin launcher, from the project
   folder, with telemetry off unless the creator opts in:
   `HYPERFRAMES_NO_TELEMETRY=1 node /root/.claude/plugins/cache/hyperframes/hyperframes/<version>/hyperframes/scripts/plugin-cli.mjs <command>`.
-- **Start each round from `video-agent/hyperframes/round-1-1`**, the series' 3D kit (three.js inside
-  HyperFrames). `npm ci` and `pip install pocketsphinx numpy`, then:
-  - `src/script.js` is the one table: who says what, `CUE` (which word sets off which moment; the scenes and the sounds
-    both read it), the headlines, the flags on the progress line, and every sound (moment, sound, loudness). `src/lib.js`,
-    `logos.js`, `objects.js` and `voice.js` are the kit, the brands' real logos in 3D, the other characters and props, and how they
-    react to their own voice; `src/a-hook.js` to `src/g-next.js` are the scenes, and `src/film.js` the running order, the camera
-    and the motion blur. `STORYBOARD.md` says what each shot is for.
-  - **A new brand's logo** goes into `src/logos.js`: the company's own current file, as a solid object. Nothing is redrawn or added.
-    Lay a front view of it over the file before you use it (the first four differ on 0.1 to 1.3% of the pixels, all at the edges).
-  - **Voices:** one recording per character in `assets/voice/` (`me`, `gpt`, `claude`, `maps`, `kb`, `yt`), then
-    `python3 tools/align.py` (when every word is spoken), `node tools/voices.mjs` (cuts the lines, evens them out and fits the
-    film to them; `--dry` only shows the timing) and `node tools/build.mjs`. Pictures, captions, sounds and the
-    characters' movement follow the recording.
-  - `node tools/build.mjs` writes `index.html`, `compositions/` (captions; headline and progress line) and
-    `assets/js/world.js`, and fetches the sounds. Never edit those, or `src/timing.js`, by hand.
-  - `node tools/render.mjs all` renders the 3D picture and the text as two layers and joins them into
-    `renders/master-youtube.mp4` and `renders/master-instagram.mp4` (about 9 minutes, in the background; the end is drawn once
-    for each). A stopped render carries on. After a change, `picture 24,31` draws only those seconds again; for headlines and
-    captions, `overlay`; then `join`.
-  - `node tools/finish.mjs renders/master-youtube.mp4 <out.mp4>`, and again for Instagram, mixes voices and effects from the
-    lossless files (−14 LUFS, effects 8 dB down while someone speaks) and joins them to the picture without re-encoding it.
+- **Start each round as a copy of `video-agent/hyperframes/kit`**, the series' 3D kit (three.js inside HyperFrames), and read its `README.md`
+  first: the commands, the stage's measures, the ready-made logos, props and scenes, the rules and what went wrong before. In short:
+  - `src/script.js` is the one table: who says what, `CUE` (which word sets off which moment; the scenes and the sounds both read it), the
+    headlines, the flags on the progress line, and every sound. The scene files draw, `src/scenes.js` is the running order. `STORYBOARD.md`
+    says what each shot is for.
+  - `node tools/look.mjs all` shows the film as sheets of pictures in seconds, `look.mjs flash` tests it for flashing in under a minute, both
+    before anything is rendered. `node tools/deliver.mjs <slug>` renders, mixes the sound and runs every last test on both finished files
+    (about 5 minutes for a minute of film, in the background; a stopped render carries on).
+  - **A new brand's logo** goes into `src/logos.js` of the kit: the company's own current file, as a solid object. Nothing is redrawn or added.
+    Lay a front view of it over the file before you use it. That check found a closed notch in Swiggy's: a soft edge must be smaller than
+    the smallest curve.
+  - **Without voices** `tools/draft-timing.mjs` estimates when each word is spoken. **With voices:** one recording per character in `assets/voice/`, named
+    like the keys in `WHO`, then `python3 tools/align.py` (needs `pip install pocketsphinx numpy`), `node tools/voices.mjs` and `deliver.mjs --fresh`.
+    Pictures, captions, sounds and the characters' movement follow the recording.
+  - Never edit `index.html`, `compositions/`, `assets/js/world.js` or `src/timing.js` by hand: `tools/build.mjs` and the tools above write them.
 - Work loop: `check --json` (safe zones `shorts` and `reels`), `snapshot --at …` (look at the frames, with the
   captions on), render, finish, then `ffprobe`, `audio --json` and `python3 tools/flash.py <file>` on the final file.
   The flash test is a must-pass: no more than three flashes a second (WCAG 2.3.1), counted for brightness and for saturated

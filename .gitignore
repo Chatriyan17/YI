@@ -32,3 +32,11 @@ video-agent/hyperframes/*/assets/sfx/*.flac
 video-agent/hyperframes/*/assets/voice/**/*.mp3
 video-agent/hyperframes/*/assets/voice/**/*.flac
 video-agent/hyperframes/*/assets/voice/**/*.m4a
+
+# the kit is a template: what its tools build stays out (a finished round keeps its built files, so it opens without building)
+video-agent/hyperframes/kit/index.html
+video-agent/hyperframes/kit/compositions/
+video-agent/hyperframes/kit/assets/js/
+video-agent/hyperframes/kit/assets/vendor/three.min.js
+video-agent/hyperframes/kit/assets/sfx/sounds.json
+video-agent/hyperframes/kit/src/timing.js
