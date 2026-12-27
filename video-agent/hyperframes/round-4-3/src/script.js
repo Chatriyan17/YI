@@ -42,10 +42,10 @@ export const LINES = [
   ["win", "me", "Twenty-four | against two. | New AI | wins.", { gap: 0.75, hold: { 2: 0.35 } }],
   ["idea", "swiggy", "Now that's | an idea.", { gap: 1.45 }],
   ["les", "me", "The service. | The work today. | What AI | takes away. | Always | all three.", { gap: 0.85, hold: { 1: 0.1, 4: 0.1, 8: 0.15 } }],
-  ["see", "claude", "Then you | see them | everywhere. | Labels. | Refills. | Dinner | for fifteen.", { gap: 0.75, hold: { 4: 0.1, 5: 0.45, 6: 0.45 } }],
+  ["see", "claude", "Then you | see them | everywhere. | Labels. | Refills. | Dinner | for fifteen.", { gap: 1.1, hold: { 4: 0.15, 5: 0.85, 6: 0.85 } }],
   ["all", "gpt", "So the AI | can do | everything!", { gap: 0.9 }],
   ["no", "swiggy", "No. | Three parts.", { gap: 0.4, hold: { 0: 0.15 } }],
-  ["next", "me", "Next round: | name one thing | that was | impossible | before AI.", { gap: 1.05 }], // the last line is always called "next"
+  ["next", "me", "Next round: | name one thing | that was | impossible | before AI.", { gap: 1.5 }], // the last line is always called "next"
 ];
 const L = Object.fromEntries(SPOKEN.map((l) => [l.key, l]));
 /** the film second at which a word of a line starts (2.5 = halfway through the third word); -1 = the line's end */
@@ -66,7 +66,7 @@ export const CUE = {
   photo: { IN: J("w0", 2, -0.3), GPT: J("w0", 5), SHOT: J("w1", 1, 0.12), FIND: J("w1", 5, 0.02), LAST: J("w1", -1, 0.55), LOOK: J("w2", 2, -0.1), TAKE: J("w2", 4, 0.1), TWO: J("w2", 6, 0.04), OUT: J("win", 0, -0.3) },
   verdict: { IN: J("win", 0, -0.3), CLICK: J("win", 2, 0.12), WIN: J("win", 3), FLIP: J("win", 5, 0.45), TICK: J("idea", 1, 0.05), OUT: J("les", 0, -0.35) },
   lesson: { IN: J("les", 0, -0.35), DRAW: [J("les", 1, -0.05), J("les", 4, -0.05), J("les", 8, -0.12)], ALL: J("les", 11, 0.02), OUT: J("see", 0, -0.35) },
-  rooms: { IN: J("see", 0, -0.35), LAMPS: [J("see", 5, 0.02), J("see", 6, 0.02), J("see", 7, 0.02)], RUNS: J("all", 0), JOKE: J("all", 2), NO: J("no", 0, 0.03), PARTS: [J("no", 1, 0.02), J("no", 1, 0.27), J("no", 2, 0.17)], OFF: [0, 1, 2, 3].map((i) => J("next", 0, -0.75 + 0.42 * i)), CORNER: J("next", 2), ASK: J("next", 7, 0.04) },
+  rooms: { IN: J("see", 0, -0.35), LAMPS: [J("see", 5, 0.02), J("see", 6, 0.02), J("see", 7, 0.02)], RUNS: J("all", 0), JOKE: J("all", 2), NO: J("no", 0, 0.03), PARTS: [J("no", 1, 0.02), J("no", 1, 0.27), J("no", 2, 0.17)], OFF: [0, 1, 2, 3].map((i) => J("next", 0, -0.6 + 0.4 * i)), CORNER: J("next", 2), ASK: J("next", 7, 0.04) },
   button: { GO: CTA0, PRESS: CTA0 + 1.05 }, // STANDARD
 };
 const { hook: H, intro: I, titles: C, service: S, shelf: K, photo: F, lesson: D, rooms: R, verdict: V, button: N } = CUE;
@@ -78,7 +78,7 @@ const ease = (t, a, b) => { const p = Math.min(1, Math.max(0, (t - a) / (b - a))
 export const LIGHT = (T) => ease(T, V.WIN + 0.05, V.WIN + 1.35);
 export function dusk(T) {
   if (T < I.SLAM + 0.3) return 1;
-  if (T < D.IN) return ease(T, V.IN, V.IN + 0.8) * (1 - 0.45 * LIGHT(T)) * (1 - ease(T, V.OUT - 0.6, V.OUT + 0.1));
+  if (T < D.IN) return ease(T, V.IN, V.IN + 0.8) * (1 - 0.28 * LIGHT(T)) * (1 - ease(T, V.OUT - 0.6, V.OUT + 0.1));
   return ease(T, R.IN - 0.1, R.IN + 0.8) * (1 - ease(T, N.GO - 0.35, N.GO + 0.45));
 }
 /** The headline: [from, first line, second line, when the second line slides in, options]. steps = [[when, words]]: the second line changes. null clears the space. */

@@ -120,8 +120,8 @@ export const thing = (i) => GOODS[i]();
 
 /** the list on paper, written with a pen in our own letters: two columns of six. mark(i, p) ticks a line and lets it go pale. at(i) = where line i is on the paper. Origin in the middle */
 export function list12(w = 3.7, h = 3.7) {
-  const pap = group(mesh(rbox(w, h, 0.07, 0.03, 2), mat.solid("#FFFFFF", { emissive: "#3A3638" }))), ROW = (i) => [-w / 2 + 0.3 + (i > 5 ? w * 0.475 : 0), h / 2 - 1.12 - (i % 6) * 0.435], face = decal(w, h, (x) => { print(x, "FROM THE SHOP", w / 2, 0.55, 0.27, { set: "head", color: PAL.black }); x.fillStyle = PAL.black; x.fillRect(0.3, 0.7, w - 0.6, 0.04); NAMES.forEach((_, i) => { const [a, b] = ROW(i); x.lineWidth = 0.035; x.strokeStyle = PAL.black; rr(x, w / 2 + a, h / 2 - b - 0.13, 0.25, 0.25, 0.05); x.stroke(); }); }, { ppu: 230 }); face.position.z = 0.04; pap.add(face);
-  const ink = NAMES.map((t, i) => { const c = 0.21, W = em(t, "head") * (c / cap("head")) + 0.1, d = decal(W, 0.4, (x) => print(x, t, 0.04, 0.31, c, { set: "head", align: "left", color: PAL.black }), { ppu: 260 }), [a, b] = ROW(i); d.position.set(a + 0.36 + W / 2, b, 0.045); d.rotation.z = 0.035 * Math.sin(i * 2.3 + 1); d.renderOrder = 3; pap.add(d); return d; });
+  const pap = group(mesh(rbox(w, h, 0.07, 0.03, 2), mat.solid("#FFFFFF", { emissive: "#3A3638" }))), ROW = (i) => [-w / 2 + 0.3 + (i > 5 ? w * 0.5 : 0), h / 2 - 1.12 - (i % 6) * 0.435], face = decal(w, h, (x) => { print(x, "FROM THE SHOP", w / 2, 0.55, 0.27, { set: "head", color: PAL.black }); x.fillStyle = PAL.black; x.fillRect(0.3, 0.7, w - 0.6, 0.04); NAMES.forEach((_, i) => { const [a, b] = ROW(i); x.lineWidth = 0.035; x.strokeStyle = PAL.black; rr(x, w / 2 + a, h / 2 - b - 0.13, 0.25, 0.25, 0.05); x.stroke(); }); }, { ppu: 230 }); face.position.z = 0.04; pap.add(face);
+  const ink = NAMES.map((t, i) => { const c = Math.min(0.2, 1.12 * cap("head") / em(t, "head")), W = em(t, "head") * (c / cap("head")) + 0.1, d = decal(W, 0.4, (x) => print(x, t, 0.04, 0.31, c, { set: "head", align: "left", color: PAL.black }), { ppu: 260 }), [a, b] = ROW(i); d.position.set(a + 0.36 + W / 2, b, 0.045); d.rotation.z = 0.035 * Math.sin(i * 2.3 + 1); d.renderOrder = 3; pap.add(d); return d; });
   const tick = NAMES.map((_, i) => { const d = decal(0.42, 0.42, (x) => { x.strokeStyle = PAL.lav; x.lineWidth = 0.085; x.lineCap = x.lineJoin = "round"; x.beginPath(); x.moveTo(0.09, 0.22); x.lineTo(0.18, 0.32); x.lineTo(0.35, 0.08); x.stroke(); }, { ppu: 240 }), [a, b] = ROW(i); d.position.set(a + 0.14, b + 0.03, 0.05); d.renderOrder = 4; pap.add(d); return d; });
   pap.userData = { w, h, at: (i) => [ROW(i)[0] + 0.7, ROW(i)[1], 0.3], mark(i, p) { tick[i].visible = p > 0.01; tick[i].scale.setScalar(Math.max(0.01, mix(1.9, 1, clamp(p)))); ink[i].material.opacity = mix(1, 0.32, clamp(p)); } }; NAMES.forEach((_, i) => pap.userData.mark(i, 0)); return pap;
 }
@@ -144,7 +144,9 @@ export function lens(r = 0.52) { const rim = mesh(new THREE.TorusGeometry(r, 0.0
 /** the endless shelf: a back wall and boards, all in quiet colours, so that nothing flickers when you run past. y = the height of the board you take from. Origin on the floor, at its left end */
 export const BOARD = 2.35;
 export function shelf(len) {
-  const g = group(mesh(rbox(len, 6.6, 0.3, 0.1, 2), mat.solid("#CDB9A6", { roughness: 0.95 }), P(len / 2, 3.3, -0.75))), b = mat.solid("#BFA893", { roughness: 0.9 }); [0.35, BOARD - 0.1, 4.35].forEach((y) => g.add(mesh(rbox(len, 0.2, 1.5, 0.06, 2), b, P(len / 2, y, 0)))); return g;
+  const g = group(mesh(rbox(len, 6.6, 0.3, 0.1, 2), mat.solid("#CDB9A6", { roughness: 0.95 }), P(len / 2, 3.3, -0.75))), b = mat.solid("#BFA893", { roughness: 0.9 }); [0.35, BOARD - 0.1, 4.35].forEach((y) => g.add(mesh(rbox(len, 0.2, 1.5, 0.06, 2), b, P(len / 2, y, 0))));
+  // boxes nobody wants, almost the colour of the shelf
+  const q = mat.solid("#C3AD99", { roughness: 0.95 }), sizes = [[1.3, 1.0], [0.9, 1.25], [1.6, 0.8], [1.1, 1.1], [0.8, 0.9]]; [0.45, 4.45].forEach((y, r) => { let x = 0.8 + r; for (let i = 0; x < len - 1; i += 1) { const [w, h] = sizes[(i + r * 2) % 5]; g.add(mesh(rbox(w, h, 0.9, 0.08, 2), q, P(x + w / 2, y + h / 2, 0))); x += w + 0.35; } }); return g;
 }
 /** four corners that close round something: set(w, h, p) */
 export function corners(color = PAL.black) { const m = mat.flat(color), C = [[-1, 1], [1, 1], [1, -1], [-1, -1]].map(([x, y]) => { const c = group(mesh(new THREE.PlaneGeometry(0.72, 0.13), m, P(-x * 0.3, 0, 0)), mesh(new THREE.PlaneGeometry(0.13, 0.72), m, P(0, -y * 0.3, 0))); c.userData = { x, y }; return c; }), g = group(...C); C.forEach((c) => { c.traverse((o) => { o.renderOrder = 12; }); }); g.userData = { set(w, h) { C.forEach((c) => c.position.set((c.userData.x * w) / 2, (c.userData.y * h) / 2, 0)); } }; return g; }
@@ -152,7 +154,7 @@ export function corners(color = PAL.black) { const m = mat.flat(color), C = [[-1
 // ------------------------------------------------------------------ Claude's rooms
 /** a lamp that hangs from above: on(v). Its light falls on the floor below. Origin on the floor, y = how high it hangs */
 export function pendant(y = 4.55, R = 2.6) {
-  const sh = lathe([[0.12, 0.62], [0.2, 0.55], [0.3, 0.4], [0.82, 0], [0.78, -0.02], [0.2, 0.38]], mat.black({ side: THREE.DoubleSide }), 48), b = mat.flat("#8A7F86"), ball = mesh(new THREE.SphereGeometry(0.25, 28, 20), b, P(0, 0.02, 0)), top = group(mesh(new THREE.CylinderGeometry(0.035, 0.035, 9, 8), mat.flat(PAL.black), P(0, 5.1, 0)), sh, ball), h = halo(4.4), cone = mesh(new THREE.CylinderGeometry(0.75, R * 0.82, y, 56, 1, true), mat.flat("#FFE9BE", { transparent: true, depthWrite: false, side: THREE.BackSide }), P(0, y / 2, 0)), p = pool(R * 1.35, "#FFE7BC"); cone.renderOrder = 3; top.position.y = y; h.position.y = y; p.scale.y = 0.72; const g = group(top, h, cone, p);
+  const sh = lathe([[0.12, 0.62], [0.2, 0.55], [0.3, 0.4], [0.82, 0], [0.78, -0.02], [0.2, 0.38]], mat.black({ side: THREE.DoubleSide }), 48), b = mat.flat("#8A7F86"), ball = mesh(new THREE.SphereGeometry(0.25, 28, 20), b, P(0, 0.02, 0)), top = group(mesh(new THREE.CylinderGeometry(0.035, 0.035, 9, 8), mat.flat("#8A6F5D"), P(0, 5.1, 0)), sh, ball), h = halo(4.4), cone = mesh(new THREE.CylinderGeometry(0.75, R * 0.82, y, 56, 1, true), mat.flat("#FFE9BE", { transparent: true, depthWrite: false, side: THREE.BackSide }), P(0, y / 2, 0)), p = pool(R * 1.35, "#FFE7BC"); cone.renderOrder = 3; top.position.y = y; h.position.y = y; p.scale.y = 0.72; const g = group(top, h, cone, p);
   g.userData = { y, top, on(v) { tint(b.color, "#8A7F86", "#FFF4D6", v); h.userData.set(0.8 * v); cone.visible = v > 0.01; cone.material.opacity = 0.2 * v; p.userData.run(0.95 * v); } }; g.userData.on(0); return g;
 }
 /** a wall of bags whose labels nobody wants to read, and the one you're looking for: find(p) brings it forward. Origin on the floor */
@@ -176,7 +178,7 @@ export function table15() {
 }
 /** the empty corner: two walls, a stand with nothing on it, and a question mark. Origin on the floor */
 export function corner() {
-  const w = mat.solid("#5A4C52", { roughness: 0.95 }), a = mesh(rbox(5.4, 7.4, 0.3, 0.06, 2), w, P(-1.86, 3.7, -2.0)), b = mesh(rbox(5.4, 7.4, 0.3, 0.06, 2), w, P(1.86, 3.7, -2.0)); a.rotation.y = Math.PI / 4; b.rotation.y = -Math.PI / 4;
+  const w = mat.solid("#5A4C52", { roughness: 0.95 }), a = mesh(rbox(5.0, 4.5, 0.3, 0.06, 2), w, P(-1.72, 2.25, -2.0)), b = mesh(rbox(5.0, 4.5, 0.3, 0.06, 2), w, P(1.72, 2.25, -2.0)); a.rotation.y = Math.PI / 4; b.rotation.y = -Math.PI / 4;
   const st = group(mesh(rbox(1.7, 0.22, 1.7, 0.08, 3), mat.black(), P(0, 0.11, 0)), mesh(rbox(1.25, 1.35, 1.25, 0.1, 4), mat.black(), P(0, 0.85, 0)), mesh(rbox(1.6, 0.2, 1.6, 0.08, 3), mat.white(), P(0, 1.6, 0))), q = text3("?", mat.lav(), { size: 2.1, depth: 0.5, bevel: 0.06 }); const g = group(a, b, st, q); g.userData = { q, TOP: 1.7 }; return g;
 }
 
@@ -184,6 +186,6 @@ export function corner() {
 /** follows dusk() in script.js in every second of the film. lamps(T) says where warm light burns: up to three [x, y, z, how strong] */
 export const room = (lamps) => (scene) => {
   const L = scene.children.filter((o) => o.isLight).map((o) => [o, o.intensity]), lines = scene.children.find((o) => o.isLineSegments), pts = [0, 1, 2].map(() => { const p = new THREE.PointLight("#FFD08A", 0, 16, 1.6); scene.add(p); return p; });
-  return { root: new THREE.Group(), from: -9, to: DURATION + 9, views: [], update(T) { const d = dusk(T), on = lamps(T); L.forEach(([o, v]) => { o.intensity = v * (1 - 0.52 * d); }); tint(scene.background, PAL.bg, NIGHT, d); scene.fog.color.copy(scene.background); if (lines) tint(lines.material.color, PAL.line, "#957A66", d); pts.forEach((p, i) => { const q = on[i]; p.intensity = q ? 26 * q[3] : 0; if (q) p.position.set(q[0], q[1], q[2]); }); } };
+  return { root: new THREE.Group(), from: -9, to: DURATION + 9, views: [], update(T) { const d = dusk(T), on = lamps(T); L.forEach(([o, v]) => { o.intensity = v * (1 - 0.52 * d); }); tint(scene.background, PAL.bg, NIGHT, d); scene.fog.color.copy(scene.background); if (lines) tint(lines.material.color, PAL.line, "#957A66", d); pts.forEach((p, i) => { const q = on[i]; p.intensity = q ? 13 * q[3] : 0; if (q) p.position.set(q[0], q[1], q[2]); }); } };
 };
 export { card, seg, E };
