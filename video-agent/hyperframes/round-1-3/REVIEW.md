@@ -15,6 +15,7 @@ Design for AI, third post, 71.0 s, 1080×1920, 30 fps, one version for YouTube (
 - Flashing (`tools/flash.py`): worst patch 17.5%, limit 25%; red 1.9% (YouTube) and 1.8% (Instagram).
 - `hyperframes check`: no errors, only warnings.
 - Looked at one picture a second of the YouTube file, and the end of both files: SUBSCRIBE in one, FOLLOW in the other.
+- `tools/look.mjs same`: both finished files show what the project says now (426 pictures compared in each).
 - No black pictures. Nine short moments show the headline without objects while the camera changes sets: 0.2 s at most, except
   0.43 s right after the intro (21.4 s).
 - Falling objects (the trophy, the menus) pass behind the headline for a moment. It stays readable.
