@@ -27,6 +27,7 @@ Design for AI, 64.1 s, 1080×1920, 30 fps, one version for YouTube (SUBSCRIBE) a
 ## Measured on the finished files
 
 - `tools/deliver.mjs`: all tests passed on both files. 1,923 of 1,923 frames, 42 MB each.
+- `look.mjs same`: both finished films show exactly what the project says now (385 pictures compared in each).
 - Flashing: worst patch 21.6% (limit 25%), red 0.9%.
 - Sound: −14.5 LUFS, true peak −1.7 dBTP, effects only. Measured, not listened to by a person.
 - `hyperframes check`: no errors. The warnings are mostly the kit's fixed places (headline high, progress line low, small flags).
