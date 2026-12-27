@@ -44,7 +44,7 @@ export const LINES = [
   ["put", "me", "So put | the AI there. | It remembers, | it finds it, | and you | just say yes.", { gap: 0.55, hold: { 4: 0.45, 6: 0.6, 9: 0.5 } }],
   ["win", "me", "Old AI | wins. | It asked | the right | question.", { gap: 1.2, hold: { 2: 0.75 } }],
   ["far", "me", "So far, | we took | AI apart | to find | the service. | Now we | turn around.", { gap: 0.75, hold: { 9: 0.35 } }],
-  ["ord", "me", "Start with | the service. | Find the | hard work. | Then | add AI.", { gap: 1.1, hold: { 3: 0.15, 7: 0.15 } }],
+  ["ord", "me", "Start with | the service. | Find the | hard work. | Then | add AI.", { gap: 1.75, hold: { 3: 0.15, 7: 0.15 } }],
   ["keep", "gamma", "Can I | keep one | sparkle?", { gap: 0.8 }],
   ["no", "pc", "No.", { gap: 0.7 }],
   ["next", "me", "Next round: | AI did | all the work. | So why | are you | still tired?", { gap: 1.0, hold: { 6: 0.3 } }], // the last line is always called "next"
@@ -67,7 +67,7 @@ export const CUE = {
     GPT: J("spk", 0), GLIT: J("spk", 2, 0.02), PC: J("look", 0), DARK: J("look", 4, 0.1), TORCH: J("look", 5), FOUND: J("there", 0, -0.35), LIGHT: J("put", 0, -0.1), AI: J("put", 4, 0.02),
     TAKES: [TAKE, (TAKE + LAST) / 2, LAST], YES: J("put", 10, 0.1), PRESS: J("put", 14, 0.14), OUT: J("win", 0, -0.35) },
   verdict: { IN: J("win", 0, -0.35), WIN: J("win", 0, 0.1), FLIP: J("win", 2, 0.45), OUT: J("far", 0, -0.35) }, // STANDARD: FLIP lands just after "wins"
-  sign: { IN: J("far", 0, -0.35), AIP: J("far", 4), SRV: J("far", 9, 0.05), TURN: J("far", 11, 0), ROUND: J("far", 13, 0.35), STEPS: [J("ord", 3, 0.05), J("ord", 6, 0.1), J("ord", 10, 0.05)], RISE: J("ord", 0, -0.25), OUT: J("keep", 0, -0.35) },
+  sign: { IN: J("far", 0, -0.35), AIP: J("far", 4), SRV: J("far", 9, 0.05), TURN: J("far", 11, 0), ROUND: J("far", 13, 0.15), STEPS: [J("ord", 3, 0.05), J("ord", 6, 0.1), J("ord", 10, 0.05)], RISE: J("ord", 0, -0.25), OUT: J("keep", 0, -0.35) },
   puff: { IN: J("keep", 0, -0.35), ONE: J("keep", 3, 0.05), NO: J("no", 0, 0.08), OUT: J("next", 0, -0.35) },
   tired: { IN: J("next", 0, -0.35), DECK: J("next", 2), LAST: J("next", 6, 0.05), WHY: J("next", 8), SIGH: J("next", 12, 0.1) },
   button: { GO: CTA0, PRESS: CTA0 + 1.05 }, // STANDARD
@@ -94,7 +94,7 @@ export const HEADS = () => [
   [J("put", 10, -0.05), "JOBS LEFT", "1 YES", J("put", 14, -0.05)],
   [J("win", 0, -0.05), "THIS ROUND", "OLD AI WINS", J("win", 2, -0.03), { steps: [[J("win", 3, -0.03), "IT ASKED FIRST"]] }],
   [J("far", 0, -0.05), "SO FAR", "AI TO SERVICE", J("far", 4, -0.05)],
-  [J("far", 10, -0.05), "NOW", "TURN AROUND", J("far", 12, -0.05)],
+  [J("far", 10, -0.05), "NOW", "TURN AROUND", J("far", 12, -0.05), { steps: [[S.ROUND + 0.8, "SERVICE TO AI"]] }],
   [J("ord", 0, -0.05), "THIS ORDER", "1 SERVICE", J("ord", 2, -0.05), { steps: [[J("ord", 6, -0.05), "2 HARD WORK"], [J("ord", 9, -0.05), "3 AI"]] }],
   [J("keep", 0, -0.05), "1 SPARKLE ?", "NO", P.NO - 0.05],
   [J("next", 0, -0.05), "AI DID IT", "YOU'RE TIRED ?", J("next", 11, -0.05)],
@@ -132,7 +132,7 @@ export const SFX = [
   [K.LIGHT + 0.1, "click-toggle-on-firm", -15], [K.LIGHT + 0.12, "digital-power-up", -20], [K.AI - 0.5, "whoosh-slow-medium", -19], [K.AI, "impact-heavy-hard", -14], [K.AI + 0.04, "transform-grow", -17],
   ...K.TAKES.flatMap((t, i) => [[t, "whoosh-medium-hard", -18], [t + 0.36, "impact-heavy-firm", -16], [t + 0.7, "pop-medium-in", -18], [t + 0.7, "tone-step-" + (i + 1), -16]]),
   [K.YES, "pop-large-in", -16], [K.PRESS, "click-button-firm", -11], [K.PRESS, "impact-heavy-hard", -14], [K.PRESS + 0.05, "notification-success-ding-ding", -16], [K.PRESS + 0.24, "whoosh-fast-medium", -21], [K.PRESS + 0.5, "impact-medium-hard", -14], [K.PRESS + 0.5, "cinematic-metal-big", -24, { len: 0.6 }],
-  [S.IN + 0.15, "whoosh-medium-hard", -19], ...hit(S.IN + 0.62, -15), [S.AIP, "impact-heavy-firm", -17], [S.SRV, "impact-heavy-firm", -17], [S.TURN, "mechanical-ratchet-heavy", -16], [S.TURN + 0.62, "mechanical-latch-heavy", -14], [S.ROUND, "whoosh-slow-hard", -17],
+  [S.IN + 0.15, "whoosh-medium-hard", -19], ...hit(S.IN + 0.52, -15), [S.AIP, "impact-heavy-firm", -17], [S.SRV, "impact-heavy-firm", -17], [S.TURN, "mechanical-ratchet-heavy", -16], [S.TURN + 0.62, "mechanical-latch-heavy", -14], [S.ROUND, "whoosh-slow-hard", -17],
   ...S.STEPS.flatMap((t, i) => [[S.RISE + 0.12 * i, "foley-wood-slide", -20], [t, "impact-medium-hard", -15], [t, "tone-step-" + (i * 2 + 1), -15]]), [S.STEPS[2] + 0.05, "sting-bright-short", -17],
   [P.IN + 0.15, "whoosh-medium-hard", -19], [P.ONE, "shimmer-short-sparkle", -16], [P.NO, "whoosh-fast-soft", -12], [P.NO + 0.02, "impact-medium-soft", -16], [P.NO + 0.3, "appear-poof", -16],
   [Z.IN + 0.15, "whoosh-medium-hard", -19], [Z.IN + 0.62, "impact-heavy-soft", -14], [Z.IN + 0.62, "impact-medium-firm", -18], ...row(Z.DECK, 0.08, 7, "foley-card-touch", -19), [Z.LAST, "foley-card-slide", -15], [Z.LAST + 0.05, "tone-ding-high", -17], [Z.SIGH, "transform-deflate", -15],
