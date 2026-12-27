@@ -148,7 +148,7 @@ export function cloth() {
         const row = Math.floor(i / CN) / CR, k = i * 3; let a = R[k], y = R[k + 1], z = R[k + 2];
         dents.forEach(([dx, dy, dz, depth, w]) => { const d2 = (a - dx) ** 2 + (y - dy) ** 2 + (z - dz) ** 2, e = depth * Math.exp(-d2 / (w * w)), l = len(dx - TOP[0], dy - 2.5, dz) || 1; a -= ((dx - TOP[0]) / l) * e; y -= ((dy - 2.5) / l) * e; z -= (dz / l) * e; });
         if (lift && lift[1] > 0) { const j = i % CN, an = (j / CN) * Math.PI * 2, d = Math.atan2(Math.sin(an - lift[0]), Math.cos(an - lift[0])), e = lift[1] * Math.exp(-((d / 0.2) ** 2)) * clamp((row - 0.62) / 0.38) ** 1.5; y += 1.5 * e; a += Math.cos(lift[0]) * 0.9 * e; z += Math.sin(lift[0]) * 0.9 * e; }
-        if (x > 0) { const lag = 0.34 * row, s = x - lag, h = way(s), c = 1 - 0.72 * E.sine(clamp(s / 0.38)), wob = 0.22 * Math.sin(row * 9 - x * 14 + (i % CN) * 0.12) * clamp(s * 5); a = TOP[0] + (a - TOP[0]) * c + h[0] + wob; y += h[1]; z = TOP[2] + (z - TOP[2]) * c + h[2]; }
+        if (x > 0) { const lag = 0.34 * row, s = x - lag, h = way(s), c = 1 - 0.74 * E.sine(clamp((h[1] - 1.1) / 4.2)), wob = 0.22 * Math.sin(row * 9 - x * 14 + (i % CN) * 0.12) * clamp(s * 5); a = TOP[0] + (a - TOP[0]) * c + h[0] + wob; y += h[1]; z = TOP[2] + (z - TOP[2]) * c + h[2]; }
         pos[k] = a; pos[k + 1] = y; pos[k + 2] = z;
       }
       g.attributes.position.needsUpdate = true; g.computeVertexNormals();

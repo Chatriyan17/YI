@@ -69,7 +69,7 @@ export const CUE = {
   proof: { IN: J("b0", 0, -0.3), WHO: J("b0", 4), ROWS: J("g3", 0, 0.1), GRAB: J("g3", 3), EDIT: J("g3", 5, 0.3), PICK: J("g4", 0, -0.3), CLICK: J("g4", 3, 0.22), TURN: J("g4", 4, 0.02), SAY: J("g5", 0, -0.35), SEND: J("g5", -1, 0.12), CARD: J("g5", -1, 0.3), BACK: J("g6", 0, 0.05), PUSH: J("g6", 4, 0.06), OUT: J("k2", 0, -0.45) },
   reveal: { IN: J("k2", 0, -0.45), WHO: J("k2", 1), COIN: J("all", 0, 0.08), CHECK: [0, 1, 2, 3, 4].map((i) => J("all", 2, 0.1 + 0.13 * i)), PULL: J("el", 3, 0.12), HELLO: J("el", 3, 1.0), SIDES: [0, 1, 2, 3, 4].map((i) => J("el", 4, 0.05 + 0.24 * i)), TAIL: J("p3", 0, -0.35), LOOK: J("p3", 3, 0.1), TAP: J("p3", -1, 0.62), OUT: J("win", 0, -0.35) },
   verdict: { IN: J("win", 0, -0.35), WIN: J("win", 0, 0.1), FLIP: J("win", 2, 0.28), OUT: J("w1", 0, -0.35) }, // FLIP lands just after "draw"
-  words: { IN: J("w1", 0, -0.35), FALL: [0, 1, 2, 3, 4].map((i) => J("w1", 2, 0.16 * i)), BETTER: J("w1", 7), PLATES: [J("next", 2, 0.08), J("next", 3, 0.1), J("next", 5, 0.05)], LIGHT: J("next", -1, 0.1), OUT: CTA0 - 0.02 },
+  words: { IN: J("w1", 0, -0.35), FALL: [0, 1, 2, 3, 4].map((i) => J("w1", 2, 0.16 * i)), BETTER: J("w1", 7), PLATES: [J("next", 2, 0.08), J("next", 3, 0.1), J("next", 5, 0.05)], LIGHT: J("next", 5, 0.5), OUT: CTA0 - 0.02 },
   button: { GO: CTA0, PRESS: CTA0 + 1.05 }, // STANDARD
 };
 const { hook: H, touch: O, intro: I, titles: C, proof: P, reveal: R, verdict: V, words: W, button: N } = CUE;
@@ -90,7 +90,8 @@ export const HEADS = () => [
   [P.PICK, "1 CLICK", "8 NEW SLIDES", P.TURN],
   [P.SAY + 0.1, "1 SENTENCE", "1 NEW CARD", P.CARD],
   [J("g6", 0, -0.05), "DON'T LIKE IT ?", "GO BACK", P.PUSH - 0.1],
-  [J("k2", 0, -0.05), "SO WHO'S", "RIGHT ?", J("k2", 2, -0.05), { steps: [[R.CHECK[4], "ALL 5"]] }],
+  [J("k2", 0, -0.05), "SO WHO'S", "RIGHT ?", J("k2", 2, -0.05)],
+  [J("all", 0, -0.05), "WHO'S RIGHT ?", "ALL 5", R.CHECK[4]],
   [J("el", 0, -0.05), "5 ANSWERS", "1 ELEPHANT", R.PULL],
   [J("p3", 0, -0.05), "I GOT", "THE TAIL", J("p3", 3, -0.05)],
   [J("win", 0, -0.05), "THIS ROUND", "IT'S A DRAW", J("win", 2, -0.03)],
@@ -105,7 +106,7 @@ export const DOORS = () => [I.SLAM - 0.14, I.OPEN + 0.12];
 /** flags on the progress line: [word, the moment it stands on, planted at, { row: 0 high, 1 low; open: 1 = an outlined question; side: -1 = hangs to the left; becomes: [when, word] }] */
 export const FLAGS = () => [
   ["WHAT IS IT ?", R.PULL, O.GO, { row: 0, open: 1, becomes: [R.PULL + 0.3, "ELEPHANT"] }], ["PROOF", P.ROWS, P.ROWS, { row: 1 }],
-  ["WHO WINS ?", V.FLIP, C.UX, { row: 1, open: 1, side: -1, becomes: [V.FLIP + 0.2, "A DRAW"] }], ["NEXT ?", DURATION - 0.6, J("next", 0), { row: 0, side: -1 }],
+  ["WHO WINS ?", V.FLIP, C.UX, { row: 1, open: 1, side: -1, becomes: [V.FLIP + 0.2, "A DRAW"] }], ["NEXT ?", DURATION - 0.6, J("next", 0), { row: 1, side: -1 }],
 ];
 
 /** STANDARD: the whole mix sits this much lower in the render, so nothing clips; tools/finish.mjs brings it back up behind a limiter */

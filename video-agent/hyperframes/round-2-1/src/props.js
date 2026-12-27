@@ -4,13 +4,13 @@ import * as O from "./objects.js";
 import { elephant, cloth, REST } from "./elephant.js";
 import { loud } from "./voice.js";
 
-const V = THREE.Vector3;
+const V = THREE.Vector3, TU = 0.2; // TU: where on the trunk its sign sits
 /** the five answers: words, whose sign (0 Old AI, 1 New AI), where the stick goes in, where the board is, how it leans, and on what it sits */
 export const ANSWERS = [
-  [["FROM", "NOTHING"], 1, [-3.0, 1.6, 2.3], [-3.85, 2.7, 3.55], 0.1, "trunk"],
-  [["LESS", "EFFORT"], 1, [-0.35, 5.0, 0.6], [0.35, 6.15, 1.0], -0.12, "head"],
+  [["FROM", "NOTHING"], 1, null, [-3.85, 2.55, 3.6], 0.1, "trunk"],
+  [["LESS", "EFFORT"], 1, [-1.35, 5.2, 0.9], [-0.2, 6.1, 2.2], -0.1, "head"],
   [["DECISIONS"], 1, [-0.55, 1.35, 1.6], [-0.85, 1.75, 3.25], 0.06, "body"],
-  [["SKILL", "GAP"], 0, [0.8, 3.05, 1.7], [0.95, 3.4, 3.1], -0.06, "body"],
+  [["SKILL", "GAP"], 0, [1.0, 3.05, 1.7], [1.15, 3.4, 3.1], -0.06, "body"],
   [["HEAD", "START"], 0, [2.6, 2.75, 1.3], [3.3, 3.3, 2.5], -0.1, "body"],
 ];
 /** a board on a stick. The origin is where the stick goes in, to = the middle of the board from there */
@@ -24,14 +24,14 @@ export function sign(words, team, to = [0, 1.6, 0], lean = 0) {
 export function herd(add, [x, z], { k = 1, covered = true } = {}) {
   const e = elephant(), g = group(e), c = covered ? cloth() : null, sh = add(blob(12.5, 6.2, 0.4)), U = e.userData; if (c) g.add(c); add(g); g.position.set(x, 0, z); g.scale.setScalar(k); sh.position.set(x + 0.1 * k, 0.011, z + 0.4); sh.scale.setScalar(k);
   U.pose(0, REST); g.position.set(0, 0, 0); g.scale.setScalar(1); g.updateMatrixWorld(true);
-  const S = ANSWERS.map(([words, team, at, to, lean, on]) => { const d = to.map((v, i) => v - at[i]), s = sign(words, team, d, lean); if (on === "body") { g.add(s); s.position.set(...at); } else { g.add(s); s.position.copy(U.head.worldToLocal(new V(...at))); s.quaternion.copy(U.head.getWorldQuaternion(new THREE.Quaternion()).invert()); } return { s, p0: s.position.clone(), q0: s.quaternion.clone(), on, t0: on === "trunk" ? U.onTrunk(0.62).clone() : null }; });
+  const S = ANSWERS.map(([words, team, at0, to, lean, on]) => { const at = at0 || U.head.localToWorld(U.onTrunk(TU).clone()).toArray(), d = to.map((v, i) => v - at[i]), s = sign(words, team, d, lean); if (on === "body") { g.add(s); s.position.set(...at); } else { g.add(s); s.position.copy(U.head.worldToLocal(new V(...at))); s.quaternion.copy(U.head.getWorldQuaternion(new THREE.Quaternion()).invert()); } return { s, p0: s.position.clone(), q0: s.quaternion.clone(), on, t0: on === "trunk" ? U.onTrunk(TU).clone() : null }; });
   g.position.set(x, 0, z); g.scale.setScalar(k); const ez = new V(0, 0, 1), q = new THREE.Quaternion(), M = new THREE.Matrix4(), mp = new V(), mq = new THREE.Quaternion(), ms = new V();
   return { g, e, c, S, sh, at: (i) => ANSWERS[i][3].map((v, j) => v * k + [x, 0, z][j]),
-    run(T, { pose = {}, pull = 1e9, dents, lift, signs = [], y = 0, stretch = 0, breath = 1 } = {}) {
-      const open = !c || T > pull - 0.02; e.visible = open; U.pose(T, open ? pose : REST); if (c) c.userData.run(T, pull, { dents, lift, breath }); g.position.y = y; e.scale.set(1 - 0.5 * stretch, 1 + stretch, 1 - 0.5 * stretch); sh.userData.o = 0.4; sh.material.opacity = 0.4 * clamp(1 + y / 3); U.head.updateMatrix(); U.inn.updateMatrix(); e.updateMatrix(); M.multiplyMatrices(e.matrix, U.inn.matrix).multiply(U.head.matrix); M.decompose(mp, mq, ms);
+    run(T, { pose = {}, pull = 1e9, dents, lift, signs = [], y = 0, stretch = 0, breath = 1, grow = 1 } = {}) {
+      const open = !c || T > pull - 0.02; e.visible = open; U.pose(T, open ? pose : REST); if (c) c.userData.run(T, pull, { dents, lift, breath }); g.position.y = y; e.scale.set(1 - 0.5 * stretch, 1 + stretch, 1 - 0.5 * stretch).multiplyScalar(grow); sh.userData.o = 0.4; sh.material.opacity = 0.4 * clamp(1 + y / 3); U.head.updateMatrix(); U.inn.updateMatrix(); e.updateMatrix(); M.multiplyMatrices(e.matrix, U.inn.matrix).multiply(U.head.matrix); M.decompose(mp, mq, ms);
       S.forEach((a, i) => { const o = signs[i] || {}, t = o.in ?? -9, p = seg(T, t - 0.3, t, E.in3), s = a.s; s.visible = T > t - 0.3; if (!s.visible) return;
-        s.position.copy(a.p0); if (a.t0) s.position.add(U.onTrunk(0.62)).sub(a.t0); if (a.on !== "body") s.position.applyMatrix4(M); const up = 1.3 * (1 - p); s.position.y += up; s.scale.setScalar(mix(0.7, 1, p));
-        const w = ring(T, t, 0.22, 3.6, 6) + (o.shake || 0) + (1 - p) * 0.5; q.setFromAxisAngle(ez, w); s.quaternion.copy(a.q0).multiply(q); if (a.on !== "body") s.quaternion.premultiply(mq);
+        s.position.copy(a.p0); if (a.t0) s.position.add(U.onTrunk(TU)).sub(a.t0); if (a.on !== "body") s.position.applyMatrix4(M); const up = 1.3 * (1 - p); s.position.y += up; s.scale.setScalar(mix(0.7, 1, p));
+        if (o.gone) s.scale.multiplyScalar(Math.max(0.001, 1 - o.gone)); const w = ring(T, t, 0.22, 3.6, 6) + (o.shake || 0) + (1 - p) * 0.5; q.setFromAxisAngle(ez, w); s.quaternion.copy(a.q0).multiply(q); if (a.on !== "body") s.quaternion.premultiply(mq);
         if (o.off !== undefined && T > o.off) { const u = T - o.off; s.position.y -= 9 * u * u * 1.4; s.position.z += 1.6 * u; q.setFromAxisAngle(ez, (i % 2 ? -1 : 1) * 2.2 * u); s.quaternion.multiply(q); }
       });
     } };
