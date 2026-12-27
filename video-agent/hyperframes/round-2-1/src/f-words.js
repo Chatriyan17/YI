@@ -31,6 +31,6 @@ export function words(scene, { cam }) {
 }
 /** behind the button at the very end: the elephant, because everybody's there */
 export const guest = (scene) => {
-  const root = new THREE.Group(); scene.add(root); const add = (o) => (root.add(o), o), { GO, PRESS } = CUE.button, beast = herd(add, [246.35, -86], { k: 0.72, covered: false });
+  const root = new THREE.Group(); scene.add(root); const add = (o) => (root.add(o), o), { GO, PRESS } = CUE.button, beast = herd(add, [246.1, -86], { k: 0.58, covered: false });
   return { root, from: GO + 0.14, to: DURATION + 1, views: [], update(T) { const r = E.back(1.2)(seg(T, GO + 0.2, GO + 0.65)), on = seg(T, PRESS, PRESS + 0.15), f = 0.3 * Math.sin((T - PRESS) * 12) * on * (1 - 0.6 * seg(T, PRESS + 0.8, PRESS + 1.4)); beast.run(T, { y: mix(-6.5, 1.25, r) + 0.3 * Math.abs(Math.sin(T * 7)) * on, signs: [0, 1, 2, 3, 4].map(() => ({ in: 1e9 })), pose: { yaw: -0.05, pitch: 0.02, ear: [0.7 + f + 0.3 * on, 0.7 + f + 0.3 * on], trunk: [60, 100, 40], side: 0, tail: Math.sin(T * 6) } }); } };
 };
