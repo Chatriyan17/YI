@@ -16,7 +16,9 @@ function motes(n = 46, box = [22, 11, 26]) {
   return im;
 }
 export function makeFilm(stage, { platform = "youtube", only } = {}) {
-  const scene = new THREE.Scene(), cam = camera(), probe = camera(); scene.background = new THREE.Color(PAL.bg); scene.fog = new THREE.Fog(PAL.bg, 48, 120); lights(scene); scene.add(cam); const dust = motes(), ground = floor(0, 0, 132, 132); scene.add(dust, ground); // the lines on the floor come along, six units at a time
+  const scene = new THREE.Scene(), cam = camera(), probe = camera(); scene.background = new THREE.Color(PAL.bg); scene.fog = new THREE.Fog(PAL.bg, 48, 120); const sun = lights(scene); scene.add(cam); const DAY = new THREE.Color(PAL.bg), EVE = new THREE.Color("#A892B0"), LINE = new THREE.Color(PAL.line), LEVE = new THREE.Color("#9A84A3");
+  /** 0 = day, 1 = evening. Every picture starts as day; a scene that wants an evening asks for it in its update */
+  scene.userData.dusk = (q) => { scene.background.copy(DAY).lerp(EVE, q); scene.fog.color.copy(scene.background); ground.material.color.copy(LINE).lerp(LEVE, q); sun.k.intensity = 2.3 * (1 - 0.62 * q); sun.b.intensity = 0.9 * (1 - 0.4 * q); sun.h.intensity = 1.55 * (1 - 0.42 * q); }; const dust = motes(), ground = floor(0, 0, 132, 132); scene.add(dust, ground); // the lines on the floor come along, six units at a time
   const all = SCENES.map((f) => f(scene, { platform, cam })), keys = all.flatMap((s) => s.views.map(([t, v, ease], i) => ({ t, v: { roll: 0, yaw: 0, pitch: 0.12, ...v }, ease: ease || E.io3, first: i === 0 && s.jump }))), shake = all.flatMap((s) => s.shakes || []), quick = all.flatMap((s) => s.quick || []);
   function view(T) {
     let i = keys.length - 1; while (i > 0 && keys[i].t > T) i -= 1; const a = keys[i], b = keys[i + 1]; let v = a.v;
@@ -33,7 +35,7 @@ export function makeFilm(stage, { platform = "youtube", only } = {}) {
   return { view, travel: (T) => travel(T, SH),
     draw(T, force) {
       const px = travel(T, SH); let n = clamp(Math.ceil(px / 9), 1, 14); quick.forEach(([a, b, k]) => { if (T >= a && T < b) n = Math.max(n, k); }); if (force) n = force;
-      stage.draw(scene, cam, (d) => { const t = T + d + 1e-6; const v = view(t); place(cam, v); cam.updateProjectionMatrix(); dust.userData.run(t, v.look, cam); ground.position.set(Math.round(v.look[0] / 6) * 6, 0, Math.round(v.look[2] / 6) * 6); all.forEach((s) => { s.root.visible = t >= s.from && t < s.to; if (s.root.visible) s.update(t, cam); }); }, n, SH); return n;
+      stage.draw(scene, cam, (d) => { const t = T + d + 1e-6; const v = view(t); place(cam, v); cam.updateProjectionMatrix(); dust.userData.run(t, v.look, cam); ground.position.set(Math.round(v.look[0] / 6) * 6, 0, Math.round(v.look[2] / 6) * 6); scene.userData.dusk(0); all.forEach((s) => { s.root.visible = t >= s.from && t < s.to; if (s.root.visible) s.update(t, cam); }); }, n, SH); return n;
     },
   };
 }
