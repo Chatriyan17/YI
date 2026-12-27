@@ -11,8 +11,8 @@ export function reveal(scene, { cam }) {
   const ringC = add(shock(PAL.white)), ringP = add(shock(PAL.white)), bits = add(burst(46, 9, { size: 0.17, speed: 10, up: 6, life: 1.4, colors: [PAL.white, PAL.lav, PAL.white] })), tick = R.SIDES.map(() => add(shock(PAL.white, { flat: false, w: 0.07 })));
   const v = (t, x, y, z, d, yaw, pitch, e = E.io4) => [t, { look: at(x, y, z), d, yaw, pitch }, e], JUMP = PULL + 0.5, FALL = PULL + 1.55;
   return { root, from: IN - 0.1, to: OUT + 0.3, shakes: [[COIN, 0.6], [JUMP, 0.7], [TAP, 0.3]], quick: [[COIN - 0.25, COIN + 0.03, 3], [PULL, PULL + 0.7, 4], [TAP - 0.15, TAP + 0.05, 3]],
-    views: [v(IN + 0.45, 0, 3.0, 0, 47, 0.12, 0.08), v(COIN - 0.1, 0, 3.0, 0, 45.5, -0.02, 0.09, E.sine), v(R.CHECK[4], 0, 3.0, 0, 44.5, -0.06, 0.09, E.sine), v(PULL - 0.05, 0, 3.05, 0, 42, 0.02, 0.08, E.sine), v(PULL + 0.35, 0, 3.15, 0, 46, 0.03, 0.07, E.out3), v(HELLO + 0.25, -0.4, 3.1, 0, 44, -0.08, 0.06, E.io3), v(R.SIDES[0] - 0.1, -0.3, 3.05, 0, 44, -0.06, 0.07, E.sine), v(TAIL, -0.1, 3.0, 0, 43, 0.12, 0.08, E.sine),
-      v(TAIL + 0.45, 0.95, 2.05, 0, 40, 0.56, 0.07), v(LOOK + 0.3, 0.9, 2.05, 0, 39, 0.6, 0.07, E.sine), v(OUT, 0.9, 2.0, 0, 37, 0.62, 0.07, E.sine)],
+    views: [v(IN + 0.45, 0, 3.0, 0, 47, 0.12, 0.08), v(COIN - 0.1, 0, 3.0, 0, 45.5, -0.02, 0.09, E.sine), v(R.CHECK[4], 0, 3.0, 0, 44.5, -0.06, 0.09, E.sine), v(PULL - 0.05, 0, 3.05, 0, 42, 0.02, 0.08, E.sine), v(PULL + 0.35, 0, 3.15, 0, 46, 0.03, 0.07, E.out3), v(HELLO + 0.25, 0, 3.1, 0, 46, -0.08, 0.06, E.io3), v(R.SIDES[0] - 0.1, 0, 3.05, 0, 45.5, -0.06, 0.07, E.sine), v(TAIL, 0, 3.0, 0, 45, 0.12, 0.08, E.sine),
+      v(TAIL + 0.45, 0.95, 2.05, 0, 41, 0.56, 0.07), v(LOOK + 0.3, 0.9, 2.05, 0, 40, 0.6, 0.07, E.sine), v(OUT, 0.9, 2.0, 0, 38.5, 0.62, 0.07, E.sine)],
     update(T) {
       const go = seg(T, OUT - 0.3, OUT - 0.02, E.in3), argue = seg(T, IN + 0.3, IN + 0.5) * (T < COIN ? 1 : 0), calm = T > COIN;
       // the elephant: ducks for a moment, then shows everything it has, then looks from one to the next, then round to its tail
@@ -27,7 +27,7 @@ export function reveal(scene, { cam }) {
       // the five
       team.forEach((a, i) => {
         const [x, y, z] = a.p, seat = i === 1 ? y - 0.32 * seg(T, PULL, PULL + 0.3) + (T > PULL ? h.y : 0) : y; let q = at(x, seat, z);
-        if (i === 4) { const m = seg(T, TAIL - 0.3, TAIL + 0.1, E.io2), to = at(4.1, 0, 1.5); q = [mix(q[0], to[0], m), 4 * 0.8 * m * (1 - m), mix(q[2], to[2], m)]; }
+        if (i === 4) { const m = seg(T, TAIL - 0.3, TAIL + 0.1, E.io2), to = at(3.95, 0, 1.5); q = [mix(q[0], to[0], m), 4 * 0.8 * m * (1 - m), mix(q[2], to[2], m)]; }
         const j = argue * 0.5 * Math.abs(Math.sin(T * 8 + i * 1.3)) + jolt(T, COIN, 0.5) + jolt(T, JUMP, 0.75, 0.42) + jolt(T, R.SIDES[i], 0.6), hit = i === 4 ? 0.3 * Math.exp(-8 * Math.max(0, T - TAP)) * Math.cos(22 * (T - TAP)) * (T > TAP ? 1 : 0) : 0;
         a.show(i === 4 || T < TAIL + 0.2); a.at(q[0], q[1] + j - 7.5 * go + (i === 4 ? jolt(T, TAP + 0.02, 0.5, 0.36) : 0), q[2], -hit).sway(T, i === 4 ? 0.62 * seg(T, TAIL, TAIL + 0.4) : [0.25, 0.05, 0.1, -0.05, 0][i], i); if (i === 1) a.s.visible = false; alive(a, T, i === 1 || i === 2 ? [COIN, R.SIDES[i]] : []);
         // while they argue they lean towards each other; after PULL they all look up at it
@@ -35,7 +35,7 @@ export function reveal(scene, { cam }) {
       });
       // the coin lands in the middle, then rolls away to the left
       const roll = seg(T, PULL - 1.15, PULL - 0.35, E.in2); coin.show(T > COIN - 0.28 && roll < 1); if (coin.o.visible) { coin.drop(T, COIN, at(-0.15 - 9 * roll, 0, 6.6), 8); coin.o.position.y += 1.95 * 0.72; coin.o.rotation.set(0, 0.12 * Math.sin(T * 2), 6.4 * roll); if (T > COIN) coin.o.position.y += 0.06 * loud("me", T); }
-      ringC.position.set(...at(-0.15, 0.03, 6.6)); ringC.userData.run(T, COIN, { from: 1, to: 6 }); ringP.position.set(...at(0, 0.03, 0.4)); ringP.userData.run(T, JUMP, { from: 3, to: 9, dur: 0.7 }); bits.userData.run(T, JUMP, at(-0.4, 4.5, 1));
+      ringC.position.set(...at(-0.15, 0.03, 6.6)); ringC.userData.run(T, COIN, { from: 1, to: 6 }); ringP.position.set(...at(0, 0.03, 0.4)); ringP.userData.run(T, JUMP, { from: 3, to: 9, dur: 0.7 }); bits.userData.run(T, JUMP, at(-0.2, 4.6, -2.4));
       ok.forEach((b, i) => { size(b, pop(T, R.CHECK[i], PULL - 0.25)); const q = beast.at(i); b.position.set(q[0] + 0.85, q[1] + 0.55, q[2] + 0.35); face(b, cam); });
       tick.forEach((r, i) => { const q = beast.at(i); r.position.set(q[0], q[1], q[2] + 0.2); r.userData.run(T, R.SIDES[i], { from: 0.7, to: 1.7, dur: 0.4 }); });
       // you run between them, climb on top, and take the cloth with you; then you come down on its head

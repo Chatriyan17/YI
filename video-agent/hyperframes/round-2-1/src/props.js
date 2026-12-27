@@ -51,7 +51,8 @@ export const TITLES = ["AI IN DESIGN", "WHY AI ?", "THE IDEA", "RESULTS", "A QUO
 export const PAGES = [S.title, why(NEWWORD),
   (x, w, h, t) => { S.photo(x, w, h, t); x.fillStyle = t.bg; x.fillRect(w * 0.58, 0.3, w * 0.4, 0.6); print(x, "THE IDEA", w * 0.58, 0.68, 0.2, { set: "head", align: "left", color: t.ink }); },
   S.chart, S.quote, S.timeline,
-  (x, w, h, t) => { head(x, w, t, "TOOLS"); [0, 1, 2].forEach((i) => { rr(x, w * (0.07 + i * 0.3), h * 0.42, w * 0.26, h * 0.42, 0.12); x.fillStyle = [t.pic, t.ink, t.two][i]; x.fill(); bar(x, w * (0.11 + i * 0.3), h * 0.6, w * 0.18, 0.13, t.bg); }); }, S.end];
+  (x, w, h, t) => { head(x, w, t, "TOOLS"); [0, 1, 2].forEach((i) => { rr(x, w * (0.07 + i * 0.3), h * 0.42, w * 0.26, h * 0.42, 0.12); x.fillStyle = [t.pic, t.ink, t.two][i]; x.fill(); bar(x, w * (0.11 + i * 0.3), h * 0.6, w * 0.18, 0.13, t.bg); }); },
+  (x, w, h, t) => { print(x, "THANK YOU", w / 2, h / 2 + 0.17, 0.34, { set: "head", color: t.ink }); bar(x, w * 0.36, h * 0.68, w * 0.28, 0.13, t.soft); }];
 /** the slide with the bullets, turned into a diagram: the same three points, now connected */
 export const asDiagram = (x, w, h, t) => { head(x, w, t, NEWWORD); const P = [[0.2, 0.68], [0.5, 0.54], [0.8, 0.68]].map(([a, b]) => [a * w, b * h]); x.strokeStyle = t.ink; x.lineWidth = 0.07; x.beginPath(); P.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); x.stroke(); P.forEach(([a, b], i) => { x.fillStyle = i === 1 ? t.two : PAL.white; x.beginPath(); x.arc(a, b, 0.42, 0, 7); x.fill(); x.stroke(); print(x, String(i + 1), a, b + 0.15, 0.3, { set: "head", color: i === 1 ? PAL.white : PAL.black }); }); };
 /** two slides back to back: turn it round and the other one shows */
