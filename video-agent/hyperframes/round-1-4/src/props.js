@@ -1,8 +1,8 @@
 // This round's own things: the fan of eight slides, the five jobs, the empty chair, the click counter, the seesaw, the box with three doors,
 // the calendar, the moon, and the light in the room (it goes down with the evening and with the closed box, the doors bring it back).
-import { THREE, PAL, E, seg, mix, clamp, mat, mesh, group, rbox, extrude, roundRect, decal, print, rr, card, em, cap, drop, tint } from "./lib.js";
+import { THREE, PAL, seg, mix, clamp, mat, mesh, group, rbox, extrude, roundRect, decal, print, rr, card, em, cap, tint } from "./lib.js";
 import * as O from "./objects.js";
-import { CUE, DURATION } from "./script.js";
+import { DURATION, NIGHT, dusk } from "./script.js";
 
 const at = (x, y, z = 0) => ({ x, y, z });
 /** the one picture that comes back all through the film: eight slides like a peacock's fan. Place of slide i: [x, y, turn] */
@@ -55,13 +55,14 @@ export function box() {
   // the frames, and the names above them: drawn from left to right when the doors are cut
   const names = ["UNDERSTAND", "CHECK", "CHANGE"], frames = X.map((x, i) => { const f = decal(w + 0.34, h + 0.62, (q, a, b) => { q.strokeStyle = PAL.black; q.lineWidth = 0.1; q.lineJoin = "round"; q.strokeRect(0.17, 0.5, w, h); const k = Math.min(0.24, (1.72 * cap("head")) / em(names[i], "head")); print(q, names[i], a / 2, 0.4, k, { set: "head", color: PAL.black }); }, { ppu: 200 }); f.position.set(x, y0 + (h + 0.62) / 2 - 0.12, D / 2 + 0.012); g.add(f); return f; });
   const doors = X.map((x) => { const leaf = group(mesh(rbox(w - 0.03, h - 0.03, 0.16, 0.05, 3), mat.lav(), at(w / 2, 0, 0)), mesh(new THREE.SphereGeometry(0.105, 20, 14), mat.black(), at(w - 0.24, 0, 0.17))); leaf.position.set(x - w / 2, y0 + h / 2, D / 2 - 0.1); g.add(leaf); return leaf; });
+  const lids = X.map((x) => { const l = mesh(new THREE.PlaneGeometry(w + 0.12, h + 0.12), m, at(x, y0 + h / 2, D / 2 + 0.004)); g.add(l); return l; }), whole = mesh(new THREE.ShapeGeometry(roundRect(W, H, 0.22), 10), m, at(0, H / 2, D / 2 + 0.006)); g.add(whole); // until the doors are cut, there is not even a seam
   const steps = group(...["OUTLINE", "CARDS", "LAYOUT", "THEME"].map((t, i) => { const p = O.plank(t, { w: 1.3, h: 0.43, d: 0.5, m: i % 2 ? mat.white() : mat.black(), ink: i % 2 ? PAL.black : PAL.white }); p.position.y = (3 - i) * 0.47; return p; })); steps.position.set(X[0], y0 + 0.04, 0.3);
   const proof = group(O.slide("title", { w: 1.28, thin: 0.7, theme: "bubblegum" }), O.badge("check", 0.42)); proof.children[1].position.set(0.3, -0.62, 0.3); proof.position.set(X[1], y0 + 1.35, 0.4);
   const pink = O.slide("title", { w: 1.28, thin: 0.7, theme: "bubblegum" }), fresh = O.slide("title", { w: 1.28, thin: 0.7 }), rail = mesh(rbox(1.2, 0.12, 0.12, 0.05, 2), mat.black(), at(0, -0.8, 0.1)), knob = mesh(new THREE.SphereGeometry(0.19, 24, 16), mat.brick(), at(-0.45, -0.8, 0.16)), change = group(pink, fresh, rail, knob); change.position.set(X[2], y0 + 1.45, 0.4); g.add(steps, proof, change);
   // the light that falls out of each door: a long bright patch on the floor
-  const patch = decal(3.4, 4.2, (q, a, b) => { const l = q.createLinearGradient(0, 0, 0, b); l.addColorStop(0, "rgba(255,248,234,0.98)"); l.addColorStop(0.55, "rgba(255,248,234,0.6)"); l.addColorStop(1, "rgba(255,248,234,0)"); q.fillStyle = l; q.beginPath(); q.moveTo(a / 2 - w / 2, 0); q.lineTo(a / 2 + w / 2, 0); q.lineTo(a, b); q.lineTo(0, b); q.fill(); }, { ppu: 60 }), rays = X.map((x) => { const p = patch.clone(); p.material = patch.material.clone(); p.rotation.x = -Math.PI / 2; p.position.set(x, 0.02, D / 2 + 2.1); p.renderOrder = 2; g.add(p); return p; });
-  g.userData = { steps, proof, change, doors, cut(T, t) { frames.forEach((f, i) => { const p = seg(T, t + 0.16 * i, t + 0.16 * i + 0.12); f.visible = p > 0; f.material.opacity = p; f.scale.setScalar(1 + 0.16 * (1 - p)); }); },
-    open(i, p) { doors[i].rotation.y = -1.95 * p; doors[i].children[1].visible = frames[i].visible; rays[i].visible = p > 0.01; rays[i].material.opacity = clamp(p); }, change2(p) { knob.position.x = mix(-0.45, 0.45, p); const f = p > 0.5; pink.visible = !f; fresh.visible = f; } };
+  const patch = decal(3.4, 4.2, (q, a, b) => { const l = q.createLinearGradient(0, 0, 0, b); l.addColorStop(0, "rgba(255,248,234,0.98)"); l.addColorStop(0.55, "rgba(255,248,234,0.6)"); l.addColorStop(1, "rgba(255,248,234,0)"); q.fillStyle = l; q.beginPath(); q.moveTo(a / 2 - w / 2, 0); q.lineTo(a / 2 + w / 2, 0); q.lineTo(a, b); q.lineTo(0, b); q.fill(); }, { ppu: 60 }), rays = X.map((x) => { const p = patch.clone(); p.material = patch.material.clone(); p.rotation.x = -Math.PI / 2; p.scale.set(1.15, 1.5, 1); p.position.set(x, 0.02, D / 2 + 3.15); p.renderOrder = 2; g.add(p); return p; });
+  g.userData = { steps, proof, change, doors, cut(T, t) { const shut = T < t; whole.visible = shut; [front, back, ...doors, ...lids].forEach((o) => { o.visible = !shut; }); frames.forEach((f, i) => { const p = seg(T, t + 0.16 * i, t + 0.16 * i + 0.12); f.visible = p > 0; lids[i].visible = p <= 0; f.material.opacity = p; f.scale.setScalar(1 + 0.16 * (1 - p)); }); },
+    open(i, p) { doors[i].rotation.y = -1.6 * p; doors[i].children[1].visible = frames[i].visible; rays[i].visible = p > 0.01; rays[i].material.opacity = clamp(p); }, change2(p) { knob.position.x = mix(-0.45, 0.45, p); const f = p > 0.5; pink.visible = !f; fresh.visible = f; } };
   return g;
 }
 
@@ -72,11 +73,8 @@ export function calendar() {
   one.position.set(0, 1.5, 0.462); no.position.set(0, 0.72, 0.48); head.position.set(0, H - 0.44, 0.48); g.add(one, no, head); g.userData = { no, TOP: H }; return g;
 }
 
-/** the light in the room: 0 = day, 1 = as dark as it gets (never so dark that the black headline can't be read) */
-const { hook: H, box: B, intro: I } = CUE;
-export const dusk = (T) => { if (T < I.SLAM + 0.3) return 0.6 * seg(T, H.MOON, H.MOON + 0.55, E.io2) * (1 - seg(T, H.G + 0.1, H.G + 1.1, E.io2));
-  return seg(T, B.SLAM - 0.1, B.SLAM + 1.1, E.io2) * (1 - 0.22 * seg(T, B.DOORS[0], B.DOORS[0] + 0.7, E.io2) - 0.25 * seg(T, B.DOORS[1], B.DOORS[1] + 0.7, E.io2) - 0.53 * seg(T, B.DOORS[2] + 0.1, B.DOORS[2] + 1.1, E.io2)); };
+/** the light in the room follows dusk() in script.js, in every second of the film */
 export function room(scene) {
   const L = scene.children.filter((o) => o.isLight).map((o) => [o, o.intensity]), lines = scene.children.find((o) => o.isLineSegments);
-  return { root: new THREE.Group(), from: -9, to: DURATION + 9, views: [], update(T) { const d = dusk(T); L.forEach(([o, v]) => { o.intensity = v * (1 - 0.5 * d); }); tint(scene.background, PAL.bg, "#B0937F", d); scene.fog.color.copy(scene.background); if (lines) tint(lines.material.color, PAL.line, "#A28672", d); } };
+  return { root: new THREE.Group(), from: -9, to: DURATION + 9, views: [], update(T) { const d = dusk(T); L.forEach(([o, v]) => { o.intensity = v * (1 - 0.5 * d); }); tint(scene.background, PAL.bg, NIGHT, d); scene.fog.color.copy(scene.background); if (lines) tint(lines.material.color, PAL.line, "#A28672", d); } };
 }

@@ -3,7 +3,7 @@
 import { build } from "esbuild";
 import { existsSync, readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { SFX, HEADROOM, WHO, DURATION, HEADS, FLAGS, DOORS, CHANNEL, TITLE, PLATFORMS } from "../src/script.js";
+import { SFX, HEADROOM, WHO, DURATION, HEADS, FLAGS, DOORS, CHANNEL, TITLE, NIGHT, dusk, PLATFORMS } from "../src/script.js";
 import { SPOKEN } from "../src/timing.js";
 import { sounds } from "./sounds.mjs";
 
@@ -99,12 +99,15 @@ FLAGS().forEach(([word, on, t, { row = 0, open, side = 1, becomes } = {}], n) =>
   plant.push(`      [${n}, ${f(t)}, ${becomes ? f(becomes[0]) : 0}],`);
 });
 const ticks = Array.from({ length: Math.floor(DURATION / 5) + 1 }, (_, i) => `<i style="left:${px(i * 5) - X0 - 1}px"></i>`).join("");
+// where the light changes, a key every fifteenth of a second: the same mix of the two colours as in the world (in linear light)
+const lin = (h) => [1, 3, 5].map((i) => { const c = parseInt(h.slice(i, i + 2), 16) / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }), shade = (d) => "#" + lin(C.cream).map((a, i) => { const c = a + (lin(NIGHT)[i] - a) * d; return Math.round(255 * (c <= 0.0031308 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - 0.055)).toString(16).padStart(2, "0"); }).join("");
+const night = Array.from({ length: Math.floor(DURATION * 15) }, (_, i) => [i / 15, dusk(i / 15)]).filter(([, v], i, a) => !i || v !== a[i - 1][1] || (a[i + 1] && v !== a[i + 1][1])).map(([t, v]) => `[${f(t)}, "${shade(v)}"]`);
 writeFileSync(root + "compositions/hud.html", `<!-- built by tools/build.mjs from src/script.js: edit that, not this -->
 <template id="hud-template">
   <div id="hud" data-composition-id="hud" data-start="0" data-duration="${f(DURATION)}" data-width="1080" data-height="1920">
     <style>
       #hud { position: absolute; inset: 0; font-family: "Gantari", sans-serif; font-weight: 900; color: ${C.black}; }
-      #hud .fog { position: absolute; left: 0; right: 0; top: 1096px; bottom: 0; background: linear-gradient(to bottom, rgba(247, 232, 213, 0) 0, rgba(247, 232, 213, 0.5) 80px, ${C.cream} 170px); }
+      #hud .fog { position: absolute; left: 0; right: 0; top: 1096px; bottom: 0; background-color: ${C.cream}; -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0.5) 80px, #000 170px); mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0.5) 80px, #000 170px); }
       #hud .head, #hud .in { position: absolute; left: 0; top: 0; width: 1080px; height: 560px; }
       #hud .one { position: absolute; left: 0; width: 1080px; text-align: center; line-height: 0.72; letter-spacing: -0.022em; white-space: nowrap; -webkit-text-stroke: 3.4px ${C.black}; paint-order: stroke fill; }
       #hud .two { position: absolute; left: 0; top: 362px; width: 1080px; text-align: center; opacity: 0; }
@@ -114,7 +117,7 @@ writeFileSync(root + "compositions/hud.html", `<!-- built by tools/build.mjs fro
       #hud .fill { background: ${C.black}; transform-origin: 0 50%; }
       #hud .knob { position: absolute; left: ${X0 - 17}px; top: 1361px; width: 34px; height: 34px; border-radius: 17px; border: 7px solid ${C.black}; background: ${C.cream}; }
       #hud .ticks { position: absolute; left: ${X0}px; top: 1392px; } #hud .ticks i { position: absolute; top: 0; width: 3px; height: 9px; background: ${C.sand}; }
-      #hud .time { position: absolute; left: ${X0}px; top: 1412px; font: 700 26px/34px "JetBrains Mono", monospace; } #hud .time span { color: #6d6259; }
+      #hud .time { position: absolute; left: ${X0}px; top: 1412px; font: 700 26px/34px "JetBrains Mono", monospace; } #hud .time span { color: #40372f; }
       #hud .name { position: absolute; right: ${1080 - X0 - BOX}px; top: 1412px; font-size: 30px; line-height: 34px; letter-spacing: -0.01em; }
       #hud .flag { position: absolute; width: 4px; background: ${C.black}; transform-origin: 50% 100%; }
       #hud .flag span { position: absolute; top: 0; height: 36px; white-space: nowrap; } #hud .right span { left: 0; } #hud .left span { right: 0; }
@@ -155,6 +158,8 @@ ${plant.join("\n")}
           tl.fromTo(id + "f" + p[0], { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, duration: 0.26, ease: "back.out(2.2)" }, p[1]);
           if (p[2]) tl.fromTo(id + "fb" + p[0], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0).set(id + "fa" + p[0], { opacity: 0 }, p[2]).set(id + "fb" + p[0], { opacity: 1 }, p[2]).fromTo(id + "fb" + p[0], { scale: 1.4 }, { scale: 1, duration: 0.24, ease: "back.out(2)" }, p[2]);
         });
+        // the haze goes dark with the room
+        [${night.join(", ")}].forEach(function (k, i, a) { if (i) tl.to(id + "fog", { backgroundColor: k[1], duration: k[0] - a[i - 1][0], ease: "none" }, a[i - 1][0]); });
         // the doors of the intro cover everything
         tl.to([id + "fog", id + "bar"], { opacity: 0, duration: 0.1, ease: "none" }, ${f(doors[0])}).to([id + "fog", id + "bar"], { opacity: 1, duration: 0.2, ease: "none" }, ${f(doors[1])});
         window.__timelines = window.__timelines || {};

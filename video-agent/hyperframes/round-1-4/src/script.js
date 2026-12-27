@@ -70,6 +70,14 @@ export const CUE = {
   button: { GO: CTA0, PRESS: CTA0 + 1.05 }, // STANDARD
 };
 const { hook: H, intro: I, titles: C, canyon: K, ask: A, how: W, box: B, wait: Q, verdict: V, button: N } = CUE;
+/** The light in the room: 0 = day, 1 = as dark as it gets (the black headline stays readable). It goes down with the evening and with the
+ *  closed box; Gamma and the three doors bring it back. The world and the haze behind the progress line both read it */
+export const NIGHT = "#B0937F";
+export function dusk(T) {
+  const s = (a, b) => { const p = Math.min(1, Math.max(0, (T - a) / (b - a))); return p < 0.5 ? 2 * p * p : 1 - 2 * (1 - p) ** 2; };
+  if (T < I.SLAM + 0.3) return 0.6 * s(H.MOON, H.MOON + 0.55) * (1 - s(H.G + 0.1, H.G + 1.1));
+  return s(B.SLAM - 0.1, B.SLAM + 1.1) * (1 - 0.22 * s(B.DOORS[0], B.DOORS[0] + 0.7) - 0.25 * s(B.DOORS[1], B.DOORS[1] + 0.7) - 0.53 * s(B.DOORS[2] + 0.1, B.DOORS[2] + 1.1));
+}
 /** The headline: [from, first line, second line, when the second line slides in, options]. steps = [[when, words]]: the second line changes. null clears the space. */
 export const HEADS = () => [
   [0, "8 SLIDES", "BY TOMORROW ?", J("a1", 2, -0.05)],
@@ -89,7 +97,8 @@ export const HEADS = () => [
   [J("d1", 0, -0.05), "WHO PICKED", "THAT COLOUR ?", J("d1", 4, -0.05), { steps: [[B.DID, "THE AI DID"]] }],
   [J("d3", 0, -0.05), "AND WHO", "CHECKED ?", J("d3", 2, -0.05)],
   [J("d4", 1, -0.05), "THE CATCH", "NO WINDOW", B.PEEK],
-  [J("d5", 0, -0.05), "DESIGN", "3 DOORS", J("d5", 2, -0.05), { steps: [[B.DOORS[0] - 0.12, "UNDERSTAND"], [B.DOORS[1] - 0.12, "CHECK"], [B.DOORS[2] - 0.12, "CHANGE"]] }],
+  [J("d5", 0, -0.05), "DESIGN", "3 DOORS", J("d5", 2, -0.05)],
+  [B.DOORS[0] - 0.2, "3 DOORS", "1 UNDERSTAND", B.DOORS[0] - 0.08, { steps: [[B.DOORS[1] - 0.12, "2 CHECK"], [B.DOORS[2] - 0.12, "3 CHANGE"]] }],
   [J("d6", 0, -0.05), "OLD AI", "WAITS FOR YOU", J("d6", 2, -0.05)],
   [J("next", 0, -0.05), "NEXT ROUND", "1 DAY, NO AI", J("next", 2, -0.05)],
   // STANDARD
@@ -100,7 +109,7 @@ export const DOORS = () => [I.SLAM - 0.14, I.OPEN + 0.12];
 /** flags on the progress line: [word, the moment it stands on, planted at, { row: 0 high, 1 low; open: 1 = an outlined question; side: -1 = hangs to the left; becomes: [when, word] }] */
 export const FLAGS = () => [
   ["1 SENTENCE", H.SAY, H.SAY, { row: 0 }], ["56", K.FULL, K.FULL, { row: 0 }],
-  ["WHO WINS ?", V.FLIP, C.UX, { row: 1, open: 1, side: -1, becomes: [V.FLIP + 0.2, "NEW AI"] }], ["3 DOORS", B.CUT, B.CUT, { row: 1, side: -1 }], ["NEXT ?", DURATION - 0.6, J("next", 0), { row: 0, side: -1 }],
+  ["WHO WINS ?", V.FLIP, C.UX, { row: 1, open: 1, side: -1, becomes: [V.FLIP + 0.2, "NEW AI"] }], ["3 DOORS", B.CUT, B.CUT, { row: 0, side: -1 }], ["NEXT ?", DURATION - 0.6, J("next", 0), { row: 0, side: -1 }],
 ];
 
 /** STANDARD: the whole mix sits this much lower in the render, so nothing clips; tools/finish.mjs brings it back up behind a limiter */
