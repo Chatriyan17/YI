@@ -15,7 +15,7 @@ import { group } from "./lib.js";
 const guard = () => { const pc = P.guard({ heart: P.heart }); pc.userData.show("heart"); return pc; }, theme = () => P.picker(1.45), coin = () => { const c = O.coin(), g = group(c); c.scale.setScalar(0.85); c.position.y = 1.66; g.userData = {}; return g; };
 export const SCENES = [
   hook, intro, titles, gateRun,
-  verdict({ won: [theme, guard], lost: [O.gamma], before: [1, 4], after: [2, 4], x: 120, k: 0.42, apart: [2.45, 1.2] }),
+  verdict({ won: [theme, guard], lost: [O.gamma], before: [1, 4], after: [2, 4], x: 120, k: 0.42, apart: [2.45, 1.2], away: [1.5] }),
   passes, home,
   button([O.keyboard, O.gamma, theme, guard, coin], { x: 204 }),
 ];
