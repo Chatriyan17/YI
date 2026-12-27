@@ -19,7 +19,7 @@ Design for AI, post 11, 69.5 s, 1080×1920, 30 fps, one version for YouTube (SUB
 - The boxes looked like black screens. They now have a hollow inside with walls in four shades, and wider flaps.
 - The camera flew back past PowerPoint's panels and failed the flash test (30.5%, limit 25%). Now they fold in the order the light reaches
   them, so the left ones are gone before the camera passes.
-- `tools/look.mjs` sometimes gave up after 30 s while opening its three pages for the flash test: it now waits up to two minutes.
+- `tools/look.mjs` sometimes gave up while opening its three pages for the flash test, because they wrote the same file at once. Fixed with the newer tool from the kit, which also compared both finished films with the project: SAME.
 
 ## Measured on the finished files
 
