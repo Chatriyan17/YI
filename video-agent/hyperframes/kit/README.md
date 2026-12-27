@@ -62,14 +62,14 @@ The floor is about 2.3 below `look`. The captions cover everything lower than 3.
 ## What is there already
 
 - **Logos** (`src/logos.js`, re-exported by `objects.js`): `chatgpt`, `claude`, `pin` (Google Maps), `youtube`, `whatsapp`, `gamma`, `powerpoint`,
-  `swiggy`. Each is the company's own current file as a solid object, and a front view of it was laid over that file: 0.1 to 1.3% of the pixels
+  `swiggy`, `gemini`. Each is the company's own current file as a solid object, and a front view of it was laid over that file: 0.1 to 1.3% of the pixels
   differ, all at the edges. `userData.talk(T, 1)` moves it with its voice; `chatgpt` also `turn(T, beats)`, `claude` `spark(T, { in, flares })`, `gamma` `float(T)`.
 - **The cast without a logo:** `computer({ screenName: ["line", "line"] })` with `show(name)`, `keyboard()` with `press(T, 1)`, `coin()` = the host,
   `cursor(color)` = you, in every shot, `face()` it to the camera.
 - **Props:** `slide(kind, { theme })` with `DECK` (eight cards), `SLIDES`, `THEME` (plain, dark, bubblegum); `promptBox(lines)` with `type` and `press`;
   `plank(word)`, `keycap(word)`, `tally([1, 2, 3], size)` with `run(T, beats)`, `standing(word, size)` + `rain`, `term("Term 03/70", …)`,
   `scoreboard(before, after)`, `bubble(text)`, `phone(draws)`, `trophy`, `badge("check" or "cross")`, `gear`, `slab`, `scale`, `cord`, `liveLine`, `crowd`, `cake`.
-- **Whole scenes:** `b-doors.js` (AI VS AI), `c-titles.js` (the host, Design for AI, UXplained), `y-verdict.js` (the scoreboard; `won: []` is a draw,
+- **Whole scenes:** `t-travel.js` (you somersault over the empty floor between two sets, by itself), `b-doors.js` (AI VS AI), `c-titles.js` (the host, Design for AI, UXplained), `y-verdict.js` (the scoreboard; `won: []` is a draw,
   `apart` and `away` give big characters more room, the cue `ALL` makes both sides jump again), `z-button.js` (SUBSCRIBE or FOLLOW).
 - **A light that goes down:** export `dusk(T)` (0 to 1) and `NIGHT` (a colour) from `src/script.js`: the haze behind the progress line follows. The room
   itself follows with `room()` from `round-1-4/src/props.js`.
@@ -89,6 +89,7 @@ have these, each with a line in the file that says where its origin is. Copy the
 | 2.3 | `props.js` | `gate` (a scanner with a belt), `app` (a window with buttons), `picker` (the paint roller), `secCap`, `heart`, `pass` (a boarding pass), `stamper`, `wipe` (print that appears) |
 | 3.1 | `props.js`, `t-travel.js` | `theatre` (a stage with a curtain), `plug`, `socket`, `cable`, `screen`, `tape` (measures), `tile`, `wallSwitch`; `travel`: the cursor somersaults over the empty floor between two sets |
 | 3.2 | `props.js` | `wallSwitch` with `lever`, `emptyBox`, `typed` (text that writes itself), `lightCord`, `pool` (light on the floor), `panel`, `chair`, `desk`, `undoKey` |
+| 3.3 | `props.js` | `turning` (a slide that turns strip by strip), `bigKey` (keys as big as cars), `undoIcon`, `doorway` (a door with a sign that lights up), `cart` (a slide on wheels), `stone` (a tablet), `dust`, `ropes` (a boxing ring), `towel`, `dial`, `tea`, `shopping` (a list on paper), `sticker` (AI) |
 
 ## Rules
 

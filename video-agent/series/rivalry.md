@@ -81,9 +81,14 @@ and YouTube by name, Keyboard as a generic character. Two guardrails keep that s
 | 3.1 | reverse engineering | what's left without the AI: the need, and 4 jobs for you | Old AI | 4–4 |
 | 3.2 | the same service, AI off and on | jobs left for you: 3 vs 0 | New AI | 4–5 |
 | 3.3 | user control and freedom | ways out when the AI gets it wrong: 4 | Old AI | 5–5 |
+| 4.1 | from a service to an AI product | jobs left for you: 4 with AI stuck on top, 1 with AI where the work is | Old AI | 6–5 |
+| 4.2 | thinking, doing and checking effort | one bold heading: 2 taps vs 12 words and a check | Old AI | 7–5 |
+| 4.3 | an AI idea in three parts | twelve things from a list: 24 steps vs 2 | New AI | 7–6 |
+| 4.4 | what only AI makes possible | tools the host found for it: 0 | New AI | 7–7 |
+| 5.1 | the framework in 4 steps | ideas that start with a service: 0 of 3 | nobody (you) | 7–7 |
 
-The scripts of 1.3 to 3.3 are in `video-agent/scripts/week-2027-01-04.md`, `week-2027-01-11.md` and `week-2027-01-18.md`. The last line of 3.3 leads
-to section 4.1. On screen the score stands on a scoreboard with flip cards (`verdict` in the kit), and the winner's card turns when the
+The scripts of 1.3 to 5.1 are in `video-agent/scripts/week-2027-01-04.md`, `-01-11`, `-01-18`, `-01-25` and `week-2027-02-01.md`. The last line of 5.1
+leads to section 5.2. On screen the score stands on a scoreboard with flip cards (`verdict` in the kit), and the winner's card turns when the
 host calls the result: the one moment every round has.
 
 ## Look
@@ -112,6 +117,7 @@ project), and its character is in how it moves.
 | Old Computer | Our own: a black monitor with a white frame and a blinking cursor | The stubborn elder. Does exactly what it's told, says so, and is right more often than people expect |
 | PowerPoint | Its logo of 2025: the round slice with the P plate in front | The office veteran: heavy landings, proud of every button. Always shown "by hand"; it has Copilot today, so it never says it can't |
 | Gamma | Its blue tile with the G floating over its shadow | New on stage and very pleased with itself: glides in, floats, never sweats |
+| Gemini | Its spark of 2025 with the soft colours | A guest with no line yet (post 16): floats, turns a little, lets its work speak |
 | Swiggy | Its orange pin with the S | Always on its way: hops in with food, sure that you want it |
 | Theme Picker | Our own: a tiny paint roller with a palette | Small, polite, happy to be of use |
 | Chatriyan | A referee's coin, black and white stripes with a C | Controlled: comes level, lands on the tip |

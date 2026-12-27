@@ -211,5 +211,5 @@ export function scoreboard(before, after, { legs = 1.5 } = {}) {
   g.userData = { TOP: Y0 + 3.85, won: Math.sign(after[1] - before[1] - after[0] + before[0]), flip(T, t) { const won = sides.some((s) => s.then); sides.forEach(({ now, then }, i) => { const x = T - t; if (then) { const p = seg(T, t - 0.3, t, E.in2); now.rotation.x = -Math.PI * 1.02 * p; now.visible = p < 1; then.scale.setScalar(1 + (x > 0 ? 0.05 * Math.exp(-9 * x) * Math.cos(22 * x) : 0)); } else now.rotation.x = -0.02 - (x > 0 ? (won ? 0.1 : 0.35) * Math.exp(-5 * x) * Math.abs(Math.sin(9 * x + i)) : 0); }); } };
   g.userData.flip(-9, 0); return g;
 }
-export { chatgpt, claude, pin, youtube, whatsapp, gamma, powerpoint, swiggy, relit } from "./logos.js";
+export { chatgpt, claude, pin, youtube, whatsapp, gamma, powerpoint, swiggy, gemini, relit } from "./logos.js";
 export { label, blob, decal, print, rr, rng };
