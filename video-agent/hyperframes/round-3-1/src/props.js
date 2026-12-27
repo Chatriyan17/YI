@@ -19,13 +19,13 @@ export function theatre({ sign = true } = {}) {
   const cw = W - 0.7, ch = H - 0.86, cg = new THREE.PlaneGeometry(cw, ch, 120, 10), q = cg.attributes.position; cg.translate(0, ch / 2, 0); for (let i = 0; i < q.count; i += 1) { const x = q.getX(i), y = q.getY(i) / ch; q.setZ(i, 0.1 * Math.sin(x * 7.4 + 0.5 * Math.sin(y * 3)) * (0.6 + 0.4 * (1 - y))); } cg.computeVertexNormals();
   const cm = mat.solid("#A98CC7", { side: THREE.DoubleSide, roughness: 0.85 }), cloth = mesh(cg, cm), sm = mat.solid("#CBB7DF", { roughness: 0.8 }), cur = group(cloth), stars = [[-2.2, 3.3, 0.3], [-1.1, 1.05, 0.2], [2.2, 3.25, 0.32], [2.35, 1.3, 0.2], [0.05, 3.5, 0.18]].map(([x, y, r]) => { const s = star(r, sm); s.position.set(x, y, 0.16); cur.add(s); return s; }); cur.position.set(0, TOP + 0.04, -0.92); g.add(cur);
   // the light: a cone from above and a round spot on the boards
-  const cone = mesh(new THREE.CylinderGeometry(0.24, 1.75, H - 0.7, 48, 1, true), mat.flat("#FFFFFF", { transparent: true, depthWrite: false, side: THREE.FrontSide })); cone.position.set(0, TOP + (H - 0.7) / 2, 0.1); cone.renderOrder = 3;
+  const cone = mesh(new THREE.CylinderGeometry(0.24, 1.75, H - 0.7, 48, 1, true), mat.flat("#FFFFFF", { transparent: true, depthWrite: false, side: THREE.BackSide })); cone.position.set(0, TOP + (H - 0.7) / 2, 0.1); cone.renderOrder = 3;
   const spot = decal(3.7, 2.2, (x, w, h) => { x.translate(w / 2, h / 2); x.scale(1, h / w); const r = x.createRadialGradient(0, 0, 0, 0, 0, w / 2); r.addColorStop(0, "rgba(203,183,223,1)"); r.addColorStop(0.75, "rgba(203,183,223,.85)"); r.addColorStop(1, "rgba(203,183,223,0)"); x.fillStyle = r; x.fillRect(-w, -w, 2 * w, 2 * w); }); spot.rotation.x = -Math.PI / 2; spot.position.set(0, TOP + 0.062, 0.1); g.add(cone, spot);
-  let glow = () => {}; if (sign) {
-    const b = group(mesh(rbox(5.0, 1.62, 0.2, 0.22, 4), bk)), ink = decal(4.8, 1.5, (x, w) => { rr(x, 0.06, 0.06, w - 0.12, 1.38, 0.18); x.lineWidth = 0.055; x.strokeStyle = WARM; x.stroke(); print(x, "I NEED A", w / 2, 0.61, 0.3, { set: "head", color: WARM }); print(x, "PRESENTATION", w / 2, 1.2, 0.41, { set: "head", color: WARM }); }, { ppu: 220 }), halo = decal(6.4, 3.2, (x, w, h) => { x.translate(w / 2, h / 2); x.scale(1, h / w); const r = x.createRadialGradient(0, 0, w * 0.1, 0, 0, w / 2); r.addColorStop(0, "rgba(255,226,178,.95)"); r.addColorStop(1, "rgba(255,226,178,0)"); x.fillStyle = r; x.fillRect(-w, -w, 2 * w, 2 * w); }); // the sign has a light of its own
-    ink.position.z = 0.115; halo.position.z = -0.13; b.add(halo, ink); b.position.set(0, 3.72, -1.27); g.add(b); glow = (v) => { halo.material.opacity = 0.62 * v; ink.material.color.setScalar(mix(0.55, 1, clamp(v))); b.scale.setScalar(1 + 0.03 * Math.max(0, v - 1)); };
+  let glow = () => {}, board = null; if (sign) {
+    const b = group(mesh(rbox(5.0, 1.62, 0.2, 0.22, 4), bk)), ink = decal(4.8, 1.5, (x, w) => { rr(x, 0.06, 0.06, w - 0.12, 1.38, 0.18); x.lineWidth = 0.055; x.strokeStyle = WARM; x.stroke(); print(x, "I NEED A", w / 2, 0.61, 0.3, { set: "head", color: WARM }); print(x, "PRESENTATION", w / 2, 1.17, 0.365, { set: "head", color: WARM }); }, { ppu: 220 }), halo = decal(6.4, 3.2, (x, w, h) => { x.translate(w / 2, h / 2); x.scale(1, h / w); const r = x.createRadialGradient(0, 0, w * 0.1, 0, 0, w / 2); r.addColorStop(0, "rgba(255,226,178,.95)"); r.addColorStop(1, "rgba(255,226,178,0)"); x.fillStyle = r; x.fillRect(-w, -w, 2 * w, 2 * w); }); // the sign has a light of its own
+    ink.position.z = 0.115; halo.position.z = -0.13; b.add(halo, ink); b.position.set(0, 3.72, -1.27); g.add(b); board = b; glow = (v) => { halo.material.opacity = 0.62 * v; ink.material.color.setScalar(mix(0.55, 1, clamp(v))); b.scale.setScalar(1 + 0.03 * Math.max(0, v - 1)); };
   }
-  g.userData = { stars, light(v) { cone.material.opacity = 0.2 * v; cone.visible = v > 0.01; spot.material.opacity = v; tint(bulb.color, DARK, WARM, v); tint(cm.color, "#75618B", "#A98CC7", v); tint(sm.color, "#83709A", "#CBB7DF", v); },
+  g.userData = { stars, board, light(v) { cone.material.opacity = 0.3 * v; cone.visible = v > 0.01; spot.material.opacity = v; tint(bulb.color, DARK, WARM, v); tint(cm.color, "#75618B", "#A98CC7", v); tint(sm.color, "#83709A", "#CBB7DF", v); },
     /** where the light stands on the stage */ aim(x) { cone.position.x = spot.position.x = x; },
     curtain(v) { cur.scale.set(1, mix(0.085, 1, v), mix(3.2, 1, v)); cur.position.z = mix(-0.7, -0.92, v); stars.forEach((s) => { s.visible = v > 0.35; }); }, glow };
   g.userData.light(1); return g;
@@ -36,7 +36,7 @@ export const TAIL = [-3.05, 0, 0];
 export function plug(word = "AI") {
   const lav = mat.lav(), bk = mat.black(), metal = mat.solid("#CFC8CC", { roughness: 0.35 }), g = group(mesh(rbox(1.9, 1.95, 1.5, 0.42, 7), lav, P(-1.0, 0, 0)), mesh(rbox(0.28, 2.15, 1.7, 0.13, 5), bk, P(-0.12, 0, 0)), mesh(rbox(0.62, 1.35, 1.1, 0.26, 5), lav, P(-2.08, 0, 0)));
   [0, 1, 2].forEach((i) => g.add(mesh(rbox(0.16, 0.98 - 0.13 * i, 0.84 - 0.1 * i, 0.07, 3), bk, P(-2.46 - 0.2 * i, 0, 0)))); [-1, 1].forEach((s) => g.add(mesh(rbox(0.95, 0.24, 0.34, 0.08, 4), metal, P(0.42, s * 0.48, 0))));
-  if (word) { const t = text3(word, bk, { size: 0.86, depth: 0.14, bevel: 0.02 }); t.position.set(-1.16, 0, 0.78); g.add(t); } return g;
+  if (word) { const t = text3(word, bk, { size: 0.86, depth: 0.14, bevel: 0.02 }); t.position.set(-1.22, 0, 0.78); g.add(t); } return g;
 }
 /** the socket, a plate as big as a door. Its face looks to -x. Origin on the floor; MID = the height of the holes */
 export const MID = 2.0;
@@ -47,7 +47,7 @@ export function socket() {
 /** a live cable through the points pts(T), plus one whip that runs along it. put(points, wave): wave = null or { u, amp } */
 export function cable(r = 0.15) {
   const l = O.liveLine(150, { r, color: "#1D191E", sides: 9 }), beads = [0, 1, 2, 3, 4].map(() => mesh(new THREE.SphereGeometry(r * 1.75, 20, 14), mat.lav())), g = group(l, ...beads), c = new THREE.CatmullRomCurve3([], false, "centripetal"), v = new THREE.Vector3();
-  g.userData = { put(points, wave, T = 0, power = 0) { c.points = points.map((p) => new THREE.Vector3(...p)); c.needsUpdate = true; c.updateArcLengths(); const at = (u) => { c.getPoint(clamp(u), v); const e = wave ? wave.amp * Math.exp(-(((u - wave.u) / 0.085) ** 2)) * Math.sin(Math.PI * clamp(u * 7)) * Math.sin(Math.PI * clamp((1 - u) * 7)) : 0; return [v.x, v.y + e, v.z + 0.25 * e]; }; l.userData.line(at); beads.forEach((b, i) => { const u = (T * 0.3 + i / 5) % 1; b.position.set(...at(0.03 + 0.94 * u)); b.scale.setScalar(Math.max(0.001, power * Math.min(1, 9 * u, 9 * (1 - u)))); b.visible = power > 0.01; }); } }; return g;
+  g.userData = { put(points, wave, T = 0, power = 0) { c.points = points.map((p) => new THREE.Vector3(...p)); c.needsUpdate = true; c.updateArcLengths(); const at = (u) => { c.getPoint(clamp(u), v); const e = wave ? wave.amp * Math.exp(-(((u - wave.u) / 0.085) ** 2)) * Math.sin((Math.PI / 2) * clamp(u * 9)) * Math.sin((Math.PI / 2) * clamp((1 - u) * 9)) : 0; return [v.x, v.y + e, v.z + 0.25 * e]; }; l.userData.line(at); beads.forEach((b, i) => { const u = (T * 0.3 + i / 5) % 1; b.position.set(...at(0.03 + 0.94 * u)); b.scale.setScalar(Math.max(0.001, power * Math.min(1, 9 * u, 9 * (1 - u)))); b.visible = power > 0.01; }); } }; return g;
 }
 /** the four jobs, each wider and heavier than the one before. Origin at the bottom */
 export const JOBS = [["LEARN THE TOOL", 2.75, 0.68], ["FIND THE DATA", 3.0, 0.78], ["FIND THE IMAGES", 3.35, 0.88], ["ARRANGE IT ALL", 3.8, 1.04]];
@@ -91,5 +91,5 @@ export function tile(icon, word, s = -1, w = 2.15) {
 /** a wall switch as tall as a house. tilt(v): 0 = off, 1 = on. Origin on the floor */
 export function wallSwitch() {
   const W = 3.9, H = 4.7, g = group(mesh(rbox(W + 0.3, H + 0.3, 0.3, 0.42, 6), mat.black(), P(0, H / 2 + 0.05, -0.32)), mesh(rbox(W, H, 0.44, 0.36, 6), mat.white(), P(0, H / 2 + 0.05, -0.1)), mesh(rbox(2.5, 3.5, 0.1, 0.16, 4), mat.black(), P(0, H / 2 + 0.05, 0.12))), r = group(mesh(rbox(2.26, 3.26, 0.62, 0.2, 5), mat.solid("#2A242E"))), say = (t, y, c, k) => { const d = decal(2.1, 1.3, (x, w, h) => print(x, t, w / 2, h / 2 + k / 2, k, { set: "head", color: c }), { ppu: 220 }); d.position.set(0, y, 0.322); r.add(d); return d; };
-  say("ON", 0.86, "#766A7C", 0.42); say("OFF", -0.68, PAL.white, 0.82); r.position.set(0, H / 2 + 0.05, 0.3); g.add(r); g.userData = { rocker: r, H, W, tilt(v) { r.rotation.x = mix(0.13, -0.13, v); } }; g.userData.tilt(0); return g;
+  say("ON", 0.86, "#766A7C", 0.42); say("OFF", -0.68, PAL.white, 0.66); r.position.set(0, H / 2 + 0.05, 0.3); g.add(r); g.userData = { rocker: r, H, W, tilt(v) { r.rotation.x = mix(0.13, -0.13, v); } }; g.userData.tilt(0); return g;
 }

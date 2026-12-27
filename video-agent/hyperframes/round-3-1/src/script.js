@@ -44,8 +44,8 @@ export const LINES = [
   ["c2", "me", "That's reverse | engineering. | Not magic. | Work you | can name.", { gap: 0.6 }],
   ["win", "me", "Old AI | wins. | The need was | there first. | Four all.", { gap: 0.6, hold: { 2: 0.35 } }],
   // the joke: half a second of silence before "magic." and after it
-  ["g2", "gamma", "I preferred | magic.", { gap: 0.85, hold: { 1: 0.42 } }],
-  ["t1", "me", "Take the AI | out of any app, | and you see | what it | really does.", { gap: 1.0 }],
+  ["g2", "gamma", "I preferred | magic.", { gap: 1.15, hold: { 1: 0.45 } }],
+  ["t1", "me", "Take the AI | out of any app, | and you see | what it | really does.", { gap: 1.6 }],
   ["next", "me", "Next round: | one switch. | AI off, | AI on.", { gap: 0.7, hold: { 3: 0.1, 5: 0.1 } }], // the last line is always called "next"
 ];
 const L = Object.fromEntries(SPOKEN.map((l) => [l.key, l]));
@@ -63,11 +63,11 @@ export const CUE = {
   titles: { IN: J("me1", 0, -0.05), DESIGN: J("me1", 5), FORAI: J("me1", 6), UX: J("me1", 12), GO: J("b1", 0, -0.3) }, // STANDARD, but GO belongs to the line after me1
   // the big plug: three strains, the snap, a second of quiet; the curtain falls; four jobs land on you; the plug goes back in
   pull: { IN: J("b1", 0, -0.3), STRAIN: [J("b1", 0, 0.32), J("b1", 1, 0.42), J("b1", 2, 0.5)], SNAP: J("b1", 2, 0.95), DROP: J("b1", 3, 0.25), NEED: J("b1", 7), MON: J("b2", 0, 0.05), HOST: J("b3", 0, 0.1), ASK: J("b3", 6), JOBS: [J("b4", 2, 0.2), J("b4", 5, 0.2), J("b4", 8, 0.2), J("b4", 10, 0.3)], KB: J("b4", 0, -0.05), FOUR: J("b5", 0), PUSH: J("b5", 2), PLUG: J("b5", 5, 0.2), PARTS: [0, 1, 2, 3, 4].map((k) => J("b6", k, 0.06)), OUT: J("c1", 0, -0.42) },
-  gap: { IN: J("c1", 0, -0.42), GAP: J("c1", 2, 0.05), AI: J("c1", 7, 0.05), SINK: J("c2", 0, -0.32), CARD: J("c2", 2, 0.06), NOT: J("c2", 3), WORK: J("c2", 5, 0.03), OUT: J("win", 0, -0.35) },
-  verdict: { IN: J("win", 0, -0.35), WIN: J("win", 0, 0.1), FLIP: J("win", 2, 0.45), ALL: J("win", 8, 0.05), OUT: J("win", -1, 0.12) }, // STANDARD: FLIP lands just after "wins"
-  over: { IN: J("win", -1, 0.12), SAY: J("g2", 0), MAGIC: J("g2", 2), STAR: J("g2", -1, 0.5), OUT: J("t1", 0, -0.35) },
+  gap: { IN: J("c1", 0, -0.42), GAP: J("c1", 2, 0.05), AI: J("c1", 7, 0.05), SINK: J("c2", 0, -0.32), CARD: J("c2", 1, 0.08), NOT: J("c2", 3), WORK: J("c2", 5, 0.03), OUT: J("win", 0, -0.35) },
+  verdict: { IN: J("win", 0, -0.35), WIN: J("win", 0, 0.1), FLIP: J("win", 2, 0.45), ALL: J("win", 8, 0.05), OUT: J("win", -1, 0.4) }, // STANDARD: FLIP lands just after "wins"
+  over: { IN: J("win", -1, 0.4), SAY: J("g2", 0), MAGIC: J("g2", 2), STAR: J("g2", -1, 0.45), OUT: J("t1", 0, -0.35) },
   apps: { IN: J("t1", 0, -0.35), PULLS: [J("t1", 2, 0.1), J("t1", 6, 0.12), J("t1", 9, 0.12), J("t1", 12, 0.12)], OUT: J("next", 0, -0.35) },
-  sw: { IN: J("next", 0, -0.35), LAND: J("next", 2, 0.15), OFF: J("next", 5, 0.06), ON: J("next", 7, 0) },
+  sw: { IN: J("next", 0, -0.35), LAND: J("next", 1, 0.12), OFF: J("next", 5, 0.06), ON: J("next", 7, 0) },
   button: { GO: CTA0, PRESS: CTA0 + 1.05 }, // STANDARD
 };
 const { hook: H, intro: I, titles: C, pull: P, gap: G, verdict: V, over: M, apps: A, sw: W, button: N } = CUE;
