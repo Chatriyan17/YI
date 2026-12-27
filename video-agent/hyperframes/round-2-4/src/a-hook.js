@@ -16,9 +16,9 @@ export function hook(scene) {
   const F = ["1", "2", "3"].map((t) => add(M.flag(t, { m: "lav" }))), r1 = add(shock(PAL.lav)), r2 = add(shock(PAL.line)), b1 = add(burst(18, 4, { size: 0.14, speed: 6, up: 3, colors: [PAL.white, PAL.lav] }));
   return { root, from: -1, to: END, shakes: [[ONE, 0.5], [PIN, 0.7], [LAND - 0.12, 0.7], [CITY[0], 0.35], [CITY[1], 0.35]], quick: [[ONE - 0.16, ONE + 0.05, 3], [PIN - 0.16, PIN + 0.05, 4]], views: p.views,
     update(now) {
-      const T = Math.min(now, STOP + 0.03), c = p.at(T), air = seg(T, DIVE - 0.02, DIVE + 0.14, E.out2) * (1 - seg(T, LAND - 0.24, LAND - 0.02, E.in2)), down = seg(T, DEEP - 0.1, DEEP + 0.35, E.sine), w = Math.sin(T * 9), lv = seg(T, DIVE + 0.1, LAND), sink = seg(T, DIVE + 0.02, DIVE + 0.42);
-      land.userData.sink(sink, 0.85 * c.pitch); sky.userData.run(T, LAND + 0.4); deep.visible = T > DEEP; if (deep.visible) deep.userData.run(T);
-      towns.userData.grow(T, CITY, c.pitch); const gone = T > DEEP ? M.near(c.d) : 0; towns.position.y = -1.6 * gone; // the big things go into the ground, the small ones will come out of it
+      const T = Math.min(now, STOP + 0.03), c = p.at(T), air = seg(T, DIVE - 0.02, DIVE + 0.14, E.out2) * (1 - seg(T, LAND - 0.24, LAND - 0.02, E.in2)), down = seg(T, DEEP - 0.1, DEEP + 0.35, E.sine), w = Math.sin(T * 9), lv = seg(T, DIVE + 0.1, LAND), sink = seg(T, DIVE - 0.1, DIVE + 0.16);
+      land.userData.dusk(0); land.userData.calm(Math.max(M.calm(T, DIVE, LAND), M.calm(T, DEEP, 99))); land.userData.sink(sink, 0.85 * c.pitch); sky.userData.run(T, LAND + 0.4); deep.visible = T > DEEP; if (deep.visible) deep.userData.run(T);
+      towns.userData.grow(T, CITY, c.pitch); const gone = seg(T, DEEP - 0.12, DEEP + 0.16, E.in2); towns.position.y = -1.6 * gone; // the big things go into the ground, the small ones will come out of it
       // Gamma stands on its country, and waves the first sentence along
       board.visible = sink < 1; board.scale.setScalar(Math.max(0.001, 1 - E.in2(sink))); board.rotation.set(-0.55, 0.06 * Math.sin(T * 1.6), 0.03 * Math.sin(T * 2.2)); board.position.y = M.TOP + 0.05 + jolt(T, 0.62, 0.35) + jolt(T, ONE, 0.2) + jolt(T, PIN, 0.3); gam.userData.float(T);
       // flags: one for the country, two for the cities
@@ -36,8 +36,8 @@ export function hook(scene) {
       pin.show(T > PIN - 0.24); pin.put(c, [px, py, pz], { s: d.s + 0.1 * air, lean: 0.1 * Math.sin(T * 2.1) + 0.16 * lead * (1 - down) - 0.12 * down, yaw: 0.1 * Math.sin(T * 1.8), k: mix(0.52, mix(0.42, 0.55, down), lv) }); pin.u.talk(T, 1);
       r2.position.set(X + c.x - 0.55 * c.k, M.TOP + 0.03, -82 + c.z + 2.5 * c.k); r2.userData.run(T, PIN, { from: 0.4 * c.k, to: 4 * c.k });
       // you: on the first letter, then in free fall, then hanging on to ChatGPT
-      const hang = down, y0 = 1.05 / 1.03, yy = mix(y0 + jolt(T, ASK, 0.5) + jolt(T, ONE, 0.6) + jolt(T, PIN, 0.6), 0, seg(T, DIVE + 0.1, LAND - 0.1)) + 3.1 * air, yx = mix(-3.05, 2.35, seg(T, DIVE + 0.1, LAND - 0.15, E.io2)), yz = mix(-0.45, 0.5, seg(T, DIVE, LAND));
-      you.put(c, [mix(yx, gx + 1.18, hang), mix(yy + jolt(T, ALL, 0.6), gy - 0.55 + 0.12 * Math.sin(T * 8), hang), mix(yz, gz + 0.5, hang)], { tilt: 0.8 }); you.u.pose(0.1 * air + 0.14 * hang, 0.1 * Math.sin(T * 5) + 0.5 * Math.sin(T * 8) * air + (0.5 + 0.25 * Math.sin(T * 7)) * hang);
+      const hang = down, y0 = 1.05 / 1.03, yy = mix(y0 + jolt(T, ASK, 0.5) + jolt(T, ONE, 0.6) + jolt(T, PIN, 0.6), 0, seg(T, DIVE + 0.1, LAND - 0.1)) + 3.1 * air, yx = mix(3.0, 2.35, seg(T, DIVE + 0.1, LAND - 0.15, E.io2)), yz = mix(-0.95, 0.5, seg(T, DIVE, LAND));
+      you.put(c, [mix(yx, gx + 1.18, hang), mix(yy * 0.92 + 0.35 * (1 - lv) + jolt(T, ALL, 0.6), gy - 0.55 + 0.12 * Math.sin(T * 8), hang), mix(yz, gz + 0.5, hang)], { tilt: 0.8 }); you.u.pose(0.1 * air + 0.14 * hang, 0.1 * Math.sin(T * 5) + 0.5 * Math.sin(T * 8) * air + (0.5 + 0.25 * Math.sin(T * 7)) * hang);
     },
   };
 }

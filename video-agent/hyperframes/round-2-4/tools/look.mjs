@@ -28,15 +28,16 @@ const { chromium } = createRequire(import.meta.url)(existsSync(root + "node_modu
 const open = async (b, pr) => { const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: pr }); const bad = new Promise((_, no) => p.on("pageerror", (e) => no(new Error("in the film: " + e.stack)))); bad.catch(() => {}); p.bad = bad; const f = `${out}page-${pr}.html`; writeFileSync(f, page(pr)); await p.goto(pathToFileURL(f).href); await Promise.race([p.waitForFunction("window.ready"), bad]); await p.evaluate("document.fonts.ready"); return p; };
 
 if (flash) {
-  const n = Math.round(DURATION * FPS), LANES = 3, size = Math.ceil(n / LANES), t0 = Date.now(), parts = [];
+  // flash 5-14 : only these film seconds, quicker while you fix something (renders/part.mp4); the whole film must pass before you deliver
+  const [f0, f1] = (what[1] || "0-9999").split("-").map(Number), n0 = Math.round(f0 * FPS), n = Math.round(Math.min(DURATION, f1) * FPS) - n0, file = what[1] ? "renders/part.mp4" : "renders/draft.mp4", LANES = 4, size = Math.ceil(n / LANES), t0 = Date.now(), parts = [];
   await Promise.all(Array.from({ length: LANES }, async (_, k) => {
     const b = await chromium.launch(), p = await open(b, 0.2), f = `${out}part-${k}.mp4`; parts[k] = f;
     const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-framerate", String(FPS), "-c:v", "mjpeg", "-i", "-", "-c:v", "libx264", "-crf", "12", "-pix_fmt", "yuv420p", "-r", String(FPS), f], { stdio: ["pipe", "inherit", "inherit"] }), end = new Promise((ok) => ff.on("close", ok));
-    for (let i = k * size; i < Math.min(n, (k + 1) * size); i += 1) { await p.evaluate((t) => go(t), i / FPS); const j = await p.screenshot({ type: "jpeg", quality: 92 }); if (!ff.stdin.write(j)) await new Promise((ok) => ff.stdin.once("drain", ok)); }
+    for (let i = k * size; i < Math.min(n, (k + 1) * size); i += 1) { await p.evaluate((t) => go(t), (i + n0) / FPS); const j = await p.screenshot({ type: "jpeg", quality: 92 }); if (!ff.stdin.write(j)) await new Promise((ok) => ff.stdin.once("drain", ok)); }
     ff.stdin.end(); await end; await b.close();
   }));
-  writeFileSync(out + "parts.txt", parts.map((f) => `file '${f}'`).join("\n")); execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", out + "parts.txt", "-c", "copy", root + "renders/draft.mp4"]);
-  console.log(`renders/draft.mp4: ${n} frames in ${((Date.now() - t0) / 60000).toFixed(1)} min`); process.exitCode = spawnSync("python3", ["tools/flash.py", "renders/draft.mp4"], { cwd: root, stdio: "inherit" }).status;
+  writeFileSync(out + "parts.txt", parts.map((f) => `file '${f}'`).join("\n")); execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", out + "parts.txt", "-c", "copy", root + file]);
+  console.log(`${file}: ${n} frames in ${((Date.now() - t0) / 60000).toFixed(1)} min`); process.exitCode = spawnSync("python3", ["tools/flash.py", file, String(f0)], { cwd: root, stdio: "inherit" }).status;
 } else {
   const times = what.flatMap((w) => { if (w === "all") return Array.from({ length: Math.ceil(DURATION) }, (_, i) => i + 0.5); if (w === "words") return SPOKEN.flatMap((l) => [l.words[0][0] + 0.1, l.words.at(-1)[1] - 0.05]); const m = w.match(/^([\d.]+)-([\d.]+)(?:\/([\d.]+))?$/); if (!m) return [+w]; const [a, b, s] = [+m[1], +m[2], +(m[3] || 0.5)]; return Array.from({ length: Math.floor((b - a) / s + 1.0001) }, (_, i) => a + i * s); }).filter((t) => t >= 0 && t < DURATION);
   const big = has("big"), per = big ? 3 : 12, cols = big ? 3 : 6, w = big ? 540 : 270, b = await chromium.launch(), p = await open(b, big ? 0.5 : 0.4), shots = [];
