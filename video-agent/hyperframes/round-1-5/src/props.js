@@ -1,5 +1,7 @@
 // What only this round has: the dare, the heavy websites, the door, coins, weather, an auto and a cab, the arrow, the date, the present.
-import { THREE, PAL, E, seg, clamp, hash, rng, mat, mesh, group, rbox, extrude, text3, decal, print, rr, card, em, cap } from "./lib.js";
+import { THREE, PAL, E, seg, clamp, hash, rng, mat, mesh, group, rbox, extrude, text3, decal, blob, print, rr, card, em, cap } from "./lib.js";
+
+import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 const at = (x, y, z = 0) => ({ x, y, z }), poly = (pts) => { const s = new THREE.Shape(); pts.forEach(([x, y], i) => (i ? s.lineTo(x, y) : s.moveTo(x, y))); s.closePath(); return s; };
 const bar = (x, a, b, w, h, c) => { rr(x, a, b, w, h, h / 2); x.fillStyle = c; x.fill(); };
@@ -40,7 +42,7 @@ export const SCREENS = {
   mapOn: (x, w, h) => SCREENS.map(x, w, h, 1),
 };
 /** one word that fills the screen of the old computer */
-export const shout = (t) => (x, w, h) => { x.fillStyle = PAL.black; x.fillRect(0, 0, w, h); const k = Math.min(0.75, (cap("head") * (w - 0.5)) / em(t, "head")); print(x, t, w / 2, h / 2 + k / 2, k, { set: "head" }); };
+export const shout = (t) => (x, w, h) => { x.fillStyle = PAL.black; x.fillRect(0, 0, w, h); const l = t.split("|"), k = Math.min(l.length > 1 ? 0.6 : 0.75, ...l.map((q) => (cap("head") * (w - 0.5)) / em(q, "head"))); l.forEach((q, i) => print(x, q, w / 2, h / 2 + k / 2 + (i - (l.length - 1) / 2) * k * 1.35, k, { set: "head" })); };
 /** a hill of coins, matt and quiet. pour(T, t): they fall into a heap at t; sag from 0 to 1 lets the top slide down. Origin on the floor */
 export function coins(n = 190, R = 1.7, H = 1.95) {
   const c = 0.36, t = 0.055, prof = [[0.0001, -t], [c - 0.02, -t], [c, -t + 0.02], [c, t - 0.02], [c - 0.02, t], [c - 0.065, t], [c - 0.085, t - 0.025], [0.0001, t - 0.025]].map((p) => new THREE.Vector2(...p)), geo = new THREE.LatheGeometry(prof, 28).toNonIndexed(), q0 = geo.attributes.position, tone = new Float32Array(q0.count * 3);
@@ -62,8 +64,8 @@ export function rainfall(n = 44, w = 9, top = 5.6) {
 /** open(p) from 0 to 1. Origin at the foot of its stick */
 export function umbrella(H = 3.7, R = 1.85) {
   const top = group(), n = 8, k = mat.black({ side: THREE.DoubleSide }), pos = [], N = 48, M = 10, dome = (u, a) => { const rr2 = R * Math.sin((u * Math.PI) / 2.15), lobe = 1 - 0.09 * u * u * Math.abs(Math.sin((a * n) / 2)) ** 0.7; return [rr2 * Math.cos(a) * lobe, 0.95 * Math.cos((u * Math.PI) / 2.15) + 0.1 * u ** 3 * Math.abs(Math.sin((a * n) / 2)), rr2 * Math.sin(a) * lobe]; };
-  for (let i = 0; i < M; i += 1) for (let j = 0; j < N; j += 1) { const a = dome(i / M, (j / N) * 2 * Math.PI), b = dome((i + 1) / M, (j / N) * 2 * Math.PI), c = dome((i + 1) / M, ((j + 1) / N) * 2 * Math.PI), d = dome(i / M, ((j + 1) / N) * 2 * Math.PI); pos.push(...a, ...c, ...b, ...a, ...d, ...c); }
-  const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.computeVertexNormals(); top.add(mesh(geo, k), mesh(new THREE.SphereGeometry(0.1, 16, 12), mat.white(), at(0, 1.0, 0))); top.position.y = H - 0.95;
+  for (let i = 0; i < M; i += 1) for (let j = 0; j < N; j += 1) { const a = dome(i / M, (j / N) * 2 * Math.PI), b = dome((i + 1) / M, (j / N) * 2 * Math.PI), c = dome((i + 1) / M, ((j + 1) / N) * 2 * Math.PI), d = dome(i / M, ((j + 1) / N) * 2 * Math.PI); pos.push(...a, ...c, ...b, ...a, ...d, ...c); } // one skin, smooth from rib to rib
+  let geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo = mergeVertices(geo, 1e-3); geo.computeVertexNormals(); top.add(mesh(geo, k), mesh(new THREE.SphereGeometry(0.1, 16, 12), mat.white(), at(0, 1.0, 0))); top.position.y = H - 0.95;
   const g = group(mesh(new THREE.CylinderGeometry(0.055, 0.055, H, 14), mat.white(), at(0, H / 2, 0)), top); g.userData = { open(p) { top.scale.set(0.12 + 0.88 * p, 1.7 - 0.7 * p, 0.12 + 0.88 * p); top.position.y = H - 0.95 * (1.7 - 0.7 * p); } }; return g;
 }
 const wheel = (R, z) => { const g = group(mesh(new THREE.CylinderGeometry(R, R, 0.26, 36).rotateX(Math.PI / 2), mat.black()), mesh(new THREE.CylinderGeometry(R * 0.55, R * 0.55, 0.3, 28).rotateX(Math.PI / 2), mat.white()), mesh(rbox(R * 0.85, 0.09, 0.34, 0.03, 2), mat.black())); g.position.z = z; return g; };
@@ -107,7 +109,7 @@ export function date() {
   return group(mesh(rbox(w, h, 0.8, 0.2, 5), mat.black(), at(0, h / 2, 0)), f, ...[-1, 1].map((s) => { const r = mesh(new THREE.TorusGeometry(0.17, 0.05, 10, 28), mat.black(), at(s * 0.95, h + 0.03, 0.1)); r.rotation.y = Math.PI / 2; return r; }));
 }
 /** a tower that carries somebody; to(h) = how high it stands */
-export function tower(w = 2.0, m = mat.white()) { const HH = 6, b = mesh(rbox(w, HH, 1.5, 0.16, 4), m, at(0, -HH / 2, 0)), t = mesh(rbox(w + 0.24, 0.22, 1.74, 0.1, 3), mat.black(), at(0, -0.1, 0)), g = group(b, t); g.userData = { to(h) { g.position.y = h; } }; return g; }
+export function tower(w = 2.0, m = mat.white()) { const b = mesh(rbox(w, 1, 1.5, 0.08, 3), m), t = mesh(rbox(w + 0.24, 0.22, 1.74, 0.1, 3), mat.black()), s = blob(w * 2.1, 2.6, 0.36), g = group(s, b, t); g.userData = { to(h, dy = 0) { g.visible = h > 0.12 && dy > -8; const k = Math.max(0.05, h - 0.1); b.scale.y = k; b.position.y = k / 2; t.position.y = h - 0.1; g.position.y = dy; s.visible = dy > -1; } }; return g; }
 
 // ------------------------------------------------------------------ the end
 /** a closed present with a question mark. lift(p) opens the lid by a finger's width. Origin on the floor */

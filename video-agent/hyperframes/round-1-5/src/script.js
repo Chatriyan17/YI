@@ -44,7 +44,7 @@ export const LINES = [
   ["win", "me", "New AI | wins. | Nobody | goes back to | the harder way.", { gap: 1.5, hold: { 2: 0.3 } }],
   ["e1", "ppt", "That's why | I have | Copilot now.", { gap: 0.6 }],
   ["e2", "pc", "Traitor.", { gap: 0.5 }],
-  ["f1", "me", "The tools | will change. | The direction | won't.", { gap: 1.25, hold: { 3: 0.35 } }],
+  ["f1", "me", "The tools | will change. | The direction | won't.", { gap: 1.95, hold: { 3: 0.35 } }],
   ["next", "me", "Next round: | what does AI | actually do | for you?", { gap: 0.85, hold: { 1: 0.15 } }], // the last line is always called "next"
 ];
 const L = Object.fromEntries(SPOKEN.map((l) => [l.key, l]));
@@ -65,7 +65,7 @@ export const CUE = {
   arrow: { IN: J("d1", 0, -0.75), LAND: J("d1", 0, 0.05), PARTS: [0, 1, 2, 3, 4].map((i) => J("d1", 1, 0.1 + i * 0.7)), COMP: J("d1", 6), DATE: J("d1", 8, 0.12), GPT: J("d1", 8, 0.5), TURN: J("d1", 9, -0.7), THERE: J("d1", 12, 0.12), OUT: J("win", 0, -0.35) },
   verdict: { IN: J("win", 0, -0.35), WIN: J("win", 0, 0.1), FLIP: J("win", 2, 0.45), OUT: J("e1", 0, -0.45) }, // STANDARD: FLIP lands just after "wins"
   traitor: { IN: J("e1", 0, -0.45), HOP: J("e1", 2), BLOCK: J("e1", 4, -0.02), TRAITOR: J("e2", 0), AWAY: J("e2", -1, 0.5), OUT: J("f1", 0, -0.3) },
-  tools: { IN: J("f1", 0, -0.3), SWAP: [0, 1, 2, 3].map((i) => J("f1", 0, 0.12) + i * (at("f1", 3) + 0.25 - J("f1", 0, 0.12)) / 3), RAM: J("f1", 6, 0.08), GIFT: J("next", 0, -0.3), LAND: J("next", 1, 0.1), WHAT: J("next", 2), DO: J("next", 6), YOU: J("next", 8, 0.05) },
+  tools: { IN: J("f1", 0, -0.3), SWAP: [0, 1, 2, 3].map((i) => J("f1", 0, 0.12) + i * (at("f1", 3) + 0.25 - J("f1", 0, 0.12)) / 3), RAM: J("f1", 6, 0.08), GIFT: J("next", 0, -0.3), LAND: J("next", 0, 0.3), WHAT: J("next", 2), DO: J("next", 6), YOU: J("next", 8, 0.05) },
   button: { GO: CTA0, PRESS: CTA0 + 1.05 }, // STANDARD
 };
 const { hook: H, intro: I, titles: C, test: X, rain: R, arrow: W, traitor: K, tools: Q, verdict: V, button: N } = CUE;
@@ -101,7 +101,7 @@ export const DOORS = () => [I.SLAM - 0.14, I.OPEN + 0.12];
 /** flags on the progress line: [word, the moment it stands on, planted at, { row: 0 high, 1 low; open: 1 = an outlined question; side: -1 = hangs to the left; becomes: [when, word] }] */
 export const FLAGS = () => [
   ["GO BACK ?", R.ZERO, X.YOU, { row: 0, open: 1, side: -1, becomes: [R.ZERO + 0.2, "0 OF 2"] }], ["30 NOV 2022", W.DATE, W.DATE, { row: 0 }],
-  ["WHO WINS ?", V.FLIP, C.UX, { row: 1, open: 1, side: -1, becomes: [V.FLIP + 0.2, "NEW AI"] }], ["NEXT ?", DURATION - 0.6, J("next", 0), { row: 0, side: -1 }],
+  ["WHO WINS ?", V.FLIP, C.UX, { row: 1, open: 1, side: -1, becomes: [V.FLIP + 0.2, "NEW AI"] }], ["NEXT ?", DURATION - 0.6, J("next", 0), { row: 1, side: -1 }],
 ];
 
 /** STANDARD: the whole mix sits this much lower in the render, so nothing clips; tools/finish.mjs brings it back up behind a limiter */

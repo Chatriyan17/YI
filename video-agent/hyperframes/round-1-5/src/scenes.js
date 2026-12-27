@@ -13,7 +13,7 @@ import * as O from "./objects.js";
 
 export const SCENES = [
   hook, intro, titles, test, rain, arrow,
-  verdict({ won: [O.claude, O.chatgpt], lost: [O.computer, O.powerpoint], before: [1, 3], after: [1, 4], x: 185 }),
+  verdict({ won: [O.claude, O.chatgpt], lost: [O.computer, O.powerpoint], before: [1, 3], after: [1, 4], x: 185, k: 0.3 }),
   traitor, tools,
   button([O.powerpoint, O.chatgpt, O.computer, O.claude], { x: 274 }),
 ];
