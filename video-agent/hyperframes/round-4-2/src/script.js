@@ -60,7 +60,7 @@ export const CUE = {
   intro: { SLAM: J("stop", 0, 0.38), OPEN: J("me1", 0, -0.05) }, // STANDARD
   titles: { IN: J("me1", 0, -0.05), DESIGN: J("me1", 5), FORAI: J("me1", 6), UX: J("me1", 12), GO: J("b1", 0, -0.3) }, // STANDARD, but GO belongs to the line after me1
   // the scale: every moment something lands in a pan or leaves it
-  scale: { IN: J("b1", 0, -0.3), PINS: J("b1", 1, 0.1), THINK: J("b1", 5, 0.12), TAPS: Array.from({ length: 12 }, (_, i) => J("b1", 5, 0.55) + 0.07 * i), DOING: J("b1", 7, 0.12),
+  scale: { IN: J("b1", 0, -0.3), PINS: J("b1", 2, 0.1), THINK: J("b1", 5, 0.12), TAPS: Array.from({ length: 12 }, (_, i) => J("b1", 5, 0.55) + 0.07 * i), DOING: J("b1", 7, 0.12),
     GAMMA: J("b2", 0), W1: J("b2", 1, 0.05), W2: J("b2", 3, 0.05), T1: J("b2", 6, 0.05), T2: J("b2", 7, 0.12), PAGES: J("b3", 0), LENS: J("b3", 3), THEY: J("b4", 0),
     FOLD: J("c1", 0), CHECK: J("c1", 4, 0.12), CARD: J("c1", 5), LIGHT: J("c2", 0), HELP: J("c2", 6),
     CLEAR: J("d1", 0, -0.35), PPT: J("d1", 0, 0.12), TAP1: J("d1", 3, 0.15), TAP2: J("d1", 4, 0.15), F1: J("d1", 5, 0.12), F2: J("d1", 6, 0.12),
@@ -101,7 +101,7 @@ export const HEADS = () => [
 export const DOORS = () => [I.SLAM - 0.14, I.OPEN + 0.12];
 /** flags on the progress line: [word, the moment it stands on, planted at, { row: 0 high, 1 low; open: 1 = an outlined question; side: -1 = hangs to the left; becomes: [when, word] }] */
 export const FLAGS = () => [
-  ["STILL TIRED ?", S.CHECK, J("a2", 4), { row: 1, open: 1, becomes: [S.CHECK + 0.1, "CHECKING"] }], ["THINKING", S.THINK, S.THINK, { row: 0 }], ["DOING", S.DOING, S.DOING, { row: 1 }],
+  ["STILL TIRED ?", S.CHECK, J("a2", 4), { row: 1, open: 1, becomes: [S.CHECK + 0.1, "CHECKING"] }], ["THINKING", S.THINK, S.THINK, { row: 0, side: -1 }], ["DOING", S.DOING, S.DOING, { row: 0 }],
   ["2 TAPS", S.F2, S.F2, { row: 0 }], ["12 WORDS", S.WORDS[11], S.WORDS[11], { row: 1 }], ["7 : 5", V.FLIP, V.FLIP + 0.1, { row: 0 }], ["NEXT ?", DURATION - 0.6, J("next", 0), { row: 1, side: -1 }],
 ];
 

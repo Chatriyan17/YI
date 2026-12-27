@@ -3,6 +3,9 @@ import { hook } from "./a-hook.js";
 import { intro } from "./b-doors.js";
 import { titles } from "./c-titles.js";
 import { scale } from "./d-scale.js";
+import { hurt } from "./e-hurt.js";
+import { airport } from "./f-airport.js";
+import { pitch } from "./g-pitch.js";
 import { travel } from "./t-travel.js";
 import { verdict } from "./y-verdict.js";
 import { button } from "./z-button.js";
@@ -13,6 +16,7 @@ const turnBack = (f) => (...a) => { const s = f(...a); s.views = s.views.map(([t
 export const SCENES = [
   hook, intro, turnBack(titles), scale,
   verdict({ won: [O.keyboard, O.powerpoint], lost: [O.chatgpt, O.gamma], before: [6, 5], after: [7, 5], x: 128, apart: [2.4, 1.0], away: [1.0, 2.3] }),
+  hurt, airport, pitch,
   button([O.powerpoint, O.chatgpt, O.keyboard, O.gamma, O.computer], { x: 222 }),
   travel(),
 ];

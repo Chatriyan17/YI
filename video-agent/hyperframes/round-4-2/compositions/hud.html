@@ -5,7 +5,7 @@
       #hud { position: absolute; inset: 0; font-family: "Gantari", sans-serif; font-weight: 900; color: #0B090B; }
       #hud .fog { position: absolute; left: 0; right: 0; top: 1096px; bottom: 0; background-color: #F7E8D5; -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0.5) 80px, #000 170px); mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0.5) 80px, #000 170px); }
       #hud .head, #hud .in { position: absolute; left: 0; top: 0; width: 1080px; height: 560px; }
-      #hud .one { position: absolute; left: 0; width: 1080px; text-align: center; line-height: 0.72; letter-spacing: -0.022em; white-space: nowrap; -webkit-text-stroke: 3.4px #0B090B; paint-order: stroke fill; }
+      #hud .one { text-shadow: 9.0px 0.0px 0 #F7E8D5, 8.3px 3.4px 0 #F7E8D5, 6.4px 6.4px 0 #F7E8D5, 3.4px 8.3px 0 #F7E8D5, 0.0px 9.0px 0 #F7E8D5, -3.4px 8.3px 0 #F7E8D5, -6.4px 6.4px 0 #F7E8D5, -8.3px 3.4px 0 #F7E8D5, -9.0px 0.0px 0 #F7E8D5, -8.3px -3.4px 0 #F7E8D5, -6.4px -6.4px 0 #F7E8D5, -3.4px -8.3px 0 #F7E8D5, -0.0px -9.0px 0 #F7E8D5, 3.4px -8.3px 0 #F7E8D5, 6.4px -6.4px 0 #F7E8D5, 8.3px -3.4px 0 #F7E8D5; /* a sand-coloured edge: the black line stays readable in front of a black thing */ position: absolute; left: 0; width: 1080px; text-align: center; line-height: 0.72; letter-spacing: -0.022em; white-space: nowrap; -webkit-text-stroke: 3.4px #0B090B; paint-order: stroke fill; }
       #hud .two { position: absolute; left: 0; top: 362px; width: 1080px; text-align: center; opacity: 0; }
       #hud .two span { display: inline-block; padding: 0 28px; border-radius: 15px; background: #0B090B; color: #FFFFFF; letter-spacing: -0.008em; white-space: nowrap; -webkit-text-stroke: 2.6px #FFFFFF; paint-order: stroke fill; }
       #hud .bar { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
@@ -43,8 +43,8 @@
     <div class="bar" id="bar">
       <div class="rail"></div><div class="fill" id="fill"></div><div class="ticks"><i style="left:-1px"></i><i style="left:46px"></i><i style="left:94px"></i><i style="left:141px"></i><i style="left:188px"></i><i style="left:236px"></i><i style="left:283px"></i><i style="left:331px"></i><i style="left:378px"></i><i style="left:425px"></i><i style="left:473px"></i><i style="left:520px"></i><i style="left:567px"></i><i style="left:615px"></i><i style="left:662px"></i></div>
       <div class="flag right" id="f0" style="left:489px;top:1322px;height:54px"><span class="box" id="fa0">STILL TIRED ?</span><span class="cloth" id="fb0">CHECKING</span></div>
-      <div class="flag right" id="f1" style="left:382px;top:1278px;height:98px"><span class="cloth" id="fa1">THINKING</span></div>
-      <div class="flag right" id="f2" style="left:397px;top:1322px;height:54px"><span class="cloth" id="fa2">DOING</span></div>
+      <div class="flag left" id="f1" style="left:382px;top:1278px;height:98px"><span class="cloth" id="fa1">THINKING</span></div>
+      <div class="flag right" id="f2" style="left:397px;top:1278px;height:98px"><span class="cloth" id="fa2">DOING</span></div>
       <div class="flag right" id="f3" style="left:589px;top:1278px;height:98px"><span class="cloth" id="fa3">2 TAPS</span></div>
       <div class="flag right" id="f4" style="left:642px;top:1322px;height:54px"><span class="cloth" id="fa4">12 WORDS</span></div>
       <div class="flag right" id="f5" style="left:741px;top:1278px;height:98px"><span class="cloth" id="fa5">7 : 5</span></div>
