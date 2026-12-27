@@ -9,3 +9,4 @@
 - Rebuilt after looking: the dinner shot (the scoreboard falls over, so the cup stands free), the flights between the sets (fuller), the steam.
 - Lines, facts, winner, measure and score are as in the script. No voices and no music yet: the timing is estimated.
 - Fixed in this copy of the kit: the 1 on the cup (`trophy()` in `src/objects.js`) sank into the cup, so it sits 0.08 further out.
+- Pictures (`tools/look.mjs same`): 391 compared in each finished file, both SAME as the project.
