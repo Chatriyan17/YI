@@ -1,0 +1,112 @@
+<!-- built by tools/build.mjs from src/script.js: edit that, not this -->
+<template id="hud-template">
+  <div id="hud" data-composition-id="hud" data-start="0" data-duration="74.033" data-width="1080" data-height="1920">
+    <style>
+      #hud { position: absolute; inset: 0; font-family: "Gantari", sans-serif; font-weight: 900; color: #0B090B; }
+      #hud .fog { position: absolute; left: 0; right: 0; top: 1096px; bottom: 0; background-color: #F7E8D5; -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0.5) 80px, #000 170px); mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0.5) 80px, #000 170px); }
+      #hud .head, #hud .in { position: absolute; left: 0; top: 0; width: 1080px; height: 560px; }
+      #hud .one { position: absolute; left: 0; width: 1080px; text-align: center; line-height: 0.72; letter-spacing: -0.022em; white-space: nowrap; -webkit-text-stroke: 3.4px #0B090B; paint-order: stroke fill; }
+      #hud .two { position: absolute; left: 0; top: 362px; width: 1080px; text-align: center; opacity: 0; }
+      #hud .two span { display: inline-block; padding: 0 28px; border-radius: 15px; background: #0B090B; color: #FFFFFF; letter-spacing: -0.008em; white-space: nowrap; -webkit-text-stroke: 2.6px #FFFFFF; paint-order: stroke fill; }
+      #hud .bar { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      #hud .rail, #hud .fill { position: absolute; left: 192px; top: 1374px; width: 696px; height: 8px; border-radius: 4px; background: #D9C4AB; }
+      #hud .fill { background: #0B090B; transform-origin: 0 50%; }
+      #hud .knob { position: absolute; left: 175px; top: 1361px; width: 34px; height: 34px; border-radius: 17px; border: 7px solid #0B090B; background: #F7E8D5; }
+      #hud .ticks { position: absolute; left: 192px; top: 1392px; } #hud .ticks i { position: absolute; top: 0; width: 3px; height: 9px; background: #D9C4AB; }
+      #hud .time { position: absolute; left: 192px; top: 1412px; font: 700 26px/34px "JetBrains Mono", monospace; } #hud .time span { color: #6d6259; }
+      #hud .name { position: absolute; right: 192px; top: 1412px; font-size: 30px; line-height: 34px; letter-spacing: -0.01em; }
+      #hud .flag { position: absolute; width: 4px; background: #0B090B; transform-origin: 50% 100%; }
+      #hud .flag span { position: absolute; top: 0; height: 36px; white-space: nowrap; } #hud .right span { left: 0; } #hud .left span { right: 0; }
+      #hud .cloth { padding: 0 22px 0 11px; font: 700 21px/36px "JetBrains Mono", monospace; background: #0B090B; color: #FFFFFF; clip-path: polygon(0 0, 100% 0, calc(100% - 11px) 50%, 100% 100%, 0 100%); } #hud .left .cloth { padding: 0 11px 0 22px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 11px 50%); }
+      #hud .box { padding: 0 10px; font-size: 22px; line-height: 30px; border: 3px solid #0B090B; border-radius: 4px; background: #F7E8D5; }
+    </style>
+    <div class="fog" id="fog"></div>
+      <div class="head clip" id="h0" data-start="0" data-duration="3.613" data-track-index="0"><div class="in" id="n0"><div class="one" id="o0" style="font-size:148px;top:265.7px">ADD AI</div><div class="two" id="t0-0"><span style="font-size:106px;height:119px;line-height:119px">10 SECONDS</span></div></div></div>
+      <div class="head clip" id="h1" data-start="3.613" data-duration="4.995" data-track-index="0"><div class="in" id="n1"><div class="one" id="o1" style="font-size:148px;top:265.7px">ADD AI</div><div class="two" id="t1-0"><span style="font-size:88px;height:107px;line-height:107px">A CHATBOT</span></div><div class="two" id="t1-1"><span style="font-size:88px;height:107px;line-height:107px">A ROBOT</span></div><div class="two" id="t1-2"><span style="font-size:88px;height:107px;line-height:107px">ROBOT + CHAT</span></div></div></div>
+      <div class="head clip" id="h2" data-start="8.608" data-duration="1.978" data-track-index="0"><div class="in" id="n2"><div class="one" id="o2" style="font-size:148px;top:265.7px">ALL OF IT</div><div class="two" id="t2-0"><span style="font-size:106px;height:119px;line-height:119px">RANDOM</span></div></div></div>
+      <div class="head clip" id="h3" data-start="10.586" data-duration="2.17" data-track-index="0"><div class="in" id="n3"><div class="one" id="o3" style="font-size:105px;top:281.2px">WHAT COMES</div><div class="two" id="t3-0"><span style="font-size:106px;height:119px;line-height:119px">FIRST ?</span></div></div></div>
+      <div class="head clip" id="h5" data-start="14.731" data-duration="5.55" data-track-index="0"><div class="in" id="n5"><div class="one" id="o5" style="font-size:124px;top:274.4px">CHATRIYAN</div><div class="two" id="t5-0"><span style="font-size:86px;height:105px;line-height:105px">DESIGN FOR AI</span></div><div class="two" id="t5-1"><span style="font-size:86px;height:105px;line-height:105px">ON UXPLAINED</span></div></div></div>
+      <div class="head clip" id="h6" data-start="20.281" data-duration="5.7" data-track-index="0"><div class="in" id="n6"><div class="one" id="o6" style="font-size:148px;top:265.7px">4 STEPS</div><div class="two" id="t6-0"><span style="font-size:106px;height:119px;line-height:119px">1 SERVICE</span></div></div></div>
+      <div class="head clip" id="h7" data-start="25.981" data-duration="5.715" data-track-index="0"><div class="in" id="n7"><div class="one" id="o7" style="font-size:148px;top:265.7px">4 STEPS</div><div class="two" id="t7-0"><span style="font-size:106px;height:119px;line-height:119px">2 WORK</span></div></div></div>
+      <div class="head clip" id="h8" data-start="31.696" data-duration="6.638" data-track-index="0"><div class="in" id="n8"><div class="one" id="o8" style="font-size:148px;top:265.7px">4 STEPS</div><div class="two" id="t8-0"><span style="font-size:106px;height:119px;line-height:119px">3 AI</span></div></div></div>
+      <div class="head clip" id="h9" data-start="38.334" data-duration="1.65" data-track-index="0"><div class="in" id="n9"><div class="one" id="o9" style="font-size:148px;top:265.7px">YOU</div><div class="two" id="t9-0"><span style="font-size:106px;height:119px;line-height:119px">CHECK IT</span></div></div></div>
+      <div class="head clip" id="h10" data-start="39.984" data-duration="4.035" data-track-index="0"><div class="in" id="n10"><div class="one" id="o10" style="font-size:148px;top:265.7px">LIGHTER ?</div><div class="two" id="t10-0"><span style="font-size:106px;height:119px;line-height:119px">+ CHECKING</span></div><div class="two" id="t10-1"><span style="font-size:106px;height:119px;line-height:119px">KEEP IT</span></div></div></div>
+      <div class="head clip" id="h11" data-start="44.019" data-duration="5.865" data-track-index="0"><div class="in" id="n11"><div class="one" id="o11" style="font-size:148px;top:265.7px">4 DESIGN</div><div class="two" id="t11-0"><span style="font-size:106px;height:119px;line-height:119px">SO PEOPLE</span></div><div class="two" id="t11-1"><span style="font-size:106px;height:119px;line-height:119px">FIND IT</span></div><div class="two" id="t11-2"><span style="font-size:106px;height:119px;line-height:119px">USE IT</span></div><div class="two" id="t11-3"><span style="font-size:106px;height:119px;line-height:119px">TRUST IT</span></div></div></div>
+      <div class="head clip" id="h12" data-start="49.884" data-duration="2.532" data-track-index="0"><div class="in" id="n12"><div class="one" id="o12" style="font-size:148px;top:265.7px">4 STEPS</div><div class="two" id="t12-0"><span style="font-size:72px;height:96px;line-height:96px">THE FRAMEWORK</span></div></div></div>
+      <div class="head clip" id="h13" data-start="52.416" data-duration="1.475" data-track-index="0"><div class="in" id="n13"><div class="one" id="o13" style="font-size:148px;top:265.7px">OLD AI</div><div class="two" id="t13-0"><span style="font-size:106px;height:119px;line-height:119px">FOUND IT</span></div></div></div>
+      <div class="head clip" id="h14" data-start="53.891" data-duration="1.53" data-track-index="0"><div class="in" id="n14"><div class="one" id="o14" style="font-size:148px;top:265.7px">NEW AI</div><div class="two" id="t14-0"><span style="font-size:87px;height:106px;line-height:106px">TOOK IT AWAY</span></div></div></div>
+      <div class="head clip" id="h15" data-start="55.421" data-duration="4.655" data-track-index="0"><div class="in" id="n15"><div class="one" id="o15" style="font-size:148px;top:265.7px">YOU</div><div class="two" id="t15-0"><span style="font-size:106px;height:119px;line-height:119px">DESIGN IT</span></div><div class="two" id="t15-1"><span style="font-size:106px;height:119px;line-height:119px">WIN</span></div></div></div>
+      <div class="head clip" id="h16" data-start="60.076" data-duration="2.045" data-track-index="0"><div class="in" id="n16"><div class="one" id="o16" style="font-size:148px;top:265.7px">BUT MY</div><div class="two" id="t16-0"><span style="font-size:106px;height:119px;line-height:119px">CHATBOT ?</span></div></div></div>
+      <div class="head clip" id="h17" data-start="62.121" data-duration="2.262" data-track-index="0"><div class="in" id="n17"><div class="one" id="o17" style="font-size:118px;top:276.5px">START WITH</div><div class="two" id="t17-0"><span style="font-size:101px;height:115px;line-height:115px">THE SERVICE</span></div></div></div>
+      <div class="head clip" id="h18" data-start="64.383" data-duration="2.276" data-track-index="0"><div class="in" id="n18"><div class="one" id="o18" style="font-size:148px;top:265.7px">NEVER</div><div class="two" id="t18-0"><span style="font-size:105px;height:118px;line-height:118px">WITH THE AI</span></div></div></div>
+      <div class="head clip" id="h19" data-start="66.659" data-duration="4.685" data-track-index="0"><div class="in" id="n19"><div class="one" id="o19" style="font-size:111px;top:279.0px">NEXT ROUND</div><div class="two" id="t19-0"><span style="font-size:76px;height:99px;line-height:99px">GAMMA: 4 STEPS</span></div><div class="two" id="t19-1"><span style="font-size:76px;height:99px;line-height:99px">WILL IT PASS ?</span></div></div></div>
+      <div class="head clip" id="h20" data-start="71.344" data-duration="2.689" data-track-index="0"><div class="in" id="n20"><div class="one" id="o20" style="font-size:125px;top:274.0px">DON&#8217;T MISS</div><div class="two" id="t20-0"><span style="font-size:74px;height:97px;line-height:97px">THE NEXT ROUND</span></div></div></div>
+    <div class="bar" id="bar">
+      <div class="rail"></div><div class="fill" id="fill"></div><div class="ticks"><i style="left:-1px"></i><i style="left:46px"></i><i style="left:93px"></i><i style="left:140px"></i><i style="left:187px"></i><i style="left:234px"></i><i style="left:281px"></i><i style="left:328px"></i><i style="left:375px"></i><i style="left:422px"></i><i style="left:469px"></i><i style="left:516px"></i><i style="left:563px"></i><i style="left:610px"></i><i style="left:657px"></i></div>
+      <div class="flag left" id="f0" style="left:398px;top:1322px;height:54px"><span class="box" id="fa0">FIRST ?</span><span class="cloth" id="fb0">SERVICE</span></div>
+      <div class="flag right" id="f1" style="left:440px;top:1278px;height:98px"><span class="cloth" id="fa1">WORK</span></div>
+      <div class="flag right" id="f2" style="left:493px;top:1322px;height:54px"><span class="cloth" id="fa2">AI</span></div>
+      <div class="flag right" id="f3" style="left:609px;top:1278px;height:98px"><span class="cloth" id="fa3">DESIGN</span></div>
+      <div class="flag right" id="f4" style="left:743px;top:1322px;height:54px"><span class="cloth" id="fa4">YOU</span></div>
+      <div class="flag left" id="f5" style="left:882px;top:1278px;height:98px"><span class="cloth" id="fa5">NEXT ?</span></div>
+      <div class="knob" id="knob"></div>
+      <div class="time"><b id="now">0:00</b><span> / 1:14</span></div><div class="name" id="name">UXplained</div>
+    </div>
+    <script>
+      (function () {
+        var tl = gsap.timeline({ paused: true }), id = "#hud #", D = 74.033;
+        // [headline, from, to, small size, when each second line comes]
+        [
+      [0, 0, 3.613, 0.588, [2.348]],
+      [1, 3.613, 8.608, 0.588, [3.913, 4.916, 6.538]],
+      [2, 8.608, 10.586, 0.588, [9.428]],
+      [3, 10.586, 12.756, 0.829, [11.364]],
+      [5, 14.731, 20.281, 0.702, [16.226, 18.799]],
+      [6, 20.281, 25.981, 0.588, [22.463]],
+      [7, 25.981, 31.696, 0.588, [27.011]],
+      [8, 31.696, 38.334, 0.588, [33.011]],
+      [9, 38.334, 39.984, 0.588, [38.634]],
+      [10, 39.984, 44.019, 0.588, [40.702, 42.784]],
+      [11, 44.019, 49.884, 0.588, [45.644, 46.452, 47.507, 48.441]],
+      [12, 49.884, 52.416, 0.588, [50.206]],
+      [13, 52.416, 53.891, 0.588, [52.716]],
+      [14, 53.891, 55.421, 0.588, [54.191]],
+      [15, 55.421, 60.076, 0.588, [55.876, 58.508]],
+      [16, 60.076, 62.121, 0.588, [60.484]],
+      [17, 62.121, 64.383, 0.737, [63.088]],
+      [18, 64.383, 66.659, 0.588, [64.706]],
+      [19, 66.659, 71.344, 0.784, [67.557, 70.024]],
+      [20, 71.344, 74.033, 0.696, [71.724]],
+        ].forEach(function (h) {
+          var one = id + "o" + h[0], two = id + "t" + h[0] + "-";
+          if (h[1] > 0) tl.fromTo(id + "n" + h[0], { opacity: 0 }, { opacity: 1, duration: 0.066, ease: "none" }, h[1]);
+          tl.fromTo(one, { y: 74, scale: h[1] > 0 ? 0.9 : 1 }, { y: 68, scale: 1, duration: 0.16, ease: "power3.out" }, h[1]);
+          tl.to(one, { y: 0, scale: h[3], duration: 0.2, ease: "power4.out" }, h[4][0]);
+          h[4].forEach(function (t, k) {
+            tl.fromTo(two + k, { y: k ? 16 : 52, opacity: 0 }, { y: 0, opacity: 1, duration: k ? 0.1 : 0.16, ease: "power3.out" }, t);
+            if (h[4][k + 1]) tl.set(two + k, { opacity: 0 }, h[4][k + 1]);
+          });
+          if (h[2] < D) tl.to(id + "n" + h[0], { opacity: 0, duration: 0.066, ease: "none" }, h[2] - 0.066);
+        });
+        tl.fromTo(id + "fill", { scaleX: 0 }, { scaleX: 1, duration: D, ease: "none" }, 0).fromTo(id + "knob", { x: 0 }, { x: 696, duration: D, ease: "none" }, 0);
+        for (var s = 1; s < D; s += 1) tl.set(id + "now", { textContent: Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2) }, s);
+        // [flag, planted at, turns into its answer at]
+        [
+      [0, 11.091, 21.979],
+      [1, 26.331, 0],
+      [2, 32.046, 0],
+      [3, 44.369, 0],
+      [4, 58.558, 0],
+      [5, 66.709, 0],
+        ].forEach(function (p) {
+          tl.fromTo(id + "f" + p[0], { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, duration: 0.26, ease: "back.out(2.2)" }, p[1]);
+          if (p[2]) tl.fromTo(id + "fb" + p[0], { autoAlpha: 0 }, { autoAlpha: 0, duration: 0.01 }, 0).set(id + "fa" + p[0], { autoAlpha: 0 }, p[2]).set(id + "fb" + p[0], { autoAlpha: 1 }, p[2]).fromTo(id + "fb" + p[0], { scale: 1.4 }, { scale: 1, duration: 0.24, ease: "back.out(2)" }, p[2]);
+        });
+        // the doors of the intro cover everything
+        tl.to([id + "fog", id + "bar"], { opacity: 0, duration: 0.1, ease: "none" }, 12.696).to([id + "fog", id + "bar"], { opacity: 1, duration: 0.2, ease: "none" }, 14.671);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["hud"] = tl;
+      })();
+    </script>
+  </div>
+</template>
