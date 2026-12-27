@@ -67,7 +67,7 @@ export const CUE = {
   verdict: { IN: J("win", 0, -0.35), WIN: J("win", 0, 0.1), FLIP: J("win", 2, 0.45), ALL: J("win", 8, 0.05), OUT: J("win", -1, 0.4) }, // STANDARD: FLIP lands just after "wins"
   over: { IN: J("win", -1, 0.4), SAY: J("g2", 0), MAGIC: J("g2", 2), STAR: J("g2", -1, 0.45), OUT: J("t1", 0, -0.35) },
   apps: { IN: J("t1", 0, -0.35), PULLS: [J("t1", 2, 0.1), J("t1", 6, 0.12), J("t1", 9, 0.12), J("t1", 12, 0.12)], OUT: J("next", 0, -0.35) },
-  sw: { IN: J("next", 0, -0.35), LAND: J("next", 1, 0.12), OFF: J("next", 5, 0.06), ON: J("next", 7, 0) },
+  sw: { IN: J("next", 0, -0.35), LAND: J("next", 0, 0.14), OFF: J("next", 5, 0.06), ON: J("next", 7, 0) },
   button: { GO: CTA0, PRESS: CTA0 + 1.05 }, // STANDARD
 };
 const { hook: H, intro: I, titles: C, pull: P, gap: G, verdict: V, over: M, apps: A, sw: W, button: N } = CUE;

@@ -16,7 +16,7 @@ export function gap(scene, { cam }) {
   return { root, from: IN - 0.1, to: OUT + 0.3, shakes: [[AI + 0.3, 0.4], [CARD, 0.6]], quick: [[CARD - 0.2, CARD + 0.03, 3]],
     views: [[IN + 0.42, { look: [B[0] - 0.2, 1.65, B[2]], d: 33, yaw: 0.14, pitch: 0.08 }, E.io4], [AI, { look: [B[0] - 0.2, 1.7, B[2]], d: 32, yaw: 0.0, pitch: 0.09 }, E.sine], [SINK, { look: [B[0] - 0.2, 1.75, B[2]], d: 31.5, yaw: -0.08, pitch: 0.09 }, E.sine], [CARD - 0.1, { look: [B[0] - 0.3, 2.35, B[2] + 1], d: 32, yaw: -0.08, pitch: 0.08 }, E.io2], [OUT, { look: [B[0] - 0.3, 2.35, B[2] + 1], d: 30.5, yaw: 0.08, pitch: 0.09 }, E.sine]],
     update(T) {
-      const go = seg(T, OUT - 0.3, OUT - 0.02, E.in3), sink = seg(T, SINK, SINK + 0.42, E.in3), L0 = IN + 0.4; pile.position.set(B[0], -8.5 * sink, B[2]); pile.visible = sink < 1; root.position.y = -9 * go;
+      const go = seg(T, OUT - 0.3, OUT - 0.02, E.in3), sink = seg(T, SINK + 0.05, SINK + 0.42, E.in3), L0 = IN + 0.4; pile.position.set(B[0], -8.5 * sink, B[2]); pile.visible = sink < 1; root.position.y = -9 * go;
       let y = 0; jobs.forEach((o, i) => { const at = L0 + 0.07 * i, d = drop(T, at, 6, { fall: 0.24, bounce: 0.05 }); o.visible = T > at - 0.24; o.position.set(LX + (i % 2 ? 0.05 : -0.05), y + d.y, 0); o.scale.set(KJ, KJ * (1 + 0.5 * d.s), KJ); y += (JOBS[i][2] + 0.012) * KJ; });
       const od = drop(T, L0 + 0.16, 5, { fall: 0.24, bounce: 0.05 }); one.visible = T > L0 - 0.08; one.position.set(RX, od.y, 0); sh1.position.set(LX, 0.012, 0.15); sh2.position.set(RX, 0.012, 0.15); [[w1, LX, 0], [w2, RX, 0.08]].forEach(([l, x, dt]) => { size(l, pop(T, L0 + 0.25 + dt)); l.position.set(x, -0.3, 1.5); face(l, cam); });
       // the tape goes up, and the gap fills
