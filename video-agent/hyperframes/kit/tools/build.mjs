@@ -104,28 +104,33 @@ const lin = (h) => [1, 3, 5].map((i) => { const c = parseInt(h.slice(i, i + 2), 
 // a sand-coloured edge round the headline's first line, so it stays readable in front of black things: export const EDGE = true in src/script.js (round 4.2; not for a film with dusk)
 const EDGE = SCRIPT.EDGE ? `text-shadow: ${Array.from({ length: 16 }, (_, i) => `${(9 * Math.cos((i * Math.PI) / 8)).toFixed(1)}px ${(9 * Math.sin((i * Math.PI) / 8)).toFixed(1)}px 0 ${C.cream}`).join(", ")}; ` : "";
 const night = !SCRIPT.dusk ? [] : Array.from({ length: Math.floor(DURATION * 15) }, (_, i) => [i / 15, SCRIPT.dusk(i / 15)]).filter(([, v], i, a) => !i || v !== a[i - 1][1] || (a[i + 1] && v !== a[i + 1][1])).map(([t, v]) => `[${f(t)}, "${shade(v)}"]`);
+// when the space gets really dark, headline and progress line turn light: at every moment the ink that reads better on its colour (round 4.4)
+const lum = (h) => lin(h).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0.05), dark = (t) => (lum(shade(SCRIPT.dusk(t))) ** 2 < lum(C.cream) * lum(C.black) ? 1 : 0);
+const INK = [{ "--ink": C.black, "--paper": C.white, "--space": C.cream, "--rail": C.sand, "--total": SCRIPT.dusk ? "#39312a" : "#6d6259", "--edge": "rgba(247, 232, 213, 0)", "--halo": "rgba(30, 20, 28, 0)" },
+  { "--ink": C.cream, "--paper": C.black, "--space": SCRIPT.NIGHT, "--rail": "#7E6C74", "--total": "#CDBFB5", "--edge": "rgba(247, 232, 213, 1)", "--halo": "rgba(30, 20, 28, 0.75)" }];
+const inks = !SCRIPT.dusk ? [[0, 0]] : Array.from({ length: Math.floor(DURATION * 30) }, (_, i) => [i / 30, dark(i / 30)]).filter(([, v], i, a) => !i || v !== a[i - 1][1]);
 const ticks = Array.from({ length: Math.floor(DURATION / 5) + 1 }, (_, i) => `<i style="left:${px(i * 5) - X0 - 1}px"></i>`).join("");
 writeFileSync(root + "compositions/hud.html", `<!-- built by tools/build.mjs from src/script.js: edit that, not this -->
 <template id="hud-template">
   <div id="hud" data-composition-id="hud" data-start="0" data-duration="${f(DURATION)}" data-width="1080" data-height="1920">
     <style>
-      #hud { position: absolute; inset: 0; font-family: "Gantari", sans-serif; font-weight: 900; color: ${C.black}; }
+      #hud { position: absolute; inset: 0; font-family: "Gantari", sans-serif; font-weight: 900; color: var(--ink); ${Object.entries(INK[inks[0][1]]).map(([k, v]) => `${k}: ${v};`).join(" ")} }
       #hud .fog { position: absolute; left: 0; right: 0; top: 1096px; bottom: 0; background-color: ${SCRIPT.dusk ? shade(SCRIPT.dusk(0)) : C.cream}; -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0.5) 80px, #000 170px); mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0.5) 80px, #000 170px); }
       #hud .head, #hud .in { position: absolute; left: 0; top: 0; width: 1080px; height: 560px; }
-      #hud .one { ${EDGE}position: absolute; left: 0; width: 1080px; text-align: center; line-height: 0.72; letter-spacing: -0.022em; white-space: nowrap; -webkit-text-stroke: 3.4px ${C.black}; paint-order: stroke fill; }
+      #hud .one { ${EDGE || (SCRIPT.dusk ? "text-shadow: 0 0 26px var(--halo), 0 0 8px var(--halo); " : "")}position: absolute; left: 0; width: 1080px; text-align: center; line-height: 0.72; letter-spacing: -0.022em; white-space: nowrap; -webkit-text-stroke: 3.4px var(--ink); paint-order: stroke fill; }
       #hud .two { position: absolute; left: 0; top: 362px; width: 1080px; text-align: center; opacity: 0; }
-      #hud .two span { display: inline-block; padding: 0 28px; border-radius: 15px; background: ${C.black}; color: ${C.white}; letter-spacing: -0.008em; white-space: nowrap; -webkit-text-stroke: 2.6px ${C.white}; paint-order: stroke fill; }
+      #hud .two span { display: inline-block; padding: 0 28px; border-radius: 15px; background: ${C.black}; ${SCRIPT.dusk ? "box-shadow: 0 0 0 4px var(--edge); " : ""}color: ${C.white}; letter-spacing: -0.008em; white-space: nowrap; -webkit-text-stroke: 2.6px ${C.white}; paint-order: stroke fill; }
       #hud .bar { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
-      #hud .rail, #hud .fill { position: absolute; left: ${X0}px; top: 1374px; width: ${BOX}px; height: 8px; border-radius: 4px; background: ${C.sand}; }
-      #hud .fill { background: ${C.black}; transform-origin: 0 50%; }
-      #hud .knob { position: absolute; left: ${X0 - 17}px; top: 1361px; width: 34px; height: 34px; border-radius: 17px; border: 7px solid ${C.black}; background: ${C.cream}; }
-      #hud .ticks { position: absolute; left: ${X0}px; top: 1392px; } #hud .ticks i { position: absolute; top: 0; width: 3px; height: 9px; background: ${C.sand}; }
-      #hud .time { position: absolute; left: ${X0}px; top: 1412px; font: 700 26px/34px "JetBrains Mono", monospace; } #hud .time span { color: ${SCRIPT.dusk ? "#39312a" : "#6d6259"}; }
+      #hud .rail, #hud .fill { position: absolute; left: ${X0}px; top: 1374px; width: ${BOX}px; height: 8px; border-radius: 4px; background: var(--rail); }
+      #hud .fill { background: var(--ink); transform-origin: 0 50%; }
+      #hud .knob { position: absolute; left: ${X0 - 17}px; top: 1361px; width: 34px; height: 34px; border-radius: 17px; border: 7px solid var(--ink); background: var(--space); }
+      #hud .ticks { position: absolute; left: ${X0}px; top: 1392px; } #hud .ticks i { position: absolute; top: 0; width: 3px; height: 9px; background: var(--rail); }
+      #hud .time { position: absolute; left: ${X0}px; top: 1412px; font: 700 26px/34px "JetBrains Mono", monospace; } #hud .time span { color: var(--total); }
       #hud .name { position: absolute; right: ${1080 - X0 - BOX}px; top: 1412px; font-size: 30px; line-height: 34px; letter-spacing: -0.01em; }
-      #hud .flag { position: absolute; width: 4px; background: ${C.black}; transform-origin: 50% 100%; }
+      #hud .flag { position: absolute; width: 4px; background: var(--ink); transform-origin: 50% 100%; }
       #hud .flag span { position: absolute; top: 0; height: 36px; white-space: nowrap; } #hud .right span { left: 0; } #hud .left span { right: 0; }
-      #hud .cloth { padding: 0 22px 0 11px; font: 700 21px/36px "JetBrains Mono", monospace; background: ${C.black}; color: ${C.white}; clip-path: polygon(0 0, 100% 0, calc(100% - 11px) 50%, 100% 100%, 0 100%); } #hud .left .cloth { padding: 0 11px 0 22px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 11px 50%); }
-      #hud .box { padding: 0 10px; font-size: 22px; line-height: 30px; border: 3px solid ${C.black}; border-radius: 4px; background: ${C.cream}; }
+      #hud .cloth { padding: 0 22px 0 11px; font: 700 21px/36px "JetBrains Mono", monospace; background: var(--ink); color: var(--paper); clip-path: polygon(0 0, 100% 0, calc(100% - 11px) 50%, 100% 100%, 0 100%); } #hud .left .cloth { padding: 0 11px 0 22px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 11px 50%); }
+      #hud .box { padding: 0 10px; font-size: 22px; line-height: 30px; border: 3px solid var(--ink); border-radius: 4px; background: var(--space); }
     </style>
     <div class="fog" id="fog"></div>
 ${hud.join("\n")}
@@ -163,6 +168,8 @@ ${plant.join("\n")}
         });
 ${night.length ? `        // the haze goes dark with the room
         [${night.join(", ")}].forEach(function (k, i, a) { if (i) tl.to(id + "fog", { backgroundColor: k[1], duration: k[0] - a[i - 1][0], ease: "none" }, a[i - 1][0]); });
+` : ""}${inks.length > 1 ? `        // black ink by day, light ink at night
+        var INK = ${JSON.stringify(INK)}; [${inks.slice(1).map(([t, v]) => `[${f(t)}, ${v}]`).join(", ")}].forEach(function (k) { tl.set("#hud", INK[k[1]], k[0]); });
 ` : ""}        // the doors of the intro cover everything
         tl.to([id + "fog", id + "bar"], { opacity: 0, duration: 0.1, ease: "none" }, ${f(doors[0])}).to([id + "fog", id + "bar"], { opacity: 1, duration: 0.2, ease: "none" }, ${f(doors[1])});
         window.__timelines = window.__timelines || {};

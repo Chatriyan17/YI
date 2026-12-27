@@ -73,7 +73,8 @@ The floor is about 2.3 below `look`. The captions cover everything lower than 3.
   `apart` and `away` give big characters more room, the cue `ALL` makes both sides jump again), `z-button.js` (SUBSCRIBE or FOLLOW).
 - **A light that goes down:** export `dusk(T)` (0 to 1) and `NIGHT` (a colour) from `src/script.js`: the space and the haze behind the progress line
   follow by themselves. One scene alone can do it too, with `scene.userData.dusk(q)` in its update; `scene.userData.grid.visible = false` hides the lines
-  on the floor there.
+  on the floor there. If `NIGHT` is really dark (4.4: `#43363F`), headline and progress line turn light by themselves. Black things vanish in it, so give
+  them a cone of light. A round with its own `room` in `props.js` (1.4, 4.1, 4.3, 4.4) dims its space itself: leave this `film.js` out of it.
 - **Moves** (`src/lib.js`): `actor(add, object, { k, sh })` = a thing with its shadow: `drop`, `hop`, `walk`, `at`, `sway`. Also `pop`, `stamp`, `jolt`, `seg`, `mix`, `kf`,
   `size`, `show`, `shock`, `burst`, `card(w, h, r, draw)` for anything flat with an edge, `decal` for print on a thing, `rbox` + `mat.black()` for a thing.
 
@@ -95,6 +96,7 @@ have these, each with a line in the file that says where its origin is. Copy the
 | 4.1 | `props.js` | `peeler` (a sticker that rolls up), `block` with `torch` and `torchlight` (a light that walks over the words), `sweat`, `helper` (the AI as a disc with an arm that grips and lifts), `yes` (a big button), `milk`, `trolley`, `arrow` with `place` (a signpost that swings round, printed on both sides), `step`, `spark`, `glitter` |
 | 4.2 | `props.js`, `scenes.js` | `balance` with `tilting` (a scale as big as a house that swings and settles by what lands in its pans), `weight` (iron, with a word), `under` and `hatch` (things come up through the floor), `feather`, `outline` (eight pages), `lens`, `suitcase`, `belt`, `meter`, `stopwatch`, `theatre`; `turnBack` (the camera goes once round something and doesn't have to unwind) |
 | 4.3 | `props.js` | `bulb`, `foot`, `stem`, `lamp` (an idea in three parts that lights up), `halo`, `pool` and `pendant` (warm light), `theatre`, `paddle` (a red X that turns into a tick), `fridge` with `list12`, `thing` (twelve groceries), `cart` with a counter, `shelf` without an end, `labels`, `refill`, `table15`, `corner` |
+| 4.4 | `props.js`, `telugu.js` | A museum at night: `hall` (columns, a carpet), `glassCase`, `stand` with `plate` and ropes, `spot`, `cone`, `pool` and `specks` (light with dust in it), `guard` (Old Computer with a cap and keys), `shop`, `trolley`, `cloth`, `chest` (drawers that open, empty), the reel on a phone, `step`; the Telugu line as print (`printTelugu`) or as solid signs (`telugu3`) |
 | 5.1 | `props.js`, `e-top.js` | `step` (a stair with its name, rises out of the floor), `bill` (folds like a fan, a line of light reads it), `baton`, `robot`, `chat`, `stopwatch`, `screw`, `weight`, `calendar` (rings), `balance`, `phone` with three pieces, `cup` |
 
 ## Rules
@@ -132,4 +134,5 @@ One recording per character in `assets/voice/`, named like the keys in `WHO` (`m
 `python3 tools/align.py`, `node tools/voices.mjs --dry`, `node tools/voices.mjs`, and `node tools/deliver.mjs <slug> --fresh`. Pictures, captions and sounds
 follow the voices. A word the tool doesn't know gets its sounds in `PHONES` in `tools/align.py`. Rounds 1.3 to 3.3 were made
 before the last fixes: copy `src/c-titles.js` from here into the round first (a shorter empty moment after the host's name) and `src/t-travel.js` (not in 3.1), add
-`travel()` as the last entry of `src/scenes.js` (you somersault where the floor stood empty), look at every change of set, and run `look flash` on the new timing.
+`travel()` as the last entry of `src/scenes.js` (you somersault where the floor stood empty). Rounds 4.1 to 5.1 have both. Look at every change of set, and run
+`look flash` on the new timing: 2.4, 3.1, 4.2 and 4.4 are close to the limit (23.5 to 24.3% of 25%).
