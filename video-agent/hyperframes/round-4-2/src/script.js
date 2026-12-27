@@ -101,7 +101,7 @@ export const HEADS = () => [
 export const DOORS = () => [I.SLAM - 0.14, I.OPEN + 0.12];
 /** flags on the progress line: [word, the moment it stands on, planted at, { row: 0 high, 1 low; open: 1 = an outlined question; side: -1 = hangs to the left; becomes: [when, word] }] */
 export const FLAGS = () => [
-  ["STILL TIRED ?", S.CHECK, J("a2", 4), { row: 1, open: 1, becomes: [S.CHECK + 0.1, "CHECKING"] }], ["THINKING", S.THINK, S.THINK, { row: 0, side: -1 }], ["DOING", S.DOING, S.DOING, { row: 0 }],
+  ["STILL TIRED ?", S.CHECK, J("a2", 4), { row: 1, open: 1, becomes: [S.CHECK + 0.1, "CHECK"] }], ["THINKING", S.THINK, S.THINK, { row: 0, side: -1 }], ["DOING", S.DOING, S.DOING, { row: 0 }],
   ["2 TAPS", S.F2, S.F2, { row: 0 }], ["12 WORDS", S.WORDS[11], S.WORDS[11], { row: 1 }], ["7 : 5", V.FLIP, V.FLIP + 0.1, { row: 0 }], ["NEXT ?", DURATION - 0.6, J("next", 0), { row: 1, side: -1 }],
 ];
 
