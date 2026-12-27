@@ -101,6 +101,8 @@ FLAGS().forEach(([word, on, t, { row = 0, open, side = 1, becomes } = {}], n) =>
 });
 // where the light changes, a key every fifteenth of a second: the same mix of the two colours as in the world (in linear light)
 const lin = (h) => [1, 3, 5].map((i) => { const c = parseInt(h.slice(i, i + 2), 16) / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }), shade = (d) => "#" + lin(C.cream).map((a, i) => { const c = a + (lin(SCRIPT.NIGHT)[i] - a) * d; return Math.round(255 * (c <= 0.0031308 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - 0.055)).toString(16).padStart(2, "0"); }).join("");
+// a sand-coloured edge round the headline's first line, so it stays readable in front of black things: export const EDGE = true in src/script.js (round 4.2; not for a film with dusk)
+const EDGE = SCRIPT.EDGE ? `text-shadow: ${Array.from({ length: 16 }, (_, i) => `${(9 * Math.cos((i * Math.PI) / 8)).toFixed(1)}px ${(9 * Math.sin((i * Math.PI) / 8)).toFixed(1)}px 0 ${C.cream}`).join(", ")}; ` : "";
 const night = !SCRIPT.dusk ? [] : Array.from({ length: Math.floor(DURATION * 15) }, (_, i) => [i / 15, SCRIPT.dusk(i / 15)]).filter(([, v], i, a) => !i || v !== a[i - 1][1] || (a[i + 1] && v !== a[i + 1][1])).map(([t, v]) => `[${f(t)}, "${shade(v)}"]`);
 const ticks = Array.from({ length: Math.floor(DURATION / 5) + 1 }, (_, i) => `<i style="left:${px(i * 5) - X0 - 1}px"></i>`).join("");
 writeFileSync(root + "compositions/hud.html", `<!-- built by tools/build.mjs from src/script.js: edit that, not this -->
@@ -108,9 +110,9 @@ writeFileSync(root + "compositions/hud.html", `<!-- built by tools/build.mjs fro
   <div id="hud" data-composition-id="hud" data-start="0" data-duration="${f(DURATION)}" data-width="1080" data-height="1920">
     <style>
       #hud { position: absolute; inset: 0; font-family: "Gantari", sans-serif; font-weight: 900; color: ${C.black}; }
-      #hud .fog { position: absolute; left: 0; right: 0; top: 1096px; bottom: 0; background-color: ${C.cream}; -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0.5) 80px, #000 170px); mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0.5) 80px, #000 170px); }
+      #hud .fog { position: absolute; left: 0; right: 0; top: 1096px; bottom: 0; background-color: ${SCRIPT.dusk ? shade(SCRIPT.dusk(0)) : C.cream}; -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0.5) 80px, #000 170px); mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0.5) 80px, #000 170px); }
       #hud .head, #hud .in { position: absolute; left: 0; top: 0; width: 1080px; height: 560px; }
-      #hud .one { position: absolute; left: 0; width: 1080px; text-align: center; line-height: 0.72; letter-spacing: -0.022em; white-space: nowrap; -webkit-text-stroke: 3.4px ${C.black}; paint-order: stroke fill; }
+      #hud .one { ${EDGE}position: absolute; left: 0; width: 1080px; text-align: center; line-height: 0.72; letter-spacing: -0.022em; white-space: nowrap; -webkit-text-stroke: 3.4px ${C.black}; paint-order: stroke fill; }
       #hud .two { position: absolute; left: 0; top: 362px; width: 1080px; text-align: center; opacity: 0; }
       #hud .two span { display: inline-block; padding: 0 28px; border-radius: 15px; background: ${C.black}; color: ${C.white}; letter-spacing: -0.008em; white-space: nowrap; -webkit-text-stroke: 2.6px ${C.white}; paint-order: stroke fill; }
       #hud .bar { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
