@@ -120,7 +120,7 @@ writeFileSync(root + "compositions/hud.html", `<!-- built by tools/build.mjs fro
       #hud .fill { background: ${C.black}; transform-origin: 0 50%; }
       #hud .knob { position: absolute; left: ${X0 - 17}px; top: 1361px; width: 34px; height: 34px; border-radius: 17px; border: 7px solid ${C.black}; background: ${C.cream}; }
       #hud .ticks { position: absolute; left: ${X0}px; top: 1392px; } #hud .ticks i { position: absolute; top: 0; width: 3px; height: 9px; background: ${C.sand}; }
-      #hud .time { position: absolute; left: ${X0}px; top: 1412px; font: 700 26px/34px "JetBrains Mono", monospace; } #hud .time span { color: ${SCRIPT.dusk ? "#40372f" : "#6d6259"}; }
+      #hud .time { position: absolute; left: ${X0}px; top: 1412px; font: 700 26px/34px "JetBrains Mono", monospace; } #hud .time span { color: ${SCRIPT.dusk ? "#39312a" : "#6d6259"}; }
       #hud .name { position: absolute; right: ${1080 - X0 - BOX}px; top: 1412px; font-size: 30px; line-height: 34px; letter-spacing: -0.01em; }
       #hud .flag { position: absolute; width: 4px; background: ${C.black}; transform-origin: 50% 100%; }
       #hud .flag span { position: absolute; top: 0; height: 36px; white-space: nowrap; } #hud .right span { left: 0; } #hud .left span { right: 0; }

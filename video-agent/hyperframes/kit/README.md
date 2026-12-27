@@ -92,8 +92,9 @@ have these, each with a line in the file that says where its origin is. Copy the
 | 3.1 | `props.js` | `theatre` (a stage with a curtain), `plug`, `socket`, `cable`, `screen`, `tape` (measures), `tile`, `wallSwitch` |
 | 3.2 | `props.js` | `wallSwitch` with `lever`, `emptyBox`, `typed` (text that writes itself), `lightCord`, `pool` (light on the floor), `panel`, `chair`, `desk`, `undoKey` |
 | 3.3 | `props.js` | `turning` (a slide that turns strip by strip), `bigKey` (keys as big as cars), `undoIcon`, `doorway` (a door with a sign that lights up), `cart` (a slide on wheels), `stone` (a tablet), `dust`, `ropes` (a boxing ring), `towel`, `dial`, `tea`, `shopping` (a list on paper), `sticker` (AI) |
+| 4.1 | `props.js` | `peeler` (a sticker that rolls up), `block` with `torch` and `torchlight` (a light that walks over the words), `sweat`, `helper` (the AI as a disc with an arm that grips and lifts), `yes` (a big button), `milk`, `trolley`, `arrow` with `place` (a signpost that swings round, printed on both sides), `step`, `spark`, `glitter` |
 | 4.2 | `props.js`, `scenes.js` | `balance` with `tilting` (a scale as big as a house that swings and settles by what lands in its pans), `weight` (iron, with a word), `under` and `hatch` (things come up through the floor), `feather`, `outline` (eight pages), `lens`, `suitcase`, `belt`, `meter`, `stopwatch`, `theatre`; `turnBack` (the camera goes once round something and doesn't have to unwind) |
-| 4.3 | `props.js` | `bulb`, `foot`, `stem`, `lamp` (an idea in three parts that lights up), `halo`, `pool` and `pendant` (warm light), `relit` (logos in the dark), `theatre`, `paddle` (a red X that turns into a tick), `fridge` with `list12`, `thing` (twelve groceries), `cart` with a counter, `shelf` without an end, `labels`, `refill`, `table15`, `corner` |
+| 4.3 | `props.js` | `bulb`, `foot`, `stem`, `lamp` (an idea in three parts that lights up), `halo`, `pool` and `pendant` (warm light), `theatre`, `paddle` (a red X that turns into a tick), `fridge` with `list12`, `thing` (twelve groceries), `cart` with a counter, `shelf` without an end, `labels`, `refill`, `table15`, `corner` |
 | 5.1 | `props.js`, `e-top.js` | `step` (a stair with its name, rises out of the floor), `bill` (folds like a fan, a line of light reads it), `baton`, `robot`, `chat`, `stopwatch`, `screw`, `weight`, `calendar` (rings), `balance`, `phone` with three pieces, `cup` |
 
 ## Rules
@@ -116,7 +117,7 @@ have these, each with a line in the file that says where its origin is. Copy the
   in `src/script.js` gives the first line a sand-coloured edge (4.2; not for a film with `dusk`).
 - **Running past a shelf** flickers with many narrow boxes, not with a few wide ones. A magnifier that stops at every thing flickers, one that glides doesn't.
   Small letters flicker under a camera shake: keep it under 0.15 there (4.3).
-- **Swiggy's mark from the side** closes the notch of its S: let it look at the lens. **Logos in the dark** turn grey without `relit` (4.3).
+- **Swiggy's mark from the side** closes the notch of its S: let it look at the lens. **Logos in the dark** turn grey: `relit(logo, 2)` from `logos.js` (4.3).
 - **Print on a card** vanishes behind its face from some angles: give the decal a `renderOrder`.
 - **Things that aren't there:** `mergeVertices` in this three.js, and `tone-step-6` in the sound kit (1 to 5 only).
 - **A render dies** with the shell that started it: run `deliver` as a background job and wait for its message. Finished pieces are kept.
