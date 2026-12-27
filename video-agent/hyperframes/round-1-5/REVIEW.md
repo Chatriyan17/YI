@@ -14,6 +14,7 @@ Design for AI, 66.7 s, 1080×1920, 30 fps, one version for YouTube (SUBSCRIBE) a
 ## Fixed on the way
 
 - The cloud sat behind the headline in the first finished file; it is now smaller and lower.
+- The cab's wheel tops flickered (tyre and body at the same depth): the wheels now stand out a little.
 - `mergeVertices` isn't in the bundled three.js: the umbrella's skin is indexed by hand in `src/props.js`.
 - Kit fix, only in this copy: in `tools/build.mjs`, flags that turn into an answer use `autoAlpha` instead of `opacity`.
   With `opacity` the hidden answer counts as a layout error in `check`.
@@ -30,7 +31,6 @@ Design for AI, 66.7 s, 1080×1920, 30 fps, one version for YouTube (SUBSCRIBE) a
 
 - Between sets the stage is empty for a few tenths of a second (about 27.5, 51.5 and 56.5 s) while the camera flies, as in the kit.
 - The falling phone (27.5 s), zero (35 s) and date (43.4 s) pass behind the headline for a moment as they drop in.
-- `deliver.mjs --changed` takes a range (from,to), not a list of seconds.
 
 ## To do
 
