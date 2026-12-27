@@ -126,7 +126,7 @@ export const SFX = [
   // dinner wins
   [V.IN + 0.15, "whoosh-medium-hard", -19], [V.NOBODY, "notification-failure-thud", -19], [V.NOBODY, "foley-card-touch", -15], [V.FLIP - 0.3, "whoosh-fast-hard", -17], ...hit(V.FLIP, -10, { duck: 2 }), [V.FLIP, "foley-glass-touch", -17], [V.FLIP + 0.04, "celebration-popper", -16], [V.CUP, "impact-heavy-firm", -13], [V.CUP + 0.02, "notification-success-fanfare", -14], [V.CUP + 0.1, "celebration-confetti", -25], [V.ASK + 0.42, "notification-failure-pluck", -17], [V.CLAP, "celebration-applause-small", -21, { len: 1.1 }],
   // the counter
-  [K.IN + 0.2, "whoosh-medium-hard", -20], [K.BELL, "props-shop-bell", -14], [K.GIVE - 0.3, "foley-wood-slide", -17], [K.GIVE, "impact-medium-firm", -16], ...K.SWAPS.flatMap((t, i) => [[t - 0.28, "whoosh-fast-medium", -20], [t, "impact-heavy-firm", -15], [t, "tone-step-" + (i * 2 + 2), -19]]), [K.STAYS, "tone-ding-mid", -17], [K.STAYS, "impact-deep-firm", -17],
+  [K.IN + 0.2, "whoosh-medium-hard", -20], [K.BELL, "props-shop-bell", -14], [K.GIVE - 0.3, "whoosh-fast-medium", -19], [K.GIVE, "impact-medium-firm", -16], ...K.SWAPS.flatMap((t, i) => [[t - 0.28, "whoosh-fast-medium", -20], [t, "impact-heavy-firm", -15], [t, "tone-step-" + (i * 2 + 2), -19]]), [K.STAYS, "tone-ding-mid", -17], [K.STAYS, "impact-deep-firm", -17],
   // next round
   [G.IN + 0.2, "whoosh-medium-hard", -20], ...G.TAGS.flatMap((t, i) => [[t, "click-snap-firm", -15], [t, "tone-step-" + (i + 1), -21]]), [G.GATE, "digital-scan-clear", -17], [G.GATE - 0.05, "impact-medium-firm", -18],
   ...DOOR_SOUNDS, ...TITLE_SOUNDS, ...BUTTON_SOUNDS,

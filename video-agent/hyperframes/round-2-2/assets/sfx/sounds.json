@@ -84,11 +84,6 @@
   "sync": 0.022,
   "lufs": -24
  },
- "foley-wood-slide": {
-  "duration": 0.585,
-  "sync": 0.01,
-  "lufs": -25
- },
  "impact-deep-firm": {
   "duration": 1.145,
   "sync": 0.01,
