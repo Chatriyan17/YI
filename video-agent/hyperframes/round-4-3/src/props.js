@@ -119,16 +119,16 @@ const GOODS = [milk,
 export const thing = (i) => GOODS[i]();
 
 /** the list on paper, written with a pen in our own letters: two columns of six. mark(i, p) ticks a line and lets it go pale. at(i) = where line i is on the paper. Origin in the middle */
-export function list12(w = 3.7, h = 3.7) {
-  const pap = group(mesh(rbox(w, h, 0.07, 0.03, 2), mat.solid("#FFFFFF", { emissive: "#3A3638" }))), ROW = (i) => [-w / 2 + 0.3 + (i > 5 ? w * 0.5 : 0), h / 2 - 1.12 - (i % 6) * 0.435], face = decal(w, h, (x) => { print(x, "FROM THE SHOP", w / 2, 0.55, 0.27, { set: "head", color: PAL.black }); x.fillStyle = PAL.black; x.fillRect(0.3, 0.7, w - 0.6, 0.04); NAMES.forEach((_, i) => { const [a, b] = ROW(i); x.lineWidth = 0.035; x.strokeStyle = PAL.black; rr(x, w / 2 + a, h / 2 - b - 0.13, 0.25, 0.25, 0.05); x.stroke(); }); }, { ppu: 230 }); face.position.z = 0.04; pap.add(face);
-  const ink = NAMES.map((t, i) => { const c = Math.min(0.2, 1.12 * cap("head") / em(t, "head")), W = em(t, "head") * (c / cap("head")) + 0.1, d = decal(W, 0.4, (x) => print(x, t, 0.04, 0.31, c, { set: "head", align: "left", color: PAL.black }), { ppu: 260 }), [a, b] = ROW(i); d.position.set(a + 0.36 + W / 2, b, 0.045); d.rotation.z = 0.035 * Math.sin(i * 2.3 + 1); d.renderOrder = 3; pap.add(d); return d; });
+export function list12(w = 4.1, h = 3.7) {
+  const pap = group(mesh(rbox(w, h, 0.07, 0.03, 2), mat.solid("#FFFFFF", { emissive: "#3A3638" }))), ROW = (i) => [-w / 2 + 0.24 + (i > 5 ? w * 0.5 : 0), h / 2 - 1.12 - (i % 6) * 0.435], face = decal(w, h, (x) => { print(x, "FROM THE SHOP", w / 2, 0.55, 0.27, { set: "head", color: PAL.black }); x.fillStyle = PAL.black; x.fillRect(0.3, 0.7, w - 0.6, 0.04); NAMES.forEach((_, i) => { const [a, b] = ROW(i); x.lineWidth = 0.035; x.strokeStyle = PAL.black; rr(x, w / 2 + a, h / 2 - b - 0.13, 0.25, 0.25, 0.05); x.stroke(); }); }, { ppu: 230 }); face.position.z = 0.04; pap.add(face);
+  const ink = NAMES.map((t, i) => { const c = Math.min(0.2, ...NAMES.map((q) => (1.3 * cap("head")) / em(q, "head"))), W = em(t, "head") * (c / cap("head")) + 0.1, d = decal(W, 0.4, (x) => print(x, t, 0.04, 0.31, c, { set: "head", align: "left", color: PAL.black }), { ppu: 260 }), [a, b] = ROW(i); d.position.set(a + 0.36 + W / 2, b, 0.045); d.rotation.z = 0.035 * Math.sin(i * 2.3 + 1); d.renderOrder = 3; pap.add(d); return d; });
   const tick = NAMES.map((_, i) => { const d = decal(0.42, 0.42, (x) => { x.strokeStyle = PAL.lav; x.lineWidth = 0.085; x.lineCap = x.lineJoin = "round"; x.beginPath(); x.moveTo(0.09, 0.22); x.lineTo(0.18, 0.32); x.lineTo(0.35, 0.08); x.stroke(); }, { ppu: 240 }), [a, b] = ROW(i); d.position.set(a + 0.14, b + 0.03, 0.05); d.renderOrder = 4; pap.add(d); return d; });
   pap.userData = { w, h, at: (i) => [ROW(i)[0] + 0.7, ROW(i)[1], 0.3], mark(i, p) { tick[i].visible = p > 0.01; tick[i].scale.setScalar(Math.max(0.01, mix(1.9, 1, clamp(p)))); ink[i].material.opacity = mix(1, 0.32, clamp(p)); } }; NAMES.forEach((_, i) => pap.userData.mark(i, 0)); return pap;
 }
 /** a fridge as tall as a house. The list hangs on its door: userData.list. Origin on the floor */
 export function fridge() {
-  const W = 5.0, H = 9, m = mat.solid("#D5CAD0", { roughness: 0.5 }), dk = mat.black(), g = group(mesh(rbox(W, H, 2.2, 0.3, 6), m, P(0, H / 2 + 0.15, -1.1)), mesh(rbox(W - 0.1, 5.55, 0.24, 0.12, 4), m, P(0, 3.05, 0.1)), mesh(rbox(W - 0.1, 3.2, 0.24, 0.12, 4), m, P(0, 7.5, 0.1)), mesh(rbox(0.2, 2.2, 0.34, 0.1, 4), dk, P(-W / 2 + 0.3, 3.4, 0.4)), mesh(rbox(W - 0.5, 0.2, 1.6, 0.05, 2), dk, P(0, 0.1, -1))), l = list12(); l.position.set(0.22, 3.42, 0.3);
-  [[-1.55, 1.68], [1.55, 1.68]].forEach(([x, y]) => { const c = mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.12, 28), mat.brick(), P(x, y, 0.08)); c.rotation.x = Math.PI / 2; l.add(c); }); g.add(l); g.userData = { list: l }; return g;
+  const W = 5.0, H = 9, m = mat.solid("#D5CAD0", { roughness: 0.5 }), dk = mat.black(), g = group(mesh(rbox(W, H, 2.2, 0.3, 6), m, P(0, H / 2 + 0.15, -1.1)), mesh(rbox(W - 0.1, 5.55, 0.24, 0.12, 4), m, P(0, 3.05, 0.1)), mesh(rbox(W - 0.1, 3.2, 0.24, 0.12, 4), m, P(0, 7.5, 0.1)), mesh(rbox(0.2, 2.2, 0.34, 0.1, 4), dk, P(-W / 2 + 0.3, 3.4, 0.4)), mesh(rbox(W - 0.5, 0.2, 1.6, 0.05, 2), dk, P(0, 0.1, -1))), l = list12(); l.position.set(0.27, 3.42, 0.3);
+  [[-1.8, 1.66], [1.8, 1.66]].forEach(([x, y]) => { const c = mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.12, 28), mat.brick(), P(x, y, 0.08)); c.rotation.x = Math.PI / 2; l.add(c); }); g.add(l); g.userData = { list: l }; return g;
 }
 /** the cart: a basket on four wheels with a counter in its front. set(n) = the number, roll(d) = how far it has gone, slot(i) = where thing i lies. Origin on the floor */
 export function cart() {
@@ -179,7 +179,7 @@ export function table15() {
 /** the empty corner: two walls, a stand with nothing on it, and a question mark. Origin on the floor */
 export function corner() {
   const w = mat.solid("#5A4C52", { roughness: 0.95 }), a = mesh(rbox(5.0, 4.5, 0.3, 0.06, 2), w, P(-1.72, 2.25, -2.0)), b = mesh(rbox(5.0, 4.5, 0.3, 0.06, 2), w, P(1.72, 2.25, -2.0)); a.rotation.y = Math.PI / 4; b.rotation.y = -Math.PI / 4;
-  const st = group(mesh(rbox(1.7, 0.22, 1.7, 0.08, 3), mat.black(), P(0, 0.11, 0)), mesh(rbox(1.25, 1.35, 1.25, 0.1, 4), mat.black(), P(0, 0.85, 0)), mesh(rbox(1.6, 0.2, 1.6, 0.08, 3), mat.white(), P(0, 1.6, 0))), q = text3("?", mat.lav(), { size: 2.1, depth: 0.5, bevel: 0.06 }); const g = group(a, b, st, q); g.userData = { q, TOP: 1.7 }; return g;
+  const st = group(mesh(rbox(1.7, 0.22, 1.7, 0.08, 3), mat.black(), P(0, 0.11, 0)), mesh(rbox(1.25, 1.35, 1.25, 0.1, 4), mat.black(), P(0, 0.85, 0)), mesh(rbox(1.6, 0.2, 1.6, 0.08, 3), mat.white(), P(0, 1.6, 0))), q = text3("?", mat.lav({ emissive: "#A98CC7", emissiveIntensity: 0.38 }), { size: 2.1, depth: 0.5, bevel: 0.06 }); const g = group(a, b, st, q); g.userData = { q, TOP: 1.7 }; return g;
 }
 
 // ------------------------------------------------------------------ the light in the room

@@ -3,6 +3,7 @@
 import { THREE, PAL, E, seg, mix, actor, face, pop, jolt, size, jumps, hop, kf, put } from "./lib.js";
 import * as O from "./objects.js";
 import { pendant, labels, refill, table15, corner, bulb, foot, stem } from "./props.js";
+import { relit } from "./logos.js";
 import { CUE } from "./script.js";
 
 const B = [228, 0, -82], ST = [0, 6.2, 12.6, 19.2], CX = 27, slow = (T, t, d = 0.5) => seg(T, t, t + d, E.io2);
@@ -12,7 +13,7 @@ export const lit = (T) => [...LAMPS, RUNS - 0.3].map((t, i) => slow(T, t) * (1 -
 export const HANG = ST.map((x) => [B[0] + x, 4.1, B[2] + 1.6]);
 export function rooms(scene, { cam }) {
   const root = new THREE.Group(); scene.add(root); const add = (o) => (root.add(o), o), { IN, JOKE, NO, PARTS, CORNER, ASK } = CUE.rooms, OUT = CUE.button.GO;
-  const lamps = ST.map(() => add(pendant(4.75, 2.6))), wall = add(labels()), carton = add(refill()), tb = add(table15()), cl = actor(add, O.claude(), { k: 0.42, sh: 1.8 }), you = actor(add, O.cursor(), { k: 0.74, sh: 1.2, deep: 0.55, dz: 0.05 }), gpt = actor(add, O.chatgpt(), { k: 0.46, sh: 2.3 }), idea = add(bulb({ capless: true })), sw = actor(add, O.swiggy(), { k: 0.48, sh: 1.8 }), three = [add(foot()), add(stem()), add(bulb())], cn = add(corner());
+  const lamps = ST.map(() => add(pendant(4.75, 2.6))), wall = add(labels()), carton = add(refill()), tb = add(table15()), cl = actor(add, relit(O.claude(), 1.75), { k: 0.42, sh: 1.8 }), you = actor(add, O.cursor(), { k: 0.74, sh: 1.2, deep: 0.55, dz: 0.05 }), gpt = actor(add, relit(O.chatgpt(), 1.75), { k: 0.46, sh: 2.3 }), idea = add(bulb({ capless: true })), sw = actor(add, relit(O.swiggy(), 1.75), { k: 0.48, sh: 1.8 }), three = [add(foot()), add(stem()), add(bulb())], cn = add(corner());
   const X = (i) => B[0] + ST[i]; lamps.forEach((l, i) => l.position.set(X(i), 0, B[2] - 0.1)); wall.position.set(X(0) + 0.25, 0, B[2] - 0.6); carton.position.set(X(1) + 0.35, 0, B[2] - 0.4); tb.position.set(X(2), 0, B[2] - 0.4); cn.position.set(B[0] + CX, 0, B[2]);
   const eye = (x, y, d, yaw, pitch, z = 0) => ({ look: [x, y, B[2] + z], d, yaw, pitch });
   return { root, from: IN - 0.1, to: OUT + 0.4, shakes: [[RUNS + 0.5, 0.3]],
@@ -28,7 +29,7 @@ export function rooms(scene, { cam }) {
       const g = jumps(T, [[0, [X(3) + 8, 0, B[2] + 1.0]], [RUNS + 0.06, [X(3) + 5.2, 0, B[2] + 1.0], 0.8], [RUNS + 0.3, [X(3) + 3.0, 0, B[2] + 1.0], 0.8], [RUNS + 0.54, [X(3) + 1.6, 0, B[2] + 1.0], 0.8]], 0.24), shame = seg(T, PARTS[2] + 0.3, PARTS[2] + 0.7, E.io2); gpt.show(T > RUNS - 0.35); gpt.at(g.x, g.y + jolt(T, JOKE + 0.25, 0.3), g.z, g.s - 0.12 * shame); gpt.o.rotation.set(0, -0.15, 0.04 * Math.sin(T * 3) - 0.1 * shame); gpt.u.talk(T, 1); gpt.u.turn(T, [RUNS + 0.54, JOKE + 0.3]);
       idea.visible = T > RUNS - 0.35; idea.scale.setScalar(0.5); idea.position.set(g.x + 0.05, g.y * 0.7 + 1.36 - 0.3 * shame + 0.07 * Math.sin(T * 3), g.z + 0.1); idea.rotation.set(0, 0, 0.12 * Math.sin(T * 5) + 0.3 * shame);
       // Swiggy only holds up the three parts
-      const s = hop(T, NO - 0.32, NO, [X(3) - 6, 0, z + 0.2], [X(3) - 1.2, 0, z + 0.2], 1.5); sw.show(T > NO - 0.32); sw.at(s.x, s.y + PARTS.reduce((v, t) => v + jolt(T, t, 0.16, 0.2), 0), s.z, s.s); sw.o.rotation.set(0, 0.1, 0.04 * Math.sin(T * 2.7)); sw.u.talk(T, 1);
+      const s = hop(T, NO - 0.32, NO, [X(3) - 6, 0, z + 0.2], [X(3) - 1.2, 0, z + 0.2], 1.5); sw.show(T > NO - 0.32); sw.at(s.x, s.y + PARTS.reduce((v, t) => v + jolt(T, t, 0.16, 0.2), 0), s.z, s.s); sw.o.rotation.set(0, Math.atan2(cam.position.x - sw.o.position.x, cam.position.z - sw.o.position.z) + 0.05 * Math.sin(T * 1.9), 0.04 * Math.sin(T * 2.7)); sw.u.talk(T, 1);
       const KS = [0.52, 0.74, 0.42]; three.forEach((p, i) => { size(p, KS[i] * pop(T, PARTS[i])); p.position.set(X(3) + [-2.95, -1.7, -0.6][i], [2.5, 2.45, 2.2][i] + 0.06 * Math.sin(T * 3 + i), z + 0.3); p.rotation.y = 0.1 * Math.sin(T * 2 + i); });
       // the last corner
       const q = cn.userData.q, a = pop(T, ASK, 1e9, 0.4); size(q, a); q.position.set(0, cn.userData.TOP + 1.45 + 0.09 * Math.sin(T * 2.2), 0); q.rotation.y = 0.35 * Math.sin(T * 1.5); const go = 11 * seg(T, OUT - 0.26, OUT + 0.02, E.in3); cn.position.y = -go; cn.visible = T > CORNER - 0.05; void mix; void put; void PAL;

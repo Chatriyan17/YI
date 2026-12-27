@@ -66,6 +66,11 @@ for name, hit in (("light", turns(light, 0.1, lambda a, b: np.minimum(a, b) < 0.
     print(f"{video.split('/')[-1]}, {name}: worst patch {100 * worst[i][0]:.1f}% (limit 25%), whole screen {100 * worst[i][1]:.1f}%, in the second from {t0 + i / 30:.2f}, patch at y {worst[i][2]}, x {worst[i][3]}")
     if bad:
         failed = True
+        runs = [[bad[0], bad[0]]]
+        for t in bad[1:]:
+            runs[-1][1] = t if t - runs[-1][1] < 15 else runs[-1][1]
+            if t - runs[-1][1] >= 15: runs.append([t, t])
+        print("windows that fail: " + ", ".join(f"{t0 + a / 30:.2f}-{t0 + b / 30 + 1:.2f} ({100 * max(worst[t][0] for t in range(a, b + 1)):.0f}%)" for a, b in runs))
         print(f"TOO MUCH FLASHING in the seconds starting {t0 + bad[0] / 30:.2f} to {t0 + bad[-1] / 30:.2f}")
 print("FAILED" if failed else "OK")
 sys.exit(failed)
