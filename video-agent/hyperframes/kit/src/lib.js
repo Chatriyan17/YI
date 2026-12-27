@@ -241,7 +241,7 @@ export class Stage {
     this.out = canvas; this.out.width = W * pr; this.out.height = H * pr; this.ctx = canvas.getContext("2d", { alpha: false });
     this.gl = document.createElement("canvas");
     const r = (this.renderer = new THREE.WebGLRenderer({ canvas: this.gl, antialias: true, alpha: false, preserveDrawingBuffer: true, powerPreference: "high-performance" }));
-    r.setPixelRatio(pr); r.setSize(W, H, false); r.toneMapping = THREE.NoToneMapping;
+    r.setPixelRatio(pr); r.setSize(W, H, false); r.toneMapping = THREE.NoToneMapping; r.localClippingEnabled = true; // a material with clippingPlanes is cut off there: things can rise out of the floor (step in round-5-1)
   }
   /** averages n pictures across the shutter (true motion blur). update(d) sets the scene d seconds away */
   draw(scene, cam, update, n = 1, shutter = 1 / 50) {

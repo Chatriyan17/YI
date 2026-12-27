@@ -92,6 +92,7 @@ have these, each with a line in the file that says where its origin is. Copy the
 | 3.1 | `props.js` | `theatre` (a stage with a curtain), `plug`, `socket`, `cable`, `screen`, `tape` (measures), `tile`, `wallSwitch` |
 | 3.2 | `props.js` | `wallSwitch` with `lever`, `emptyBox`, `typed` (text that writes itself), `lightCord`, `pool` (light on the floor), `panel`, `chair`, `desk`, `undoKey` |
 | 3.3 | `props.js` | `turning` (a slide that turns strip by strip), `bigKey` (keys as big as cars), `undoIcon`, `doorway` (a door with a sign that lights up), `cart` (a slide on wheels), `stone` (a tablet), `dust`, `ropes` (a boxing ring), `towel`, `dial`, `tea`, `shopping` (a list on paper), `sticker` (AI) |
+| 5.1 | `props.js`, `e-top.js` | `step` (a stair with its name, rises out of the floor), `bill` (folds like a fan, a line of light reads it), `baton`, `robot`, `chat`, `stopwatch`, `screw`, `weight`, `calendar` (rings), `balance`, `phone` with three pieces, `cup` |
 
 ## Rules
 
