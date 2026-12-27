@@ -14,6 +14,7 @@ estimated, with captions and effects only. The lines are the script's, word for 
 ## Measured on the finished files
 
 - 1,954 of 1,954 frames each. `deliver`: ALL TESTS PASSED. No black or frozen stretch found.
+- Both files show the current project, picture by picture (`look.mjs same`): SAME.
 - Flashing: worst patch 21.7% (limit 25%), red 0%. The first draft failed with 25.8% when Old Computer jumped to the roller: Keyboard moved
   at the same moment and the camera came closer too fast.
 - Sound: −14.4 LUFS, true peak −1.7 dBTP. Measured, not listened to by a person.
