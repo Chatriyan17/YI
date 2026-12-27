@@ -38,7 +38,7 @@ export const LINES = [
   ["b4", "gamma", "Written. | Split. | Eight cards.", { gap: 0.95, hold: { 0: 0.15, 1: 0.1 } }],
   ["b5", "me", "Zero | of three.", { gap: 0.35 }],
   ["c1", "ppt", "But | customising | is mine! | Fonts, | backgrounds, | alignment, | templates!", { gap: 1.15, hold: { 3: 0.2 } }],
-  ["c2", "gamma", "\"Make this | a timeline.\" | Done.", { gap: 1.5, hold: { 3: 0.3 } }],
+  ["c2", "gamma", "\"Make this | a timeline.\" | Done.", { gap: 1.8, hold: { 3: 0.3 } }],
   ["c3", "ppt", "That was | my best | template.", { gap: 0.85 }],
   ["d1", "me", "Off, | you operate | every option. | On, | you say | what you mean.", { gap: 1.25, hold: { 4: 0.25 } }],
   ["d2", "me", "The service | never changed. | Who does | the work did.", { gap: 0.4, hold: { 3: 0.15 } }],
@@ -61,7 +61,7 @@ export const CUE = {
   intro: { SLAM: J("stop", 0, 0.38), OPEN: J("me1", 0, -0.05) }, // STANDARD
   titles: { IN: J("me1", 0, -0.05), DESIGN: J("me1", 5), FORAI: J("me1", 6), UX: J("me1", 12), GO: J("b1", 0, -0.3) }, // STANDARD, but GO belongs to the line after me1
   room: { IN: J("b1", 0, -0.3), SIGN: J("b1", 4, 0.05), OFF0: J("b1", 6, 0.05), YOURS: J("b1", 7, -0.05), JOBS: [J("b2", 0, 0.12), J("b2", 6, 0.08), J("b2", 11, 0.08)], RUN: J("b3", 1, 0.1), ON: J("b3", -1, 0.12), WRITE: J("b4", 0), SPLIT: J("b4", 1, 0.05), EIGHT: J("b4", 2), ZERO: J("b5", 0, 0.05) },
-  wall: { OFF: J("c1", 0, -0.4), GO: J("c1", 3, -0.05), OPT: [4, 5, 6, 7].map((k) => J("c1", k, 0.04)), RUN: J("c1", -1, 0.12), ON: J("c2", 0, -0.62), TYPE: J("c2", 0, 0.02), SEND: J("c2", 3, 0.42), DONE: J("c2", 4, 0.03), BOX: J("c3", 0, -0.3), IN: J("c3", 1), LID: J("c3", -1, 0.28), OUT: J("d1", 0, -0.35) },
+  wall: { OFF: J("c1", 0, -0.4), GO: J("c1", 3, -0.05), OPT: [4, 5, 6, 7].map((k) => J("c1", k, 0.04)), RUN: J("c1", -1, 0.12), ON: J("c2", 0, -0.92), TYPE: J("c2", 0, 0.02), SEND: J("c2", 3, 0.42), DONE: J("c2", 4, 0.03), BOX: J("c3", 0, -0.3), IN: J("c3", 1), LID: J("c3", -1, 0.28), OUT: J("d1", 0, -0.35) },
   twin: { IN: J("d1", 0, -0.35), OFF: J("d1", 0, 0.05), ON: J("d1", 5, 0.05), SAY: J("d1", 7), SAME: J("d2", 1, 0.05), WHO: J("d2", 4, -0.02), WORK: J("d2", 7, 0.05), OUT: J("win", 0, -0.35) },
   verdict: { IN: J("win", 0, -0.35), WIN: J("win", 0, 0.1), FLIP: J("win", 2, 0.45), OUT: J("e1", 0, -0.1) }, // STANDARD: FLIP lands just after "wins"
   chair: { IN: J("e1", 0, -0.1), ASK: J("e1", 5), LEFT: J("e1", 8, 0.02), HUMAN: J("e1", 12, 0.05), OUT: J("e2", 0, -0.35) },
@@ -128,7 +128,7 @@ export const SFX = [
   [R.WRITE, "keyboard-typing-quick-short", -19, { len: 0.9 }], [R.WRITE + 0.1, "whoosh-medium-hard", -21], [R.SPLIT, "impact-medium-firm", -18], ...tones(R.EIGHT, 0.06, [1, 1, 2, 2, 3, 3, 4, 5], -21), [R.ZERO + 0.05, "tone-ding-high", -17], [R.ZERO + 0.05, "impact-heavy-firm", -17],
   // PowerPoint's wall, the sentence, the template
   [Q.OFF - 0.14, "whoosh-fast-hard", -18], ...hit(Q.OFF, -13), ...clack(Q.OFF + 0.16, -4), ...Q.OPT.flatMap((t, i) => [[t, "impact-heavy-firm", -17 + i], [t + 0.05, "mechanical-latch-heavy", -21]]),
-  [Q.ON - 0.5, "whoosh-medium-hard", -19], ...clack(Q.ON), ...row(Q.ON + 0.34, 0.07, 4, "foley-card-touch", -18), [Q.TYPE, "keyboard-typing-quick-short", -18, { len: 1 }], [Q.SEND, "click-mouse-firm", -16], ...tones(Q.DONE, 0.07, [1, 2, 3, 5], -19), [Q.DONE + 0.3, "tone-ding-high", -18],
+  [Q.ON - 0.5, "whoosh-medium-hard", -19], ...clack(Q.ON), [Q.ON + 0.2, "foley-card-touch", -19], ...row(Q.ON + 0.7, 0.06, 2, "foley-card-touch", -18), [Q.TYPE, "keyboard-typing-quick-short", -18, { len: 1 }], [Q.SEND, "click-mouse-firm", -16], ...tones(Q.DONE, 0.07, [1, 2, 3, 5], -19), [Q.DONE + 0.3, "tone-ding-high", -18],
   [Q.BOX + 0.1, "impact-heavy-firm", -17], [Q.LID, "foley-card-touch", -15], [Q.LID + 0.16, "impact-light-firm", -18], [Q.LID + 0.5, "pop-medium-bubble", -22],
   // two rooms, one sign
   [X.IN + 0.15, "whoosh-medium-hard", -19], [X.OFF, "mechanical-latch-heavy", -17], ...row(X.ON + 0.1, 0.17, 3, "impact-medium-firm", -18, 1), [X.ON, "mechanical-latch-heavy", -16], [X.SAY, "pop-large-in", -18], [X.SAME, "impact-medium-hard", -15], [X.WHO, "whoosh-medium-hard", -20], [X.WORK, "impact-medium-firm", -18],

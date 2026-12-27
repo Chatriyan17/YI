@@ -22,11 +22,16 @@ export function typed(t, s, { color = PAL.black, left = 0, max = 99 } = {}) {
   const k = Math.min(s, (cap("head") * max) / em(t, "head")), W = em(t, "head") * (k / cap("head")) + 0.04, d = decal(W, k * 1.6, (x) => print(x, t, 0.02, k * 1.3, k, { set: "head", align: "left", color }), { ppu: 260 }); d.geometry.translate(W / 2, 0, 0); d.position.x = left;
   d.userData.set = (p) => { d.visible = p > 0.01; d.scale.x = Math.max(0.01, p); d.material.map.repeat.x = Math.max(0.01, p); }; return d;
 }
+/** the inside of a box: four walls that run back to a smaller, dark end, each in its own shade, so it reads as a hole and not as a screen */
+function hollow(w, h, d) {
+  const g = new THREE.Group(), a = [[-1, -1], [1, -1], [1, 1], [-1, 1]], f = (k, z) => a.map(([x, y]) => [(x * w * k) / 2, (y * h * k) / 2, z]), F = f(1, d / 2 - 0.01), B = f(0.62, -d / 2 + 0.04);
+  const quad = (p, c) => { const q = new THREE.BufferGeometry(); q.setAttribute("position", new THREE.Float32BufferAttribute([p[0], p[1], p[2], p[0], p[2], p[3]].flat(), 3)); g.add(new THREE.Mesh(q, mat.flat(c, { side: THREE.DoubleSide }))); };
+  ["#A79CA4", "#6E636C", "#4A414A", "#857A82"].forEach((c, i) => { const j = (i + 1) % 4; quad([F[i], F[j], B[j], B[i]], c); }); quad(B, "#1D191E"); return g;
+}
 /** an empty box on its side, its mouth to the lens. gape(0 shut to 1 wide open); fill(heading 0..1, points 0..1, out 0..1 = how far the card leans out). Origin in the middle */
 export const BOX = { w: 1.42, h: 1.2, d: 0.8 };
-export function emptyBox(heading = "", { w = BOX.w, h = BOX.h, d = BOX.d, lens = [0.9, 0.7, 0.8], flap = 0.27 } = {}) {
-  const g = new THREE.Group(), out = mat.white(), th = 0.07, inside = mesh(new THREE.BoxGeometry(w - th, h - th, d - 0.02), new THREE.MeshBasicMaterial({ color: "#6A5F68", side: THREE.BackSide }), at(0, 0, 0)); g.add(inside);
-  const backw = mesh(new THREE.PlaneGeometry(w - th, h - th), mat.flat("#1D191E"), at(0, 0, -d / 2 + 0.03)); g.add(backw);
+export function emptyBox(heading = "", { w = BOX.w, h = BOX.h, d = BOX.d, lens = [0.9, 0.7, 0.8], flap = 0.34 } = {}) {
+  const g = new THREE.Group(), out = mat.white(), th = 0.07, inside = hollow(w - th, h - th, d); g.add(inside);
   [[0, h / 2, w, th], [0, -h / 2, w, th], [-w / 2, 0, th, h], [w / 2, 0, th, h]].forEach(([x, y, a, b]) => g.add(mesh(rbox(a + (b === th ? th : 0), b, d, 0.03, 2), out, at(x, y, 0)))); g.add(mesh(new THREE.PlaneGeometry(w, h), mat.flat(PAL.black), at(0, 0, -d / 2 - 0.01)));
   const flaps = [[0, h / 2, 0], [0, -h / 2, Math.PI], [-w / 2, 0, Math.PI / 2], [w / 2, 0, -Math.PI / 2]].map(([x, y, r], i) => { const p = new THREE.Group(), q = group(mesh(rbox((i < 2 ? w : h) - 0.06, 0.05, flap, 0.02, 2), out, at(0, 0, flap / 2))); p.position.set(x, y, d / 2); p.rotation.z = r; p.add(q); g.add(p); return q; });
   let pg, hd, bars = []; if (heading) { pg = group(mesh(rbox(w - 0.16, h - 0.16, 0.06, 0.06, 3), mat.flat(PAL.white))); hd = typed(heading, 0.155, { left: -w / 2 + 0.2, max: w - 0.42 }); hd.position.y = h / 2 - 0.34; hd.position.z = 0.04; pg.add(hd); bars = [0, 1, 2].map((i) => { const L = (w - 0.6) * lens[i], b = mesh(new THREE.PlaneGeometry(L, 0.085).translate(L / 2, 0, 0), mat.flat("#A98CC7"), at(-w / 2 + 0.2, h / 2 - 0.55 - i * 0.16, 0.04)); pg.add(b); return b; }); g.add(pg); }
