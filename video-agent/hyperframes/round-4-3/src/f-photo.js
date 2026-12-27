@@ -27,7 +27,7 @@ export function withAI(scene, { cam }) {
       const y0 = [B[0] - 3.05, 0, B[2] + 2.2], y1 = [B[0] - 2.75, 0.0, B[2] + 3.6], q = hop(T, LOOK - 0.3, LOOK + 0.15, y0, y1, 1.6), nod = 0.12 * Math.sin(Math.max(0, T - TAKE - 0.45) * 12) * seg(T, TAKE + 0.45, TAKE + 0.5) * (1 - seg(T, TAKE + 0.95, TAKE + 1.05)), lean = seg(T, LOOK + 0.15, LOOK + 0.35, E.io2) * (1 - seg(T, TWO, TWO + 0.2)); you.at(q.x, q.y + jolt(T, SHOT + 0.05, 0.4) + jolt(T, FIND, 0.5) + jolt(T, TWO, 0.7) - go, q.z, q.s); you.u.pose(0, -0.22 * lean + nod + 0.05 * Math.sin(T * 5)); face(you.o, cam); if (T > OUT - 0.1 || T < IN + 0.35) you.show(0); else you.o.visible = true;
       size(ln, pop(T, LOOK + 0.1, TWO - 0.05)); const sx = -0.9 + 1.5 * seg(T, LOOK + 0.2, TAKE - 0.1, E.io2) + 1.0 * seg(T, TAKE - 0.15, TAKE + 0.2, E.io2); ln.position.set(cx + sx, 2.35 + 0.65 * seg(T, TAKE, TAKE + 0.3) - go, B[2] + 4.6); face(ln, cam); ln.rotateZ(0.7 - 1.4 * seg(T, TAKE - 0.15, TAKE + 0.2, E.io2));
       size(ok, pop(T, TAKE + 0.42, TWO - 0.1)); ok.position.set(m.position.x + 0.62, m.position.y + 1.45, m.position.z + 0.6); face(ok, cam);
-      coin.at(B[0] - 3.55, 0.8 + jolt(T, TWO, 0.5) - go - 3.5 * near, B[2] + 0.9); coin.o.rotation.set(0, 0.25 + 0.1 * Math.sin(T * 1.9), 0.05 * Math.sin(T * 2.6)); coin.u.talk(T, 1);
+      coin.at(B[0] - 3.6, 2.35 + 0.06 * Math.sin(T * 2.2) + jolt(T, TWO, 0.5) - go - 3.5 * near, B[2] + 0.9); coin.o.rotation.set(0, 0.25 + 0.1 * Math.sin(T * 1.9), 0.05 * Math.sin(T * 2.6)); coin.u.talk(T, 1);
       ring.position.set(q0.x, q0.y, q0.z); ring.userData.run(T, SHOT, { from: 2.2, to: 3.6, o: 0.7 }); void put; void decal;
     },
   };
