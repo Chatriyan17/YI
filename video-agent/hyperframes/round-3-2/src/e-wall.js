@@ -8,7 +8,7 @@ import { CUE } from "./script.js";
 
 export function wall(scene, { cam }) {
   const root = new THREE.Group(); scene.add(root); const add = (o) => (root.add(o), o), { OFF, GO, OPT, RUN, ON, TYPE, SEND, DONE, BOX, IN, LID, OUT } = CUE.wall, z = S[2];
-  const sw = actor(add, wallSwitch(), { k: 1, sh: 4.6 }), p = actor(add, O.powerpoint(), { k: 0.44, sh: 2.4 }), g = actor(add, O.gamma(), { k: 0.46, sh: 1.9 }), you = actor(add, O.cursor(), { k: 0.62, sh: 1.2, deep: 0.55, dz: 0.05 }), plan = add(planSlide());
+  const sw = actor(add, wallSwitch(), { k: 1, sh: 4.6 }), p = actor(add, O.powerpoint(), { k: 0.44, sh: 2.4 }), g = actor(add, O.gamma(), { k: 0.39, sh: 1.9 }), you = actor(add, O.cursor(), { k: 0.62, sh: 1.2, deep: 0.55, dz: 0.05 }), plan = add(planSlide());
   // the four walls: each on a hinge at its outer edge. [kind, width, height, hinge x, bottom y, side]
   const W = [["FONT", 2.75, 2.42, -4.35, 2.72, 1], ["BACKGROUND", 2.75, 2.42, -4.35, 0.14, 1], ["ALIGN", 2.5, 2.42, 3.6, 2.72, -1], ["TEMPLATES", 2.35, 2.42, 2.85, 0.14, -1]].map(([k, w, h, x, y, s]) => { const f = panel(k, w, h), hinge = new THREE.Group(); f.position.set((s * w) / 2, y + h / 2, 0); hinge.add(f); hinge.position.set(G + x, 0, z + 0.5); add(hinge); return { f, hinge, s, w, x, y, h }; });
   const box = add(O.promptBox(["Make this a timeline"], { w: 4.3, size: 0.32 })), glow = add(pool(13)), cord = add(lightCord([[S[0] + 1.2, 0.09, z + 0.35], [S[0] + 1.9, 0.09, z + 1.3], [S[0] + 4, 0.09, z + 0.7], [G - 3.4, 0.09, z + 1.4], [G - 1.0, 0.09, z + 1.0], [G + 1.6, 0.09, z + 1.5], [G + 3.6, 0.09, z + 0.9], [G + 5, 0.09, z - 2]])), r1 = add(shock(PAL.white)), rs = OPT.map(() => add(shock(PAL.white, { flat: false })));

@@ -47,9 +47,8 @@
       <div class="rail"></div><div class="fill" id="fill"></div><div class="ticks"><i style="left:-1px"></i><i style="left:49px"></i><i style="left:100px"></i><i style="left:150px"></i><i style="left:200px"></i><i style="left:251px"></i><i style="left:301px"></i><i style="left:351px"></i><i style="left:402px"></i><i style="left:452px"></i><i style="left:502px"></i><i style="left:552px"></i><i style="left:603px"></i><i style="left:653px"></i></div>
       <div class="flag left" id="f0" style="left:441px;top:1278px;height:98px"><span class="cloth" id="fa0">OFF: 3 JOBS</span></div>
       <div class="flag right" id="f1" style="left:508px;top:1278px;height:98px"><span class="cloth" id="fa1">ON: 0 JOBS</span></div>
-      <div class="flag left" id="f2" style="left:698px;top:1278px;height:98px"><span class="cloth" id="fa2">SAME JOB</span></div>
-      <div class="flag left" id="f3" style="left:743px;top:1322px;height:54px"><span class="box" id="fa3">WHO WINS ?</span><span class="cloth" id="fb3">NEW AI</span></div>
-      <div class="flag left" id="f4" style="left:882px;top:1278px;height:98px"><span class="cloth" id="fa4">NEXT ?</span></div>
+      <div class="flag left" id="f2" style="left:743px;top:1322px;height:54px"><span class="box" id="fa2">WHO WINS ?</span><span class="cloth" id="fb2">NEW AI</span></div>
+      <div class="flag left" id="f3" style="left:882px;top:1278px;height:98px"><span class="cloth" id="fa3">NEXT ?</span></div>
       <div class="knob" id="knob"></div>
       <div class="time"><b id="now">0:00</b><span> / 1:09</span></div><div class="name" id="name">UXplained</div>
     </div>
@@ -97,9 +96,8 @@
         [
       [0, 24.738, 0],
       [1, 31.384, 0],
-      [2, 50.306, 0],
-      [3, 14.471, 54.924],
-      [4, 63.747, 0],
+      [2, 14.471, 54.924],
+      [3, 63.747, 0],
         ].forEach(function (p) {
           tl.fromTo(id + "f" + p[0], { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, duration: 0.26, ease: "back.out(2.2)" }, p[1]);
           if (p[2]) tl.fromTo(id + "fb" + p[0], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0).set(id + "fa" + p[0], { opacity: 0 }, p[2]).set(id + "fb" + p[0], { opacity: 1 }, p[2]).fromTo(id + "fb" + p[0], { scale: 1.4 }, { scale: 1, duration: 0.24, ease: "back.out(2)" }, p[2]);
