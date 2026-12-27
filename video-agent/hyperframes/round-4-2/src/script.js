@@ -118,7 +118,7 @@ const BUTTON_SOUNDS = [[N.GO + 0.16, "whoosh-medium-hard", -18], [N.GO + 0.4, "i
 /** Every effect: [film second, sound (SFX Kit by Wyzowl, CC0), loudness in LUFS, { len, stop, rate, duck }]. One sound per thing that moves. */
 export const SFX = [
   [0.12, "shimmer-short-soft", -20], [H.THINK, "sting-minimal-short", -19], [H.TYPE - 0.1, "keyboard-typing-quick-short", -19, { len: 0.8 }], [H.KB, "impact-heavy-firm", -16], [H.KB + 0.05, "keyboard-space-firm", -18], [H.GREAT, "whoosh-medium-medium", -20], [H.GREAT + 0.3, "shimmer-short-soft", -19],
-  [H.PC, "impact-heavy-firm", -15], [H.PULL, "mechanical-latch-heavy", -13], [H.PULL + 0.1, "mechanical-slider-heavy", -16], ...hit(H.PULL + 0.62, -12), [H.PULL + 0.62, "cinematic-metal-big", -19, { len: 1.4 }],
+  [H.PC, "impact-heavy-firm", -15], [H.PULL, "mechanical-latch-heavy", -13], [H.PULL + 0.1, "mechanical-slider-heavy", -16], ...hit(H.PULL + 0.85, -12), [H.PULL + 0.85, "cinematic-metal-big", -19, { len: 1.4 }],
   [S.PINS, "pop-medium-bubble", -18], ...row(S.PINS + 0.08, 0.07, 6, "pop-small-in", -23), ...hit(S.THINK, -12), [S.THINK, "cinematic-metal-big", -20, { len: 1 }], ...S.TAPS.map((t, i) => [t, "click-tap-firm", -19 + 0.3 * i]), ...hit(S.DOING, -11), [S.DOING, "cinematic-metal-big", -18, { len: 1.2 }],
   [S.GAMMA, "whoosh-medium-hard", -19], [S.W1, "impact-heavy-firm", -16], [S.W2, "impact-heavy-firm", -15], [S.T1, "whoosh-fast-hard", -16], [S.T2, "whoosh-fast-hard", -15], [S.T2 + 0.2, "mechanical-slider-heavy", -19],
   [S.PAGES + 0.05, "keyboard-space-firm", -18], ...row(S.PAGES + 0.2, 0.09, 8, "foley-card-slide", -20), [S.LENS, "pop-large-in", -18], [S.THEY, "impact-medium-firm", -17],
