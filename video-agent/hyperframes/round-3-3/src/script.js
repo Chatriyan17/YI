@@ -97,7 +97,7 @@ export const DOORS = () => [I.SLAM - 0.14, I.OPEN + 0.12];
 /** flags on the progress line: [word, the moment it stands on, planted at, { row: 0 high, 1 low; open: 1 = an outlined question; side: -1 = hangs to the left; becomes: [when, word] }] */
 export const FLAGS = () => [
   ["DECIDED", H.MARK, H.MARK, { row: 0 }], ["FINAL SAY ?", R.CARD, J("who", 5), { row: 1, open: 1, becomes: [R.CARD + 0.1, "YOU"] }],
-  ...R.WAYS.map((w, i) => [String(i + 1), w.N, w.N, { row: 0 }]), ["5 : 5", V.FLIP, V.FLIP + 0.1, { row: 1 }], ["NEXT ?", DURATION - 0.6, J("next", 0), { row: 0, side: -1 }],
+  ...R.WAYS.map((w, i) => [String(i + 1), w.N, w.N, { row: i === 1 ? 1 : 0 }]), ["5 : 5", V.FLIP, V.FLIP + 0.1, { row: 1 }], ["NEXT ?", DURATION - 0.6, J("next", 0), { row: 0, side: -1 }],
 ];
 
 /** STANDARD: the whole mix sits this much lower in the render, so nothing clips; tools/finish.mjs brings it back up behind a limiter */

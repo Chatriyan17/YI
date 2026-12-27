@@ -17,9 +17,9 @@ export function hook(scene, { cam }) {
       [HOPS[0] - 0.05, { look: [A[0], 3.12, A[2] + 2], d: 32.5, yaw: -0.09, pitch: 0.24 }, E.io3], [HOPS[6], { look: [A[0], 3.12, A[2] + 2], d: 31.5, yaw: 0.09, pitch: 0.26 }, E.sine], [GPT, { look: [A[0], 3.1, A[2]], d: 34, yaw: 0.02, pitch: 0.14 }, E.io3], [STOP, { look: [A[0], 3.15, A[2]], d: 32.5, yaw: -0.06, pitch: 0.12 }, E.sine], [STOP + 0.12, { look: [A[0], 3.1, A[2]], d: 28, yaw: -0.06, pitch: 0.12, roll: 0.03 }, E.out3]],
     update(now) {
       const T = Math.min(now, STOP + 0.03);
-      // the strips: over they go, then every jump turns them a little way back, until it's decided
-      s.position.set(A[0], Y + 0.06 * Math.sin(T * 1.9), A[2] - 0.6); s.rotation.y = 0.03 * Math.sin(T * 1.3); ssh.position.set(A[0], 0.012, A[2] - 0.5);
-      s.userData.strips.forEach((_, i) => { const p = seg(T, FOLD + i * STEP, FOLD + i * STEP + 0.34, E.back(1.3)), back = hits.reduce((v, [t], j) => { const x = T - t - 0.04 * i; return x > 0 && x < 0.4 ? v + (0.1 + 0.035 * j) * Math.sin(Math.PI * x / 0.4) : v; }, 0), hang = 0.2 * seg(T, HOPS[6], HOPS[6] + 0.3) * (1 - seg(T, MARK - 0.05, MARK + 0.04)); s.userData.turn(i, p - Math.min(0.34, back + hang)); });
+      // the strips: over they go, then every jump turns them one notch back, until it's decided
+      s.position.set(A[0], Y - 0.4 * seg(T, HOPS[0] - 0.55, HOPS[0] - 0.05, E.io2) * (1 - seg(T, HOPS[6] + 0.1, GPT, E.io2)) + 0.06 * Math.sin(T * 1.9), A[2] - 0.6); s.rotation.y = 0.03 * Math.sin(T * 1.3); ssh.position.set(A[0], 0.012, A[2] - 0.5);
+      s.userData.strips.forEach((_, i) => { const p = seg(T, FOLD + i * STEP, FOLD + i * STEP + 0.34, E.back(1.3)), back = hits.reduce((v, [t]) => v + 0.043 * seg(T, t + 0.03 * i, t + 0.03 * i + 0.24, E.back(2)), 0) * (1 - seg(T, MARK - 0.05, MARK + 0.04)); s.userData.turn(i, p - back); });
       const far = seg(T, HOPS[0] - 0.5, HOPS[0] - 0.1, E.io2);
       g.at(A[0] - 2.3, 2.15 + 0.12 * Math.sin(T * 2.2) + jolt(T, NOW, 0.6), A[2] + 1.9).sway(T, 0.18).u.talk(T, 1); g.u.float(T); g.o.rotation.z += 0.12 * seg(T, KB, KB + 0.3);
       kb.show(T > KB - 0.45); kb.walk(T, [[0, [A[0] + 7, 0, A[2] + 1.9]], [KB - 0.05, [A[0] + 1.75, 1.95, A[2] + 1.9], 2.2]], 0.42).sway(T, -0.15, 1); kb.u.talk(T, 1); const pr = Math.max(push(T, 0), push(T, 1)); if (pr > 0.02) { kb.u.press(T, 1, 9); kb.u.keys.forEach((k, i) => { if (i % 2 === (push(T, 0) > 0.02 ? 0 : 1)) k.position.z = 0.3 - 0.17 * pr; }); kb.o.position.y += 0.25 * pr; }
