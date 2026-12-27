@@ -12,10 +12,10 @@ import * as P from "./props.js";
 import { group } from "./lib.js";
 
 // the verdict and the button set the size of everybody themselves, so the small ones come a little bigger here
-const guard = () => P.guard({ heart: P.heart }), theme = () => P.picker(1.55), coin = () => { const c = O.coin(), g = group(c); c.scale.setScalar(0.85); c.position.y = 1.66; g.userData = {}; return g; };
+const guard = () => { const pc = P.guard({ heart: P.heart }); pc.userData.show("heart"); return pc; }, theme = () => P.picker(1.45), coin = () => { const c = O.coin(), g = group(c); c.scale.setScalar(0.85); c.position.y = 1.66; g.userData = {}; return g; };
 export const SCENES = [
   hook, intro, titles, gateRun,
-  verdict({ won: [theme, guard], lost: [O.gamma], before: [1, 4], after: [2, 4], x: 120 }),
+  verdict({ won: [theme, guard], lost: [O.gamma], before: [1, 4], after: [2, 4], x: 120, k: 0.42, apart: [2.45, 1.2] }),
   passes, home,
   button([O.keyboard, O.gamma, theme, guard, coin], { x: 204 }),
 ];

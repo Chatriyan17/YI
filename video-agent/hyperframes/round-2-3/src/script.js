@@ -72,7 +72,7 @@ export const CUE = {
     BOY: J("boy", 0, -0.05), LIFT: J("boy", 1, 0.1), HUG: J("boy", -1, 0.55), TWO: J("two", 0), THREE: J("two", 3), OUT: J("win", 0, -0.35),
   },
   verdict: { IN: J("win", 0, -0.35), WIN: J("win", 0, 0.1), FLIP: J("win", 2, 0.45), OUT: J("rd", 0, -0.1) }, // STANDARD: FLIP lands just after "wins"
-  pass: { IN: J("rd", 0, -0.1), HITS: [J("rd", 7, 0.12), J("rd", 9, 0.12), J("rd", 12, 0.12)], OUT: J("can", 0, -0.35) },
+  pass: { IN: J("rd", 0, -0.1), NUMS: [3, 4, 5].map((k) => J("rd", k)), HITS: [J("rd", 7, 0.12), J("rd", 9, 0.12), J("rd", 12, 0.12)], OUT: J("can", 0, -0.35) },
   home: { IN: J("can", 0, -0.35), LOOK: J("can", 0), PAINT: J("lov", 0, 0.05), LOVE: J("lov", 1, 0.1), BACK: J("next", 0, -0.15), ONE: J("next", 2), MARKS: J("next", 4, 0.02), FIND: J("next", 7) },
   button: { GO: CTA0, PRESS: CTA0 + 1.05 }, // STANDARD
 };
@@ -89,8 +89,9 @@ export const HEADS = () => [
   [J("g1", 0, -0.05), "GENERATE", "THE AI DID IT", S.A.FLIP],
   [J("g2", 0, -0.05), "EDIT WITH AI", "THE AI DID IT", S.B.FLIP],
   [J("k1", 0, -0.05), "2 OUT OF 2", "ALL AI ?", J("k1", 1, -0.05)],
-  [J("hi", 0, -0.35), "THEME PICKER", "YOU CHOSE IT", S.C.FLIP],
-  [J("boy", 0, -0.05), "NOT AI", "THAT'S OK", S.HUG - 0.05],
+  [J("nx", 0, -0.05), null], // the entrance of the small one: nothing over it
+  [J("who", 0, -0.05), "THEME PICKER", "YOU CHOSE IT", S.C.FLIP],
+  [J("boy", 0, -0.05), null], // and nothing over the hug
   [J("two", 0, -0.05), "REALLY AI", "2 OUT OF 3", J("two", 1, -0.05)],
   [J("win", 0, -0.05), "THIS ROUND", "OLD AI WINS", J("win", 2, -0.03)],
   [J("rd", 0, -0.05), "READ ANY APP", "1 SERVICE", B.HITS[0], { steps: [[B.HITS[1], "2 FEATURES"], [B.HITS[2], "3 WHERE'S AI"]] }],
@@ -103,8 +104,8 @@ export const HEADS = () => [
 export const DOORS = () => [I.SLAM - 0.14, I.OPEN + 0.12];
 /** flags on the progress line: [word, the moment it stands on, planted at, { row: 0 high, 1 low; open: 1 = an outlined question; side: -1 = hangs to the left; becomes: [when, word] }] */
 export const FLAGS = () => [
-  ["WHO WINS ?", V.FLIP, C.UX, { row: 1, open: 1, side: -1, becomes: [V.FLIP + 0.2, "OLD AI"] }],
-  ["GENERATE", S.A.BULB, S.A.BULB, { row: 0 }], ["EDIT", S.B.BULB, S.B.BULB, { row: 1 }], ["THEME", S.C.BULB, S.C.BULB, { row: 0 }], ["NEXT ?", DURATION - 0.6, J("next", 0), { row: 0, side: -1 }],
+  ["WHO WINS ?", V.FLIP, C.UX, { row: 1, open: 1, becomes: [V.FLIP + 0.2, "OLD AI"] }],
+  ["AI", S.A.BULB, S.A.BULB, { row: 0 }], ["AI", S.B.BULB, S.B.BULB, { row: 0 }], ["YOU", S.C.BULB, S.C.BULB, { row: 0 }], ["NEXT ?", DURATION - 0.6, J("next", 0), { row: 0, side: -1 }],
 ];
 
 /** STANDARD: the whole mix sits this much lower in the render, so nothing clips; tools/finish.mjs brings it back up behind a limiter */
@@ -120,14 +121,14 @@ const BUTTON_SOUNDS = [[N.GO + 0.16, "whoosh-medium-hard", -18], [N.GO + 0.4, "i
 /** Every effect: [film second, sound (SFX Kit by Wyzowl, CC0), loudness in LUFS, { len, stop, rate, duck }]. One sound per thing that moves. */
 export const SFX = [
   ...hit(H.APP + 0.02, -17), ...[0, 1, 2].map((i) => [H.BUTTONS + 0.13 * i, "props-tape", -21, { len: 0.3 }]), ...[0, 1, 2].map((i) => [H.BUTTONS + 0.13 * i, "impact-medium-firm", -18 + i]), [H.ALL + 0.05, "impact-medium-hard", -16], [H.ALL + 0.17, "pop-medium-in", -18],
-  [H.NOT + 0.1, "impact-heavy-firm", -15], [H.NOT + 0.35, "foley-card-touch", -17], [H.ONE, "tone-ding-low", -19], ...tones(H.WHICH, 0.14, [1, 3, 5], -18), ...row(H.WHICH, 0.14, 3, "foley-card-slide", -21), [H.CAP, "pop-large-in", -16], [H.RISE - 0.05, "mechanical-slider-heavy", -17], ...hit(H.RISE + 0.42, -13),
+  [H.NOT + 0.1, "impact-heavy-firm", -15], [H.NOT + 0.35, "foley-card-touch", -17], ...row(H.ONE, 0.2, 6, "click-tap-firm", -20), ...tones(H.WHICH, 0.14, [1, 3, 5], -18), ...row(H.WHICH, 0.14, 3, "foley-card-slide", -21), [H.CAP, "pop-large-in", -16], [H.RISE - 0.05, "mechanical-slider-heavy", -17], ...hit(H.RISE + 0.42, -13),
   [S.IN + 0.1, "whoosh-medium-hard", -20], [S.SIGN - 0.15, "whoosh-fast-medium", -20], ...hit(S.SIGN, -15), [S.SIGN + 0.1, "sting-minimal-short", -19],
   ...[S.A, S.B].flatMap((b, i) => [[b.SAY - 0.05, "whoosh-medium-medium", -19], [b.STOP, "impact-medium-firm", -17], [b.LIGHT, "digital-scan-clear", -20], [b.FLIP - 0.1, "mechanical-switch-heavy", -17], [b.BULB, "tone-step-" + (i ? 3 : 1), -15], [b.BULB, "click-toggle-on-firm", -16], [b.GO + 0.1, "swish-soft", -22]]),
   [S.A.WRITE, "writing-marker-write", -18, { len: 1.1 }], [S.B.ASK, "notification-message-out-clear", -18], [S.B.TURN, "foley-card-slide", -17], [S.B.TURN + 0.15, "appear-flip-quick", -18],
   ...row(S.SEE + 0.05, 0.09, 8, "keyboard-letter-firm", -20), [S.NEXT, "tone-ding-low", -19], ...[0, 1, 2, 3].map((i) => [S.C.IN + 0.34 + 0.3 * i, "pop-small-bubble", -19 + i]), [S.C.HI - 0.05, "notification-success-bubble", -17], [S.C.HI + 0.45, "move-spring", -21],
   ...row(S.C.SWATCH, 0.09, 3, "pop-medium-in", -19, 1), [S.C.TAP, "click-mouse-firm", -13], [S.C.LIGHT + 0.05, "shimmer-medium-soft", -20], [S.C.FLIP, "mechanical-switch-heavy", -18], [S.C.ROLL, "writing-wipe", -17], [S.C.BULB, "tone-ding-high", -13], [S.C.BULB + 0.03, "shimmer-short-soft", -21],
   [S.BOY + 0.36, "impact-heavy-firm", -15], [S.LIFT, "transform-stretch", -18], [S.LIFT + 0.3, "celebration-applause-small", -23, { len: 1.6 }], [S.HUG, "foley-fabric-touch", -15], [S.HUG + 0.08, "notification-success-warm", -16], [S.TWO, "tone-step-1", -17], [S.TWO + 0.22, "tone-step-3", -17], [S.THREE + 0.1, "tone-ding-high", -16],
-  [B.IN + 0.15, "whoosh-medium-hard", -19], ...B.HITS.flatMap((t, i) => [[t - 0.14, "whoosh-fast-medium", -21], ...hit(t, -15 + i), [t + 0.22, "foley-wood-touch", -20]]),
+  [B.IN + 0.15, "whoosh-medium-hard", -19], ...B.NUMS.map((t, i) => [t + 0.03, "tone-step-" + (i + 1), -21]), ...B.HITS.flatMap((t, i) => [[t - 0.14, "whoosh-fast-medium", -21], ...hit(t, -15 + i), [t + 0.22, "foley-wood-touch", -20]]),
   [K.IN + 0.15, "whoosh-medium-medium", -20], [K.LOOK + 0.25, "pop-small-bubble", -19], [K.PAINT, "writing-wipe", -17], [K.LOVE, "notification-success-sparkle", -17], [K.BACK, "whoosh-slow-medium", -20], [K.ONE, "impact-heavy-firm", -16], ...Array.from({ length: 8 }, (_, i) => [K.MARKS + 0.1 * i, i % 2 ? "pop-medium-in" : "click-toggle-on-firm", -19 + i * 0.4]), [K.FIND, "notification-attention-soft", -18],
   ...DOOR_SOUNDS, ...TITLE_SOUNDS, ...VERDICT_SOUNDS, ...BUTTON_SOUNDS,
 ];

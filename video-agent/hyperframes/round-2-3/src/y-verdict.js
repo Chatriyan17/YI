@@ -6,10 +6,11 @@ import { CUE } from "./script.js";
 
 /** verdict({ won: [makers], lost: [makers], before: [old, new], after: [old, new], x }): up to two makers a side, from the middle outwards.
  *  won = [] means a draw. The next scene's first view belongs at CUE.verdict.OUT + 0.4 */
-export const verdict = ({ won = [], lost = [], before, after, x = 300, z = -82, k = 0.34 }) => (scene, { cam }) => {
+export const verdict = ({ won = [], lost = [], before, after, x = 300, z = -82, k = 0.34, apart = [1.98, 1.06] }) => (scene, { cam }) => {
   const root = new THREE.Group(); scene.add(root); const add = (o) => (root.add(o), o), { IN, WIN, FLIP, OUT } = CUE.verdict, B = [x, 0, z];
   const sc = O.scoreboard(before, after), board = actor(add, sc, { k: 0.82, sh: 6.4, deep: 0.36 }), side = sc.userData.won || -1, cup = actor(add, O.trophy(), { k: 0.34, sh: 1.2 }), you = add(O.cursor()), SPOT = -0.65; // the row in front stands a little to the left: the phone's own buttons lie over the right edge
-  const W = won.map((make, i) => ({ a: actor(add, make(), { k, sh: 1.8 }), x: SPOT + side * [1.98, 1.06][i] })), L = lost.map((make, i) => ({ a: actor(add, make(), { k, sh: 1.8 }), x: SPOT - side * [1.0, 1.92][i] })), cx = SPOT, CUP = FLIP + 0.3;
+  // apart: how far from the middle the winners stand, the outer one first
+  const W = won.map((make, i) => ({ a: actor(add, make(), { k, sh: 1.8 }), x: SPOT + side * apart[i] })), L = lost.map((make, i) => ({ a: actor(add, make(), { k, sh: 1.8 }), x: SPOT - side * [1.0, 1.92][i] })), cx = SPOT, CUP = FLIP + 0.3;
   const ring = add(shock(PAL.white)), party = add(burst(40, 31, { size: 0.19, speed: 10, up: 5, life: 1.2, colors: [PAL.white, PAL.black, PAL.lav, PAL.brick] }));
   const moves = (o, T, on) => { const u = o.userData; u.talk(T, 1); if (u.turn) u.turn(T, on ? [FLIP, CUP] : []); if (u.spark) u.spark(T, { flares: on ? [FLIP, CUP] : [] }); if (u.keys && on) u.press(T, T > FLIP ? 1 : 0); if (u.float) u.float(T); };
   return { root, from: IN - 0.1, to: OUT + 0.3, shakes: [[FLIP, 0.6], ...(won.length ? [[CUP, 0.4]] : [])], quick: [[FLIP - 0.3, FLIP + 0.05, 4]],

@@ -8,7 +8,7 @@ export const PINK = "#F1C3C7", PAINT = "#EFA3B0"; // the bubblegum theme on a sl
 const headH = (t, w, k) => Math.min(k, (capOf("head") * w) / em(t, "head"));
 
 /** something printed that appears from left to right: wipe(w, h, draw).userData.to(0..1). Origin at its left edge, middle */
-export function wipe(w, h, draw, ppu = 170) { const d = decal(w, h, draw, { ppu }); d.geometry.translate(w / 2, 0, 0); d.userData.to = (p) => { p = clamp(p, 0.004, 1); d.visible = p > 0.005; d.scale.x = p; d.material.map.repeat.x = p; }; return d; }
+export function wipe(w, h, draw, ppu = 170) { const d = decal(w, h, draw, { ppu }); d.geometry.translate(w / 2, 0, 0); d.renderOrder = 4; d.userData.to = (p) => { p = clamp(p, 0.004, 1); d.visible = p > 0.005; d.scale.x = p; d.material.map.repeat.x = p; }; return d; }
 
 // ------------------------------------------------------------------ the AI tags
 /** a luggage tag that says AI on the front and has a question mark on the back. It hangs from its string: origin at the top of the loop.
@@ -31,7 +31,7 @@ export function app({ y = 3.12 } = {}) {
   const g = group(b, ...legs); g.userData = { W, H, MID: y, board: b, parts, legs, paint: pink.userData.to }; return g;
 }
 /** a thick question mark on a tile, dark until it is lit: light(0..1). Origin in the middle */
-export function quest(w = 1.16) {
+export function quest(w = 1.12) {
   const m = mat.black(), k = mesh(rbox(w, w, 0.44, 0.24, 5), m), f = [PAL.white, PAL.black].map((c) => { const d = decal(w, w, (x) => print(x, "?", w / 2, w / 2 + 0.33, 0.66, { set: "head", color: c }), { ppu: 220 }); d.position.z = 0.232; return d; }), g = group(k, ...f);
   g.userData = { light: (p) => { tint(m.color, "#3A343C", "#A083C2", p); f[0].material.opacity = 1 - p; f[1].material.opacity = p; } }; g.userData.light(0); return g;
 }
@@ -40,7 +40,7 @@ export function quest(w = 1.16) {
 /** a security scanner: a tall frame with a window you look into, a belt running through it from right to left, a sign that turns, three lamps.
  *  Origin on the floor, middle of the window. The belt's top is BELT, the window reaches from there up to WIN.
  *  light(p, colour), sign(T, [[when, "ask" | "ai" | "you" | "off"], ...]), lamp(i, 0..1, "ai" | "you") */
-export const BELT = 1.04, WIN = 4.12, GW = 3.9;
+export const BELT = 1.04, WIN = 3.96, GW = 3.9;
 export function gate({ belt = 24 } = {}) {
   const g = new THREE.Group(), k = mat.black(), w = mat.white(), P = GW / 2 + 0.24, back = mat.flat("#2A252C"), top = mat.flat("#2A252C"), Z = 1.0;
   const post = (x, z) => mesh(rbox(0.5, WIN + 0.92, 0.46, 0.16, 4), k, at(x, (WIN + 0.92) / 2, z)); g.add(post(-P, Z), post(P, Z), post(-P, -Z), post(P, -Z));
@@ -100,9 +100,9 @@ export function picker(k = 1) {
 // ------------------------------------------------------------------ the security cap, for our own Old Computer only
 /** a peaked cap. Origin where it sits, in the middle. About 3 wide */
 export function secCap() {
-  const w = mat.white(), k = mat.black(), P = [[0.0001, 0.98], [0.9, 0.96], [1.5, 0.86], [1.66, 0.7], [1.56, 0.54], [1.24, 0.4], [1.2, 0.36], [0.0001, 0.36]].map((p) => new THREE.Vector2(...p)), crown = mesh(new THREE.LatheGeometry(new THREE.SplineCurve(P.slice(0, 6)).getPoints(36).map((v) => new THREE.Vector2(Math.max(0.0001, v.x), v.y)).concat(P.slice(6)), 56), mat.white({ side: THREE.DoubleSide })), band = mesh(new THREE.CylinderGeometry(1.25, 1.25, 0.42, 56), k, at(0, 0.21, 0)); crown.scale.z = 0.82; band.scale.z = 0.82;
+  const k = mat.black(), P = [[0.0001, 1.2], [0.8, 1.19], [1.4, 1.1], [1.62, 0.93], [1.55, 0.74], [1.22, 0.5], [1.16, 0.44], [0.0001, 0.44]].map((p) => new THREE.Vector2(...p)), crown = mesh(new THREE.LatheGeometry(new THREE.SplineCurve(P.slice(0, 6)).getPoints(36).map((v) => new THREE.Vector2(Math.max(0.0001, v.x), v.y)).concat(P.slice(6)), 56), mat.white({ side: THREE.DoubleSide })), band = mesh(new THREE.CylinderGeometry(1.24, 1.28, 0.5, 56), mat.lav(), at(0, 0.25, 0)); crown.scale.z = 0.82; band.scale.z = 0.82;
   const v = new THREE.Shape(); v.absarc(0, 0, 1.36, Math.PI * 1.12, Math.PI * 1.88, false); v.absarc(0, 0.62, 1.36, Math.PI * 1.77, Math.PI * 1.23, true); v.closePath(); const visor = mesh(extrude(v, { depth: 0.09, bevel: 0.03, seg: 2, curve: 24 }), k); visor.rotation.x = Math.PI / 2 - 0.36; visor.rotation.order = "XYZ"; visor.position.set(0, 0.1, 0.02); visor.scale.y = -1.0; visor.scale.y = 1.18;
-  const badge = decal(0.62, 0.62, (x) => { x.fillStyle = PAL.lav; x.strokeStyle = PAL.black; x.lineWidth = 0.045; x.beginPath(); x.moveTo(0.31, 0.05); x.lineTo(0.56, 0.14); x.quadraticCurveTo(0.56, 0.45, 0.31, 0.58); x.quadraticCurveTo(0.06, 0.45, 0.06, 0.14); x.closePath(); x.fill(); x.stroke(); }, { ppu: 260 }); badge.position.set(0, 0.62, 1.32); badge.rotation.x = 0.12;
+  const badge = decal(0.62, 0.62, (x) => { x.fillStyle = PAL.black; x.strokeStyle = PAL.black; x.lineWidth = 0.045; x.beginPath(); x.moveTo(0.31, 0.05); x.lineTo(0.56, 0.14); x.quadraticCurveTo(0.56, 0.45, 0.31, 0.58); x.quadraticCurveTo(0.06, 0.45, 0.06, 0.14); x.closePath(); x.fill(); x.stroke(); }, { ppu: 260 }); badge.position.set(0, 0.74, 1.36); badge.rotation.x = 0.3; crown.rotation.x = -0.1; badge.scale.setScalar(1.15);
   return group(crown, band, visor, badge);
 }
 /** Old Computer on duty: with its cap on. wear(T, t) = it drops onto its head at t */
@@ -120,8 +120,9 @@ export function pass() {
   const { W, H, ROW } = PASS, CX = 0.62, b = card(W, H, 0.3, (x) => { x.fillStyle = PAL.black; x.fillRect(0, 0, W, 0.98); print(x, "BOARDING PASS", 0.42, 0.68, 0.36, { set: "head", align: "left" }); print(x, "ANY APP", W - 0.42, 0.65, 0.24, { align: "right", track: 0.04, color: "#C9AEE8" });
     ROW.forEach((y) => { x.lineWidth = 0.035; x.strokeStyle = "#CDBBA6"; x.setLineDash([0.13, 0.1]); rr(x, 0.32, y - 0.4, W - 0.64, 0.8, 0.14); x.stroke(); x.setLineDash([]); }); }, { edge: 0.12, rim: 0.0001, gap: 0.0001, depth: 0.2, ppu: 150 });
   const pic = [(x, X, y) => { rr(x, X - 0.42, y - 0.24, 0.84, 0.48, 0.06); x.fillStyle = PAL.white; x.fill(); rr(x, X - 0.33, y - 0.13, 0.34, 0.09, 0.04); x.fillStyle = PAL.black; x.fill(); rr(x, X - 0.33, y + 0.04, 0.26, 0.07, 0.03); x.fill(); x.fillStyle = PAL.lav; x.fillRect(X + 0.08, y - 0.15, 0.25, 0.3); }, (x, X, y) => { [0, 1, 2].forEach((i) => { rr(x, X - 0.5 + i * 0.35, y - 0.15, 0.3, 0.3, 0.07); x.fillStyle = PAL.white; x.fill(); }); }, (x, X, y) => { [0, 1, 2].forEach((i) => { rr(x, X - 0.5 + i * 0.35, y - 0.15, 0.3, 0.3, 0.07); x.fillStyle = i < 2 ? "#6E4C93" : PAL.white; x.fill(); }); }];
-  const marks = ["SERVICE", "FEATURES", "WHERE THE AI WORKS"].map((t, i) => { const w = W - 0.6, h = 0.86, bg = [PAL.black, PAL.black, "#B79CD6"][i], ink = i === 2 ? PAL.black : PAL.white, d = decal(w, h, (x) => { rr(x, 0, 0.02, w, h - 0.04, 0.16); x.fillStyle = bg; x.fill(); x.fillStyle = ink; x.beginPath(); x.arc(CX - 0.1, h / 2, 0.29, 0, 7); x.fill(); print(x, String(i + 1), CX - 0.1, h / 2 + 0.155, 0.31, { set: "head", color: bg }); print(x, t, 1.06, h / 2 + 0.16, 0.32, { set: "head", align: "left", color: ink }); pic[i](x, w - 0.72, h / 2); }, { ppu: 170 }); d.position.set(0, H / 2 - ROW[i], 0.02 + i * 0.004); b.add(d); d.visible = false; return d; });
-  b.userData.marks = marks; return b;
+  const marks = ["SERVICE", "FEATURES", "WHERE THE AI WORKS"].map((t, i) => { const w = W - 0.6, h = 0.86, bg = [PAL.black, PAL.black, "#B79CD6"][i], ink = i === 2 ? PAL.black : PAL.white, d = decal(w, h, (x) => { rr(x, 0, 0.02, w, h - 0.04, 0.16); x.fillStyle = bg; x.fill(); x.fillStyle = ink; x.beginPath(); x.arc(CX - 0.1, h / 2, 0.29, 0, 7); x.fill(); print(x, String(i + 1), CX - 0.1, h / 2 + 0.155, 0.31, { set: "head", color: bg }); print(x, t, 1.0, h / 2 + 0.15, i === 2 ? 0.245 : 0.31, { set: "head", align: "left", color: ink }); pic[i](x, w - 0.72, h / 2); }, { ppu: 170 }); d.position.set(0, H / 2 - ROW[i], 0.02 + i * 0.004); d.renderOrder = 4 + i; b.add(d); d.visible = false; return d; });
+  const nums = ROW.map((y, i) => { const d = decal(0.66, 0.66, (x) => { x.lineWidth = 0.04; x.strokeStyle = PAL.black; x.beginPath(); x.arc(0.33, 0.33, 0.29, 0, 7); x.stroke(); print(x, String(i + 1), 0.33, 0.485, 0.31, { set: "head", color: PAL.black }); }, { ppu: 200 }); d.position.set(-W / 2 + 0.3 + CX - 0.1, H / 2 - y, 0.018); d.renderOrder = 3; b.add(d); return d; });
+  b.userData.marks = marks; b.userData.nums = nums; return b;
 }
 /** the stamp that does it. It points down, origin on its rubber */
 export function stamper() {
