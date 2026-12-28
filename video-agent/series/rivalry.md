@@ -97,9 +97,14 @@ and YouTube by name, Keyboard as a generic character. Two guardrails keep that s
 | 6.6 | the same question, another answer | the same birthday question every year: 1 card, or a new poem each time | New AI | 11–10 |
 | 6.7 | bias and sycophancy | one wheel, two opposite questions: 2 times yes | Old AI | 12–10 |
 | 7.1 | what AI can do today | things AI does, found in three apps: 2 by the old team, 3 by the new one | New AI | 12–11 |
+| 7.2 | twelve capabilities in three groups | boxes it takes for one good dinner: 3 of 3 | draw | 12–11 |
+| 7.3 | understanding the human | five ways to be understood without the exact word: 4 by the new team, 1 by the old one | New AI | 12–12 |
+| 7.4 | understanding the system | one way through a jam: "five minutes" or 43, the clock says 43 | Old AI | 13–12 |
+| 7.5 | execution | three tricks: 2 by the new team, 1 by the old one | New AI | 13–13 |
+| 7.6 | the capabilities, held against a product | keys an alarm clock plays: 1 of 12 | nobody (you) | 13–13 |
 
-The scripts of 1.3 to 7.1 are in `video-agent/scripts/week-2027-01-04.md`, `-01-11`, `-01-18`, `-01-25`, `week-2027-02-01.md`, `-02-08` and `-02-15`.
-The last line of 7.1 leads to section 7.2. On screen the score stands on a scoreboard with flip cards (`verdict` in the kit), and the winner's card turns when the
+The scripts of 1.3 to 7.6 are in `video-agent/scripts/week-2027-01-04.md`, `-01-11`, `-01-18`, `-01-25`, `week-2027-02-01.md`, `-02-08`, `-02-15` and `-02-22`.
+The last line of 7.6 leads to section 7.7. On screen the score stands on a scoreboard with flip cards (`verdict` in the kit), and the winner's card turns when the
 host calls the result: the one moment every round has.
 
 ## Look
@@ -134,8 +139,12 @@ project), and its character is in how it moves.
 | Theme Picker | Our own: a tiny paint roller with a palette | Small, polite, happy to be of use |
 | Robot | Our own: a wind-up tin robot with a gauge on its chest, no face (`robot` in the kit) | The intern: marches, throws its arms up, starts before anybody has finished speaking. The key on its back turns faster when it gets going |
 | Brain | Our own: a soft brick-coloured brain, no face. It's yours, so its name stands on brick | Quick and curious like your pointer, a little tired of the others: it was there first |
+| Alarm Clock | Our own (Old AI, 7.6): two bells, a hammer, two feet, a big white dial, no face | Loud and proud of the one thing it can do. Its bells sink when somebody hangs a sign on it |
 | Chatriyan | A referee's coin, black and white stripes with a C | Controlled: comes level, lands on the tip |
 | **You** | A small brick-coloured cursor | The viewer. Thrown about by all of them, and in every shot |
+
+**The twelve superpowers** (the capabilities of chapter 7) are cards with a picture, and they live in three white boxes: YOU, SYSTEM and WORK. 7.2 to 7.6
+share them (`src/powers.js` in the kit). In 7.6 they're the twelve keys of a piano. Use the same cards whenever a later round names one of them.
 
 **Lettering:** Gantari Black for headlines, captions and 3D words, JetBrains Mono for small labels. (The reel's own font, Avenir Next
 Heavy, is a paid Apple font. If the creator buys a licence, it can replace Gantari.)
@@ -179,7 +188,7 @@ ElevenLabs voices, asked for by the creator on 24 Dec 2026. Keep the same voice 
 | Google Maps | Bill | The veteran, unimpressed |
 | Keyboard | Laura | Quick, annoyed, clipped |
 | YouTube | Liam | The showman |
-| WhatsApp, Old Computer, PowerPoint, Gamma, Gemini, Google Photos, Swiggy, Theme Picker, Robot, Brain | not chosen yet | Choose them with the creator, one voice each, before the first take |
+| WhatsApp, Old Computer, PowerPoint, Gamma, Gemini, Google Photos, Swiggy, Theme Picker, Robot, Brain, Alarm Clock | not chosen yet | Choose them with the creator, one voice each, before the first take |
 
 These are the channel's own readings, not imitations of the products' real voices. Whoever speaks moves with their
 own voice: the logos swell with each syllable, Claude's rays quiver, the keyboard's keys go down, and a line across the

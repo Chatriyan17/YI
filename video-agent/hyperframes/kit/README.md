@@ -72,6 +72,9 @@ The floor is about 2.3 below `look`. The captions cover everything lower than 3.
 - **Props:** `slide(kind, { theme })` with `DECK` (eight cards), `SLIDES`, `THEME` (plain, dark, bubblegum); `promptBox(lines)` with `type` and `press`;
   `plank(word)`, `keycap(word)`, `tally([1, 2, 3], size)` with `run(T, beats)`, `standing(word, size)` + `rain`, `term("Term 03/70", …)`,
   `scoreboard(before, after)`, `bubble(text)`, `phone(draws)`, `trophy`, `badge("check" or "cross")`, `gear`, `slab`, `scale`, `cord`, `liveLine`, `crowd`, `cake`.
+- **The twelve superpowers** (`src/powers.js`, shared by 7.2 to 7.6): `powerCard(i)` with its own picture and name (`POWERS`; its back is the blank card of 7.1, `light(p)` wakes it up),
+  `powerBox(i)` = the three boxes YOU, SYSTEM and WORK, the same as the closed ones at the end of 7.1 (`lid(p)`, `word(p)`), and `powerIcon` for a key or a sign.
+- **Notes:** a sound called `note-c4`, `note-cs4` (s = sharp) up to `note-b4` is one note of a soft little piano. `tools/sounds.mjs` makes it itself, octaves 3 to 5.
 - **Whole scenes:** `t-travel.js` (you somersault over the empty floor between two sets, by itself), `b-doors.js` (AI VS AI), `c-titles.js` (the host, Design for AI, UXplained), `y-verdict.js` (the scoreboard; `won: []` is a draw,
   `apart` and `away` give big characters more room, the cue `ALL` makes both sides jump again), `z-button.js` (SUBSCRIBE or FOLLOW).
 - **Never an empty stage, without the somersault:** let the sets stand only 15 apart and sink while the camera leaves (`OUT + 0.08` to `OUT + 0.38`), so the next one is in the
