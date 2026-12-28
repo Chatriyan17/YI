@@ -16,7 +16,7 @@ export function town(scene) {
       root.visible = !(T > I.SLAM + 0.05 && T < C.GO - 0.05); if (!root.visible) return;
       u.light("photos", flick(T, H.LIT)); LATE.forEach((n, i) => u.light(n, flick(T, H.LIGHTS + 0.17 * i) * 0.92)); u.light("chatgpt", flick(T, B.LIT)); u.day(1 - dusk(T));
       const lid = (n, a, b = 1e9, d = 0.42) => { const p = seg(T, a, a + d, E.back(1.25)) * (1 - seg(T, b, b + 0.35, E.in2)); u.open(n, p); };
-      lid("photos", H.ROOF, H.STOP + 5); if (T > A.IN - 1) lid("photos", A.IN - 1, G.IN - 0.1); if (T > M.IN - 1) lid("photos", M.IN - 1); lid("gemini", G.ROOF); lid("claude", K.ROOF - 0.25); lid("chatgpt", B.LIT + 0.08); ["mail", "clock", "note"].forEach((n, i) => lid(n, M.DAWN + 0.3 + 0.14 * i)); lid("torch", L.ROOF);
+      lid("photos", H.ROOF, H.STOP + 5); if (T > A.IN - 1) lid("photos", A.IN - 1, G.IN - 0.1); if (T > M.IN - 1) lid("photos", M.IN - 1); lid("gemini", G.ROOF); lid("claude", K.ROOF - 0.25); lid("chatgpt", B.LIT + 0.08); ["mail", "clock", "note"].forEach((n, i) => lid(n, M.DAWN + 1.15 + 0.14 * i)); lid("torch", L.ROOF);
       // the two in front would stand in the way of the houses behind them: like apps they close while you're elsewhere, and open again in the morning
       ["photos", "torch"].forEach((n, i) => { const k = 1 - seg(T, G.IN + 0.02, G.IN + 0.26, E.in2) + (T > M.IN ? E.back(1.4)(seg(T, M.DAWN + 0.15 + 0.1 * i, M.DAWN + 0.6 + 0.1 * i)) : 0) - (i ? 0 : seg(T, L.IN, L.IN + 0.22, E.in2)); u.H[n].visible = k > 0.01; u.H[n].scale.setScalar(Math.max(0.01, k)); });
       { const k = 1 - seg(T, K.IN - 0.02, K.IN + 0.24, E.in2) + (T > B.IN ? E.back(1.3)(seg(T, B.IN + 0.12, B.IN + 0.6)) : 0); u.H.chatgpt.visible = k > 0.01; u.H.chatgpt.scale.setScalar(Math.max(0.01, k)); }
