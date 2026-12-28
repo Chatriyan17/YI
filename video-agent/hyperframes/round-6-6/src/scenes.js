@@ -18,5 +18,5 @@ export const SCENES = [
   hook, intro, titles, moneyRail, sameCard, fiveCards, luck, bug,
   verdict({ won: [O.chatgpt, O.claude], lost: [O.computer, O.keyboard], before: [11, 9], after: [11, 10], x: 163 }),
   test, decides, wheel,
-  button([O.keyboard, O.chatgpt, O.computer, O.robot, O.claude], { x: 230 }),
+  button([O.keyboard, O.chatgpt, O.computer, O.robot, O.claude], { x: 223 }),
 ];
