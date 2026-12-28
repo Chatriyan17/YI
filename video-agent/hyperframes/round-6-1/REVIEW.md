@@ -17,7 +17,12 @@ estimated, with captions and effects only. The lines are the script's, word for 
 
 ## Measured on the finished files
 
-- Being measured: the last pass is still rendering.
+- 2,034 of 2,034 frames each. `deliver`: ALL TESTS PASSED, both files are the same as the project.
+- Flashing: worst patch 22.7% (limit 25%), red 0%. The closest second starts at 52.9, when Keyboard throws the ball in again.
+- Sound: −14.5 LUFS, true peak −1.8 dBTP. Measured, not listened to by a person.
+- `hyperframes check`: no errors.
+- Known: the end of the row OUT is close to the captions at 0:42 to 0:44, but all three rooms can be read. When the arm of the typing machine
+  swings back, it passes behind the headline for a moment.
 
 ## For the kit
 
