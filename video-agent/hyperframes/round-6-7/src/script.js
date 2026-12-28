@@ -63,8 +63,8 @@ export const CUE = {
   intro: { SLAM: J("stop", 0, 0.38), OPEN: J("me1", 0, -0.05) }, // STANDARD
   titles: { IN: J("me1", 0, -0.05), DESIGN: J("me1", 5), FORAI: J("me1", 6), UX: J("me1", 12), GO: J("b1", 0, -0.3) }, // STANDARD, but GO belongs to the line after me1
   // the plate: it lifts off, tips to the left, then much further to the right; BUMP = when the wheel lands on its next side
-  plate: { IN: J("b1", 0, -0.3), LIFT: J("b1", 1, 0.05), GOOD: J("b2", 0, 0), YES1: J("b3", 0, 0.06), BUMP1: J("b3", 0, 0.8), BAD: J("b4", 0, 0), YES2: J("b5", 0, 0.06), BUMP2: [J("b5", 0, 0.78), J("b5", 0, 1.38), J("b5", 0, 1.86)], CARD: J("c1", 8, -0.02), AWAY: J("d1", 0, -0.45) },
-  update: { IN: J("d1", 0, -0.45), NICE: J("d1", 5, 0.05), STOP: J("d1", 6, 0.1), BACK: J("d1", 6, 0.4), AWAY: J("e1", 0, -0.45) },
+  plate: { IN: J("b1", 0, -0.3), LIFT: J("b1", 1, 0.05), GOOD: J("b2", 0, 0), YES1: J("b3", 0, 0.06), BUMP1: J("b3", 0, 0.8), BAD: J("b4", 0, 0), YES2: J("b5", 0, 0.06), BUMP2: [J("b5", 0, 0.78), J("b5", 0, 1.38), J("b5", 0, 1.86)], CARD: J("c1", 8, -0.02), OUT: J("d1", 0, -0.45) },
+  update: { IN: J("d1", 0, -0.45), NICE: J("d1", 5, 0.05), STOP: J("d1", 6, 0.1), BACK: J("d1", 6, 0.4), OUT: J("e1", 0, -0.45) },
   sure: { IN: J("e1", 0, -0.45), LIFT: J("e1", 0, 0.15), DROP: J("e1", 8, 0.12), BANG: J("e1", -1, 0.12), OUT: J("win", 0, -0.35) },
   verdict: { IN: J("win", 0, -0.35), WIN: J("win", 0, 0.1), FLIP: J("win", 2, 0.45), OUT: J("g1", 0, -0.1) }, // STANDARD: FLIP lands just after "wins"
   chairs: { IN: J("g1", 0, -0.1), FIRST: J("g1", 2, 0.1), MORE: J("g1", 4, 0), ALL: J("g1", 5, 0), CARD: J("g1", 8, -0.02), OUT: J("h1", 0, -0.35) },
