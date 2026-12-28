@@ -100,6 +100,8 @@ export const HEADS = () => [
   // STANDARD
   [CTA() - 0.08, "DON'T MISS", "THE NEXT ROUND", CTA() + 0.3],
 ];
+/** a veil of sand behind the headline while the robot fills the whole picture */
+export const VEIL = () => [[K.OPEN + 0.12, K.CARD + 0.1]];
 /** STANDARD: when the doors of the intro are shut, nothing lies over them */
 export const DOORS = () => [I.SLAM - 0.14, I.OPEN + 0.12];
 /** flags on the progress line: [word, the moment it stands on, planted at, { row: 0 high, 1 low; open: 1 = an outlined question; side: -1 = hangs to the left; becomes: [when, word] }] */
