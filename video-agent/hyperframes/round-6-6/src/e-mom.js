@@ -29,16 +29,16 @@ export function sameCard(scene, { cam }) {
 const KIND = ["star", "flower", "moon", "tea", "heart"], WAYS = [[-1, 1, -1, 1, 1, -1], [1, 1, -1, 1, 1, 1], [-1, -1, 1, -1, -1, 1], [1, -1, 1, 1, 1, -1], [-1, -1, -1, 1, -1, -1]]; // cups 2, 4, 1, 3, 0
 export function fiveCards(scene, { cam }) {
   const root = new THREE.Group(); scene.add(root); const add = (o) => (root.add(o), o), { IN, UP, OUT } = CUE.poems, Z = P[2], M = [P[0] - 1.3, 0, Z], S = X.BM;
-  const m = add(X.ballMachine([[""], [""], [""], [""], [""]])), msh = add(O.blob(9, 4.4, 0.42)), balls = UP.map(() => X.ball(undefined, "")), ways = UP.map((t, i) => X.way(WAYS[i], t, { hop: 0.14, fall: 0.24 })), cards = KIND.map((k) => add(X.birthday(k, 1.72, 1.95))), gpt = actor(add, O.chatgpt(), { k: 0.37, sh: 2 }), chair = add(X.armchair()), chs = add(O.blob(3, 2.2, 0.4)), mm = add(mom()), you = add(O.cursor());
+  const m = add(X.ballMachine([[""], [""], [""], [""], [""]])), msh = add(O.blob(9, 4.4, 0.42)), balls = UP.map(() => X.ball(undefined, "")), ways = UP.map((t, i) => X.way(WAYS[i], t, { hop: 0.14, fall: 0.24 })), cards = KIND.map((k) => add(X.birthday(k, 1.72, 1.95))), gpt = actor(add, O.chatgpt(), { k: 0.32, sh: 2 }), chair = add(X.armchair()), chs = add(O.blob(3, 2.2, 0.4)), mm = add(mom()), you = add(O.cursor());
   balls.forEach((b) => m.add(b)); msh.position.set(M[0], 0.012, Z + 0.5); const DIVE = OUT - 0.02, view = (x, y, d, yaw = 0, pitch = 0.07) => ({ look: [P[0] + x, y, Z], d, yaw, pitch });
   const spot = (c) => [M[0] + (c - 2) * 1.12, c % 2 ? 3.55 : 1.25, Z + (c % 2 ? 1.7 : 2.0)];
   return { root, from: IN - 0.1, to: OUT + 0.4, shakes: [], quick: [],
-    views: [[IN + 0.42, view(0, 4.05, 48.5, 0.12), E.io4], [UP[4] + 0.9, view(-0.1, 4.05, 48.2, -0.04), E.sine], [DIVE, view(-0.3, 4.05, 48, -0.08), E.sine]],
+    views: [[IN + 0.42, view(0, 4.1, 50.4, 0.12), E.io4], [UP[4] + 0.9, view(-0.1, 4.1, 50.2, -0.04), E.sine], [DIVE, view(-0.3, 4.1, 50, -0.08), E.sine]],
     update(T) {
       const go = seg(T, OUT + 0.08, OUT + 0.38, E.in3), dn = -10 * go; m.position.set(M[0], dn, M[2]); msh.visible = chs.visible = go < 0.3; m.userData.hit(T, ways);
       balls.forEach((b, i) => { b.visible = T > UP[i] - 0.2 && T < ways[i].end + 0.3; if (!b.visible) return; b.userData.set(ways[i], T); const g = seg(T, UP[i] - 0.2, UP[i], E.out2) * (1 - seg(T, ways[i].end + 0.05, ways[i].end + 0.3)); b.scale.multiplyScalar(Math.max(0.01, g)); });
       cards.forEach((c, i) => { const w = ways[i], t = w.end + 0.02, p = E.back(1.5)(seg(T, t, t + 0.36)), s = spot(w.cup); c.visible = T > t; size(c, c.visible ? mix(0.15, 1, p) : 0); c.position.set(s[0], mix(0.7, s[1], p) + 0.06 * Math.sin(T * 3 + i) + dn, mix(Z + S.z, s[2], p)); c.rotation.set(-0.04, 0, 0.06 * Math.sin(T * 2 + i * 2)); });
-      gpt.at(M[0], S.TOP + dn + UP.reduce((v, t, i) => v + jolt(T, ways[i].end, 0.22, 0.26), 0), Z + 0.1).sway(T, 0.05).u.talk(T, 1); gpt.s.visible = false; gpt.u.turn(T, ways.map((w) => w.end));
+      gpt.at(M[0], S.TOP + dn + UP.reduce((v, t, i) => v + jolt(T, ways[i].end, 0.1, 0.26), 0), Z + 0.1).sway(T, 0.05).u.talk(T, 1); gpt.s.visible = false; gpt.u.turn(T, ways.map((w) => w.end));
       const joy = ways.reduce((v, w) => v + jolt(T, w.end + 0.08, 0.55, 0.3), 0); chair.position.set(P[0] + 3.35, dn, Z + 1.2); chair.rotation.y = -0.3; chs.position.set(P[0] + 3.35, 0.012, Z + 1.2); put(mm, P[0] + 3.3, 1.0 + joy + dn, Z + 1.7, 0.98); mm.userData.pose(0, 0.12 * Math.sin(T * 7)); face(mm, cam);
       put(you, P[0] + 1.95, 0.1 * Math.abs(Math.sin(T * 6)) + dn, Z + 3.2, 0.68); you.userData.pose(0, 0.1 * Math.sin(T * 6)); face(you, cam);
     },
