@@ -8,12 +8,12 @@ export const LEFT = [-1, 1, -1, -1, 1, -1], RIGHT = [1, -1, 1, 1, -1, 1]; // BIS
 const M = [-2.3, 0, -82], Z = -82;
 export function hook(scene, { cam }) {
   const root = new THREE.Group(); scene.add(root); const add = (o) => (root.add(o), o), { UP, IN, BACK, PC, SIGN, STOP } = CUE.hook, END = CUE.intro.SLAM;
-  const m = add(X.ballMachine()), msh = add(O.blob(9, 4.4, 0.42)), b = X.ball(), cat = add(X.cat()), csh = add(O.blob(6.4, 4.2, 0.42)), gpt = actor(add, O.chatgpt(), { k: 0.42, sh: 2.2 }), kb = actor(add, O.keyboard(), { k: 0.4, sh: 2.4 }), pc = actor(add, O.computer({ no: ["ERROR"] }), { k: 0.5, sh: 2.5 }), you = add(O.cursor()), ring = add(shock(PAL.white)), sign = add(X.sign());
+  const m = add(X.ballMachine()), msh = add(O.blob(9, 4.4, 0.42)), b = X.ball(), cat = add(X.cat()), csh = add(O.blob(6.4, 4.2, 0.42)), gpt = actor(add, O.chatgpt(), { k: 0.37, sh: 2.2 }), kb = actor(add, O.keyboard(), { k: 0.4, sh: 2.4 }), pc = actor(add, O.computer({ no: ["ERROR"] }), { k: 0.5, sh: 2.5 }), you = add(O.cursor()), ring = add(shock(PAL.white)), sign = add(X.sign());
   m.add(b); m.position.set(...M); msh.position.set(M[0], 0.012, Z + 0.5); cat.position.set(2.85, 0, Z + 0.2); csh.position.set(2.95, 0.012, Z + 0.4);
   const w1 = X.way(LEFT, UP[0], { hop: 0.17 }), w2 = X.way(RIGHT, UP[1], { hop: 0.17 }), tags = [X.plate(["BISCUIT"], { w: 3.0, h: 1.0 }), X.plate(["PROFESSOR", "PAWS"], { w: 3.3, h: 1.35, k: 0.38 })].map(add), S = X.BM;
   const view = (x, y, d, yaw = 0, pitch = 0.07) => ({ look: [x, y, Z], d, yaw, pitch });
   return { root, from: -1, to: END, shakes: [[IN[0], 0.2], [IN[1], 0.2], [PC, 0.3], [SIGN, 0.45]],
-    views: [[0, view(-0.1, 3.95, 47.5, -0.12)], [UP[0], view(-0.4, 3.8, 45, -0.06), E.sine], [IN[0], view(-1.75, 3.35, 41.5, 0.05), E.io2], [BACK + 0.2, view(-1.7, 3.4, 41.5, 0.08), E.sine], [UP[1], view(-1.6, 3.45, 41.5, 0.02), E.sine], [IN[1] - 0.1, view(-1.0, 3.3, 40.5, -0.08), E.sine], [IN[1] + 0.75, view(-0.3, 3.35, 41, -0.13), E.io2], [PC + 0.1, view(-0.4, 4.0, 48.5, -0.04), E.io3], [STOP, view(-0.4, 4.0, 48, 0.06), E.sine], [STOP + 0.12, view(-0.4, 4.0, 47.5, 0.06, 0.08), E.out3]],
+    views: [[0, view(-0.1, 4.05, 48.5, -0.12)], [UP[0], view(-0.4, 4.05, 48, -0.06), E.sine], [IN[0], view(-1.75, 3.35, 41.5, 0.05), E.io2], [BACK + 0.2, view(-1.7, 3.4, 41.5, 0.08), E.sine], [UP[1], view(-1.6, 3.45, 41.5, 0.02), E.sine], [IN[1] - 0.1, view(-1.0, 3.3, 40.5, -0.08), E.sine], [IN[1] + 0.75, view(-0.3, 3.35, 41, -0.13), E.io2], [PC + 0.1, view(-0.4, 4.05, 48.8, -0.04), E.io3], [STOP, view(-0.4, 4.05, 48.2, 0.06), E.sine], [STOP + 0.12, view(-0.4, 4.05, 48, 0.06, 0.08), E.out3]],
     update(now) {
       const T = Math.min(now, STOP + 0.03); // "Stop.": everybody freezes
       // the ball: held at the top, hops down, carried back to exactly the same place, hops the other way

@@ -4,7 +4,7 @@ import * as O from "./objects.js";
 import * as X from "./props.js";
 import { CUE } from "./script.js";
 
-const B = [240, 0, -82], Z = -82;
+const B = [179, 0, -82], Z = -82;
 const MANY = [[-1, 1, 1, -1, -1, 1], [1, 1, -1, 1, 1, -1], [-1, -1, 1, -1, -1, 1], [1, -1, 1, 1, 1, 1], [-1, -1, -1, 1, -1, -1], [1, 1, 1, -1, -1, 1], [-1, 1, -1, -1, 1, -1]]; // over all five cups
 export function test(scene, { cam }) {
   const root = new THREE.Group(); scene.add(root); const add = (o) => (root.add(o), o), { IN, LIST, CASE, AWAY, POUR, RISE, JUMP, OUT } = CUE.test, M = [B[0] - 0.2, 0, Z], S = X.BM;
@@ -15,7 +15,7 @@ export function test(scene, { cam }) {
   return { root, from: IN - 0.1, to: OUT + 0.4, shakes: [[CASE + 0.05, 0.3], [RISE[0], 0.25], [RISE[1], 0.25], [RISE[2], 0.25], ...JUMP.map((t) => [t, 0.3])],
     views: [[IN + 0.42, view(-0.3, 3.35, 41.5, 0.12), E.io4], [CASE - 0.1, view(-0.3, 3.35, 41, 0.04), E.sine], [AWAY, view(-0.3, 3.3, 40.5, -0.04), E.sine], [POUR + 0.3, view(-0.1, 4.0, 48.5, 0.04), E.io2], [RISE[0] - 0.3, view(0, 3.9, 47, -0.06), E.sine], [RISE[2], view(0, 3.4, 42, 0), E.io2], [OUT, view(0, 3.35, 41, 0.08), E.sine]],
     update(T) {
-      const go = seg(T, OUT - 0.02, OUT + 0.3, E.in3), dn = -10 * go; m.position.set(M[0], dn, Z); msh.position.set(M[0], 0.012, Z + 0.5); msh.visible = go < 0.3;
+      const go = seg(T, OUT + 0.08, OUT + 0.38, E.in3), dn = -10 * go; m.position.set(M[0], dn, Z); msh.position.set(M[0], 0.012, Z + 0.5); msh.visible = go < 0.3;
       // the glass case slides in and pushes Old Computer aside; then you push both of them out
       const inn = seg(T, CASE - 0.35, CASE, E.out3), out = seg(T, AWAY, AWAY + 0.6, E.in2), gx = B[0] + mix(9, 0.1, inn) - 11 * out; glass.visible = gsh.visible = T > CASE - 0.36 && T < AWAY + 0.62; glass.position.set(gx, 0, Z + 3.1); glass.rotation.z = -0.05 * Math.exp(-7 * Math.max(0, T - CASE)) * Math.sin(18 * Math.max(0, T - CASE)) * (T > CASE ? 1 : 0) + 0.06 * Math.sin(Math.PI * clamp(out * 1.5)); gsh.position.set(gx, 0.012, Z + 3.1);
       const px = Math.min(B[0] - 2.75, gx - 2.55), side = -0.45 * seg(T, CASE - 0.15, CASE, E.out3); pc.show(T < AWAY + 0.7); pc.at(Math.min(px, B[0] - 2.35 + side - 0.4), jolt(T, CASE, 0.35), Z + 2.6).sway(T, 0.2).u.talk(T, 1); pc.u.show("t");

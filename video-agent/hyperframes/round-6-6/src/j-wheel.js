@@ -4,7 +4,7 @@ import * as O from "./objects.js";
 import * as X from "./props.js";
 import { CUE } from "./script.js";
 
-const B = [290, 0, -82], Z = -82;
+const B = [209, 0, -82], Z = -82;
 export function wheel(scene, { cam }) {
   const root = new THREE.Group(); scene.add(root); const add = (o) => (root.add(o), o), { IN, LAND, ROBOT, OUT } = CUE.wheel;
   const w = add(X.squareWheel(4.3)), wsh = add(O.blob(6, 2.8, 0.45)), rb = actor(add, O.robot(), { k: 0.78, sh: 2.2 }), you = add(O.cursor()), ring = add(shock(PAL.white)), bits = add(burst(16, 9, { size: 0.16, speed: 6, up: 2, colors: [PAL.white, "#E6D9CC"] })), view = (x, y, d, yaw = 0, pitch = 0.09) => ({ look: [B[0] + x, y, Z], d, yaw, pitch });
