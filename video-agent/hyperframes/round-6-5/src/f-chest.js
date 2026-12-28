@@ -27,7 +27,7 @@ export function chest(scene, { cam }) {
       // Keyboard comes in from the left, turns the pages with a shove
       kb.show(T > c.BOOK + 0.12); kb.hop(T, c.BOOK + 0.14, p - 0.04, [-6.2, 0, 2.2], [-1.95, 0, 2.3], 1.6); kb.o.position.y += jolt(T, p + 0.36, 0.2) + jolt(T, c.MOTH + 0.1, 0.4); kb.o.rotation.set(-0.12, 0.35, 0.05 * Math.sin(T * 5)); kb.u.talk(T, 1);
       // you hang on the door, look in, get swept up by the card, and look for a word on the pages
-      const A1 = [-1.0, 0, 1.6], IN = [-0.42, 0.9, 1.35]; you.walk(T, [[c.IN, A1], [c.OPEN, [-0.75, 0, 1.6], 0.35], [c.CHAIR + 0.05, [-0.24, 0.93, 0.68], 0.4], [c.CARD + 0.4, [-2.35, 0, 3.5], 0.8], [c.BOOK + 0.3, [-2.15, 0, 1.6], 0.6], [c.PAGE + 0.1, [1.2, 0, 2.6], 1.0], [c.MOTH + 0.3, [1.45, 0, 2.8], 0.6]], 0.36); you.o.scale.multiplyScalar(1 - 0.38 * seg(T, c.CHAIR - 0.31, c.CHAIR) * (1 - seg(T, c.CARD, c.CARD + 0.4))); you.u.pose(0, 0.09 * Math.sin(T * 5) + (T > c.CHAIR && T < c.CARD - 0.3 ? -0.12 : 0)); face(you.o, cam);
+      const A1 = [-1.0, 0, 1.6], IN = [-0.42, 0.9, 1.35]; you.walk(T, [[c.IN, A1], [c.OPEN, [-0.75, 0, 1.6], 0.35], [c.CHAIR + 0.05, [-0.24, 0.93, 0.68], 0.4], [c.CARD + 0.08, [-2.55, 0, 3.2], 0.5], [c.BOOK + 0.3, [-2.15, 0, 1.6], 0.6], [c.PAGE + 0.1, [1.2, 0, 2.6], 1.0], [c.MOTH + 0.3, [1.45, 0, 2.8], 0.6]], 0.36); you.o.scale.multiplyScalar(1 - 0.38 * seg(T, c.CHAIR - 0.31, c.CHAIR) * (1 - seg(T, c.CARD, c.CARD + 0.4))); you.u.pose(0, 0.09 * Math.sin(T * 5) + (T > c.CHAIR && T < c.CARD - 0.3 ? -0.12 : 0)); face(you.o, cam);
     },
   };
 }
