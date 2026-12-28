@@ -29,10 +29,35 @@
   "sync": 0.009,
   "lufs": -25
  },
+ "click-snap-firm": {
+  "duration": 0.125,
+  "sync": 0.015,
+  "lufs": -23
+ },
+ "foley-card-slide": {
+  "duration": 0.362,
+  "sync": 0,
+  "lufs": -25
+ },
  "foley-card-touch": {
   "duration": 0.05,
   "sync": 0.01,
   "lufs": -24
+ },
+ "foley-glass-touch": {
+  "duration": 0.47,
+  "sync": 0.011,
+  "lufs": -24
+ },
+ "foley-paper-slide": {
+  "duration": 0.492,
+  "sync": 0.006,
+  "lufs": -25
+ },
+ "foley-wood-slide": {
+  "duration": 0.585,
+  "sync": 0.01,
+  "lufs": -25
  },
  "impact-deep-firm": {
   "duration": 1.145,
@@ -64,25 +89,40 @@
   "sync": 0.01,
   "lufs": -22
  },
- "keyboard-space-firm": {
-  "duration": 0.116,
-  "sync": 0.009,
-  "lufs": -25
- },
- "keyboard-typing-quick-short": {
-  "duration": 0.73,
-  "sync": 0,
-  "lufs": -27
+ "impact-medium-soft": {
+  "duration": 0.21,
+  "sync": 0.013,
+  "lufs": -22
  },
  "mechanical-latch-heavy": {
   "duration": 0.191,
   "sync": 0.078,
   "lufs": -22.5
  },
+ "mechanical-ratchet-light": {
+  "duration": 0.398,
+  "sync": 0,
+  "lufs": -25
+ },
+ "mechanical-slider-heavy": {
+  "duration": 0.734,
+  "sync": 0.615,
+  "lufs": -22.5
+ },
  "money-coin-spin": {
   "duration": 2.065,
   "sync": 1.672,
   "lufs": -25
+ },
+ "notification-failure-knock": {
+  "duration": 0.318,
+  "sync": 0,
+  "lufs": -23.5
+ },
+ "notification-success-ding-ding": {
+  "duration": 0.987,
+  "sync": 0,
+  "lufs": -22.5
  },
  "notification-success-fanfare": {
   "duration": 0.524,
@@ -124,13 +164,28 @@
   "sync": 0.139,
   "lufs": -22
  },
+ "sting-minimal-short": {
+  "duration": 1.263,
+  "sync": 0.1,
+  "lufs": -24
+ },
  "sting-playful-short": {
   "duration": 1.237,
   "sync": 0.131,
   "lufs": -22.5
  },
+ "swish-soft": {
+  "duration": 0.223,
+  "sync": 0.085,
+  "lufs": -24
+ },
  "tone-ding-high": {
   "duration": 0.812,
+  "sync": 0,
+  "lufs": -23
+ },
+ "tone-ding-mid": {
+  "duration": 1.064,
   "sync": 0,
   "lufs": -23
  },
@@ -149,6 +204,11 @@
   "sync": 0,
   "lufs": -26
  },
+ "tone-step-4": {
+  "duration": 0.372,
+  "sync": 0,
+  "lufs": -26
+ },
  "tone-step-5": {
   "duration": 0.347,
   "sync": 0,
@@ -163,5 +223,15 @@
   "duration": 0.55,
   "sync": 0.201,
   "lufs": -17
+ },
+ "whoosh-medium-medium": {
+  "duration": 0.517,
+  "sync": 0.209,
+  "lufs": -20.5
+ },
+ "whoosh-slow-medium": {
+  "duration": 1.002,
+  "sync": 0.438,
+  "lufs": -20.5
  }
 }

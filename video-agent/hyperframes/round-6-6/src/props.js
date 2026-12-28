@@ -1,5 +1,5 @@
 // The things of this round. The two stars first: the ball machine and the cat.
-import { THREE, PAL, E, seg, mix, clamp, hash, mat, mesh, group, rbox, roundRect, extrude, decal, print, rr, em, cap } from "./lib.js";
+import { THREE, PAL, E, seg, mix, clamp, hash, mat, mesh, group, rbox, roundRect, extrude, decal, print, rr, em, cap, card } from "./lib.js";
 const P = (x, y, z = 0) => ({ x, y, z });
 
 // ------------------------------------------------------------------ the ball machine
@@ -73,3 +73,131 @@ export function cat() {
     breathe(T) { const b = Math.sin(T * 1.5); body.scale.set(1 + 0.008 * b, 1 + 0.014 * b, 1 + 0.01 * b); head.position.y = 3.55 + 0.035 * b; }, paw(x = 0, y = 0, z = 0) { legs[1].position.set(0.52 + x, y, 1.28 + z); legs[1].rotation.set(-0.5 * clamp(z / 2), 0, 0.35 * clamp(x / 2, -1, 1)); } };
   u.eyes(0.55); u.head(); u.ear(); u.tail(0); u.breathe(0); return g;
 }
+
+// ------------------------------------------------------------------ names and signs
+const LAVP = "#A083C2";
+/** lines of print that always fit: draws them in the middle of a w x h sheet, k = height of the capitals at most */
+const lines = (x, t, w, h, k, color = PAL.black, pad = 0.3) => { const s = Math.min(k, ...t.map((l) => (cap("head") * (w - pad)) / em(l, "head"))), g = s * 1.42; t.forEach((l, i) => print(x, l, w / 2, h / 2 + s / 2 + (i - (t.length - 1) / 2) * g, s, { set: "head", color })); };
+/** a thick plate with a word on it. Origin at the bottom edge */
+export function plate(t, { w = 3.2, h = 0.95, d = 0.34, k = 0.42, m = mat.lav(), ink = PAL.black, r = 0.13 } = {}) {
+  const f = decal(w - 0.06, h - 0.06, (x, a, b) => lines(x, t, a, b, k, ink), { ppu: 230 }); f.position.set(0, h / 2, d / 2 + 0.012); f.renderOrder = 4; const g = group(mesh(rbox(w, h, d, r, 4), m, P(0, h / 2, 0)), f); g.userData = { w, h, d, face: f, skin: m }; return g;
+}
+/** OUT OF ORDER on two strings. Origin at the nail it hangs on, so turn it by rotation.z */
+export function sign(t = "OUT OF ORDER", w = 4.3, h = 1.25) {
+  const y = -0.62 - h / 2, b = mat.brick(), str = [-1, 1].map((s) => { const l = Math.hypot(w * 0.38, 0.66), m = mesh(new THREE.CylinderGeometry(0.03, 0.03, l, 8), mat.black(), P(s * w * 0.19, -0.33, 0)); m.rotation.z = s * Math.atan2(w * 0.38, 0.66); return m; }), f = decal(w - 0.24, h - 0.24, (x, a, c) => { rr(x, 0, 0, a, c, 0.1); x.fillStyle = PAL.white; x.fill(); lines(x, [t], a, c, 0.5, "#A5443D"); }, { ppu: 210 }); f.position.set(0, y, 0.115); f.renderOrder = 7;
+  const g = group(mesh(rbox(w, h, 0.2, 0.14, 4), b, P(0, y, 0)), f, ...str, mesh(new THREE.SphereGeometry(0.09, 16, 12), mat.black())); g.userData = { y, w, h }; return g;
+}
+
+// ------------------------------------------------------------------ money: Old Computer's rail
+/** RAIL: a steel ruler that slopes down in one dead straight line into one big cup. Origin on the floor. roll(T, lands at) = where a ball is */
+export const RL = { a: [-3.5, 4.55], b: [1.75, 2.15], cup: 2.75, top: 1.35 };
+export function rail() {
+  const { a, b } = RL, L = Math.hypot(b[0] - a[0], b[1] - a[1]), q = Math.atan2(b[1] - a[1], b[0] - a[0]), steel = mat.solid("#C3BBB9", { roughness: 0.4 }), beam = group(mesh(rbox(L, 0.42, 0.9, 0.06, 3), steel, P(0, -0.21, 0)), mesh(rbox(L, 0.16, 0.12, 0.04, 2), steel, P(0, 0.06, -0.38))), f = decal(L - 0.1, 0.36, (x, w) => { x.fillStyle = PAL.black; for (let i = 0; i <= 28; i += 1) { const big = i % 4 === 0; x.fillRect(0.08 + (i * (w - 0.2)) / 28, 0, big ? 0.05 : 0.03, big ? 0.22 : 0.12); } }, { ppu: 200 });
+  f.position.set(0, -0.2, 0.462); beam.add(f); beam.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0); beam.rotation.z = q; const leg = (x, y) => group(mesh(rbox(0.26, y, 0.3, 0.06, 2), mat.white(), P(x, y / 2, -0.2)), mesh(rbox(0.9, 0.2, 0.9, 0.08, 3), mat.black(), P(x, 0.1, -0.2))), on = (x) => mix(a[1], b[1], (x - a[0]) / (b[0] - a[0])) - 0.4;
+  const prof = [[0.0001, 0], [0.62, 0], [0.7, 0.05], [0.88, 1.26], [0.9, 1.35], [0.82, 1.35], [0.64, 0.12], [0.0001, 0.12]].map((c) => new THREE.Vector2(...c)), cup = group(mesh(new THREE.LatheGeometry(prof, 56), mat.white({ side: THREE.DoubleSide }))), tag = plate(["500"], { w: 1.15, h: 0.6, d: 0.1, k: 0.34, m: mat.black(), ink: PAL.white }); tag.position.set(0, 0.36, 0.86); cup.add(tag); cup.position.set(RL.cup, 0, 0);
+  const g = group(beam, leg(-3.0, on(-3.0)), leg(1.2, on(1.2)), cup), n = [-Math.sin(q), Math.cos(q)], r = 0.42, S = [a[0] + 0.5 + n[0] * r, a[1] - 0.22 + n[1] * r], F = [b[0] + n[0] * r, b[1] + n[1] * r];
+  g.userData = { cup, r, START: S, roll(T, t) { const p = clamp((T - t + 0.68) / 0.5), v = clamp((T - t + 0.18) / 0.18), k = p ** 1.6; if (v <= 0) return [mix(S[0], F[0], k), mix(S[1], F[1], k), 0, -k * L / r]; return [mix(F[0], RL.cup, v), mix(F[1], 0.75, v * v), 0, -L / r]; }, hit(T, ts) { let s = 0; ts.forEach((t) => { if (T > t) s += 0.12 * Math.exp(-9 * (T - t)) * Math.cos(22 * (T - t)); }); cup.scale.set(1 + s / 2, 1 - s, 1 + s / 2); } }; return g;
+}
+/** the ball with an amount on it */
+export function money(r = 0.42) { const s = mesh(new THREE.SphereGeometry(r, 36, 24), mat.brick({ roughness: 0.42 })), f = decal(r * 1.8, r, (x, w, h) => lines(x, ["500"], w, h, 0.27, PAL.white, 0.1), { ppu: 300 }); f.position.z = r + 0.01; f.renderOrder = 6; return group(s, f); }
+/** a shop bell on a column. ring(T, t). Origin on the floor */
+export function bell(h = 1.5) { const b = mat.black({ roughness: 0.35 }), dome = mesh(new THREE.SphereGeometry(0.72, 40, 18, 0, Math.PI * 2, 0, Math.PI / 2), b, P(0, h + 0.2, 0)), knob = mesh(new THREE.SphereGeometry(0.17, 18, 12), mat.brick(), P(0, h + 1.0, 0)); const g = group(mesh(rbox(1.7, h, 1.5, 0.12, 4), mat.white(), P(0, h / 2, 0)), mesh(new THREE.CylinderGeometry(0.82, 0.9, 0.18, 44), mat.lav(), P(0, h + 0.09, 0)), dome, knob); g.userData = { ring(T, t) { const x = T - t; knob.position.y = h + 1.0 - 0.14 * (x > -0.06 && x < 0.12 ? 1 : 0); dome.rotation.z = x > 0 ? 0.1 * Math.exp(-3.5 * x) * Math.sin(28 * x) : 0; } }; return g; }
+/** the receipt: three lines that all say the same. Its top edge is at the origin, it hangs down; w wide, h long */
+export function receipt(w = 2.7, h = 3.5) {
+  const s = new THREE.Shape(), n = 11; s.moveTo(-w / 2, 0); s.lineTo(-w / 2, -h); for (let i = 0; i < n; i += 1) { s.lineTo(-w / 2 + ((i + 0.5) * w) / n, -h - 0.16); s.lineTo(-w / 2 + ((i + 1) * w) / n, -h); } s.lineTo(w / 2, 0); s.closePath();
+  const f = decal(w, h, (x) => { print(x, "RECEIPT", w / 2, 0.55, 0.3, { set: "head", color: PAL.black }); x.strokeStyle = PAL.black; x.lineWidth = 0.035; const dash = (y) => { x.setLineDash([0.12, 0.08]); x.beginPath(); x.moveTo(0.25, y); x.lineTo(w - 0.25, y); x.stroke(); x.setLineDash([]); }; dash(0.8); [0, 1, 2].forEach((i) => { const y = 1.35 + i * 0.6; print(x, "500", 0.3, y, 0.36, { set: "head", color: PAL.black, align: "left" }); x.lineWidth = 0.1; x.strokeStyle = LAVP; x.lineCap = x.lineJoin = "round"; x.beginPath(); x.moveTo(w - 0.75, y - 0.17); x.lineTo(w - 0.58, y); x.lineTo(w - 0.28, y - 0.36); x.stroke(); x.strokeStyle = PAL.black; x.lineWidth = 0.035; x.lineCap = "butt"; }); dash(2.86); print(x, "ALL THE SAME", w / 2, 3.24, 0.2, { set: "head", color: PAL.black }); }, { ppu: 230 });
+  f.position.set(0, -h / 2, 0.075); f.renderOrder = 4; return group(mesh(new THREE.ExtrudeGeometry(s, { depth: 0.12, bevelEnabled: false }).translate(0, 0, -0.06), mat.white({ emissive: "#FFFFFF", emissiveIntensity: 0.12 })), f);
+}
+
+// ------------------------------------------------------------------ Mom's birthday
+/** a small cake with n candles that burn. Origin at its foot. light(T) lets the flames move */
+export function yearCake(n) {
+  const g = new THREE.Group(), lav = mat.lav(), w = mat.white(), R = 0.78; g.add(mesh(new THREE.CylinderGeometry(R + 0.2, R + 0.12, 0.08, 48), mat.black(), P(0, 0.04, 0)), mesh(new THREE.CylinderGeometry(R, R, 0.62, 56), w, P(0, 0.39, 0)), mesh(new THREE.CylinderGeometry(R + 0.03, R + 0.03, 0.14, 56), lav, P(0, 0.72, 0)), mesh(new THREE.TorusGeometry(R - 0.02, 0.09, 12, 56).rotateX(Math.PI / 2), lav, P(0, 0.72, 0)));
+  for (let i = 0; i < 16; i += 1) { const a = (i / 16) * Math.PI * 2, l = 0.08 + 0.22 * hash(i + n); g.add(mesh(new THREE.CapsuleGeometry(0.075, l, 4, 10), lav, P(Math.sin(a) * R, 0.66 - l / 2, Math.cos(a) * R))); }
+  const fl = Array.from({ length: n }, (_, i) => { const x = (i - (n - 1) / 2) * 0.42; g.add(mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.46, 14), mat.brick(), P(x, 1.02, 0.1))); const s = new THREE.Shape(); s.moveTo(0, 0); s.bezierCurveTo(0.15, 0.02, 0.13, 0.17, 0, 0.36); s.bezierCurveTo(-0.13, 0.17, -0.15, 0.02, 0, 0); const f = mesh(new THREE.ShapeGeometry(s, 12), mat.flat("#E9A15B"), P(x, 1.27, 0.1)); g.add(f); return f; });
+  g.userData = { light(T) { fl.forEach((f, i) => { f.scale.set(1 + 0.1 * Math.sin(T * 9 + i * 2), 1 + 0.16 * Math.sin(T * 7.3 + i * 3 + n), 1); f.rotation.z = 0.1 * Math.sin(T * 5 + i); }); } }; return g;
+}
+/** what a card shows: "same" = the words Old Computer always prints, or a picture. Drawn in a box from 0 to 1 */
+const ART = {
+  star: (x) => { x.fillStyle = LAVP; x.beginPath(); for (let i = 0; i < 10; i += 1) { const a = -Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? 0.19 : 0.42; x.lineTo(0.5 + r * Math.cos(a), 0.52 + r * Math.sin(a)); } x.closePath(); x.lineJoin = "round"; x.lineWidth = 0.07; x.strokeStyle = LAVP; x.stroke(); x.fill(); },
+  flower: (x) => { x.strokeStyle = PAL.black; x.lineWidth = 0.05; x.beginPath(); x.moveTo(0.5, 0.5); x.lineTo(0.5, 0.97); x.stroke(); x.fillStyle = "#A5443D"; for (let i = 0; i < 6; i += 1) { const a = (i * Math.PI) / 3; x.beginPath(); x.arc(0.5 + 0.2 * Math.cos(a), 0.38 + 0.2 * Math.sin(a), 0.135, 0, 7); x.fill(); } x.fillStyle = PAL.white; x.beginPath(); x.arc(0.5, 0.38, 0.11, 0, 7); x.fill(); },
+  moon: (x) => { x.fillStyle = PAL.black; x.beginPath(); x.arc(0.48, 0.5, 0.38, 0, 7); x.fill(); x.fillStyle = PAL.white; x.beginPath(); x.arc(0.64, 0.42, 0.32, 0, 7); x.fill(); },
+  tea: (x) => { x.fillStyle = LAVP; x.beginPath(); x.moveTo(0.16, 0.42); x.lineTo(0.72, 0.42); x.quadraticCurveTo(0.7, 0.88, 0.44, 0.88); x.quadraticCurveTo(0.18, 0.88, 0.16, 0.42); x.fill(); x.strokeStyle = LAVP; x.lineWidth = 0.07; x.beginPath(); x.arc(0.74, 0.58, 0.12, -1.7, 1.7); x.stroke(); x.strokeStyle = PAL.black; x.lineWidth = 0.045; x.lineCap = "round"; [0.34, 0.54].forEach((a) => { x.beginPath(); x.moveTo(a, 0.32); x.quadraticCurveTo(a + 0.08, 0.24, a, 0.17); x.quadraticCurveTo(a - 0.07, 0.11, a + 0.01, 0.04); x.stroke(); }); },
+  heart: (x) => { x.fillStyle = "#A5443D"; x.beginPath(); x.moveTo(0.5, 0.88); x.bezierCurveTo(-0.06, 0.5, 0.08, 0.1, 0.33, 0.12); x.quadraticCurveTo(0.45, 0.13, 0.5, 0.27); x.quadraticCurveTo(0.55, 0.13, 0.67, 0.12); x.bezierCurveTo(0.92, 0.1, 1.06, 0.5, 0.5, 0.88); x.fill(); },
+};
+/** a birthday card, standing. kind = "same" or a picture from ART. Origin at the bottom edge */
+export function birthday(kind, w = 1.7, h = 1.95) {
+  const f = decal(w, h, (x) => { rr(x, 0, 0, w, h, 0.12); x.fillStyle = PAL.white; x.fill(); if (kind === "same") lines(x, ["HAPPY", "BIRTHDAY"], w, h, 0.26); else { const k = Math.min(w, h) * 0.66; x.save(); x.translate((w - k) / 2, h * 0.09); x.scale(k, k); ART[kind](x); x.restore(); [0, 1].forEach((i) => { rr(x, w * (0.2 + 0.08 * i), h * (0.79 + 0.09 * i), w * (0.6 - 0.16 * i), 0.075, 0.04); x.fillStyle = "#CFC3CC"; x.fill(); }); } }, { ppu: 220 });
+  f.position.set(0, h / 2, 0.062); f.renderOrder = 4; const edge = mesh(rbox(w + 0.1, h + 0.1, 0.1, 0.1, 3), kind === "same" ? mat.black() : mat.lav(), P(0, h / 2, 0)); return group(edge, f);
+}
+/** a white table with one drawer in its front, at the right. drawer(0 to 1) pulls it out. Origin on the floor, top at TB.h */
+export const TB = { w: 5.5, h: 1.75, d: 2.6, x: 1.72 };
+export function table() {
+  const { w, h, d } = TB, k = mat.black(), wht = mat.white(), box = group(mesh(rbox(1.75, 0.62, 0.14, 0.06, 3), wht, P(0, 0, 0)), mesh(rbox(0.5, 0.1, 0.12, 0.04, 2), k, P(0, 0.1, 0.1)), mesh(new THREE.BoxGeometry(1.55, 0.06, 1.3), mat.solid("#CDC2C8"), P(0, -0.27, -0.7)), ...[-1, 1].map((s) => mesh(new THREE.BoxGeometry(0.07, 0.5, 1.3), mat.solid("#E3D9DE"), P(s * 0.76, -0.05, -0.7))));
+  const g = group(mesh(rbox(w, 0.2, d, 0.08, 3), wht, P(0, h - 0.1, 0)), mesh(rbox(w - 0.3, 0.72, d - 0.4, 0.05, 2), k, P(0, h - 0.54, -0.05)), ...[-1, 1].flatMap((s) => [-1, 1].map((q) => mesh(rbox(0.26, h - 0.2, 0.26, 0.06, 2), k, P(s * (w / 2 - 0.35), (h - 0.2) / 2, q * (d / 2 - 0.4))))), box); box.position.set(TB.x, h - 0.54, d / 2 - 0.2); g.userData = { box, drawer(p) { box.position.z = d / 2 - 0.2 + 1.25 * p; } }; return g;
+}
+/** an armchair for Mom, lavender and black. Origin on the floor; you sit at SEAT */
+export function armchair() { const k = mat.black(), l = mat.lav(), g = group(mesh(rbox(1.9, 0.6, 1.5, 0.24, 5), k, P(0, 0.5, 0)), mesh(rbox(1.35, 0.26, 1.2, 0.12, 4), l, P(0, 0.86, 0.12)), mesh(rbox(1.7, 1.5, 0.42, 0.2, 5), k, P(0, 1.1, -0.6)), ...[-1, 1].map((q) => mesh(rbox(0.38, 0.85, 1.5, 0.18, 5), k, P(q * 0.88, 0.82, 0.05)))); g.userData = { SEAT: 1.0 }; return g; }
+
+// ------------------------------------------------------------------ the test
+/** Old Computer's checklist: a clipboard with one single box. tick(0 to 1) */
+export function checklist(w = 2.1, h = 2.7) {
+  const f = decal(w - 0.24, h - 0.4, (x, a, b) => { rr(x, 0, 0, a, b, 0.06); x.fillStyle = PAL.white; x.fill(); print(x, "TEST", a / 2, 0.62, 0.38, { set: "head", color: PAL.black }); x.strokeStyle = PAL.black; x.lineWidth = 0.09; rr(x, a / 2 - 0.42, 1.0, 0.84, 0.84, 0.08); x.stroke(); }, { ppu: 220 }); f.position.set(0, h / 2 - 0.08, 0.075); f.renderOrder = 3;
+  return group(mesh(rbox(w, h, 0.12, 0.1, 3), mat.black(), P(0, h / 2, 0)), f, mesh(rbox(0.8, 0.26, 0.2, 0.06, 3), mat.lav(), P(0, h - 0.06, 0.06)));
+}
+/** the one perfect answer in a glass case with a golden frame, on a white column. Origin on the floor, 4.3 high */
+export function perfect() {
+  const gold = mat.solid("#C9A05A", { roughness: 0.38, metalness: 0.25 }), w = 2.3, h = 2.1, d = 1.7, y0 = 1.65, e = 0.1, g = group(mesh(rbox(w + 0.3, y0, d + 0.3, 0.12, 4), mat.white(), P(0, y0 / 2, 0)), mesh(rbox(w + 0.44, 0.16, d + 0.44, 0.06, 2), gold, P(0, y0, 0)), mesh(rbox(w + 0.12, 0.14, d + 0.12, 0.05, 2), gold, P(0, y0 + h, 0)), ...[-1, 1].flatMap((s) => [-1, 1].map((q) => mesh(new THREE.BoxGeometry(e, h, e), gold, P((s * w) / 2, y0 + h / 2, (q * d) / 2))))), b = ball(); b.scale.setScalar(2.1); b.position.set(0, y0 + 0.08 + 0.29 * 2.1, 0);
+  const cush = mesh(rbox(1.3, 0.24, 1.1, 0.12, 4), mat.lav(), P(0, y0 + 0.16, 0)); b.position.y += 0.16; const pane = decal(w, h, (x) => { x.fillStyle = "rgba(255,255,255,.12)"; x.fillRect(0, 0, w, h); x.fillStyle = "rgba(255,255,255,.4)"; [[0.12, 0.16], [0.36, 0.06]].forEach(([a, c]) => { x.beginPath(); x.moveTo(w * a + 0.5, 0); x.lineTo(w * (a + c) + 0.5, 0); x.lineTo(w * (a + c) - 0.3, h); x.lineTo(w * a - 0.3, h); x.fill(); }); }, { ppu: 80 }); pane.position.set(0, y0 + h / 2, d / 2 + 0.02); pane.renderOrder = 9;
+  const f = plate(["THE PERFECT", "ANSWER"], { w: 2.3, h: 0.95, d: 0.08, k: 0.29, m: mat.black(), ink: PAL.white }); f.position.set(0, 0.34, d / 2 + 0.19); g.add(cush, b, pane, f); return g;
+}
+/** a bucket. Origin in the middle, its opening upwards: tip it with rotation.z */
+export function bucket() {
+  const prof = [[0.0001, -0.6], [0.6, -0.6], [0.86, 0.6], [0.9, 0.66], [0.8, 0.64], [0.55, -0.5], [0.0001, -0.5]].map((q) => new THREE.Vector2(...q)), band = mesh(new THREE.CylinderGeometry(0.815, 0.725, 0.4, 48, 1, true), mat.lav({ side: THREE.DoubleSide }), P(0, 0.14, 0)); band.scale.set(1.02, 1, 1.02); const hd = mesh(new THREE.TorusGeometry(0.88, 0.045, 10, 40, Math.PI), mat.black(), P(0, 0.6, 0)); hd.rotation.x = 1.0; return group(mesh(new THREE.LatheGeometry(prof, 48), mat.white({ side: THREE.DoubleSide })), band, hd);
+}
+/** one of the three big buttons, its face tilted to you. press(0 to 1). Origin on the floor, things land on it at TOP */
+export function bigButton(t, R = 1.08) {
+  const lav = mat.lav(), cp = group(mesh(new THREE.CylinderGeometry(R * 0.86, R * 0.92, 0.5, 64), lav), mesh(new THREE.TorusGeometry(R * 0.78, 0.09, 12, 64).rotateX(Math.PI / 2), lav, P(0, 0.215, 0))), f = decal(R * 1.74, R * 1.74, (x, w, h) => lines(x, t, w, h, 0.36, PAL.black, 0.24), { ppu: 230 }); f.rotation.x = -Math.PI / 2; f.position.y = 0.3; f.renderOrder = 5; cp.add(f);
+  const base = group(mesh(new THREE.CylinderGeometry(R * 1.1, R * 1.2, 0.5, 64), mat.black()), mesh(new THREE.TorusGeometry(R * 1.02, 0.06, 10, 64).rotateX(Math.PI / 2), mat.white(), P(0, 0.24, 0)), cp), g = group(base, mesh(new THREE.CylinderGeometry(0.4, 0.7, 0.9, 36), mat.black(), P(0, 0.42, -0.15))); base.position.set(0, 1.12, 0); base.rotation.x = 1.02; g.userData = { TOP: 1.95, press(d) { cp.position.y = 0.4 - 0.22 * d; } }; g.userData.press(0); return g;
+}
+
+// ------------------------------------------------------------------ the shelf
+/** a long white shelf on black legs, for the names. Origin on the floor, top at SH.h */
+export const SH = { w: 8.2, h: 1.75, d: 1.15 };
+export function shelf() { const { w, h, d } = SH; return group(mesh(rbox(w, 0.24, d, 0.08, 3), mat.white(), P(0, h - 0.12, 0)), mesh(rbox(w - 0.2, 0.12, d - 0.2, 0.03, 2), mat.lav(), P(0, h - 0.29, 0)), ...[-1, 1].map((s) => mesh(rbox(0.28, h - 0.3, 0.7, 0.07, 3), mat.black(), P(s * (w / 2 - 0.6), (h - 0.3) / 2, 0)))); }
+/** the cat's arm, from its shoulder to wherever its paw is: reach([x, y, z], [x, y, z]) */
+export function arm() {
+  const fur = mat.white({ color: "#F6F1F3", roughness: 0.95 }), tube = mesh(new THREE.CapsuleGeometry(0.36, 1, 8, 24), fur), pw = group(mesh(new THREE.SphereGeometry(1, 32, 24).scale(0.5, 0.42, 0.56), fur), ...[-0.17, 0.17].map((x) => mesh(rbox(0.045, 0.24, 0.06, 0.02, 2), mat.solid("#D9CBD2"), P(x, 0.0, 0.53)))), g = group(tube, pw), a = new THREE.Vector3(), b = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
+  g.userData = { reach(p, q) { a.set(...p); b.set(...q); const l = a.distanceTo(b); tube.position.copy(a).lerp(b, 0.5); tube.scale.set(1, Math.max(0.1, l / 1.72), 1); tube.quaternion.setFromUnitVectors(up, b.clone().sub(a).normalize()); pw.position.copy(b); } }; return g;
+}
+
+// ------------------------------------------------------------------ from post 26: the square wheel. The same code as in round-6-7, copied without a change
+export const WOOD = "#E3C49C", WOOD2 = "#CFA978";
+/** THE SQUARE WHEEL: a black tyre, a light wooden rim, four thick spokes and a white hub, and all of it is square. S = its height (you are about 1 high),
+ *  D = how thick it is. Origin at the middle of its bottom edge, standing on one flat side, its face to the lens. userData: S, D, R (the corner), and
+ *  turn = the wheel itself: turn it by its middle, turn.rotation.z, or let rolling() below do it. Needs only lib.js */
+export function squareWheel(S = 3.4, D = S * 0.27) {
+  const R = S * 0.13, hole = (s, path) => { s.holes.push(new THREE.Path(path)); return s; }, circle = (r) => Array.from({ length: 49 }, (_, i) => new THREE.Vector2(r * Math.cos((-i / 48) * Math.PI * 2), r * Math.sin((-i / 48) * Math.PI * 2)));
+  const wood = mat.solid(WOOD, { roughness: 0.8 }), dark = mat.solid(WOOD2, { roughness: 0.85 }), black = mat.black(), white = mat.white(), turn = new THREE.Group(), add = (geo, m, p) => { const o = mesh(geo, m, p); turn.add(o); return o; }, disc = (r, d) => new THREE.CylinderGeometry(r, r, d, 48).rotateX(Math.PI / 2);
+  add(extrude(hole(roundRect(S, S, R), roundRect(S * 0.79, S * 0.79, S * 0.07).getPoints(10).reverse()), { depth: D, bevel: S * 0.022, seg: 4, curve: 12, crease: 0.6 }), black);
+  // the rim is square outside and round inside, so it's a wheel and not a window
+  add(extrude(hole(roundRect(S * 0.8, S * 0.8, S * 0.072), circle(S * 0.325)), { depth: D * 0.84, bevel: S * 0.015, seg: 3, curve: 10, crease: 0.6 }), wood);
+  for (let i = 0; i < 4; i += 1) { // four spokes, each held by two dark pegs, and a pale nut on the hub between them
+    const q = group(mesh(rbox(S * 0.115, S * 0.27, D * 0.56, S * 0.03, 4), wood, P(0, S * 0.215, 0)), ...[-1, 1].map((z) => mesh(disc(S * 0.022, 0.05), dark, P(0, S * 0.385, z * D * 0.42)))); q.rotation.z = Math.PI / 4 + (i * Math.PI) / 2; turn.add(q);
+    [-1, 1].forEach((z) => { const a = (i * Math.PI) / 2; add(new THREE.CylinderGeometry(S * 0.017, S * 0.017, D * 0.06, 6).rotateX(Math.PI / 2), black, P(Math.cos(a) * S * 0.092, Math.sin(a) * S * 0.092, z * D * 0.5)); });
+  }
+  add(disc(S * 0.128, D * 0.98), white); [-1, 1].forEach((z) => { const o = add(new THREE.TorusGeometry(S * 0.12, S * 0.012, 10, 48), white, P(0, 0, z * D * 0.485)); o.renderOrder = 0; }); add(disc(S * 0.052, D * 1.16), black);
+  // the tread: grooves across the tyre, so you see it turn
+  const cut = mat.solid("#4A434C", { roughness: 0.7 }); for (let i = 0; i < 4; i += 1) for (let k = -2; k <= 2; k += 1) { const m = mesh(rbox(S * 0.035, S * 0.012, D * 0.8, S * 0.005, 2), cut); const h = group(m); m.position.set(k * S * 0.145, S * 0.4995, 0); h.rotation.z = (i * Math.PI) / 2; turn.add(h); }
+  turn.position.y = S / 2; const g = group(turn); g.userData = { S, D, R, turn }; return g;
+}
+/** where a square wheel is after q quarter turns to the right (any number, 1.5 = on its corner): { x, y, a } = how far its middle has come, how high its middle is,
+ *  and its angle. It really rolls over its soft corner, so nothing slides and nothing sinks into the floor */
+export function rolling(q, S, R = S * 0.13) {
+  const n = Math.floor(q), f = (q - n) * Math.PI / 2, a = S / 2 - R, step = 2 * a + (R * Math.PI) / 2, c = Math.cos(f), s = Math.sin(f);
+  return { x: n * step + a + R * f + (-a * c + a * s), y: R + a * s + a * c, a: -q * Math.PI / 2, step };
+}
+/** puts the wheel there: x0 = where its middle was at q = 0 */
+export const rollTo = (w, q, x0 = 0, y0 = 0) => { const { S, R, turn } = w.userData, r = rolling(q, S, R); w.position.x = x0 + r.x; w.position.y = y0; turn.position.y = r.y; turn.rotation.z = r.a; return r; };
+/** quarter turns by the clock: falls = [[starts to lift, lands, +1 or -1], ...]. Slow up to the corner, fast down, a tiny bounce back when it lands */
+export const tumble = (T, falls, q0 = 0) => falls.reduce((q, [a, b, d = 1]) => { const p = clamp((T - a) / (b - a)), x = T - b; return q + d * (p < 1 ? (p < 0.62 ? 0.5 * E.io2(clamp(p / 0.62) * 0.5) * 2 * 0.98 : mix(0.49, 1, ((p - 0.62) / 0.38) ** 2)) : 1 - (x < 0.2 ? 0.035 * Math.sin((Math.PI * x) / 0.2) : 0)); }, q0);
