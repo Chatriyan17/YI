@@ -19,5 +19,5 @@ export const SCENES = [
   verdict({ won: [O.chatgpt, O.claude], lost: [O.computer, O.keyboard], before: [11, 9], after: [11, 10], x: 216 }),
   test, decides, wheel,
   button([O.keyboard, O.chatgpt, O.computer, O.robot, O.claude], { x: 312 }),
-  travel(),
+  travel("money", "cards", "poems", "luck", "bug", "test", "shelf", "wheel"), // there the old set stands until the camera leaves, nothing has to bridge the way
 ];

@@ -21,7 +21,7 @@
       #hud .cloth { padding: 0 22px 0 11px; font: 700 21px/36px "JetBrains Mono", monospace; background: var(--ink); color: var(--paper); clip-path: polygon(0 0, 100% 0, calc(100% - 11px) 50%, 100% 100%, 0 100%); } #hud .left .cloth { padding: 0 11px 0 22px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 11px 50%); }
       #hud .box { padding: 0 10px; font-size: 22px; line-height: 30px; border: 3px solid var(--ink); border-radius: 4px; background: var(--space); }
     </style>
-    <div class="fog" id="fog"></div>
+    <div class="fog" id="fog"></div><div class="veil" id="veil"></div>
       <div class="head clip" id="h0" data-start="0" data-duration="2.263" data-track-index="0"><div class="in" id="n0"><div class="one" id="o0" style="font-size:148px;top:265.7px">A NAME</div><div class="two" id="t0-0"><span style="font-size:94px;height:111px;line-height:111px">FOR MY CAT ?</span></div></div></div>
       <div class="head clip" id="h1" data-start="2.263" data-duration="1.037" data-track-index="0"><div class="in" id="n1"><div class="one" id="o1" style="font-size:117px;top:276.9px">1ST ANSWER</div><div class="two" id="t1-0"><span style="font-size:106px;height:119px;line-height:119px">BISCUIT</span></div></div></div>
       <div class="head clip" id="h2" data-start="3.3" data-duration="2.06" data-track-index="0"><div class="in" id="n2"><div class="one" id="o2" style="font-size:134px;top:270.8px">ASK AGAIN</div><div class="two" id="t2-0"><span style="font-size:78px;height:100px;line-height:100px">SAME QUESTION</span></div></div></div>
@@ -50,7 +50,7 @@
       <div class="rail"></div><div class="fill" id="fill"></div><div class="ticks"><i style="left:-1px"></i><i style="left:48px"></i><i style="left:96px"></i><i style="left:145px"></i><i style="left:194px"></i><i style="left:242px"></i><i style="left:291px"></i><i style="left:340px"></i><i style="left:388px"></i><i style="left:437px"></i><i style="left:485px"></i><i style="left:534px"></i><i style="left:583px"></i><i style="left:631px"></i><i style="left:680px"></i></div>
       <div class="flag left" id="f0" style="left:627px;top:1278px;height:98px"><span class="box" id="fa0">IS IT BROKEN ?</span><span class="cloth" id="fb0">NOT A BUG</span></div>
       <div class="flag left" id="f1" style="left:644px;top:1322px;height:54px"><span class="box" id="fa1">WHO WINS ?</span><span class="cloth" id="fb1">NEW AI</span></div>
-      <div class="flag left" id="f2" style="left:745px;top:1278px;height:98px"><span class="cloth" id="fa2">3 BUTTONS</span></div>
+      <div class="flag right" id="f2" style="left:745px;top:1278px;height:98px"><span class="cloth" id="fa2">3 BUTTONS</span></div>
       <div class="flag left" id="f3" style="left:882px;top:1322px;height:54px"><span class="cloth" id="fa3">NEXT ?</span></div>
       <div class="knob" id="knob"></div>
       <div class="time"><b id="now">0:00</b><span> / 1:11</span></div><div class="name" id="name">UXplained</div>
@@ -107,6 +107,8 @@
           tl.fromTo(id + "f" + p[0], { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, duration: 0.26, ease: "back.out(2.2)" }, p[1]);
           if (p[2]) tl.fromTo(id + "fb" + p[0], { autoAlpha: 0 }, { autoAlpha: 0, duration: 0.01 }, 0).set(id + "fa" + p[0], { autoAlpha: 0 }, p[2]).set(id + "fb" + p[0], { autoAlpha: 1 }, p[2]).fromTo(id + "fb" + p[0], { scale: 1.4 }, { scale: 1, duration: 0.24, ease: "back.out(2)" }, p[2]);
         });
+        // a veil of sand behind the headline (VEIL in src/script.js)
+        [[38.055, 42.62]].forEach(function (v) { tl.fromTo(id + "veil", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none", immediateRender: false }, v[0]).to(id + "veil", { opacity: 0, duration: 0.25, ease: "none" }, v[1] - 0.25); });
         // the doors of the intro cover everything
         tl.to([id + "fog", id + "bar"], { opacity: 0, duration: 0.1, ease: "none" }, 10.311).to([id + "fog", id + "bar"], { opacity: 1, duration: 0.2, ease: "none" }, 12.286);
         window.__timelines = window.__timelines || {};

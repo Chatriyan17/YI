@@ -13,7 +13,7 @@ export function moneyRail(scene, { cam }) {
   return { root, from: IN - 0.1, to: OUT + 0.4, shakes: CUPS.map((t) => [t, 0.18]),
     views: [[IN + 0.42, view(-0.2, 2.4, 35.5, 0.16), E.io4], [CUPS[0] - 0.7, view(-0.2, 2.4, 35, 0.06), E.sine], [CUPS[2], view(-0.1, 2.4, 34.5, -0.06), E.sine], [BELL - 0.05, view(-0.1, 2.4, 34.5, -0.08), E.sine], [SLIP + 0.1, view(-0.1, 2.35, 34, -0.02), E.io2], [OUT, view(-0.1, 2.35, 33.3, 0.08), E.sine]],
     update(T) {
-      const go = seg(T, OUT - 0.22, OUT + 0.12, E.in3), dn = -8 * go; all.position.y = dn; rsh.visible = chart.visible = go < 0.3;
+      const go = seg(T, OUT - 0.02, OUT + 0.3, E.in3), dn = -8 * go; all.position.y = dn; rsh.visible = chart.visible = go < 0.3;
       balls.forEach((b, i) => { const t = CUPS[i], prev = i ? CUPS[i - 1] - 0.05 : IN - 1; b.visible = T > prev && T < t + 0.12; if (!b.visible) return; const q = r.userData.roll(T, t), wait = T < t - 0.68; b.position.set(q[0], q[1] - 0.3 * seg(T, t, t + 0.12), wait ? 0.1 : q[2] + 0.1); b.scale.setScalar(wait && i ? pop(T, prev) : 1); b.rotation.z = q[3] % (Math.PI * 2); });
       r.userData.hit(T, CUPS);
       // every ball that arrives puts the same plate on the pile

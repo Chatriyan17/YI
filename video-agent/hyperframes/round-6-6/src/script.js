@@ -108,12 +108,14 @@ export const HEADS = () => [
   [CTA() - 0.08, "DON'T MISS", "THE NEXT ROUND", CTA() + 0.3],
 ];
 /** STANDARD: when the doors of the intro are shut, nothing lies over them */
+/** a veil of sand between the slope and the headline: up there the pegs stand right behind it */
+export const VEIL = () => [[U.IN + 0.1, U.OUT + 0.3]];
 export const DOORS = () => [I.SLAM - 0.14, I.OPEN + 0.12];
 /** flags on the progress line: [word, the moment it stands on, planted at, { row: 0 high, 1 low; open: 1 = an outlined question; side: -1 = hangs to the left; becomes: [when, word] }] */
 export const FLAGS = () => [
   ["IS IT BROKEN ?", B.DROP, J("a5", 4), { row: 0, open: 1, side: -1, becomes: [B.DROP + 0.1, "NOT A BUG"] }],
   ["WHO WINS ?", V.FLIP, C.UX, { row: 1, open: 1, side: -1, becomes: [V.FLIP + 0.2, "NEW AI"] }],
-  ["3 BUTTONS", X.RISE[2], X.RISE[2], { row: 0, side: -1 }], ["NEXT ?", DURATION - 0.6, J("next", 0), { row: 1, side: -1 }],
+  ["3 BUTTONS", X.RISE[2], X.RISE[2], { row: 0 }], ["NEXT ?", DURATION - 0.6, J("next", 0), { row: 1, side: -1 }],
 ];
 
 /** STANDARD: the whole mix sits this much lower in the render, so nothing clips; tools/finish.mjs brings it back up behind a limiter */

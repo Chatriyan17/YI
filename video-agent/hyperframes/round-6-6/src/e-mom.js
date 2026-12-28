@@ -13,7 +13,7 @@ export function sameCard(scene, { cam }) {
   return { root, from: IN - 0.1, to: OUT + 0.4, shakes: CARD.map((t) => [t, 0.15]),
     views: [[IN + 0.42, view(-0.2, 2.6, 38, 0.12), E.io4], [CARD[0] - 0.4, view(-0.15, 2.55, 37.5, 0.04), E.sine], [CARD[2], view(0, 2.5, 36.5, -0.06), E.sine], [OUT, view(0.3, 2.45, 36, -0.1), E.sine]],
     update(T) {
-      const go = seg(T, OUT - 0.2, OUT + 0.14, E.in3), dn = -8 * go, x0 = X0 - 0.35; table.position.set(x0, dn, Z); tsh.position.set(x0, 0.012, Z + 0.1); tsh.visible = chs.visible = go < 0.3; const pull = seg(T, CARD[2] - 0.35, CARD[2] + 0.1, E.io2) * (1 - seg(T, TIP + 0.42, TIP + 0.62, E.in2)); table.userData.drawer(pull);
+      const go = seg(T, OUT - 0.02, OUT + 0.3, E.in3), dn = -8 * go, x0 = X0 - 0.35; table.position.set(x0, dn, Z); tsh.position.set(x0, 0.012, Z + 0.1); tsh.visible = chs.visible = go < 0.3; const pull = seg(T, CARD[2] - 0.35, CARD[2] + 0.1, E.io2) * (1 - seg(T, TIP + 0.42, TIP + 0.62, E.in2)); table.userData.drawer(pull);
       cakes.forEach((c, i) => { const s = pop(T, CAKE[i]); size(c, s); c.position.set(x0 + CX[i], X.TB.h + dn, Z - 0.35); c.userData.light(T); });
       pc.at(x0, dn + CARD.reduce((v, t) => v + jolt(T, t - 0.3, 0.14), 0), Z - 2.9).sway(T, 0).u.talk(T, 0.6); pc.s.visible = go < 0.3; pc.u.show(T > CARD[0] - 0.6 ? "hb" : "idle");
       // three times the same card: out of the screen, onto the table. The third one tips into the drawer by itself

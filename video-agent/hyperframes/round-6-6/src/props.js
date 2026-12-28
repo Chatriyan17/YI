@@ -163,7 +163,7 @@ export function bigButton(t, R = 1.08) {
 
 // ------------------------------------------------------------------ the shelf
 /** a long white shelf on black legs, for the names. Origin on the floor, top at SH.h */
-export const SH = { w: 8.2, h: 1.75, d: 1.15 };
+export const SH = { w: 7.4, h: 1.75, d: 1.15 };
 export function shelf() { const { w, h, d } = SH; return group(mesh(rbox(w, 0.24, d, 0.08, 3), mat.white(), P(0, h - 0.12, 0)), mesh(rbox(w - 0.2, 0.12, d - 0.2, 0.03, 2), mat.lav(), P(0, h - 0.29, 0)), ...[-1, 1].map((s) => mesh(rbox(0.28, h - 0.3, 0.7, 0.07, 3), mat.black(), P(s * (w / 2 - 0.6), (h - 0.3) / 2, 0)))); }
 /** the cat's arm, from its shoulder to wherever its paw is: reach([x, y, z], [x, y, z]) */
 export function arm() {
