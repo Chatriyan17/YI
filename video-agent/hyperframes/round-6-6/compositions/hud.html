@@ -1,0 +1,83 @@
+<!-- built by tools/build.mjs from src/script.js: edit that, not this -->
+<template id="hud-template">
+  <div id="hud" data-composition-id="hud" data-start="0" data-duration="26.067" data-width="1080" data-height="1920">
+    <style>
+      #hud { position: absolute; inset: 0; font-family: "Gantari", sans-serif; font-weight: 900; color: var(--ink); --ink: #0B090B; --paper: #FFFFFF; --space: #F7E8D5; --rail: #D9C4AB; --total: #6d6259; --edge: rgba(247, 232, 213, 0); --halo: rgba(30, 20, 28, 0); }
+      #hud .fog { position: absolute; left: 0; right: 0; top: 1096px; bottom: 0; background-color: #F7E8D5; -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0.5) 80px, #000 170px); mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0.5) 80px, #000 170px); }
+      #hud .veil { position: absolute; left: 0; top: 0; width: 1080px; height: 620px; opacity: 0; background: linear-gradient(to bottom, #F7E8D5 0, #F7E8D5 480px, rgba(247, 232, 213, 0) 620px); }
+      #hud .head, #hud .in { position: absolute; left: 0; top: 0; width: 1080px; height: 560px; }
+      #hud .one { position: absolute; left: 0; width: 1080px; text-align: center; line-height: 0.72; letter-spacing: -0.022em; white-space: nowrap; -webkit-text-stroke: 3.4px var(--ink); paint-order: stroke fill; }
+      #hud .two { position: absolute; left: 0; top: 362px; width: 1080px; text-align: center; opacity: 0; }
+      #hud .two span { display: inline-block; padding: 0 28px; border-radius: 15px; background: #0B090B; color: #FFFFFF; letter-spacing: -0.008em; white-space: nowrap; -webkit-text-stroke: 2.6px #FFFFFF; paint-order: stroke fill; }
+      #hud .bar { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      #hud .rail, #hud .fill { position: absolute; left: 192px; top: 1374px; width: 696px; height: 8px; border-radius: 4px; background: var(--rail); }
+      #hud .fill { background: var(--ink); transform-origin: 0 50%; }
+      #hud .knob { position: absolute; left: 175px; top: 1361px; width: 34px; height: 34px; border-radius: 17px; border: 7px solid var(--ink); background: var(--space); }
+      #hud .ticks { position: absolute; left: 192px; top: 1392px; } #hud .ticks i { position: absolute; top: 0; width: 3px; height: 9px; background: var(--rail); }
+      #hud .time { position: absolute; left: 192px; top: 1412px; font: 700 26px/34px "JetBrains Mono", monospace; } #hud .time span { color: var(--total); }
+      #hud .name { position: absolute; right: 192px; top: 1412px; font-size: 30px; line-height: 34px; letter-spacing: -0.01em; }
+      #hud .flag { position: absolute; width: 4px; background: var(--ink); transform-origin: 50% 100%; }
+      #hud .flag span { position: absolute; top: 0; height: 36px; white-space: nowrap; } #hud .right span { left: 0; } #hud .left span { right: 0; }
+      #hud .cloth { padding: 0 22px 0 11px; font: 700 21px/36px "JetBrains Mono", monospace; background: var(--ink); color: var(--paper); clip-path: polygon(0 0, 100% 0, calc(100% - 11px) 50%, 100% 100%, 0 100%); } #hud .left .cloth { padding: 0 11px 0 22px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 11px 50%); }
+      #hud .box { padding: 0 10px; font-size: 22px; line-height: 30px; border: 3px solid var(--ink); border-radius: 4px; background: var(--space); }
+    </style>
+    <div class="fog" id="fog"></div>
+      <div class="head clip" id="h0" data-start="0" data-duration="2.555" data-track-index="0"><div class="in" id="n0"><div class="one" id="o0" style="font-size:125px;top:274.0px">1 SENTENCE</div><div class="two" id="t0-0"><span style="font-size:106px;height:119px;line-height:119px">8 SLIDES</span></div></div></div>
+      <div class="head clip" id="h1" data-start="2.555" data-duration="2.225" data-track-index="0"><div class="in" id="n1"><div class="one" id="o1" style="font-size:148px;top:265.7px">1 SLIDE</div><div class="two" id="t1-0"><span style="font-size:106px;height:119px;line-height:119px">7 CLICKS</span></div></div></div>
+      <div class="head clip" id="h2" data-start="4.78" data-duration="1.775" data-track-index="0"><div class="in" id="n2"><div class="one" id="o2" style="font-size:148px;top:265.7px">ME ?</div><div class="two" id="t2-0"><span style="font-size:95px;height:111px;line-height:111px">I BRING FOOD</span></div></div></div>
+      <div class="head clip" id="h4" data-start="8.53" data-duration="5.5" data-track-index="0"><div class="in" id="n4"><div class="one" id="o4" style="font-size:124px;top:274.4px">CHATRIYAN</div><div class="two" id="t4-0"><span style="font-size:86px;height:105px;line-height:105px">DESIGN FOR AI</span></div><div class="two" id="t4-1"><span style="font-size:86px;height:105px;line-height:105px">ON UXPLAINED</span></div></div></div>
+      <div class="head clip" id="h5" data-start="14.03" data-duration="2.043" data-track-index="0"><div class="in" id="n5"><div class="one" id="o5" style="font-size:119px;top:276.2px">COMMANDS</div><div class="two" id="t5-0"><span style="font-size:106px;height:119px;line-height:119px">1</span></div><div class="two" id="t5-1"><span style="font-size:106px;height:119px;line-height:119px">2</span></div><div class="two" id="t5-2"><span style="font-size:106px;height:119px;line-height:119px">3</span></div></div></div>
+      <div class="head clip" id="h6" data-start="16.073" data-duration="2.23" data-track-index="0"><div class="in" id="n6"><div class="one" id="o6" style="font-size:136px;top:270.0px">I DO WHAT</div><div class="two" id="t6-0"><span style="font-size:106px;height:119px;line-height:119px">I&#8217;M TOLD</span></div></div></div>
+      <div class="head clip" id="h7" data-start="18.303" data-duration="2.453" data-track-index="0"><div class="in" id="n7"><div class="one" id="o7" style="font-size:119px;top:276.2px">THIS ROUND</div><div class="two" id="t7-0"><span style="font-size:104px;height:117px;line-height:117px">OLD AI WINS</span></div></div></div>
+      <div class="head clip" id="h8" data-start="20.756" data-duration="2.635" data-track-index="0"><div class="in" id="n8"><div class="one" id="o8" style="font-size:111px;top:279.0px">NEXT ROUND</div><div class="two" id="t8-0"><span style="font-size:99px;height:114px;line-height:114px">YOUR STORY</span></div></div></div>
+      <div class="head clip" id="h9" data-start="23.391" data-duration="2.676" data-track-index="0"><div class="in" id="n9"><div class="one" id="o9" style="font-size:125px;top:274.0px">DON&#8217;T MISS</div><div class="two" id="t9-0"><span style="font-size:74px;height:97px;line-height:97px">THE NEXT ROUND</span></div></div></div>
+    <div class="bar" id="bar">
+      <div class="rail"></div><div class="fill" id="fill"></div><div class="ticks"><i style="left:-1px"></i><i style="left:133px"></i><i style="left:266px"></i><i style="left:400px"></i><i style="left:533px"></i><i style="left:667px"></i></div>
+      <div class="flag left" id="f0" style="left:705px;top:1322px;height:54px"><span class="box" id="fa0">WHO WINS ?</span><span class="cloth" id="fb0">OLD AI</span></div>
+      <div class="flag left" id="f1" style="left:872px;top:1278px;height:98px"><span class="cloth" id="fa1">NEXT ?</span></div>
+      <div class="knob" id="knob"></div>
+      <div class="time"><b id="now">0:00</b><span> / 0:26</span></div><div class="name" id="name">UXplained</div>
+    </div>
+    <script>
+      (function () {
+        var tl = gsap.timeline({ paused: true }), id = "#hud #", D = 26.067;
+        // [headline, from, to, small size, when each second line comes]
+        [
+      [0, 0, 2.555, 0.696, [1.343]],
+      [1, 2.555, 4.78, 0.588, [2.962]],
+      [2, 4.78, 6.555, 0.588, [5.188]],
+      [4, 8.53, 14.03, 0.702, [10.025, 12.597]],
+      [5, 14.03, 16.073, 0.731, [14.33, 14.8, 15.328]],
+      [6, 16.073, 18.303, 0.640, [16.803]],
+      [7, 18.303, 20.756, 0.731, [18.731]],
+      [8, 20.756, 23.391, 0.784, [21.654]],
+      [9, 23.391, 26.067, 0.696, [23.771]],
+        ].forEach(function (h) {
+          var one = id + "o" + h[0], two = id + "t" + h[0] + "-";
+          if (h[1] > 0) tl.fromTo(id + "n" + h[0], { opacity: 0 }, { opacity: 1, duration: 0.066, ease: "none" }, h[1]);
+          tl.fromTo(one, { y: 74, scale: h[1] > 0 ? 0.9 : 1 }, { y: 68, scale: 1, duration: 0.16, ease: "power3.out" }, h[1]);
+          tl.to(one, { y: 0, scale: h[3], duration: 0.2, ease: "power4.out" }, h[4][0]);
+          h[4].forEach(function (t, k) {
+            tl.fromTo(two + k, { y: k ? 16 : 52, opacity: 0 }, { y: 0, opacity: 1, duration: k ? 0.1 : 0.16, ease: "power3.out" }, t);
+            if (h[4][k + 1]) tl.set(two + k, { opacity: 0 }, h[4][k + 1]);
+          });
+          if (h[2] < D) tl.to(id + "n" + h[0], { opacity: 0, duration: 0.066, ease: "none" }, h[2] - 0.066);
+        });
+        tl.fromTo(id + "fill", { scaleX: 0 }, { scaleX: 1, duration: D, ease: "none" }, 0).fromTo(id + "knob", { x: 0 }, { x: 696, duration: D, ease: "none" }, 0);
+        for (var s = 1; s < D; s += 1) tl.set(id + "now", { textContent: Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2) }, s);
+        // [flag, planted at, turns into its answer at]
+        [
+      [0, 12.647, 19.411],
+      [1, 20.806, 0],
+        ].forEach(function (p) {
+          tl.fromTo(id + "f" + p[0], { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, duration: 0.26, ease: "back.out(2.2)" }, p[1]);
+          if (p[2]) tl.fromTo(id + "fb" + p[0], { autoAlpha: 0 }, { autoAlpha: 0, duration: 0.01 }, 0).set(id + "fa" + p[0], { autoAlpha: 0 }, p[2]).set(id + "fb" + p[0], { autoAlpha: 1 }, p[2]).fromTo(id + "fb" + p[0], { scale: 1.4 }, { scale: 1, duration: 0.24, ease: "back.out(2)" }, p[2]);
+        });
+        // the doors of the intro cover everything
+        tl.to([id + "fog", id + "bar"], { opacity: 0, duration: 0.1, ease: "none" }, 6.495).to([id + "fog", id + "bar"], { opacity: 1, duration: 0.2, ease: "none" }, 8.47);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["hud"] = tl;
+      })();
+    </script>
+  </div>
+</template>
