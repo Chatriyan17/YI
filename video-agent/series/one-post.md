@@ -26,9 +26,12 @@ in the kit is broken, fix it in your copy and report it. No pull request. Don't 
 - **Something new every two to three seconds:** a new thing, a move of the camera, a reaction. Whoever is spoken to reacts. Nobody stands still.
 - **You're in every shot.** The brick-coloured cursor is the viewer: it does the work, gets into trouble and wins at the end.
 - **Jokes need air:** half a second after the punchline in which only a face, a tilt or a drop answers.
+- **The headline stays readable.** It's black, so nothing black may stand or move behind it, not even for a moment. Move the camera back, lower the thing or light
+  the place (`dusk`, `NIGHT` in the kit). One film had to be drawn twice for this.
 - **With the sound off** the pictures and the headline alone still tell the lesson. Say it once in plain words, on the host's line.
 - The shots in the script file are a plan. If you see a stronger picture for the same line, build that one. The lines, the facts, the winner, the
   measure and the score stay as they are. If a line truly doesn't work, change as few words as you can and report it.
+- **Length:** a script of 130 to 140 words comes out at 70 to 78 seconds. Not longer: short pauses, except after a joke.
 
 ## 4. The order of work
 
