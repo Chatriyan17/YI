@@ -17,6 +17,13 @@ estimated, with captions and effects only. The lines are the script's, word for 
 - Nothing black passes behind a headline: Keyboard, Old Computer, the cup and the black blocks fall from lower down.
 - The snake's place depended on the picture drawn before it. The last test found it; it now depends on the second alone.
 
+## Measured on the finished files
+
+- `deliver`: ALL TESTS PASSED, 2,198 of 2,198 frames each, both files the same as the project. No black or frozen stretch in the YouTube file.
+- Flashing: worst patch 20.7% (limit 25%, the sweep at 0:07), red 0%. Sound: -14.4 LUFS, peak -1.8 dB. Measured, not listened to by a person.
+- `hyperframes check`: no errors.
+- Known: at 0:17 the falling letters of the series title pass in front of the headline for a moment (the kit's titles, the same in every round).
+
 ## For the kit
 
 - `src/y-verdict.js`: the cup falls from 2.6 instead of 7 and the pointer jumps lower, so neither touches the headline.
