@@ -39,7 +39,7 @@ export const LINES = [
   ["b3", "kb", "And now | it's full.", { gap: 0.4 }],
   ["b4", "me", "So the oldest | has to go.", { gap: 0.4 }],
   ["b5", "kb", "Goodbye, | round buttons.", { gap: 0.6 }],
-  ["c1", "pc", "I keep | everything | until you | delete it.", { gap: 0.85 }],
+  ["c1", "pc", "I keep | everything | until you | delete it.", { gap: 1.0 }],
   ["win", "me", "The first rule: | here it's | still there, | here | it's gone. | Old AI | wins.", { gap: 0.4, hold: { 6: 0.2, 9: 0.45 } }],
   ["e1", "gpt", "I didn't | ignore | your rule. | I couldn't | see it.", { gap: 1.45, hold: { 4: 0.15 } }],
   ["l", "me", "So show people | what the AI | can see. | Warn them | when it's | nearly full. | Offer a | fresh start, | with a short | summary.", { gap: 0.6, hold: { 7: 0.45, 13: 0.5 } }],
@@ -66,7 +66,7 @@ export const CUE = {
   files: { IN: J("c1", 0, -0.45), PULL: J("c1", 0, 0.02), NOTE: J("c1", 4, 0.15), HERE: J("win", 5, 0.05), GONE: J("win", 9, 0.05), OUT: J("win", 10, -0.35) },
   verdict: { IN: J("win", 10, -0.35), WIN: J("win", 10, 0.1), FLIP: J("win", 12, 0.45), OUT: J("e1", 0, -0.35) }, // STANDARD: FLIP lands just after "wins"
   blind: { IN: J("e1", 0, -0.35), JUMP: [J("e1", 2, 0), J("e1", 6, 0), J("e1", 8, 0.1)] },
-  fix: { TURN: J("l", 0, -0.45), WINDOW: J("l", 1, 0.12), LAMP: J("l", 8, 0.05), GLOW: [J("l", 10, 0), J("l", 13, 0.35)], ROLL: J("l", 14, -0.2), STAND: J("l", 16, 0.1), NOTE: J("l", 21, 0.08), KB: J("f1", 0, 0), TYPE: [J("f1", 2, 0), J("f1", 3, 0.4)], DROP: J("g1", 3, 0.12), AWAY: J("g1", -1, 0.5) },
+  fix: { TURN: J("l", 0, -0.45), WINDOW: J("l", 1, 0.12), STICK: J("l", 1, 1.62), LAMP: J("l", 8, 0.05), GLOW: [J("l", 10, 0), J("l", 13, 0.35)], ROLL: J("l", 14, -0.2), STAND: J("l", 16, 0.1), NOTE: J("l", 21, 0.08), KB: J("f1", 0, 0), TYPE: [J("f1", 2, 0), J("f1", 3, 0.4)], DROP: J("g1", 3, 0.12), AWAY: J("g1", -1, 0.5) },
   school: { BELL: J("next", 0, 0.05), SIT: J("next", 3, 0.1) },
   button: { GO: CTA0, PRESS: CTA0 + 1.05 }, // STANDARD
 };
@@ -105,7 +105,7 @@ export const DOORS = () => [I.SLAM - 0.14, I.OPEN + 0.12];
 export const FLAGS = () => [
   ["WHY SQUARE ?", B.THUD, J("a2", 1), { row: 0, open: 1, side: -1, becomes: [B.THUD + 0.1, "RULE FELL OFF"] }],
   ["WHO WINS ?", V.FLIP, C.UX, { row: 1, open: 1, side: -1, becomes: [V.FLIP + 0.2, "OLD AI"] }],
-  ["SHOW, WARN, OFFER", F.NOTE, F.NOTE, { row: 0, side: -1 }], ["NEXT ?", DURATION - 0.6, J("next", 0), { row: 1, side: -1 }],
+  ["3 FIXES", F.NOTE, F.NOTE, { row: 0, side: -1 }], ["NEXT ?", DURATION - 0.6, J("next", 0), { row: 1, side: -1 }],
 ];
 
 /** STANDARD: the whole mix sits this much lower in the render, so nothing clips; tools/finish.mjs brings it back up behind a limiter */
@@ -134,7 +134,7 @@ export const SFX = [
   // behind the board
   ...G.JUMP.map((t) => [t + 0.42, "impact-light-firm", -20]), ...G.JUMP.map((t) => [t, "swish-soft", -24]), [F.TURN + 0.05, "whoosh-slow-medium", -21],
   // the window, the lamp, the new board, the note
-  [F.WINDOW, "impact-medium-hard", -16], [F.WINDOW + 0.12, "impact-light-firm", -21], [F.WINDOW + 0.55, "impact-medium-firm", -20], ...row(F.WINDOW + 0.3, 0.12, 5, "pop-small-in", -23), [F.LAMP, "impact-light-hard", -18], [F.GLOW[0], "digital-power-up", -20], [F.GLOW[1] - 0.05, "tone-ding-mid", -20],
+  [F.WINDOW, "impact-medium-hard", -16], [F.STICK, "impact-medium-firm", -17], [F.STICK + 0.45, "impact-light-firm", -21], ...row(F.WINDOW + 0.12, 0.17, 5, "pop-small-in", -23), [F.LAMP, "impact-light-hard", -18], [F.GLOW[0], "digital-power-up", -20], [F.GLOW[1] - 0.05, "tone-ding-mid", -20],
   [F.ROLL, "whoosh-slow-hard", -19], [F.STAND, "impact-heavy-firm", -16], [F.NOTE, "impact-medium-firm", -16], [F.NOTE + 0.02, "sting-warm-short", -19], [F.KB, "impact-medium-firm", -18], [F.TYPE[0], "keyboard-typing-quick-short", -17, { len: 0.95 }], [F.TYPE[1], "keyboard-return-firm", -17],
   ...hit(F.DROP, -14), [F.DROP + 0.1, "sting-bright-short", -19], [F.AWAY - 0.12, "foley-wood-touch", -20], [F.AWAY, "foley-wood-slide", -17], [F.AWAY + 0.45, "whoosh-medium-medium", -19],
   // the bell
