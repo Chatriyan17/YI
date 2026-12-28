@@ -101,7 +101,7 @@ export const HEADS = () => [
   [CTA() - 0.08, "DON'T MISS", "THE NEXT ROUND", CTA() + 0.3],
 ];
 /** the light goes down after the robot's last joke, and comes back up with the button */
-export const NIGHT = "#A892B0", dusk = (T) => { const s = (a, b) => { const p = Math.min(1, Math.max(0, (T - a) / (b - a))); return p * p * (3 - 2 * p); }; return s(W.DARK, W.DARK + 0.55) * (1 - s(N.GO - 0.12, N.GO + 0.3)); };
+export const NIGHT = "#43363F", dusk = (T) => { const s = (a, b) => { const p = Math.min(1, Math.max(0, (T - a) / (b - a))); return p * p * (3 - 2 * p); }; return s(W.DARK, W.DARK + 0.55) * (1 - s(N.GO - 0.12, N.GO + 0.3)); };
 /** STANDARD: when the doors of the intro are shut, nothing lies over them */
 export const DOORS = () => [I.SLAM - 0.14, I.OPEN + 0.12];
 /** flags on the progress line: [word, the moment it stands on, planted at, { row: 0 high, 1 low; open: 1 = an outlined question; side: -1 = hangs to the left; becomes: [when, word] }] */

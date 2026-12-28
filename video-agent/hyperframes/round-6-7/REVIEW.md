@@ -17,4 +17,4 @@ estimated, with captions and effects only. The lines are the script's, word for 
 ## Known
 
 - The town on the phone is post 27's (`src/town.js` is a copy of its `src/props.js` at `0de1a1a`). If the town changes there, copy it again.
-- The purple evening at the end is the light going down (`dusk` in `src/script.js`), so headline and progress line follow.
+- The night at the end is post 27's (`NIGHT` and `dusk` in `src/script.js`, the lamps in `src/film.js`), and the last view of the town is post 27's first one, so the two films join. Headline and progress line turn light by themselves.
