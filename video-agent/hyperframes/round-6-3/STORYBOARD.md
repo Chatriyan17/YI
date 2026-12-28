@@ -21,6 +21,6 @@ The star is the whiteboard (`board` in `src/props.js`): five heavy lines fit on 
 | e1 | The board from its narrow side. Left you and the note, right ChatGPT, which jumps and can't look over it | It wasn't rude |
 | l | A window that shows what's on the board. A lamp that comes up slowly. A clean board with a short summary | The lesson, three things |
 | f1 | Keyboard types the first line of the note | The viewer's trick |
-| g1 | A round button. So round that it rolls away. Half a second of nothing, then you run | Payoff and joke |
-| next | You run after it into a classroom. The bell rings: LAST DAY OF SCHOOL | Rehook |
+| g1 | A round button rolls in and stops. Nothing happens. Then it rolls away into the distance, and you run | Payoff and joke |
+| next | You run after it, the button still ahead, and a classroom comes up. The bell rings: LAST DAY OF SCHOOL | Rehook |
 | end | SUBSCRIBE or FOLLOW, and you press it | |

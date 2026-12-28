@@ -98,10 +98,10 @@ export function windowPane(w = 2.5, h = 2.9, list = MINI) {
 /** a warning lamp: a glass dome on a black foot. glow(0..1) brings it up slowly. Origin at the foot */
 export function lamp(r = 0.52) {
   const dm = mat.solid("#EADFD8", { roughness: 0.3 }), pts = [...Array(15)].map((_, i) => { const a = (i / 14) * (Math.PI / 2); return new THREE.Vector2(Math.max(0.0001, Math.cos(a) * r), 0.24 + r * 0.45 + Math.sin(a) * r); }); pts.unshift(new THREE.Vector2(r, 0.24));
-  const halo = decal(6, 6, (x) => { const q = x.createRadialGradient(3, 3, 0.3, 3, 3, 3); [[0, 0.62], [0.25, 0.36], [0.55, 0.12], [1, 0]].forEach(([p, a]) => q.addColorStop(p, `rgba(196,82,66,${a})`)); x.fillStyle = q; x.fillRect(0, 0, 6, 6); }, { ppu: 40, fog: false }); halo.position.set(0, 0.24 + r * 0.8, -0.5);
-  const core = mesh(new THREE.SphereGeometry(r * 0.42, 20, 14), mat.flat("#FFFFFF"), P(0, 0.3 + r * 0.6, 0)); core.visible = false;
-  const g = group(mesh(new THREE.CylinderGeometry(r * 1.18, r * 1.3, 0.26, 40), mat.black(), P(0, 0.13, 0)), mesh(new THREE.LatheGeometry(pts, 48), dm), halo);
-  g.userData = { halo, glow(p) { tint(dm.color, "#EADFD8", "#B4493C", p); dm.emissive.set("#C4452F").multiplyScalar(0.75 * p); halo.material.opacity = p; halo.visible = p > 0.01; } }; g.userData.glow(0); return g;
+  const halo = decal(6, 6, (x) => { const q = x.createRadialGradient(3, 3, 0.3, 3, 3, 3); [[0, 0.62], [0.25, 0.36], [0.55, 0.12], [1, 0]].forEach(([p, a]) => q.addColorStop(p, `rgba(168,79,73,${a})`)); x.fillStyle = q; x.fillRect(0, 0, 6, 6); }, { ppu: 40, fog: false }); halo.position.set(0, 0.24 + r * 0.8, -0.5);
+  const core = decal(r * 1.5, r * 1.5, (x, w) => { const q = x.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); [[0, 1], [0.3, 0.75], [1, 0]].forEach(([p, a]) => q.addColorStop(p, `rgba(247,232,213,${a})`)); x.fillStyle = q; x.fillRect(0, 0, w, w); }, { ppu: 200 }); core.position.set(-r * 0.12, 0.26 + r * 0.72, r + 0.02);
+  const g = group(mesh(new THREE.CylinderGeometry(r * 1.18, r * 1.3, 0.26, 40), mat.black(), P(0, 0.13, 0)), mesh(new THREE.LatheGeometry(pts, 48), dm), halo, core);
+  g.userData = { halo, glow(p) { tint(dm.color, "#EADFD8", PAL.brick, p); dm.emissive.set(PAL.brick).multiplyScalar(0.12 * p); core.visible = p > 0.01; core.material.opacity = p; halo.material.opacity = p; halo.visible = p > 0.01; } }; g.userData.glow(0); return g;
 }
 /** the note on the fresh board: SHORT SUMMARY, an empty first line and two more. type(0..1) writes ROUND BUTTONS into the first line. Origin in the middle */
 export function summary(w = 5.0, h = 3.3) {

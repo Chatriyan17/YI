@@ -16,8 +16,14 @@ estimated, with captions and effects only. The lines are the script's, word for 
 
 ## Known
 
-- The round button leaves the picture before the camera follows you: with it in the picture, the flight flickered too much.
-- The set is bare for about half a second at 1:01, except for you running. That's the kit's way between two sets.
+- When the camera follows you to the classroom, the board drops away first and the classroom rises after it: a flight past lettering flickered too
+  much. The button stays in the picture the whole time, small and far away, so the stage is never without the joke.
+
+## Changed after the check
+
+- The new button rolls in from the right, below the headline, and stops. Before, it fell from above, behind NEW BUTTON.
+- It then rolls away into the distance, and you run after it. Both are still there when the classroom arrives.
+- The warning lamp is brick now, with a pale shine. It was signal red, and only logos bring other colours.
 
 ## Found by the last test
 

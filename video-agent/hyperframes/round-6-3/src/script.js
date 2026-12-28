@@ -136,7 +136,7 @@ export const SFX = [
   // the window, the lamp, the new board, the note
   [F.WINDOW, "impact-medium-hard", -16], [F.STICK, "impact-medium-firm", -17], [F.STICK + 0.45, "impact-light-firm", -21], ...row(F.WINDOW + 0.12, 0.17, 5, "pop-small-in", -23), [F.LAMP, "impact-light-hard", -18], [F.GLOW[0], "digital-power-up", -20], [F.GLOW[1] - 0.05, "tone-ding-mid", -20],
   [F.ROLL, "whoosh-slow-hard", -19], [F.STAND, "impact-heavy-firm", -16], [F.NOTE, "impact-medium-firm", -16], [F.NOTE + 0.02, "sting-warm-short", -19], [F.KB, "impact-medium-firm", -18], [F.TYPE[0], "keyboard-typing-quick-short", -17, { len: 0.95 }], [F.TYPE[1], "keyboard-return-firm", -17],
-  ...hit(F.DROP, -14), [F.DROP + 0.1, "sting-bright-short", -19], [F.AWAY - 0.12, "foley-wood-touch", -20], [F.AWAY, "foley-wood-slide", -17], [F.AWAY + 0.45, "whoosh-medium-medium", -19],
+  [F.DROP - 0.72, "foley-wood-slide", -18], [F.DROP - 0.02, "impact-medium-firm", -17], [F.DROP + 0.1, "sting-bright-short", -19], [F.AWAY - 0.12, "foley-wood-touch", -20], [F.AWAY, "foley-wood-slide", -17], [F.AWAY + 0.45, "whoosh-medium-medium", -19],
   // the bell
   [Q.BELL + 0.08, "whoosh-medium-medium", -21], [Q.BELL + 0.3, "time-alarm", -21, { len: 1.1 }], [Q.SIT, "impact-light-firm", -20],
   ...DOOR_SOUNDS, ...TITLE_SOUNDS, ...VERDICT_SOUNDS, ...BUTTON_SOUNDS,
