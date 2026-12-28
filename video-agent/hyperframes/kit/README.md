@@ -165,6 +165,6 @@ One recording per character in `assets/voice/`, named like the keys in `WHO` (`m
 `python3 tools/align.py`, `node tools/voices.mjs --dry`, `node tools/voices.mjs`, and `node tools/deliver.mjs <slug> --fresh`. Pictures, captions and sounds
 follow the voices. A word the tool doesn't know gets its sounds in `PHONES` in `tools/align.py`. Rounds 1.3 to 3.3 were made
 before the last fixes: copy `src/c-titles.js` from here into the round first (a shorter empty moment after the host's name) and `src/t-travel.js` (not in 3.1), add
-`travel()` as the last entry of `src/scenes.js` (you somersault where the floor stood empty). Rounds 4.1 to 6.3 have both. Look at every change of set, and run
-`look flash` on the new timing: 2.4, 3.1, 4.2, 4.4, 5.3, 6.1 and 6.3 are
-close to the limit (22 to 24.3% of 25%). In 6.2 the five seconds of the race are the `gap` of line `w1` in `src/script.js`: five true seconds, whatever the voices do.
+`travel()` as the last entry of `src/scenes.js` (you somersault where the floor stood empty). Rounds 4.1 to 7.1 have both (6.6 needs no somersault). Look at every change of set, and run
+`look flash` on the new timing: 2.4, 3.1, 4.2, 4.4, 5.3, 6.1, 6.3, 6.5 and 7.1 are
+close to the limit (22 to 24.8% of 25%, 6.5 the closest, at 0:57). In 6.2 the five seconds of the race are the `gap` of line `w1` in `src/script.js`: five true seconds, whatever the voices do.
