@@ -13,7 +13,7 @@ function word(parts, h) {
 }
 /** the blade in its frame: high(p) 0 = down on the belt, 1 = up. Origin on the floor, the word passes through it */
 function guillotine(h = 4.5) {
-  const w = mat.white(), g = group(...[-1, 1].map((s) => mesh(rbox(0.36, h, 0.42, 0.1, 3), w, P.at(0, h / 2, s * 1.15))), mesh(rbox(0.62, 0.42, 2.9, 0.14, 4), w, P.at(0, h, 0))), s = new THREE.Shape(); s.moveTo(-1.05, 0.42); s.lineTo(1.05, 0); s.lineTo(1.05, 1.6); s.lineTo(-1.05, 1.6); s.closePath();
+  const w = mat.white(), g = group(mesh(rbox(0.6, h, 0.6, 0.14, 4), w, P.at(0, h / 2, -1.35)), mesh(rbox(0.72, 0.5, 3.0, 0.16, 4), w, P.at(0, h, -0.3))), s = new THREE.Shape(); s.moveTo(-1.05, 0.42); s.lineTo(1.05, 0); s.lineTo(1.05, 1.6); s.lineTo(-1.05, 1.6); s.closePath();
   const bl = mesh(new THREE.ExtrudeGeometry(s, { depth: 0.1, bevelEnabled: false }).translate(0, 0, -0.05).rotateY(Math.PI / 2), mat.solid("#CFC4CC", { roughness: 0.35 })), wt = mesh(rbox(0.5, 0.55, 2.1, 0.12, 4), mat.black()); const blade = group(bl, wt); wt.position.y = 1.75; g.add(blade); g.userData = { high(p) { blade.position.y = mix(TOP - 0.05, h - 2.2, p); } }; return g;
 }
 export function cut(scene, { cam }) {
@@ -24,7 +24,7 @@ export function cut(scene, { cam }) {
   const xo = GX - (OW[0] - (OW[0] + OW[1]) / 2), n1 = GX - (NW[0] - tot / 2), n2 = GX - (NW[0] + NW[1] - tot / 2) - 0.17, nEnd = -0.45, ride = [[c.IN, 0], [c.DOWN, 0], [c.SOUP + 0.35, 1], [c.CHOP - 0.1, 2]];
   const cuts = [c.CHOP, c.ONE, c.TWO];
   return { root, from: c.IN - 0.1, to: c.OUT + 0.3, shakes: [[c.CARD, 0.35], [c.DOWN + 0.3, 0.35], ...cuts.map((t) => [t, 0.5])], quick: cuts.map((t) => [t - 0.1, t + 0.03, 3]),
-    views: [[c.IN + 0.42, { look: [B[0] - 0.25, 2.35, B[2]], d: 33, yaw: 0.16, pitch: 0.12 }, E.io4], [c.DOWN, { look: [B[0] - 0.25, 2.35, B[2]], d: 32, yaw: 0.06, pitch: 0.13 }, E.sine], [c.DOWN + 0.6, { look: [B[0] - 0.1, 2.3, B[2]], d: 33, yaw: -0.46, pitch: 0.17 }, E.io2], [c.CHOP + 0.2, { look: [B[0] - 0.1, 2.25, B[2]], d: 31, yaw: -0.54, pitch: 0.18 }, E.sine], [c.BAR + 0.5, { look: [B[0] - 0.4, 2.25, B[2]], d: 34, yaw: -0.48, pitch: 0.18 }, E.io2], [c.TWO + 0.15, { look: [B[0] - 0.3, 2.25, B[2]], d: 34, yaw: -0.4, pitch: 0.17 }, E.sine], [c.GPT + 0.3, { look: [B[0] - 0.3, 2.3, B[2]], d: 33, yaw: 0.0, pitch: 0.13 }, E.io2], [c.OUT, { look: [B[0] - 0.35, 2.3, B[2]], d: 31, yaw: 0.12, pitch: 0.12 }, E.sine]],
+    views: [[c.IN + 0.42, { look: [B[0] - 0.25, 2.35, B[2]], d: 33, yaw: 0.16, pitch: 0.12 }, E.io4], [c.DOWN, { look: [B[0] - 0.25, 2.35, B[2]], d: 32, yaw: 0.06, pitch: 0.13 }, E.sine], [c.DOWN + 0.6, { look: [B[0] - 0.1, 2.3, B[2]], d: 33, yaw: -0.46, pitch: 0.17 }, E.io2], [c.CHOP + 0.2, { look: [B[0] - 0.1, 2.25, B[2]], d: 31, yaw: -0.54, pitch: 0.18 }, E.sine], [c.BAR + 0.5, { look: [B[0] - 0.4, 2.25, B[2]], d: 34, yaw: -0.48, pitch: 0.18 }, E.io2], [c.TWO + 0.15, { look: [B[0] - 0.3, 2.25, B[2]], d: 34, yaw: -0.4, pitch: 0.17 }, E.sine], [c.GPT + 0.3, { look: [B[0] - 0.1, 2.3, B[2]], d: 36, yaw: 0.0, pitch: 0.13 }, E.io2], [c.OUT, { look: [B[0] - 0.05, 2.3, B[2]], d: 34.5, yaw: 0.12, pitch: 0.12 }, E.sine]],
     update(T) {
       const go = 8 * seg(T, c.OUT - 0.3, c.OUT - 0.02, E.in3); root.position.y = B[1] - go; sb.visible = go < 0.4;
       // the belt runs whenever a word moves
@@ -40,7 +40,7 @@ export function cut(scene, { cam }) {
       pow.forEach((b, i) => b.userData.run(T, cuts[i], [GX, TOP + 0.5, 0.6]));
       // ChatGPT says them one after the other, on top of each
       const px = (i) => nEnd + name.userData.bits[i].position.x, tp = TOP + H, q = jumps(T, [[0, [6.5, 0, 0.2]], [c.SAY[0] - 0.02, [px(0), tp, 0], 1.6], [c.SAY[1] - 0.02, [px(1), tp, 0], 0.9], [c.SAY[2] - 0.02, [px(2), tp, 0], 0.9]], 0.32), sit = [0, 1, 2].reduce((v, i) => v + jolt(T, c.SAY[i], 0.55, 0.36) * (T < (c.SAY[i + 1] || 1e9) - 0.34), 0); gpt.show(T > c.SAY[0] - 0.36); gpt.s.visible = false; gpt.at(q.x, q.y + sit, q.z, q.s); gpt.o.rotation.set(-0.06, 0.08 * Math.sin(T * 2), 0.05 * Math.sin(T * 3)); gpt.u.talk(T, 1); gpt.u.turn(T, c.SAY);
-      const y = jumps(T, [[0, [-3.4, 0, 2.2]], [c.CARD + 0.2, [-2.6, 0, 2.2], 0.7], [c.DOWN + 0.5, [-1.6, 0, 2.2], 0.8], [c.CHOP + 0.25, [-2.4, 0, 2.2], 1.0], [c.ONE + 0.2, [-2.8, 0, 2.2], 0.5], [c.SAY[0] + 0.25, [-2.9, 0, 2.2], 0.7], [c.SAY[2] + 0.3, [-2.7, 0, 2.2], 1.0]], 0.34); you.at(y.x, y.y, y.z, y.s); face(you.o, cam); you.u.pose(0, 0.08 * Math.sin(T * 4.4));
+      const y = jumps(T, [[0, [-3.4, 0, 2.2]], [c.CARD + 0.2, [-2.6, 0, 2.2], 0.7], [c.DOWN + 0.5, [-1.6, 0, 2.2], 0.8], [c.CHOP + 0.25, [-2.4, 0, 2.2], 1.0], [c.ONE + 0.2, [-2.8, 0, 2.2], 0.5], [c.SAY[0] + 0.25, [-3.2, -0.1, 2.5], 0.4], [c.SAY[2] + 0.3, [-3.0, -0.1, 2.5], 0.35]], 0.34); you.at(y.x, y.y, y.z, y.s); face(you.o, cam); you.u.pose(0, 0.08 * Math.sin(T * 4.4));
     },
   };
 }

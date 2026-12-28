@@ -92,7 +92,7 @@ export function stopwatch() {
 /** three letters z that rise from somebody asleep. run(T, on), origin at the sleeper's head */
 export function zzz() { const L = [0, 1, 2].map(() => { const d = decal(0.6, 0.6, (x) => print(x, "z", 0.3, 0.46, 0.46, { set: "head", color: PAL.black }), { ppu: 200 }); d.renderOrder = 9; return d; }), g = group(...L); g.userData = { run(T, k) { g.visible = k > 0.01; L.forEach((d, i) => { const u = (T * 0.55 + i / 3) % 1; d.position.set(0.1 + 1.1 * u, 0.75 * u + 0.08 * Math.sin(T * 3 + i * 2), 0); d.scale.setScalar((0.45 + 0.7 * u) * k); d.material.opacity = Math.min(1, 5 * u, 4 * (1 - u)); }); } }; return g; }
 /** the whole answer as one white slab, all lines at once. Origin at the bottom */
-export function wholeAnswer(w = 2.9, h = 2.5) { const g = group(mesh(rbox(w, h, 0.6, 0.12, 4), mat.white(), at(0, h / 2, 0))), f = decal(w - 0.1, h - 0.1, (x, a) => ["Onion soup.", "You have", "forty onions."].forEach((t, i) => print(x, t, 0.2, 0.72 + i * 0.7, 0.3, { set: "head", align: "left", color: PAL.black })), { ppu: 220 }); f.position.set(0, h / 2, 0.312); g.add(f); return g; }
+export function wholeAnswer(w = 2.9, h = 2.5) { const g = group(mesh(rbox(w, h, 0.6, 0.12, 4), mat.white(), at(0, h / 2, 0))), f = decal(w - 0.1, h - 0.1, (x, a) => ["Onion soup.", "You have", "forty onions."].forEach((t, i) => print(x, t, 0.2, 0.72 + i * 0.7, 0.275, { set: "head", align: "left", color: PAL.black })), { ppu: 220 }); f.position.set(0, h / 2, 0.312); g.add(f); return g; }
 
 // ------------------------------------------------------------------ fog, gate, battery, length
 /** a measuring tape lying on the paper: a black case and a black band with white marks that runs away from the lens. pull(length). Origin at the case */
