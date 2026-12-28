@@ -17,7 +17,7 @@ export function hook(scene, { cam }) {
   room.position.set(0, 0, Z);
   return { root, from: -1, to: END, shakes: [[KB, 0.25], [PC, 0.45]], quick: [],
     views: [[0, { look: [-0.25, 2.62, Z], d: 38, yaw: -0.07, pitch: 0.09 }], [KB - 0.35, { look: [-0.2, 2.6, Z], d: 36, yaw: 0.02, pitch: 0.09 }, E.sine], [DOG + 0.1, { look: [0.35, 2.15, Z + 0.8], d: 32, yaw: 0.07, pitch: 0.1 }, E.io2], [SIT - 0.3, { look: [0.45, 1.85, Z + 1], d: 28, yaw: 0.05, pitch: 0.08 }, E.io2], [JOY[0], { look: [0.45, 1.85, Z + 1], d: 27, yaw: 0.02, pitch: 0.08 }, E.sine], [JOY[1], { look: [0.3, 2.1, Z + 0.8], d: 31, yaw: -0.04, pitch: 0.08 }, E.io2],
-      [PC - 0.1, { look: [0.2, 2.1, Z + 0.8], d: 31.5, yaw: -0.06, pitch: 0.08 }, E.sine], [PEEK - 0.1, { look: [0.0, 1.35, Z + 1.6], d: 24, yaw: 0.05, pitch: 0.05 }, E.io3], [STOP, { look: [0.0, 1.35, Z + 1.6], d: 23, yaw: 0.07, pitch: 0.05 }, E.sine], [STOP + 0.12, { look: [0.0, 1.4, Z + 1.6], d: 21, yaw: 0.07, pitch: 0.05, roll: 0.03 }, E.out3]],
+      [PC - 0.1, { look: [0.2, 2.1, Z + 0.8], d: 31.5, yaw: -0.06, pitch: 0.08 }, E.sine], [PEEK - 0.1, { look: [-0.25, 1.35, Z + 1.6], d: 24, yaw: 0.05, pitch: 0.05 }, E.io3], [STOP, { look: [-0.25, 1.35, Z + 1.6], d: 23, yaw: 0.07, pitch: 0.05 }, E.sine], [STOP + 0.12, { look: [-0.25, 1.4, Z + 1.6], d: 21, yaw: 0.07, pitch: 0.05, roll: 0.03 }, E.out3]],
     update(now) {
       const T = Math.min(now, STOP + 0.03); room.userData.bell.userData.ring(T, BELL, 1.4); room.userData.words.material.opacity = 1 - seg(T, DOG - 0.45, DOG - 0.1); // the veil behind the headline would cut the words in half
       // the cap: thrown up next to ChatGPT, it lands on the free chair
@@ -31,7 +31,7 @@ export function hook(scene, { cam }) {
       if (pc.show(T > PC - 0.34)) { const w = jumps(T, [[0, [-7.6, 0, Z + 3.2]], [PC, [-3.05, 0, Z + 2.9], 1.2]], 0.34), lean = seg(T, at("a5", 2), at("a5", 4), E.io2); pc.at(w.x, w.y, w.z, w.s); pc.o.rotation.set(0.1 * lean, 0.35, -0.2 * lean); pc.u.show(lean > 0.5 ? "see" : "idle"); pc.u.talk(T, 1); }
       ring.position.set(-3.0, 0.02, Z + 3); ring.userData.run(T, PC, { from: 1, to: 4 }); bits.userData.run(T, KB, [2.72, 1.2, Z + 1.9]);
       // the corner of a note, next to the curtain. Something pulls it back
-      const out = seg(T, PEEK - 0.06, PEEK + 0.16, E.back(1.6)) * (1 - seg(T, GONE - 0.03, GONE + 0.12, E.in2)), w8 = 0.04 * Math.sin(T * 26) * seg(T, PEEK + 0.2, PEEK + 0.3); paper.visible = T > PEEK - 0.1; paper.scale.setScalar(0.78); paper.position.set(mix(-0.2, -1.5, out), 0.42 + w8, Z + 1.62); paper.rotation.z = -0.14 * out + w8;
+      const out = seg(T, PEEK - 0.06, PEEK + 0.16, E.back(1.6)) * (1 - seg(T, GONE - 0.03, GONE + 0.12, E.in2)), w8 = 0.04 * Math.sin(T * 26) * seg(T, PEEK + 0.2, PEEK + 0.3); paper.visible = T > PEEK - 0.1; paper.scale.setScalar(0.78); paper.position.set(mix(-0.2, -1.55, out), 0.42 + 0.06 * out + w8, Z + 1.62 + 2.7 * seg(out, 0.35, 1)); paper.rotation.z = -0.14 * out + w8;
       const y2 = jumps(T, [[0, [DK[0], 1.12, Z + 1.35]], [PC + 0.3, [0.5, 0, Z + 4.0], 1.5]], 0.4); you.at(y2.x, y2.y + jolt(T, -0.12, 0.55, 0.5) + jolt(T, at("a1", 4), 0.4) + jolt(T, KB, 0.3) + jolt(T, PEEK, 0.4), y2.z, y2.s); you.s.visible = y2.y < 0.6; you.u.pose(0, 0.09 * Math.sin(T * 5) - 0.25 * spy); face(you.o, cam);
     },
   };
