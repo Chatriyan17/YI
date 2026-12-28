@@ -62,8 +62,10 @@ The floor is about 2.3 below `look`. The captions cover everything lower than 3.
 ## What is there already
 
 - **Logos** (`src/logos.js`, re-exported by `objects.js`): `chatgpt`, `claude`, `pin` (Google Maps), `youtube`, `whatsapp`, `gamma`, `powerpoint`,
-  `swiggy`, `gemini`. Each is the company's own current file as a solid object, and a front view of it was laid over that file: 0.1 to 1.3% of the pixels
-  differ, all at the edges. `userData.talk(T, 1)` moves it with its voice; `chatgpt` also `turn(T, beats)`, `claude` `spark(T, { in, flares })`, `gamma` `float(T)`.
+  `swiggy`, `gemini`, `photos` (Google Photos). Each is the company's own file as a solid object, and a front view of it was laid over that file: 0.1 to 1.3% of
+  the pixels differ, all at the edges. `userData.talk(T, 1)` moves it with its voice; `chatgpt` also `turn(T, beats)`, `claude` `spark(T, { in, flares })`, `gamma`
+  `float(T)`, `photos` `spin(T, beats)`: one slow turn, and it rests the way Google draws it. Google Photos has soft gradients on the same shape since November 2025;
+  that file wasn't to be had on 28 Dec 2026, so this is the one with four plain colours from Google's own logo server.
 - **The cast without a logo:** `computer({ screenName: ["line", "line"] })` with `show(name)`, `keyboard()` with `press(T, 1)`, `coin()` = the host,
   `cursor(color)` = you, in every shot, `face()` it to the camera. `robot()` = our own tin robot (`who`: `robot`): `walk(T, 1)`, `arms(left, right)`,
   `reach(…)`, `look(yaw, tilt)`, `wind(T, turns)` for the key on its back. It makes the mistakes no real product may make on stage.

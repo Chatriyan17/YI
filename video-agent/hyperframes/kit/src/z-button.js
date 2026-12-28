@@ -5,7 +5,7 @@ import * as O from "./objects.js";
 import { CUE, DURATION, CHANNEL, PLATFORMS } from "./script.js";
 
 // how big each of them stands on the button
-const FIT = new Map([[O.chatgpt, 0.43], [O.claude, 0.41], [O.pin, 0.42], [O.youtube, 0.36], [O.whatsapp, 0.4], [O.gamma, 0.43], [O.powerpoint, 0.38], [O.swiggy, 0.42], [O.gemini, 0.42], [O.computer, 0.44], [O.keyboard, 0.34], [O.robot, 0.53]]);
+const FIT = new Map([[O.chatgpt, 0.43], [O.claude, 0.41], [O.pin, 0.42], [O.youtube, 0.36], [O.whatsapp, 0.4], [O.gamma, 0.43], [O.powerpoint, 0.38], [O.swiggy, 0.42], [O.gemini, 0.42], [O.photos, 0.41], [O.computer, 0.44], [O.keyboard, 0.34], [O.robot, 0.53]]);
 /** button([O.powerpoint, O.chatgpt, O.computer, O.claude, O.keyboard], { x }): five makers from left to right, and where it stands. Take x 20 or more to the right of the last set */
 export const button = (cast, { x = 350, z = -82 } = {}) => (scene, { cam, platform }) => {
   const root = new THREE.Group(); scene.add(root); const add = (o) => (root.add(o), o), { GO, PRESS } = CUE.button, Z = [x, 0, z];
@@ -19,7 +19,7 @@ export const button = (cast, { x = 350, z = -82 } = {}) => (scene, { cam, platfo
       name.position.set(Z[0], 0.27, Z[2] + 1.05); name.scale.setScalar(Math.max(0.001, pop(T, GO + 0.5)));
       team.forEach((m, i) => {
         const p = E.back(1.9)(seg(T, m.t, m.t + 0.3)), joy = seg(T, PRESS, PRESS + 0.12), u = m.o.userData; put(m.o, Z[0] + m.x, mix(0.1, 2.42, p) + 0.5 * bob(i * 0.8, 7.2) * joy * (1 - 0.6 * seg(T, PRESS + 0.7, PRESS + 1.3)), Z[2] + m.z, m.k); m.o.rotation.z = 0.07 * Math.sin(T * 5 + i);
-        if (u.turn) u.turn(T, [GO + 0.55, PRESS, PRESS + 0.45, PRESS + 0.9]); if (u.spark) u.spark(T, { in: m.t + 0.06, flares: [PRESS, PRESS + 0.5] }); if (u.keys) u.press(T, 1); if (u.beat) u.beat(0.5 * bob(i, 6)); if (u.float) u.float(T);
+        if (u.turn) u.turn(T, [GO + 0.55, PRESS, PRESS + 0.45, PRESS + 0.9]); if (u.spark) u.spark(T, { in: m.t + 0.06, flares: [PRESS, PRESS + 0.5] }); if (u.keys) u.press(T, 1); if (u.spin) u.spin(T, [PRESS]); if (u.beat) u.beat(0.5 * bob(i, 6)); if (u.float) u.float(T);
       });
       const go = kf(T, [GO + 0.25, 0], [PRESS - 0.3, 1, E.io2]), tap = T > PRESS - 0.3 ? -0.75 * Math.sin(Math.PI * clamp((T - PRESS + 0.3) / 0.6)) : 0, back = seg(T, PRESS + 0.2, PRESS + 0.6, E.io2); put(you, Z[0] + mix(5.6, 3.1, go) + 0.1 * back, mix(-1.3, -0.28, go) + 0.12 * Math.sin(T * 4) * back, Z[2] + 2.5 + tap, 0.8); you.userData.pose(0, 0.12 * tap + 0.05 * Math.sin(T * 6)); face(you, cam);
       ringB.position.set(Z[0], 1.45, Z[2] + 0.9); ringB.scale.setScalar(1); ringB.userData.run(T, PRESS, { from: 1.5, to: 6.5 }); party.userData.run(T, PRESS + 0.01, [Z[0] + 0.4, 2.0, Z[2] + 1.0]);

@@ -229,5 +229,5 @@ export function robot() {
     talk(T, j = 1) { const v = loud("robot", T); body.scale.set(1 + 0.03 * v * j, 1 + 0.05 * v * j, 1); head.position.y = 1.4 + 0.14 * v * j; dial.rotation.z = -0.7 + 1.5 * v + 0.05 * Math.sin(T * 5); bulb.scale.setScalar(1 + 0.6 * v); return v; } };
   u.arms(); u.wind(0); return g;
 }
-export { chatgpt, claude, pin, youtube, whatsapp, gamma, powerpoint, swiggy, gemini, relit } from "./logos.js";
+export { chatgpt, claude, pin, youtube, whatsapp, gamma, powerpoint, swiggy, gemini, photos, relit } from "./logos.js";
 export { label, blob, decal, print, rr, rng };

@@ -10,6 +10,8 @@
 //   PowerPoint   Microsoft's icon since October 2025, with its own gradients, from the icon set thesvg-color 1.2.41 (22 Dec 2026)
 //   Swiggy       the orange mark, from the icon set thesvg-color 1.2.41 (22 Dec 2026), the same outline as in simple-icons 16.42.0
 //   Gemini       Google's spark of 2025 with its soft, blurred colours, as it stands on gemini.google.com, from the icon set thesvg-color 1.2.41
+//   Google Photos the pinwheel from Google's own logo server (fonts.gstatic.com/s/i/productlogos/photos/v16, 28 Dec 2026), in its four plain colours.
+//                The app's icon has had soft gradients on the same shape since November 2025; Google hasn't put that file there yet
 // The logos belong to their owners. They stand here for the products they name, and they only say true things.
 import { THREE, E, seg, mix, clamp, mat, mesh, group, extrude, roundRect, sheet } from "./lib.js";
 import { loud } from "./voice.js";
@@ -169,3 +171,13 @@ const gemFace = cached(() => sheet(4, 4, (x) => { const u = 4 / 298, px = 160 * 
 const gemGeo = cached(() => wrap(extrude(solid(loops(GEMI, gemk, 148, 149), 24), { depth: 0.6, bevel: 0.05, seg: 3, crease: 0.5 }), -148 * gemk, -149 * gemk, 296 * gemk, GEM));
 /** Gemini, origin at its lowest tip */
 export function gemini() { const b = group(mesh(gemGeo(), mat.brand("#FFFFFF", { map: gemFace() }))), g = group(b); b.position.y = GEM / 2; g.userData = { body: b, talk: speaks(b, GEM, "gemini") }; return g; }
+
+// Google Photos: the pinwheel, four solid blades. Its smallest curves have a radius of 4 of 192 units (0.095 here), so the bevel stays below that
+const PHO = 4.2, phok = PHO / 176, BLADES = [["#EA4335", "M144 52C144 76.3 124.3 96 100 96H96V12C96 9.79 97.79 8 100 8C124.3 8 144 27.7 144 52Z"], ["#4285F4", "M140 144C115.7 144 96 124.3 96 100V96H180C182.21 96 184 97.79 184 100C184 124.3 164.3 144 140 144Z"], ["#34A853", "M48 140C48 115.7 67.7 96 92 96H96V180C96 182.21 94.21 184 92 184C67.7 184 48 164.3 48 140Z"], ["#FBBC04", "M52 48C76.3 48 96 67.7 96 92V96H12C9.79 96 8 94.21 8 92C8 67.7 27.7 48 52 48Z"]];
+const bladeGeo = cached(() => BLADES.map(([, d]) => extrude(solid(loops(d, phok, 96, 96), 24), { depth: 0.7, bevel: 0.07, seg: 4, crease: 0.6 })));
+/** Google Photos, origin at its lowest edge. spin(T, beats): one slow turn of the whole wheel at each beat (not faster: four strong colours), then it rests as Google draws it */
+export function photos() {
+  const wheel = group(...bladeGeo().map((g, i) => mesh(g, mat.brand(BLADES[i][0])))), b = group(wheel), g = group(b); b.position.y = PHO / 2;
+  g.userData = { body: b, wheel, talk: speaks(b, PHO, "photos"), spin(T, beats, dur = 1.4) { wheel.rotation.z = -Math.PI * 2 * beats.reduce((v, t) => v + seg(T, t, t + dur, E.io2), 0); } };
+  return g;
+}

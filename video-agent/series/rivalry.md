@@ -92,9 +92,14 @@ and YouTube by name, Keyboard as a generic character. Two guardrails keep that s
 | 6.1 | input, processing, memory, output | parts the question runs through: 4, 4 and 4 | draw | 8–8 |
 | 6.2 | tokens, input and output | same answer, same five seconds: the first piece at once, or everything at the end | New AI | 8–9 |
 | 6.3 | the context window | the first rule after a very long chat: still there, or gone | Old AI | 9–9 |
+| 6.4 | training, inference and memory | learned from you while you talked: 0; written down: 1 note | Old AI | 10–9 |
+| 6.5 | hallucination | the capital of Australia: looked up, or only sounded right | Old AI | 11–9 |
+| 6.6 | the same question, another answer | the same birthday question every year: 1 card, or a new poem each time | New AI | 11–10 |
+| 6.7 | bias and sycophancy | one wheel, two opposite questions: 2 times yes | Old AI | 12–10 |
+| 7.1 | what AI can do today | things AI does, found in three apps: 2 by the old team, 3 by the new one | New AI | 12–11 |
 
-The scripts of 1.3 to 6.3 are in `video-agent/scripts/week-2027-01-04.md`, `-01-11`, `-01-18`, `-01-25`, `week-2027-02-01.md` and `-02-08`. The last
-line of 6.3 leads to section 6.4. On screen the score stands on a scoreboard with flip cards (`verdict` in the kit), and the winner's card turns when the
+The scripts of 1.3 to 7.1 are in `video-agent/scripts/week-2027-01-04.md`, `-01-11`, `-01-18`, `-01-25`, `week-2027-02-01.md`, `-02-08` and `-02-15`.
+The last line of 7.1 leads to section 7.2. On screen the score stands on a scoreboard with flip cards (`verdict` in the kit), and the winner's card turns when the
 host calls the result: the one moment every round has.
 
 ## Look
@@ -123,7 +128,8 @@ project), and its character is in how it moves.
 | Old Computer | Our own: a black monitor with a white frame and a blinking cursor | The stubborn elder. Does exactly what it's told, says so, and is right more often than people expect |
 | PowerPoint | Its logo of 2025: the round slice with the P plate in front | The office veteran: heavy landings, proud of every button. Always shown "by hand"; it has Copilot today, so it never says it can't |
 | Gamma | Its blue tile with the G floating over its shadow | New on stage and very pleased with itself: glides in, floats, never sweats |
-| Gemini | Its spark of 2025 with the soft colours | A guest with no line yet (post 16): floats, turns a little, lets its work speak |
+| Gemini | Its spark of 2025 with the soft colours | The artist: floats, turns a little, lets its work speak. Its first line comes in post 27 |
+| Google Photos | Its pinwheel in four colours. It counts for Old AI: it has sorted photos by people since 2015 | The night shift: quiet, quick, knows everybody. Turns once when it has found something, and always comes to rest the way Google draws it |
 | Swiggy | Its orange pin with the S | Always on its way: hops in with food, sure that you want it |
 | Theme Picker | Our own: a tiny paint roller with a palette | Small, polite, happy to be of use |
 | Robot | Our own: a wind-up tin robot with a gauge on its chest, no face (`robot` in the kit) | The intern: marches, throws its arms up, starts before anybody has finished speaking. The key on its back turns faster when it gets going |
@@ -173,7 +179,7 @@ ElevenLabs voices, asked for by the creator on 24 Dec 2026. Keep the same voice 
 | Google Maps | Bill | The veteran, unimpressed |
 | Keyboard | Laura | Quick, annoyed, clipped |
 | YouTube | Liam | The showman |
-| WhatsApp, Old Computer, PowerPoint, Gamma, Swiggy, Theme Picker, Robot, Brain | not chosen yet | Choose them with the creator, one voice each, before the first take |
+| WhatsApp, Old Computer, PowerPoint, Gamma, Gemini, Google Photos, Swiggy, Theme Picker, Robot, Brain | not chosen yet | Choose them with the creator, one voice each, before the first take |
 
 These are the channel's own readings, not imitations of the products' real voices. Whoever speaks moves with their
 own voice: the logos swell with each syllable, Claude's rays quiver, the keyboard's keys go down, and a line across the
