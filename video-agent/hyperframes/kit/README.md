@@ -138,6 +138,7 @@ have these, each with a line in the file that says where its origin is. Copy the
   the thing was one picture ago. Only `deliver`'s comparison finds this (6.3).
 - **A thing without its shadow:** an actor's `drop()` hides both until it lands, and `hop()` or `at()` doesn't bring the shadow back. Call `show()` after them.
   `look` draws in order and doesn't show it, the finished film does (6.5).
+- **First the size, then the place:** `a.k = …` comes before `a.hop(…)`, which uses it. The other way round, the first picture of each piece has an old size (7.1).
 - **Every picture follows from `T` alone.** The film is drawn in pieces, side by side: a value kept from the picture before (a snake's place on its path) is wrong at the
   start of each piece (5.2).
 - **Things that fall in from above** cross the headline. Let them start below it and grow while they fall, like the letters of a word do now (`rain` in `lib.js`), come out
