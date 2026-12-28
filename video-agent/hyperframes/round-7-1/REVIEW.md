@@ -30,3 +30,9 @@ estimated, with captions and effects only, no music. The lines are the script's,
 - `hyperframes@0.10.66` couldn't be installed with `npx` on 28 Dec 2026: `adm-zip` 0.6.2 was missing from npm. With `adm-zip` held at 0.6.1
   (`overrides` in a `package.json` outside the project, `CLAUDE_PLUGIN_DIR` pointing to it) check and render work.
 
+## Measured on the finished files
+
+- 2,099 of 2,099 frames each. `deliver`: ALL TESTS PASSED, both files are the same as the project. No black or frozen stretch.
+- Flashing: worst patch 22.5% (limit 25%, at 0:20, the evening), red 0.1%. Test it again when the voices change the timing.
+- Sound: −14.4 LUFS, true peak −2 dBTP. Measured, not listened to by a person.
+- `hyperframes check`: no errors, contrast 45 of 45.
