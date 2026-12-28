@@ -44,7 +44,7 @@ export const LINES = [
   ["win", "me", "All four. | New AI | wins.", { gap: 0.95, hold: { 1: 0.55 } }],
   ["l", "me", "So show people | the plan | before the AI | does the work.", { gap: 1.45, hold: { 4: 0.35 } }],
   ["r", "robot", "I have a plan! | More snakes!", { gap: 0.95, hold: { 3: 0.3 } }],
-  ["next", "me", "Next round: | the robot | goes shopping. | Alone.", { gap: 1.0, hold: { 5: 0.7 } }], // the last line is always called "next"
+  ["next", "me", "Next round: | the robot | goes shopping. | Alone.", { gap: 1.25, hold: { 5: 0.7 } }], // the last line is always called "next"
 ];
 const L = Object.fromEntries(SPOKEN.map((l) => [l.key, l]));
 /** the film second at which a word of a line starts (2.5 = halfway through the third word); -1 = the line's end */
@@ -68,7 +68,7 @@ export const CUE = {
   check: { SLABS: J("c1", 0, -0.35), PUSH: J("c1", 4, 0.05), SHEET: J("c2", 0, 0.12), BACK: J("c2", 1, 0.1), LINES: J("c2", 4, -0.15), LENS: J("c3", 0, -0.2), LINE: J("c3", 1, 0.1), WRIGGLE: J("c3", 2, 0.05), PEEK: J("c3", 3, 0.1), TAP: J("c4", 0, 0.12), FALL: J("c4", 4, 0.05), LEAVE: J("c4", 3, 0.05), GONE: J("s4", 0, -0.35) },
   four: { DEAL: Array.from({ length: 8 }, (_, i) => J("s4", 1, 0.1) + 0.235 * i), COLOUR: J("g4", 4, 0.1), HAND: J("g4", 7, 0.08) },
   verdict: { IN: J("win", 2, -0.38), WIN: J("win", 2, 0.1), FLIP: J("win", 4, 0.45), OUT: J("l", 0, -0.35) }, // STANDARD: FLIP lands just after "wins"
-  site: { IN: J("l", 0, -0.35), PLAN: J("l", 0, 0.05), TICK: J("l", 4, 0.08), CRANE: J("l", 5, 0), FLOORS: [J("l", 6, 0.05), J("l", 7, 0.25), J("l", 9, 0.1), J("l", 10, 0.2)], ROOF: J("l", -1, 0.25), ROBOT: J("r", 0, -0.35), SHOW: J("r", 3, 0.05), SNAKES: J("r", 5, 0.05), OUT: J("next", 0, -0.35) },
+  site: { IN: J("l", 0, -0.35), PLAN: J("l", 0, 0.05), TICK: J("l", 4, 0.08), CRANE: J("l", 5, 0), FLOORS: [J("l", 6, 0.22), J("l", 7, 0.42), J("l", 9, 0.27), J("l", 10, 0.32)], ROOF: J("l", -1, 0.32), ROBOT: J("r", 0, -0.35), SHOW: J("r", 3, 0.05), SNAKES: J("r", 5, 0.05), OUT: J("next", 0, -0.35) },
   shop: { IN: J("next", 0, -0.35), GRAB: J("next", 3, 0), GO: J("next", 4, 0.05), ALONE: J("next", 6, 0) },
   button: { GO: CTA0, PRESS: CTA0 + 1.05 }, // STANDARD
 };
