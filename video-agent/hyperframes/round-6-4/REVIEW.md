@@ -30,3 +30,7 @@ estimated, with captions and effects only. The lines are the script's, word for 
 
 ## Measured on the finished files
 
+- 2,150 of 2,150 frames each. `deliver`: ALL TESTS PASSED, both files are the same as the project. No black or frozen stretch.
+- Flashing: worst patch 21.5% (limit 25%, at 0:35, the way under the desk), red 0.1%. Test it again when the voices change the timing.
+- Sound: −14.4 LUFS, true peak −1.8 dBTP. Measured, not listened to by a person.
+- `hyperframes check`: no errors.
