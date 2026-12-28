@@ -38,7 +38,7 @@ export function python({ L = 30, r = 0.55, n = 230, sides = 26 } = {}) {
     u.addScaledVector(t, -u.dot(t)).normalize(); s.crossVectors(u, t); };
   g.userData = { head, eyes, mesh: m, get total() { return total; }, crawl(pts, at, { from = -1e9, tongue: out = 0, T = 0, fat } = {}) {
     const cv = new THREE.CatmullRomCurve3(pts.map((p) => V(p.slice(0, 3))), false, "centripetal"), q = pts.length - 1; total = 0;
-    for (let i = 0; i <= M; i += 1) { const f = i / M; cv.getPoint(f, P[i]); const x = Math.min(q - 1e-6, f * q), a = Math.floor(x), e = x - a, A = pts[a], C = pts[a + 1]; U[i].set(mix(A[3] || 0, C[3] || 0, e), mix(A[4] ?? 1, C[4] ?? 1, e), mix(A[5] || 0, C[5] || 0, e)); if (i) total += P[i].distanceTo(P[i - 1]); D[i] = total; }
+    for (let i = 0; i <= M; i += 1) { const f = i / M; cv.getPoint(f, P[i]); const x = Math.min(q - 1e-6, f * q), a = Math.floor(x), e = x - a, A = pts[a], C = pts[a + 1]; U[i].set(mix(A[3] || 0, C[3] || 0, e), mix(A[4] ?? 1, C[4] ?? 1, e), mix(A[5] || 0, C[5] || 0, e)); if (i) total += P[i].distanceTo(P[i - 1]); D[i] = total; } if (typeof at === "function") at = at(total); // a function gets the length of today's path: no memory of the last picture
     for (let i = 0; i <= n; i += 1) {
       const d = at - B[i], hid = d < from; place(Math.max(d, from)); const f = fat ? fat(B[i]) : 1, a = hid ? 0 : hw[i] * f, b = hid ? 0 : hh[i] * f, sl = i && i < n ? (hw[i + 1] - hw[i - 1]) / (B[i + 1] - B[i - 1]) : i ? 0 : 3;
       for (let j = 0; j < S; j += 1) { const w0 = (j / sides) * Math.PI * 2, C0 = Math.cos(w0), S0 = Math.sin(w0), o = (i * S + j) * 3; pos[o] = c.x + s.x * C0 * a + u.x * S0 * b; pos[o + 1] = c.y + s.y * C0 * a + u.y * S0 * b; pos[o + 2] = c.z + s.z * C0 * a + u.z * S0 * b;
