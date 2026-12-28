@@ -40,7 +40,7 @@ export const LINES = [
   ["c1", "pc", "Look under | the desk.", { gap: 0.55 }],
   ["c2", "me", "The app | takes notes, | and slips | them in | with every | new chat.", { gap: 0.8, hold: { 3: 0.35, 7: 0.2 } }],
   ["d1", "pc", "Writing | things down. | That's | my trick!", { gap: 0.95 }],
-  ["win", "me", "Learned | from you: | zero. | Old AI | wins.", { gap: 0.5, hold: { 3: 0.95 } }],
+  ["win", "me", "Learned | from you: | zero. | Old AI | wins.", { gap: 0.5, hold: { 3: 1.2 } }],
   ["e1", "kb", "Wait. | What else | is in there?", { gap: 1.45, hold: { 0: 0.2 } }],
   ["l", "me", "Good question. | So design | the notes: | what's kept, | who can | see it, | how to | delete it.", { gap: 0.7, hold: { 1: 0.1, 5: 0.2, 7: 0.55, 11: 0.5 } }],
   ["f1", "kb", "Delete | the one | about my | crumbs!", { gap: 0.6 }],
