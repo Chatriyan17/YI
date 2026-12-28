@@ -126,7 +126,11 @@ have these, each with a line in the file that says where its origin is. Copy the
   `export const VEIL = () => [[from, to], …]` lays a veil of sand between the set and the headline for those seconds.
 - **Something that rides on a moving thing** (a word on a falling plate, a character on a cart) must be placed after that thing in `update(T)`, or it stands where
   the thing was one picture ago. Only `deliver`'s comparison finds this (6.3).
-- **Things that fall in from above** cross the headline. Let them come out from behind its black bar, like the cup does now (`y-verdict.js`), or from the side.
+- **Every picture follows from `T` alone.** The film is drawn in pieces, side by side: a value kept from the picture before (a snake's place on its path) is wrong at the
+  start of each piece (5.2).
+- **Things that fall in from above** cross the headline. Let them start below it and grow while they fall, like the letters of a word do now (`rain` in `lib.js`), come out
+  from behind its black bar, like the cup (`y-verdict.js`), or come from the side. Rounds 1.2 to 6.3 were made with the older `rain`: there the letters of DESIGN FOR AI
+  pass the headline for a moment. Copy `rain` over when such a film is drawn again anyway, with its voices.
 - **Running past a shelf** flickers with many narrow boxes, not with a few wide ones. A magnifier that stops at every thing flickers, one that glides doesn't.
   Small letters flicker under a camera shake: keep it under 0.15 there (4.3).
 - **Swiggy's mark from the side** closes the notch of its S: let it look at the lens. **Logos in the dark** turn grey: `relit(logo, 2)` from `logos.js` (4.3).

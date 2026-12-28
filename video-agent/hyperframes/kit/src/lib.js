@@ -320,8 +320,9 @@ export function actor(add, o, { k = 0.5, sh = 2.7, deep = 0.42, dz = 0.1 } = {})
 }
 /** where something is on a walk of several jumps, see actor().walk: { x, y, z, s } */
 export function jumps(T, stops, dur = 0.36) { let i = stops.length - 1; while (i > 0 && T < stops[i][0] - dur) i -= 1; const [t, b, h = 1.3] = stops[i]; return i ? hop(T, t - dur, t, stops[i - 1][1], b, h) : { x: b[0], y: b[1], z: b[2], s: 0 }; }
-/** the letters of objects.js standing() fall into place one after the other, from t on */
-export const rain = (w, T, t, h = 7, gap = 0.035) => { w.userData.letters.forEach((l, i) => { const a = t + i * gap, e = drop(T, a, h, { fall: 0.24, bounce: 0.12 }); l.visible = T > a - 0.24; l.position.y = e.y; l.scale.y = 1 + e.s * 0.8; }); };
+/** the letters of objects.js standing() fall into place one after the other, from t on. They start below the headline (h above their place) and grow while
+ *  they fall, so nothing black ever crosses it */
+export const rain = (w, T, t, h = 2.5, gap = 0.035) => { w.userData.letters.forEach((l, i) => { const a = t + i * gap, e = drop(T, a, h, { fall: 0.24, bounce: 0.12 }), g = seg(T, a - 0.24, a - 0.1, E.out2); l.visible = g > 0; l.position.y = e.y; l.scale.set(g, g * (1 + e.s * 0.8), g); }); };
 /** scale of something that is stamped down at t: large, then right, with a small ring */
 export const stamp = (T, t, from = 1.9) => { const p = seg(T, t - 0.1, t, E.in2); return p > 0 ? mix(from, 1, p) * (1 + (T > t ? -0.1 * Math.exp(-10 * (T - t)) * Math.cos(24 * (T - t)) : 0)) : 0; };
 /** hides or shows many things at once, and says which it was */
