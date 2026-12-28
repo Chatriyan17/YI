@@ -18,3 +18,8 @@ estimated, with captions and effects only. The lines are the script's, word for 
 
 - The round button leaves the picture before the camera follows you: with it in the picture, the flight flickered too much.
 - The set is bare for about half a second at 1:01, except for you running. That's the kit's way between two sets.
+
+## Found by the last test
+
+- The first render failed the picture comparison at 35.5 to 36.0 s: your pointer took the drawer's place from the picture before, so it jumped while the
+  drawer came out. The drawer now moves first. Whatever rides on something must be placed after it in `update(T)`.
