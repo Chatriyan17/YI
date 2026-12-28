@@ -1,0 +1,24 @@
+// The lesson: an answer as long as a street and one on a postcard. You turn the dial, and the street rolls itself up.
+import { THREE, PAL, E, seg, mix, actor, face, pop, jolt, jumps, stamp, shock, size, clamp, mat, mesh, rbox } from "./lib.js";
+import * as O from "./objects.js";
+import * as P from "./props.js";
+import { CUE } from "./script.js";
+
+const B = [251, 0, -82], c = CUE.length;
+export function length(scene, { cam }) {
+  const root = new THREE.Group(); scene.add(root); root.position.set(...B); const add = (o) => (root.add(o), o);
+  const st = add(P.street(3.0)), pc = actor(add, P.postcard(), { k: 1, sh: 3 }), b1 = add(P.battery(0.42, 1.9)), b2 = add(P.battery(0.42, 1.9)), s1 = add(O.blob(1.7, 0.9, 0.4)), s2 = add(O.blob(1.7, 0.9, 0.4)), dial = add(P.dial()), sd = add(O.blob(4.4, 1.6, 0.4)), tick = add(O.badge("check", 0.5)), you = actor(add, O.cursor(), { k: 0.8, sh: 1.2, deep: 0.5 }), gpt = actor(add, O.chatgpt(), { k: 0.5, sh: 1.6 }), ring = add(shock(PAL.white));
+  st.position.set(-2.2, 0.11, 3.0);
+  return { root, from: c.IN - 0.1, to: c.OUT + 0.3, shakes: [[c.CARD, 0.3], [c.DONE, 0.55]], quick: [[c.TURN + 0.05, c.DONE, 3]],
+    views: [[c.IN + 0.42, { look: [B[0] - 0.35, 1.7, B[2]], d: 35, yaw: 0.16, pitch: 0.3 }, E.io4], [c.DIAL - 0.1, { look: [B[0] - 0.35, 1.7, B[2]], d: 34, yaw: 0.04, pitch: 0.31 }, E.sine], [c.DIAL + 0.45, { look: [B[0] - 0.4, 1.95, B[2] + 1], d: 33, yaw: -0.04, pitch: 0.26 }, E.io2], [c.OUT, { look: [B[0] - 0.4, 1.95, B[2] + 1], d: 31.5, yaw: -0.14, pitch: 0.24 }, E.sine]],
+    update(T) {
+      const go = 8 * seg(T, c.OUT - 0.3, c.OUT - 0.02, E.in3); root.position.y = -go;
+      const v = mix(1, 0.1, seg(T, c.TURN, c.DONE - 0.05, E.io2)), far = 3 + 34 * seg(T, c.IN + 0.1, c.TURN, (p) => p ** 0.85), l = mix(far, 1.9, seg(T, c.TURN + 0.03, c.DONE, E.io2)); st.userData.set(l, T > c.DONE ? 0.001 : mix(1.5, 0.75, clamp(l / 36))); st.position.y = 0.11 + jolt(T, c.DONE, 0.3);
+      const cheap = pop(T, c.CHEAP - 0.12); [[b1, s1, -0.15, mix(1 - 0.85 * seg(T, c.IN + 0.3, c.TURN), 0.88, 0)], [b2, s2, 3.0, 0.94]].forEach(([b, s, x, lv], i) => { const z = i ? 0.2 : 0.2; size(b, cheap * (T > c.DIAL ? 1 - seg(T, c.DIAL, c.DIAL + 0.2, E.in2) : 1)); b.position.set(x, 0, z); b.userData.level(lv, 0.05 * Math.sin(T * 6 + i)); s.position.set(x, 0.012, z + 0.1); s.visible = b.visible; });
+      pc.drop(T, c.CARD, [1.55, 0, -0.6], 7); pc.o.rotation.set(-0.14, -0.12 + 0.05 * Math.sin(T * 1.8), 0.02 * Math.sin(T * 2.4)); size(tick, stamp(T, c.FAST)); tick.position.set(2.75, 1.85, -0.3); face(tick, cam);
+      const d = E.back(1.4)(seg(T, c.DIAL, c.DIAL + 0.35)); dial.visible = sd.visible = d > 0; dial.position.set(1.1, -4.5 * (1 - d) + 0.001 + jolt(T, c.DONE, 0.2), 3.0); dial.rotation.y = -0.12; dial.userData.turn(v); sd.position.set(1.1, 0.012, 3.2); ring.position.set(-2.2, 0.13, 2.4); ring.userData.run(T, c.DONE, { from: 1.4, to: 4 });
+      gpt.at(-2.2, 0.13 + jolt(T, c.DONE, 0.9, 0.42) + jolt(T, c.CARD, 0.3), mix(1.4, 1.9, seg(T, c.TURN, c.DONE))); gpt.s.visible = false; gpt.show(T > c.DIAL + 0.05); gpt.s.visible = false; gpt.o.scale.multiplyScalar(pop(T, c.DIAL + 0.05)); gpt.o.rotation.set(0, 0.2, 0.05 * Math.sin(T * 3) + 0.25 * Math.sin(Math.PI * seg(T, c.TURN, c.DONE))); gpt.u.turn(T, [c.TURN + 0.2, c.DONE]);
+      const tip = dial.userData.tip(v), H = [1.1 + tip[0] + 0.42, tip[1] - 1.05, 4.0], y = jumps(T, [[0, [0.2, 0, 2.6]], [c.CARD + 0.3, [0.5, 0, 2.4], 0.8], [c.FAST + 0.2, [0.9, 0, 2.2], 0.7], [c.CHEAP + 0.2, [1.1, 0, 2.2], 0.5]], 0.34), g = seg(T, c.DIAL + 0.2, c.TURN - 0.05, E.io2); you.at(mix(y.x, H[0], g), mix(y.y, H[1], g) + 0.8 * Math.sin(Math.PI * g), mix(y.z, H[2], g), y.s); if (g > 0) you.s.visible = false; face(you.o, cam); you.u.pose(0, 0.07 * Math.sin(T * 4.4));
+    },
+  };
+}

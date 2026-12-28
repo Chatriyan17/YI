@@ -41,7 +41,7 @@ export const LINES = [
   ["h1", "pc", "How long | is the | next one?", { gap: 1.35 }],
   ["h2", "gpt", "No idea. | I haven't | written it.", { gap: 0.45 }],
   ["c1", "me", "You can count | your question | first. | Never | the answer.", { gap: 0.75, hold: { 5: 0.35 } }],
-  ["c2", "me", "And every piece | costs, | even | the thinking | you never see.", { gap: 0.95 }],
+  ["c2", "me", "And every piece | costs, | even | the thinking | you never see.", { gap: 1.5 }],
   ["j1", "kb", "Even | thank you?", { gap: 0.6 }],
   ["j2", "gpt", "Even | you're welcome.", { gap: 0.6 }],
   ["s1", "me", "Shorter | is faster | and cheaper. | So design | the length, too.", { gap: 1.1, hold: { 4: 0.1 } }],
@@ -67,7 +67,7 @@ export const CUE = {
   race: { IN: J("r1", 0, -0.35), ASK: J("r1", 2, 0.05), LANES: J("r1", 3, 0.05), WATCH: J("r1", 5, 0.05), START: RACE, P: P9.map((x) => RACE + x), T: [0.75, 1.9, 3.1].map((x) => RACE + x), END: RACE + 5, HERE: J("w1", 3, 0), OUT: J("w1", 7, -0.35) },
   verdict: { IN: J("w1", 7, -0.35), WIN: J("w1", 7, 0.1), FLIP: J("w1", 9, 0.42), OUT: J("h1", 0, -0.3) }, // STANDARD: FLIP lands just after "wins"
   fog: { IN: J("h1", 0, -0.3), PULL: J("h1", 1, 0), GPT: J("h2", 0, 0), SNAP: J("h2", 2, 0.1), BACK: J("h2", 4, 0.15), OUT: J("c1", 0, -0.3) },
-  gate: { IN: J("c1", 0, -0.3), Q: [0, 1, 2, 3, 4].map((i) => J("c1", 1, 0.05) + 0.27 * i), ASK: J("c1", 6, -0.02), A: [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => J("c1", 6, 0.1) + 0.21 * i), OUT: J("c2", 0, -0.35) },
+  gate: { IN: J("c1", 0, -0.3), Q: [0, 1, 2, 3, 4].map((i) => J("c1", 1, 0.05) + 0.27 * i), ASK: J("c1", 6, -0.02), A: [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => J("c1", 6, 0.08) + 0.17 * i), OUT: J("c2", 0, -0.35) },
   tank: { IN: J("c2", 0, -0.35), SIP: [J("c2", 1, 0.1), J("c2", 2, 0.12), J("c2", 3, 0.2)], OPEN: J("c2", 5, 0.05), THINK: [0, 1, 2, 3].map((i) => J("c2", 6, 0.1) + 0.33 * i), PUT: J("j1", 1, 0.1), GULP1: J("j1", -1, 0.12), REPLY: J("j2", 1, 0), GULP2: J("j2", -1, 0.12), STARE: J("j2", -1, 0.4), OUT: J("s1", 0, -0.3) },
   length: { IN: J("s1", 0, -0.3), CARD: J("s1", 0, 0.16), FAST: J("s1", 2, 0.05), CHEAP: J("s1", 4, 0.05), DIAL: J("s1", 5, 0), TURN: J("s1", 8, 0), DONE: J("s1", 8, 0.5), OUT: J("next", 0, -0.35) },
   board: { IN: J("next", 0, -0.35), STOP: J("next", 0, 0.42), LINES: [J("next", 3, 0), J("next", 5, 0), J("next", 7, 0.1)], EDGE: J("next", 8, 0) },
