@@ -67,7 +67,7 @@ export const CUE = {
   verdict: { IN: J("win", 10, -0.35), WIN: J("win", 10, 0.1), FLIP: J("win", 12, 0.45), OUT: J("e1", 0, -0.35) }, // STANDARD: FLIP lands just after "wins"
   blind: { IN: J("e1", 0, -0.35), JUMP: [J("e1", 2, 0), J("e1", 6, 0), J("e1", 8, 0.1)] },
   fix: { TURN: J("l", 0, -0.45), WINDOW: J("l", 1, 0.12), STICK: J("l", 1, 1.62), LAMP: J("l", 8, 0.05), GLOW: [J("l", 10, 0), J("l", 13, 0.35)], ROLL: J("l", 14, -0.2), STAND: J("l", 16, 0.1), NOTE: J("l", 21, 0.08), KB: J("f1", 0, 0), TYPE: [J("f1", 2, 0), J("f1", 3, 0.4)], DROP: J("g1", 3, 0.12), AWAY: J("g1", -1, 0.5) },
-  school: { BELL: J("next", 0, 0.05), SIT: J("next", 3, 0.1) },
+  school: { GO: J("g1", -1, 1.2), BELL: J("next", 0, 0.05), SIT: J("next", 3, 0.1) },
   button: { GO: CTA0, PRESS: CTA0 + 1.05 }, // STANDARD
 };
 const { hook: H, intro: I, titles: C, board: B, files: D, verdict: V, blind: G, fix: F, school: Q, button: N } = CUE;
@@ -138,6 +138,6 @@ export const SFX = [
   [F.ROLL, "whoosh-slow-hard", -19], [F.STAND, "impact-heavy-firm", -16], [F.NOTE, "impact-medium-firm", -16], [F.NOTE + 0.02, "sting-warm-short", -19], [F.KB, "impact-medium-firm", -18], [F.TYPE[0], "keyboard-typing-quick-short", -17, { len: 0.95 }], [F.TYPE[1], "keyboard-return-firm", -17],
   ...hit(F.DROP, -14), [F.DROP + 0.1, "sting-bright-short", -19], [F.AWAY - 0.12, "foley-wood-touch", -20], [F.AWAY, "foley-wood-slide", -17], [F.AWAY + 0.45, "whoosh-medium-medium", -19],
   // the bell
-  [Q.BELL, "time-alarm", -21, { len: 1.1 }], [Q.SIT, "impact-light-firm", -20],
+  [Q.BELL + 0.08, "whoosh-medium-medium", -21], [Q.BELL + 0.3, "time-alarm", -21, { len: 1.1 }], [Q.SIT, "impact-light-firm", -20],
   ...DOOR_SOUNDS, ...TITLE_SOUNDS, ...VERDICT_SOUNDS, ...BUTTON_SOUNDS,
 ];
