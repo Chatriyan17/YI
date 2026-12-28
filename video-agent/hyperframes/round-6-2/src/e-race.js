@@ -1,0 +1,37 @@
+// The race: the same question, the same answer, the same five true seconds. Left everything comes at the end, right piece by piece.
+import { THREE, PAL, E, seg, mix, actor, face, pop, jolt, jumps, drop, shock, burst, size, clamp, mat, mesh, rbox, print } from "./lib.js";
+import * as O from "./objects.js";
+import * as P from "./props.js";
+import { CUE } from "./script.js";
+
+const B = [125, 0, -82], c = CUE.race, H = 0.82, RZ = 1.5, Z0 = -2.05, X0 = -0.62, KM = 0.42, MX = 1.4, MZ = -3.3;
+export function race(scene, { cam }) {
+  const root = new THREE.Group(); scene.add(root); root.position.set(...B); const add = (o) => (root.add(o), o);
+  const big = (...l) => (x, w, h) => l.forEach((t, i) => print(x, t, w / 2, h / 2 + (l.length > 1 ? -0.08 + i * 0.62 : 0.2), t.length > 8 ? 0.31 : 0.4, { set: "head" }));
+  const pc = actor(add, O.computer({ wait: big("PLEASE", "WAIT"), a: big("2 MINUTES", "LEFT"), b: big("3 HOURS", "LEFT"), c: big("4 SECONDS", "LEFT"), done: big("DONE.") }), { k: 0.7, sh: 3 }), hg = add(P.hourglass(2.2)), sh = add(O.blob(2, 1, 0.4)), slab = actor(add, P.wholeAnswer(), { k: 1, sh: 3.6 }), left = actor(add, O.cursor(), { k: 0.68, sh: 1.4, deep: 0.5 }), z = add(P.zzz());
+  const m = add(P.machine()), gpt = actor(add, O.chatgpt(), { k: 0.3, sh: 1 }), road = add(P.paper(4.1)), all = P.answer(H).map((e) => { add(e.o); return { ...e, X: X0 + e.x, Z: Z0 + e.row * RZ }; }), you = actor(add, O.cursor(), { k: 0.68, sh: 1.1, deep: 0.5 }), rs = add(O.blob(6, 13, 0.3)), ms = add(O.blob(5, 2.6, 0.4));
+  const watch = add(P.stopwatch()), post = add(mesh(rbox(0.16, 2.4, 0.16, 0.05, 2), mat.black(), P.at(-1.05, 1.2, -1.7))), ask = [add(O.promptBox(["What's for dinner?"], { w: 4.6, size: 0.36 })), add(O.promptBox(["What's for dinner?"], { w: 4.6, size: 0.36 }))], ringL = add(shock(PAL.white)), ringR = all.map(() => add(shock("#CBB9E0")));
+  m.scale.setScalar(KM); m.position.set(MX, 0.01, MZ); road.position.set(X0 + 1.75, 0.02, MZ); const hits = all.map((e, i) => [c.P[i], [(e.X - MX) / KM, H / KM, (e.Z - MZ) / KM]]), DUR = 0.3;
+  const ends = all.map((e, i) => [Math.min(2.75, e.X + e.o.userData.w / 2 + 0.55), 0.04, e.Z + (e.row === 2 || e.row === 4 ? 1.15 : 0.75)]);
+  return { root, from: c.IN - 0.1, to: c.OUT + 0.3, shakes: [[c.LANES + 0.2, 0.3], ...c.P.slice(0, 8).map((t) => [t, 0.14]), [c.END, 0.55]], quick: [[c.END - 0.12, c.END + 0.03, 4]],
+    views: [[c.IN + 0.42, { look: [B[0] - 0.35, 1.7, B[2] - 1], d: 34, yaw: 0.12, pitch: 0.36 }, E.io4], [c.LANES, { look: [B[0] - 0.35, 1.6, B[2] - 1], d: 34, yaw: 0.06, pitch: 0.4 }, E.sine], [c.START - 0.05, { look: [B[0] - 0.15, 0.95, B[2]], d: 42.5, yaw: 0.03, pitch: 0.6 }, E.io2], [c.END, { look: [B[0] - 0.15, 0.85, B[2] + 0.1], d: 41, yaw: -0.05, pitch: 0.63 }, E.sine], [c.HERE - 0.25, { look: [B[0] - 0.2, 0.85, B[2] + 0.1], d: 40.7, yaw: -0.05, pitch: 0.63 }, E.sine], [c.HERE + 0.35, { look: [B[0] + 0.0, 0.8, B[2] + 0.15], d: 40.5, yaw: 0.06, pitch: 0.63 }, E.io2], [c.OUT, { look: [B[0] + 0.0, 0.8, B[2] + 0.15], d: 40, yaw: 0.1, pitch: 0.63 }, E.sine]],
+    update(T) {
+      const go = 8 * seg(T, c.OUT - 0.3, c.OUT - 0.02, E.in3); root.position.y = B[1] - go; const s = T - c.START;
+      // ---- one question, two readers
+      const f = seg(T, c.LANES, c.LANES + 0.42, E.io2); ask.forEach((a, i) => { const k = pop(T, c.IN + 0.3) * mix(1, 0.3, f) * (1 - seg(T, c.LANES + 0.38, c.LANES + 0.5)); size(a, k); a.position.set(mix(-0.2, i ? MX : -3.0, f), mix(2.6, 1.6, f) + 1.2 * Math.sin(Math.PI * f), mix(1.6, i ? MZ + 0.4 : -0.6, f)); if (i) a.visible = a.visible && f > 0; face(a, cam); a.userData.type(T, c.IN + 0.35, c.ASK + 0.35); a.userData.press(T, c.LANES - 0.06); });
+      // ---- the watch: five true seconds
+      const wk = pop(T, c.WATCH), bell = s > 5 ? Math.exp(-3.2 * (s - 5)) * Math.sin(34 * (s - 5)) : 0; size(watch, 0.74 * wk * (1 + 0.05 * Math.exp(-8 * (((s % 1) + 1) % 1)) * (s > 0 && s < 5))); watch.position.set(-1.05, 3.05, -1.6); face(watch, cam); watch.rotateZ(0.14 * bell); watch.userData.at(s); post.visible = wk > 0; post.scale.y = Math.max(0.01, wk);
+      // ---- left: please wait
+      const st = [["wait", c.START], ["a", c.T[0]], ["b", c.T[1]], ["c", c.T[2]], ["done", c.END]].reduce((v, [k, t]) => (T >= t ? k : v), "idle"); pc.at(-3.1, jolt(T, c.LANES + 0.45, 0.3) + c.T.reduce((v, t) => v + jolt(T, t, 0.16, 0.25), 0) + jolt(T, c.END, 0.35), -1.9).sway(T, 0.1); pc.u.show(st); pc.u.talk(T, 1);
+      const flip = seg(T, c.T[1] + 0.05, c.T[1] + 0.45, E.io2), p1 = 0.62 * seg(T, c.START, c.T[1] + 0.05), p2 = mix(0.38, 1, seg(T, c.T[1] + 0.45, c.END)), away = seg(T, c.END - 0.1, c.END + 0.05), hk = pop(T, c.WATCH + 0.1); size(hg, hk * (1 - away)); hg.position.set(-3.1, 0.35 * Math.sin(Math.PI * flip), 2.9); hg.userData.body.rotation.z = flip < 1 ? Math.PI * flip : 0; hg.userData.fill(flip < 1 ? p1 : p2); sh.position.set(-3.1, 0.012, 3.0); sh.visible = hk > 0 && away < 1;
+      slab.drop(T, c.END, [-3.1, 0, 2.6], 8); slab.o.rotation.set(-0.1, 0.05, 0); ringL.position.set(-3.1, 0.02, 2.8); ringL.userData.run(T, c.END, { from: 1.2, to: 3.6 });
+      const doze = seg(T, c.START + 1.9, c.START + 2.7, E.in2), lj = jumps(T, [[0, [-4.1, 0, 3.9]], [c.LANES + 0.7, [-3.9, 0, 3.9], 0.4], [c.START + 0.4, [-4.1, 0, 4.1], 0.3], [c.START + 1.1, [-3.9, 0, 4.3], 0.3]], 0.3); left.show(T > c.LANES + 0.3); left.at(lj.x + 0.5 * doze, lj.y + jolt(T, c.END, 0.35), lj.z, lj.s, 0.68 * pop(T, c.LANES + 0.3)); face(left.o, cam); left.u.pose(-0.05 * doze + 0.03 * doze * Math.sin(T * 2.6), mix(0.06 * Math.sin(T * 4), 1.36, doze) + 0.12 * Math.exp(-9 * Math.max(0, s - 2.7)) * Math.sin(20 * Math.max(0, s - 2.7))); z.position.set(-2.9, 0.55, 4.6); z.userData.run(T, seg(T, c.START + 2.7, c.START + 3)); z.children.forEach((q) => face(q, cam));
+      // ---- right: piece by piece
+      m.userData.press(T, c.P); m.userData.slam(T, hits, DUR, 0.2); ms.position.set(MX, 0.013, MZ - 0.6); rs.position.set(X0 + 1.75, 0.011, 1.2);
+      const last = c.P.filter((t) => T > t - DUR).length, len = [0, 0, 1, 1, 2, 2, 3, 4, 4][Math.max(0, last - 1)], lt = c.P[Math.max(0, last - 1)], prev = [0, 0, 0, 1, 1, 2, 2, 3, 4][Math.max(0, last - 1)], tail = mix(prev, len, seg(T, lt - DUR, lt - 0.05, E.out3)); road.userData.set(Z0 + 1.0 + tail * RZ - MZ); rs.scale.y = (Z0 + 1 + tail * RZ - MZ) / 9; rs.position.z = (Z0 + 1 + tail * RZ + MZ) / 2 + 0.4;
+      all.forEach((e, i) => { P.carried(T, e.o, m, hits[i], DUR); const o = e.o; if (T < c.P[i]) { o.position.multiplyScalar(KM).add(m.position); } else o.position.set(e.X, 0.02, e.Z); const w = c.END + 0.05 + 0.05 * i; o.position.y += jolt(T, w, 0.22, 0.3) + jolt(T, c.HERE + 0.1 + 0.05 * i, 0.2, 0.3); ringR[i].position.set(e.X, 0.035, e.Z); ringR[i].userData.run(T, c.P[i], { from: 0.5, to: 1.6, dur: 0.4 }); });
+      gpt.at(MX - 0.55, P.MH * KM + 0.02 + c.P.reduce((v, t) => v + jolt(T, t, 0.16, 0.25), 0) + jolt(T, c.HERE, 0.5), MZ - 0.55); gpt.s.visible = false; gpt.o.rotation.set(-0.3, 0.1 * Math.sin(T * 1.7), 0.05 * Math.sin(T * 2.6)); gpt.u.talk(T, 1); gpt.u.turn(T, [c.P[0], c.P[4], c.P[8]]);
+      const q = jumps(T, [[0, [1.6, 0.04, 0.6]], ...ends.map((e, i) => [c.P[i] + 0.3, e, 0.45])], 0.26); you.show(T > c.LANES + 0.3 && T > 0); you.at(q.x, q.y + (T > c.END + 0.4 ? 0.35 * Math.abs(Math.sin((T - c.END) * 6)) : 0), q.z, q.s, 0.68 * pop(T, c.LANES + 0.3)); you.s.position.y = 0.04; face(you.o, cam); you.u.pose(0, 0.09 * Math.sin(T * 5));
+    },
+  };
+}
