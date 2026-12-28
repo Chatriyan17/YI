@@ -22,8 +22,8 @@ export function library(scene, { cam }) {
     views: [[B.IN + 0.42, { look: [X, 3.6, Z], d: 47, yaw: 0.13, pitch: 0.05 }, E.io4], [B.FROST - 0.1, { look: [X, 3.6, Z], d: 46, yaw: -0.05, pitch: 0.055 }, E.sine], [B.SHUT + 0.55, { look: [X, 3.55, Z], d: 45, yaw: -0.09, pitch: 0.055 }, E.sine], [B.INF, { look: [X - 0.1, 3.4, Z], d: 43, yaw: -0.03, pitch: 0.06 }, E.io2], [B.ZERO, { look: [X, 3.3, Z], d: 42, yaw: 0.07, pitch: 0.07 }, E.sine],
       [B.KNOCK[0], { look: [X - 0.1, 2.9, Z + 0.5], d: 37, yaw: -0.04, pitch: 0.07 }, E.io2], [D.DIVE, { look: [X - 0.1, 2.9, Z + 0.5], d: 36, yaw: -0.08, pitch: 0.07 }, E.sine], [D.OPEN + 0.1, { look: [X, 1.95, Z + DZ], d: 24, yaw: 0.05, pitch: 0.035 }, E.io3], [D.UP, { look: [X - 0.05, 1.95, Z + DZ], d: 22.6, yaw: -0.02, pitch: 0.04 }, E.sine], [D.OUT, { look: [X - 0.05, 1.98, Z + DZ], d: 23, yaw: -0.08, pitch: 0.045 }, E.sine]],
     update(T) {
-      const off = -9 * seg(T, D.OUT - 0.26, D.OUT + 0.04, E.in3), near = seg(T, D.DIVE, D.OPEN, E.io2);
-      lib.position.y = off; lib.userData.fly(seg(T, B.BOOKS[0], B.BOOKS[1] + 0.25), T); const y = mix(0, ice.userData.HH + 0.15, seg(T, B.FROST, B.SHUT, (p) => 0.25 * p + 0.75 * p * p)); ice.userData.level(y); ice.visible = off > -0.01; lib.userData.frost(y);
+      const off = -9 * seg(T, D.OUT - 0.02, D.OUT + 0.3, E.in3), near = seg(T, D.DIVE, D.OPEN, E.io2);
+      lib.position.y = off; lib.userData.fly(seg(T, B.BOOKS[0], B.BOOKS[1] + 0.25), T); const y = mix(0, ice.userData.HH + 0.15, seg(T, B.FROST, B.SHUT, (p) => 0.25 * p + 0.75 * p * p)); ice.userData.level(y); ice.visible = off > -0.6; lib.userData.frost(y);
       crystals.userData.run(T, B.SHUT, [X, 5.6, Z + 1.6]); flash.position.set(X, 4.2, Z + 1.3); flash.userData.run(T, B.SHUT, { from: 3, to: 9, dur: 0.7 }); lsh.visible = dsh.visible = off > -0.5;
       desk.position.y = off; const op = seg(T, D.OPEN - 0.05, D.OPEN + 0.32, E.io3); desk.userData.open(op); seat.position.y = 0.75 + off;
       // ChatGPT: answers, and looks straight ahead while its notes arrive
