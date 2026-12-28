@@ -121,13 +121,36 @@ export function doorTower(dark = 1) {
   g.userData = { R, X: DX, open(r, p, m = 0) { R[r].hinge.rotation.y = 1.95 * p; size(R[r].mark, m); } }; return g;
 }
 // ------------------------------------------------------------------ the typing machine
-/** a typing machine as big as a house. press(p) pushes the big key down, strike(p) swings the arm, letter(on). KEY = where that key is, SHEET = where the letter lands. Origin on the floor */
-export function typewriter() {
-  const g = new THREE.Group(), lav = mat.lav(), k = mat.black(), w = mat.white(), s = new THREE.Shape(); [[-3.0, 0.25], [2.4, 0.25], [2.4, 1.0], [0.4, 2.3], [-0.5, 3.3], [-3.0, 3.3]].forEach(([x, y], i) => (i ? s.lineTo(x, y) : s.moveTo(x, y))); s.closePath(); const body = mesh(extrude(s, { depth: 6.6, bevel: 0.24, seg: 5, crease: 0.9 }), lav); body.rotation.y = -Math.PI / 2; g.add(body);
-  g.add(mesh(rbox(6.9, 0.3, 5.6, 0.12, 3), k, at(0, 0.16, -0.3))); const roll = mesh(new THREE.CylinderGeometry(0.46, 0.46, 6.9, 40).rotateZ(Math.PI / 2), k, at(0, 3.55, -1.2)); g.add(roll); [-1, 1].forEach((q) => g.add(mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.36, 28).rotateZ(Math.PI / 2), w, at(q * 3.6, 3.55, -1.2))));
-  const paper = mesh(rbox(4.7, 3.5, 0.06, 0.03, 2), mat.flat(PAL.white), at(0, 5.25, -1.35)), edge = mesh(rbox(4.82, 3.62, 0.04, 0.03, 2), k, at(0, 5.25, -1.4)); g.add(edge, paper); const lt = text3("T", k, { size: 1.25, depth: 0.1, bevel: 0.02 }); lt.position.set(-1.45, 5.65, -1.26); g.add(lt);
-  const caret = mesh(rbox(0.12, 1.3, 0.05, 0.02, 1), mat.brick(), at(-0.62, 5.65, -1.28)); g.add(caret);
-  const keys = [], ang = 0.58; [0, 1, 2].forEach((r) => { const n = [7, 8, 7][r]; for (let i = 0; i < n; i += 1) { const c = group(disc(0.33, 0.16, w, 30), disc(0.37, 0.1, k, 30)); c.children[1].position.z = -0.06; c.position.set((i - (n - 1) / 2) * 0.8, 2.28 - r * 0.62, 0.62 + r * 0.84); c.rotation.x = -0.95; g.add(c); keys.push(c); } }); const big = keys[4];
-  const arm = group(mesh(rbox(0.14, 2.2, 0.12, 0.04, 2), k, at(0, 1.1, 0)), mesh(rbox(0.5, 0.42, 0.24, 0.06, 2), k, at(0, 2.2, 0))); arm.position.set(-0.9, 3.35, -0.35); g.add(arm);
-  g.userData = { TOP: 7.0, keys, big, KEY: [big.position.x, big.position.y + 0.12, big.position.z], letter: lt, caret, base: big.position.clone(), press(p) { big.position.set(g.userData.base.x, g.userData.base.y - 0.2 * p, g.userData.base.z - 0.1 * p); }, strike(p) { arm.rotation.set(mix(1.15, -0.28, p), 0, 0.14 * p); arm.position.y = 3.3; }, roll }; return g;
+// The typing machine and its paper are the ones the next film opens with, copied from there: keep the two the same.
+/** an endless sheet with holes along both sides. set(length): it lies flat and runs from z = 0 towards the lens. Origin at its back edge, on top */
+export function paper(w, { hole = 0.6, th = 0.1 } = {}) {
+  const tex = (() => { const c = document.createElement("canvas"); c.width = 768; c.height = 128; const x = c.getContext("2d"), u = 768 / w; x.fillStyle = PAL.white; x.fillRect(0, 0, 768, 128); x.fillStyle = "#EFE6EC"; x.fillRect(0.52 * u, 0, 3, 128); x.fillRect((w - 0.52) * u, 0, 3, 128); x.fillStyle = "#D8C6B4"; [0.26, w - 0.26].forEach((p) => { x.beginPath(); x.ellipse(p * u, 64, 0.09 * u, (0.09 * 128) / hole, 0, 0, 7); x.fill(); }); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; })();
+  const top = mesh(new THREE.PlaneGeometry(w, 1).rotateX(-Math.PI / 2).translate(0, 0, 0.5), new THREE.MeshBasicMaterial({ map: tex })), body = mesh(new THREE.BoxGeometry(w, th, 1).translate(0, -th / 2 - 0.004, 0.5), mat.flat("#CDB9A6")); const g = group(top, body);
+  g.userData = { w, set(l) { g.visible = l > 0.01; top.scale.z = body.scale.z = Math.max(0.01, l); tex.repeat.y = l / hole; tex.offset.y = 0; } }; return g;
+}
+/** a typing machine as big as a house, our own: a black body, round white keys, a roll with knobs, two lavender spools, a mouth for the paper.
+ *  Origin at the front, on the level of the paper. press(T, beats) = the keys and the carriage; slam(T, hits) = the arm: hits = [[lands at, [x, y, z] of the block's top], ...] */
+export const MW = 8.2, MH = 3.0, MD = 3.8;
+export function machine() {
+  const k = mat.black(), w = mat.white(), g = new THREE.Group(), keys = []; g.add(mesh(rbox(MW, MH + 0.7, MD, 0.55, 6), k, at(0, MH / 2 - 0.35, -MD / 2)));
+  g.add(mesh(rbox(6.5, 0.62, 0.3, 0.2, 4), w, at(0, 0.26, -0.06)), mesh(rbox(6.2, 0.42, 0.34, 0.16, 4), mat.flat("#0B090B"), at(0, 0.22, -0.04)));
+  [10, 9, 8].forEach((n, r) => { for (let i = 0; i < n; i += 1) { const c = mesh(new THREE.CylinderGeometry(0.255, 0.275, 0.3, 28).rotateX(Math.PI / 2), w, at((i - (n - 1) / 2) * 0.7, 2.42 - r * 0.64, 0.1)); g.add(c); keys.push(c); } });
+  const car = group(mesh(new THREE.CylinderGeometry(0.42, 0.42, MW - 1.2, 40).rotateZ(Math.PI / 2), w), ...[-1, 1].flatMap((s) => [mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.42, 32).rotateZ(Math.PI / 2), k, at(s * (MW / 2 - 0.45), 0, 0)), mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.5, 16).rotateZ(Math.PI / 2), w, at(s * (MW / 2 - 0.05), 0, 0))])); car.position.set(0, MH + 0.25, -3.0); g.add(car);
+  const spools = [-1, 1].map((s) => { const q = group(mesh(new THREE.CylinderGeometry(0.72, 0.72, 0.3, 40), mat.lav()), mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.36, 6), k), mesh(rbox(0.16, 0.33, 1.0, 0.04, 2), k)); q.position.set(s * 2.95, MH + 0.16, -1.15); g.add(q); return q; });
+  const PV = [1.25, MH + 0.4, -1.5]; g.add(...[-0.3, 0.3].map((x) => mesh(rbox(0.2, 0.9, 0.7, 0.1, 3), w, at(PV[0] + x, PV[1] - 0.15, PV[2]))));
+  const rod = group(mesh(rbox(0.26, 0.2, 1, 0.05, 2).translate(0, 0, 0.5), mat.solid("#D9CFD6")), mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.5, 20).rotateZ(Math.PI / 2), k)), tip = mesh(rbox(0.7, 0.34, 0.6, 0.1, 3), w); g.add(rod, tip);
+  const v = new THREE.Vector3(), REST = Math.PI * 0.94;
+  /** where the head of the arm is, p = 0 at rest behind the roof, 1 = on the target */
+  const head = (p, t) => { const dx = t[0] - PV[0], dz = t[2] - PV[2], h = Math.hypot(dx, dz), a1 = Math.atan2(t[1] - PV[1], h), a = mix(REST, a1, p), L = mix(2.0, Math.hypot(h, t[1] - PV[1]), seg(p, 0.15, 1)); return [PV[0] + (dx / h) * L * Math.cos(a), PV[1] + L * Math.sin(a), PV[2] + (dz / h) * L * Math.cos(a)]; };
+  g.userData = { keys, head,
+    press(T, beats) { let b = -9; beats.forEach((t) => { if (T >= t - 0.3) b = t; }); keys.forEach((c, i) => { const n = Math.floor(T * 7), on = hash(n * 5 + i) > 0.9; c.position.z = 0.1 - (on ? 0.13 * Math.sin(Math.PI * (T * 7 - n)) : 0); }); const n = beats.filter((t) => T >= t).length, last = beats[n - 1] ?? -9, q = E.out3(clamp((T - last) / 0.18)); car.position.x = 0.45 - 0.13 * ((Math.max(0, n - 1) + (n ? q : 0)) % 8); car.children[0].rotation.x = -(n - 1 + q) * 0.5; spools.forEach((s, i) => { s.rotation.y = (i ? 1 : -1) * (n - 1 + q) * 0.7 + 0.1 * T; }); },
+    /** returns { i, p }: which hit is on its way (block i hangs on the head while p < 1) */
+    slam(T, hits, dur = 0.34, back = 0.3, way) { let i = -1, p = 0; hits.forEach(([t], n) => { if (T > t - dur && T < t + back + 0.05) { i = n; p = T < t ? (way ? way(T) : E.in2(seg(T, t - dur, t))) : 1 - E.io2(seg(T, t + 0.05, t + 0.05 + back)); } }); const q = head(p, i < 0 ? [0, 1, 4] : hits[i][1]); tip.position.set(q[0], q[1] + 0.17, q[2]); v.set(...q).sub(rod.position.set(...PV)); const L = v.length(); rod.scale.set(1, 1, 1); rod.children[0].scale.z = L; rod.lookAt(g.localToWorld(v.set(q[0], q[1] + 0.17, q[2]))); return { i, p, tip: q }; } };
+  return g;
+}
+/** a block's place while the arm brings it and after it has landed. m = the machine, H = [t, [x, top, z]] */
+export function carried(T, block, m, [t, p], dur = 0.34, way) {
+  const h = p[1], x = T - t; block.visible = x > -dur; if (!block.visible) return; let q = [p[0], 0, p[2]], s = 0, r = 0;
+  if (x < 0) { const e = way ? way(T) : E.in2(clamp((x + dur) / dur)), u = m.userData.head(e, p); q = [u[0], u[1] - h, u[2]]; r = -1.9 * (1 - e); s = 0.1; } else s = -0.3 * Math.exp(-9 * x) * Math.cos(21 * x);
+  block.position.set(...q); block.scale.set(1 - 0.4 * s, 1 + s, 1 - 0.4 * s); block.rotation.set(r, 0, 0);
 }

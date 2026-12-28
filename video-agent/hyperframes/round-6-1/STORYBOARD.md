@@ -20,5 +20,5 @@ MEMORY, OUT are planks that slam across all three towers, so one word belongs to
 | sp, t | ChatGPT stretches. The host pulls its memory out like a drawer | Head fake two |
 | k, x | Keyboard throws the ball in again: IN, WORK, and down through the hole. An empty bubble bobs | The punchline, with air |
 | w | Your own tower with four doors. Light behind three, dark behind one | Lesson for the viewer |
-| next | A typing machine as big as a house. One letter. Then nothing | Rehook |
+| next | The typing machine the next film opens with: ChatGPT on the roof, the arm slams one letter onto the paper. Then nothing | Rehook |
 | end | SUBSCRIBE or FOLLOW, and you press it | |

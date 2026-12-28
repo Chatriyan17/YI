@@ -11,6 +11,7 @@ estimated, with captions and effects only. The lines are the script's, word for 
 - While the camera travels from floor to floor the towers stand in a sandy mist, and only the ones on the move stay clear. That began as the
   cure for flashing (stripes rushing past), and it also shows who to watch.
 - In the second run the camera stays back, so you see the question fall through the gap where the memory was. Then it goes in on the empty bubble.
+- The typing machine at the end is the one the next film opens with, so the two films join.
 - The draw is shown by the scoreboard behind the roofs, 8:8 before and after, so the kit's verdict scene isn't used.
 - The seats, the calendar, the ticket and 9:30 are made up. The four parts are a simple picture, not anatomy.
 
@@ -25,4 +26,6 @@ estimated, with captions and effects only. The lines are the script's, word for 
 - A wall seen exactly edge-on shines through what stands in front of it as a hairline: draw the walls first and the front part after
   them (`renderOrder` and `depthFunc` in `src/props.js`).
 - `src/z-button.js`: the brain sits on the button too.
-- `src/props.js`: `brain`, `cloth`, `question`, twelve rooms, `tower`, `nameplank`, `lift`, `popcorn`, `doorTower`, `typewriter`.
+- `src/props.js`: `brain`, `cloth`, `question`, twelve rooms, `tower`, `nameplank`, `lift`, `popcorn`, `doorTower`. `machine`, `paper` and `carried` are
+  copied from the next film.
+- A `blob` under a set can shine through a floor just above it (`polygonOffset`): switch that off for such a shadow, as `src/d-towers.js` does.
