@@ -2,12 +2,15 @@
 import { hook } from "./a-hook.js";
 import { intro } from "./b-doors.js";
 import { titles } from "./c-titles.js";
+import { kitchen } from "./d-kitchen.js";
+import { three } from "./e-three.js";
+import { tills } from "./f-till.js";
 import { travel } from "./t-travel.js";
 import { button } from "./z-button.js";
 import * as O from "./objects.js";
 
 export const SCENES = [
-  hook, intro, titles,
+  hook, intro, titles, kitchen, three, tills,
   button([O.swiggy, O.chatgpt, O.computer, O.robot, O.keyboard], { x: 230 }),
   travel(),
 ];

@@ -36,7 +36,7 @@ export const LINES = [
   ["me1", "me", "I'm | Chatriyan. | This is the | Design for AI | series, | on our | channel, | UXplained.", { gap: 1.7 }],
   ["s1", "me", "Four steps. | The service: | a week of food, | at home.", { gap: 0.7 }],
   ["s2", "kb", "The work: | remember, | search, | tap.", { gap: 0.25 }],
-  ["s3", "me", "The AI sees | when the milk | runs out. | It reads | your list. | It finds flour | without gluten.", { gap: 0.6 }],
+  ["s3", "me", "The AI sees | when the milk | runs out. | It reads | your list. | It finds flour | without gluten.", { gap: 0.85 }],
   ["s4", "robot", "And I buy | everything!", { gap: 0.4 }],
   ["s5", "me", "Not yet. | Step four, | the design: | show why | it's in | the basket.", { gap: 0.3 }],
   ["s6", "me", "If it's wrong: | one tap, | and it's gone.", { gap: 0.45 }],
