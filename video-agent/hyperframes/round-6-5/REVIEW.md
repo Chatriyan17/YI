@@ -25,3 +25,8 @@ estimated, with captions and effects only. The lines are the script's, word for 
 ## Known
 
 - `check` has no errors. Its warnings are the usual ones: big 3D words and captions fading in, small flags on the progress line.
+
+## Found by the last test
+
+- In the finished film the pin had lost its shadow after its flight behind the board (second 11). `drop()` hides an actor's shadow before it lands and
+  `hop()` doesn't bring it back: call `show()` after them. Fixed, and that part drawn again.

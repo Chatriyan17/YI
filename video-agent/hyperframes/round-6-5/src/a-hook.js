@@ -29,7 +29,7 @@ export function hook(scene, { cam }) {
       if (T > LEAN) bot.u.sure(T, 1); if (T > SURE) bot.u.sure(T, 1.8 * Math.exp(-4 * (T - SURE)) + 0.6);
       // the pin: it lands, points at the empty plot, gets out of the way, and comes back to ask
       const flee = FALL + 0.28; if (T < flee) P.land(pin, T, PIN, [1.95, 0, 1.75], 2.6); else if (T < PEEK + 0.05) pin.hop(T, flee, flee + 0.45, [1.95, 0, 1.75], [3.55, 0, 1.3], 1.5); else pin.hop(T, PEEK + 0.12, PEEK + 0.52, [3.55, 0, 1.3], [1.08, 0, -2.75], 0.35);
-      pin.o.visible = T > PIN - 0.28; pin.u.talk(T, 1); const no = T > HERE && T < CREAK ? 0.16 * Math.sin((T - HERE) * 9) * Math.exp(-1.2 * (T - HERE)) : 0, lean = seg(T, LEAN + 0.4, LEAN + 0.7, E.back(1.6)); pin.o.rotation.set(0, 0.05 * Math.sin(T * 1.7), no + 0.34 * lean + 0.03 * Math.sin(T * 2.6)); pin.o.position.y += jolt(T, LAND, 0.35);
+      pin.show(T > PIN - 0.28); pin.u.talk(T, 1); const no = T > HERE && T < CREAK ? 0.16 * Math.sin((T - HERE) * 9) * Math.exp(-1.2 * (T - HERE)) : 0, lean = seg(T, LEAN + 0.4, LEAN + 0.7, E.back(1.6)); pin.o.rotation.set(0, 0.05 * Math.sin(T * 1.7), no + 0.34 * lean + 0.03 * Math.sin(T * 2.6)); pin.o.position.y += jolt(T, LAND, 0.35);
       kb.show(T > KB - 0.4); kb.hop(T, KB - 0.38, KB, [-5.4, 0, 0.8], [-1.9, 0.2, 2.0], 2.0); kb.o.position.y += jolt(T, KB + 0.42, 0.25); kb.o.rotation.set(-0.12, 0.12, 0.04 * Math.sin(T * 6)); kb.u.talk(T, 1);
     },
   };
