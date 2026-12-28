@@ -2,6 +2,8 @@
 import { hook } from "./a-hook.js";
 import { intro } from "./b-doors.js";
 import { titles } from "./c-titles.js";
+import { rhyme } from "./d-rhyme.js";
+import { capital } from "./e-capital.js";
 import { travel } from "./t-travel.js";
 import { verdict } from "./y-verdict.js";
 import { button } from "./z-button.js";
@@ -9,7 +11,7 @@ import * as O from "./objects.js";
 import * as P from "./props.js";
 
 export const SCENES = [
-  hook, intro, titles,
+  hook, intro, titles, rhyme, capital,
   verdict({ won: [O.pin, O.keyboard], lost: [P.sureRobot], before: [10, 9], after: [11, 9], x: 150 }),
   button([O.pin, O.chatgpt, P.sureRobot, O.keyboard, O.claude], { x: 275 }),
   travel(),

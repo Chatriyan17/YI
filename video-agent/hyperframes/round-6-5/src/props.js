@@ -78,3 +78,32 @@ export function carpet(w, d, plot, { seed = 3 } = {}) {
 }
 /** your suitcase, lavender with black straps. Origin at the bottom */
 export function suitcase(w = 1.5, h = 1.1) { const k = mat.black(), g = group(mesh(rbox(w, h, 0.62, 0.2, 5), mat.lav(), at(0, h / 2 + 0.08)), ...[-1, 1].flatMap((q) => [mesh(rbox(0.14, h + 0.04, 0.66, 0.05, 2), k, at(q * w * 0.3, h / 2 + 0.08)), mesh(new THREE.SphereGeometry(0.1, 14, 10), k, at(q * w * 0.36, 0.08, 0.12))])), t = mesh(new THREE.TorusGeometry(0.24, 0.07, 12, 28, Math.PI), k, at(0, h + 0.08)); g.add(t); return g; }
+
+// ------------------------------------------------------------------ words you can push
+/** a word as a heavy white block, solid all the way through. Origin at the bottom, in the middle */
+export function block(t, h = 1.15, { d = 0.8, m = mat.white(), ink = PAL.black, pad = 0.4, k = h * 0.52 } = {}) {
+  const w = em(t, "head") * (k / cap("head")) + h * pad, g = group(mesh(rbox(w, h, d, 0.12, 4), m, at(0, h / 2, 0))), f = decal(w - 0.1, h - 0.06, (x, a, b) => print(x, t, a / 2, b / 2 + k / 2, k, { set: "head", color: ink }), { ppu: Math.min(220, 900 / w) }); f.position.set(0, h / 2, d / 2 + 0.012); f.renderOrder = 5; g.add(f); g.userData = { w, h, d, skin: m, face: f }; return g;
+}
+/** a word that only looks like one: a lavender board as thin as cardboard, with two props behind it. Origin like block() */
+export function sham(t, h = 1.15, { d = 0.07, pad = 0.4, k = h * 0.52, shine = false, back = 0.62 } = {}) {
+  const w = em(t, "head") * (k / cap("head")) + h * pad, m = mat.lav(), g = group(mesh(rbox(w, h, d, 0.03, 3), m, at(0, h / 2, 0))), f = decal(w - 0.06, h - 0.06, (x, a, b) => { if (shine) { const q = x.createLinearGradient(0, 0, a, b); q.addColorStop(0, "#CDB6E6"); q.addColorStop(0.45, "#A98CC7"); q.addColorStop(1, "#9676BC"); x.fillStyle = q; rr(x, 0, 0, a, b, 0.1); x.fill(); } print(x, t, a / 2, b / 2 + k / 2, k, { set: "head", color: PAL.black }); }, { ppu: Math.min(220, 900 / w) }); f.position.set(0, h / 2, d / 2 + 0.01); f.renderOrder = 5;
+  const p = props([-w * 0.32, w * 0.32], h * 0.8, h * back, 0.06); p.position.z = -d / 2; const b = mesh(new THREE.PlaneGeometry(w - 0.08, h - 0.08), mat.solid(WOOD, { roughness: 0.9 }), at(0, h / 2, -d / 2 - 0.006)); b.rotation.y = Math.PI; g.add(f, p, b); g.userData = { w, h, d, skin: m, face: f, props: p }; return g;
+}
+/** a place that is still empty: a dashed edge and a question mark that breathes. on(T, p) p = 0 to 1. Origin at the bottom */
+export function gap(w, h) { const f = decal(w, h, (x) => { rr(x, 0.05, 0.05, w - 0.1, h - 0.1, 0.13); x.fillStyle = "rgba(255,255,255,0.55)"; x.fill(); x.strokeStyle = "#A5443D"; x.lineWidth = 0.075; x.setLineDash([0.24, 0.15]); x.stroke(); }, { ppu: 200 }), q = decal(h, h, (x) => print(x, "?", h / 2, h * 0.76, h * 0.52, { set: "head", color: "#A5443D" }), { ppu: 200 }), g = group(f, q); f.position.y = q.position.y = h / 2; q.position.z = 0.02; g.userData = { w, h, q, on(T, p = 1) { g.visible = p > 0.002; g.scale.setScalar(Math.max(0.002, p)); q.scale.setScalar(1 + 0.12 * Math.sin(T * 6.5)); } }; return g; }
+/** a thick black star. Origin in the middle */
+export const star = (r = 0.6, m = mat.black()) => mesh(extrude(starShape(r, 0.52), { depth: 0.6, bevel: 0.1, seg: 4, offset: true, crease: 0.4 }), m);
+/** a word cut in stone: solid, heavy, as deep as it's high. Origin at the bottom, in the middle */
+export function stone(t, h = 1.5, { d = 1.7, k = h * 0.5, pad = 0.5 } = {}) {
+  const w = em(t, "head") * (k / cap("head")) + h * pad, m = mat.solid(STONE, { roughness: 0.95 }), g = group(mesh(rbox(w, h, d, 0.09, 3), m, at(0, h / 2, 0)), mesh(rbox(w + 0.3, 0.26, d + 0.3, 0.06, 3), mat.solid("#B4A8A7", { roughness: 0.95 }), at(0, 0.13, 0)));
+  const letters = text3(t, mat.black(), { size: k, depth: 0.16, bevel: 0.02 }); letters.position.set(0, h / 2 + 0.1, d / 2 + 0.03); g.add(letters);
+  // specks in the stone, on the front and on the side you see when you walk round it
+  const speck = (W, H, s) => decal(W, H, (x) => { for (let i = 0; i < W * H * 14; i += 1) { x.fillStyle = hash(i + s) > 0.5 ? "rgba(120,104,106,0.35)" : "rgba(255,255,255,0.6)"; x.beginPath(); x.arc(hash(i * 3 + s) * W, hash(i * 7 + s) * H, 0.012 + 0.022 * hash(i + 5), 0, 7); x.fill(); } }, { ppu: 130 }), a = speck(w - 0.2, h - 0.4, 3), b = speck(d - 0.2, h - 0.4, 9), c = speck(d - 0.2, h - 0.4, 14); a.position.set(0, h / 2 + 0.12, d / 2 + 0.008); b.rotation.y = -Math.PI / 2; b.position.set(-w / 2 - 0.008, h / 2 + 0.12, 0); c.rotation.y = Math.PI / 2; c.position.set(w / 2 + 0.008, h / 2 + 0.12, 0); g.add(a, b, c);
+  // it comes up through the floor: whatever is still below isn't drawn
+  const cut = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0); g.traverse((o) => { if (o.material) o.material.clippingPlanes = [cut]; });
+  g.userData = { w, h, d }; return g;
+}
+/** a glint that runs over a shining thing. run(T, t0). w, h = the thing's face. Origin in its middle, just in front of it */
+export function glint(w, h) { const m = decal(0.7, h * 0.94, (x, a, b) => { x.fillStyle = "rgba(255,255,255,0.75)"; x.beginPath(); x.moveTo(a * 0.45, 0); x.lineTo(a * 0.95, 0); x.lineTo(a * 0.5, b); x.lineTo(0, b); x.closePath(); x.fill(); }, { ppu: 80 }); m.renderOrder = 7; m.userData.run = (T, t0, dur = 0.5) => { const p = (T - t0) / dur; m.visible = p > 0 && p < 1; m.position.x = mix(-w / 2 + 0.4, w / 2 - 0.4, p); m.material.opacity = Math.sin(Math.PI * clamp(p)); }; return m; }
+/** a pin (or anything) that comes down from just below the headline and grows while it falls, so nothing ever crosses it */
+export const land = (a, T, t, p, h = 2.4) => { a.drop(T, t, p, h); if (T < t) a.o.scale.multiplyScalar(Math.max(0.05, seg(T, t - 0.28, t - 0.1, E.out2))); return a; };
