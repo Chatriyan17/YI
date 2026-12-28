@@ -211,5 +211,23 @@ export function scoreboard(before, after, { legs = 1.5 } = {}) {
   g.userData = { TOP: Y0 + 3.85, won: Math.sign(after[1] - before[1] - after[0] + before[0]), flip(T, t) { const won = sides.some((s) => s.then); sides.forEach(({ now, then }, i) => { const x = T - t; if (then) { const p = seg(T, t - 0.3, t, E.in2); now.rotation.x = -Math.PI * 1.02 * p; now.visible = p < 1; then.scale.setScalar(1 + (x > 0 ? 0.05 * Math.exp(-9 * x) * Math.cos(22 * x) : 0)); } else now.rotation.x = -0.02 - (x > 0 ? (won ? 0.1 : 0.35) * Math.exp(-5 * x) * Math.abs(Math.sin(9 * x + i)) : 0); }); } };
   g.userData.flip(-9, 0); return g;
 }
+// ------------------------------------------------------------------ since post eighteen
+/** Robot: our own wind-up tin robot, the eager intern of New AI who never asks. No face. Origin at its feet, 3.1 high, the key on its back turns by itself.
+ *  walk(T, 1) = tin steps on the spot (you move it along), arms(left, right) in radians: 0 hangs down, 1.6 points to the side, 2.7 is up,
+ *  reach(left, right) swings them forwards, look(yaw, tilt) turns the head, wind(T, turns a second) the key, for when it gets going */
+export function robot() {
+  const tin = mat.solid("#B5ABA8", { roughness: 0.5 }), k = mat.black(), w = mat.white(), g = new THREE.Group(), body = new THREE.Group(), head = new THREE.Group(), part = (to, geo, m, x, y, z = 0) => { const q = mesh(geo, m, at(x, y, z)); to.add(q); return q; }, HIP = 0.62;
+  const legs = [-0.36, 0.36].map((x) => { const l = new THREE.Group(); part(l, rbox(0.5, 0.26, 0.8, 0.09, 3), k, 0, 0.13, 0.08); part(l, new THREE.CylinderGeometry(0.15, 0.15, 0.62, 18), w, 0, 0.5); l.position.x = x; g.add(l); return l; });
+  body.position.y = HIP; head.position.y = 1.4; body.add(head); g.add(body); part(body, rbox(1.5, 1.25, 0.95, 0.14, 4), tin, 0, 0.63); part(body, new THREE.CylinderGeometry(0.17, 0.17, 0.24, 18), k, 0, 1.33);
+  part(head, rbox(1.08, 0.74, 0.82, 0.14, 4), tin, 0, 0.36); part(head, rbox(0.82, 0.2, 0.1, 0.05, 2), k, 0, 0.38, 0.39); part(head, new THREE.CylinderGeometry(0.035, 0.035, 0.34, 10), k, 0, 0.88); const bulb = part(head, new THREE.SphereGeometry(0.1, 16, 12), mat.brick(), 0, 1.06);
+  part(body, new THREE.CylinderGeometry(0.33, 0.33, 0.08, 32).rotateX(Math.PI / 2), w, -0.3, 0.7, 0.49); const dial = new THREE.Group(); dial.position.set(-0.3, 0.7, 0.55); part(dial, new THREE.BoxGeometry(0.05, 0.27, 0.03), mat.brick(), 0, 0.07); body.add(dial); [0, 1].forEach((i) => part(body, new THREE.SphereGeometry(0.09, 14, 10), k, 0.42, 0.88 - i * 0.32, 0.47));
+  const arms = [-1, 1].map((q) => { const a = new THREE.Group(); part(a, new THREE.SphereGeometry(0.17, 16, 12), k, 0, 0); part(a, new THREE.CapsuleGeometry(0.13, 0.62, 4, 14), w, q * 0.04, -0.4); part(a, new THREE.SphereGeometry(0.2, 16, 12), k, q * 0.05, -0.86); a.position.set(q * 0.84, 1.08, 0); body.add(a); return a; });
+  const key = new THREE.Group(); part(key, new THREE.CylinderGeometry(0.07, 0.07, 0.5, 14).rotateX(Math.PI / 2), k, 0, 0, -0.2); [-1, 1].forEach((q) => { const r = part(key, new THREE.TorusGeometry(0.2, 0.075, 10, 26), mat.brick(), q * 0.27, 0, -0.44); r.scale.y = 0.8; }); key.position.set(0, 0.75, -0.45); body.add(key);
+  const u = g.userData = { body, head, legs, key, bulb, hand: arms, TOP: 3.1,
+    walk(T, on = 1, rate = 9) { const s = Math.sin(T * rate); legs.forEach((l, i) => { const q = i ? s : -s; l.position.y = 0.2 * Math.max(0, q) * on; l.rotation.x = -0.3 * Math.max(0, q) * on; }); body.rotation.z = 0.05 * s * on; body.position.y = HIP + 0.05 * Math.abs(s) * on; },
+    arms(l = 0.2, r = 0.2) { arms[0].rotation.z = -l; arms[1].rotation.z = r; }, reach(l = 0, r = l) { arms[0].rotation.x = -l; arms[1].rotation.x = -r; }, look(yaw = 0, tilt = 0) { head.rotation.set(0, yaw, tilt); }, wind(T, turns = 0.25) { key.rotation.z = -T * turns * Math.PI * 2; },
+    talk(T, j = 1) { const v = loud("robot", T); body.scale.set(1 + 0.03 * v * j, 1 + 0.05 * v * j, 1); head.position.y = 1.4 + 0.14 * v * j; dial.rotation.z = -0.7 + 1.5 * v + 0.05 * Math.sin(T * 5); bulb.scale.setScalar(1 + 0.6 * v); return v; } };
+  u.arms(); u.wind(0); return g;
+}
 export { chatgpt, claude, pin, youtube, whatsapp, gamma, powerpoint, swiggy, gemini, relit } from "./logos.js";
 export { label, blob, decal, print, rr, rng };

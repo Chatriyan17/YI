@@ -5,7 +5,7 @@ import * as O from "./objects.js";
 import { CUE, DURATION, CHANNEL, PLATFORMS } from "./script.js";
 
 // how big each of them stands on the button
-const FIT = new Map([[O.chatgpt, 0.43], [O.claude, 0.41], [O.pin, 0.42], [O.youtube, 0.36], [O.whatsapp, 0.4], [O.gamma, 0.43], [O.powerpoint, 0.38], [O.swiggy, 0.42], [O.gemini, 0.42], [O.computer, 0.44], [O.keyboard, 0.34]]);
+const FIT = new Map([[O.chatgpt, 0.43], [O.claude, 0.41], [O.pin, 0.42], [O.youtube, 0.36], [O.whatsapp, 0.4], [O.gamma, 0.43], [O.powerpoint, 0.38], [O.swiggy, 0.42], [O.gemini, 0.42], [O.computer, 0.44], [O.keyboard, 0.34], [O.robot, 0.53]]);
 /** button([O.powerpoint, O.chatgpt, O.computer, O.claude, O.keyboard], { x }): five makers from left to right, and where it stands. Take x 20 or more to the right of the last set */
 export const button = (cast, { x = 350, z = -82 } = {}) => (scene, { cam, platform }) => {
   const root = new THREE.Group(); scene.add(root); const add = (o) => (root.add(o), o), { GO, PRESS } = CUE.button, Z = [x, 0, z];

@@ -31,7 +31,7 @@ await build({ entryPoints: [root + "src/main.js"], bundle: true, minify: true, l
 const f = (n) => String(Math.round(n * 1000) / 1000), esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/'/g, "&#8217;");
 const FONT = JSON.parse(readFileSync(root + "src/glyphs.json")), em = (s, set = "head", track = 0) => [...s].reduce((a, c) => { if (!FONT[set].g[c]) throw new Error(`no letter "${c}" in ${set}`); return a + FONT[set].g[c].w + track; }, 0);
 // the look, measured on the reference reel and moved up so the buttons of Shorts and Reels lie over nothing that matters
-const C = { cream: "#F7E8D5", sand: "#D9C4AB", black: "#0B090B", white: "#FFFFFF", lav: "#A98CC7", grey: "#8E8580" }, BOX = 696, X0 = 540 - BOX / 2; // x 192 to 888
+const C = { cream: "#F7E8D5", sand: "#D9C4AB", black: "#0B090B", white: "#FFFFFF", lav: "#A98CC7", brick: "#A84F49", grey: "#8E8580" }, BOX = 696, X0 = 540 - BOX / 2; // x 192 to 888
 const doors = DOORS();
 
 // ------------------------------------------------------------------ captions: a black pill, one to three words, the spoken one on a chip
@@ -60,6 +60,7 @@ writeFileSync(root + "compositions/captions.html", `<!-- built by tools/build.mj
       #captions .old { background: ${C.black}; color: ${C.white}; }
       #captions .new { background: ${C.lav}; color: ${C.black}; border-color: ${C.black}; }
       #captions .ref { background: ${C.white}; color: ${C.black}; border-color: ${C.black}; }
+      #captions .you { background: ${C.brick}; color: ${C.white}; }
     </style>
 ${groups.map((g) => g.html).join("\n")}
     <script>

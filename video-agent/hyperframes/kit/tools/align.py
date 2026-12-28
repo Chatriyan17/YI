@@ -10,7 +10,7 @@ from pocketsphinx import Decoder
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SR = 16000
-PHONES = {"chatriyan": "CH AE T R IY AH N", "whatsapp": "W AH T S AE P", "ai": "EY AY", "chatgpt": "CH AE T JH IY P IY T IY", "superpowers": "S UW P ER P AW ER Z",
+PHONES = {"pythons": "P AY TH AA N Z", "whiteboard": "W AY T B AO R D", "ri": "R IY", "chatriyan": "CH AE T R IY AH N", "whatsapp": "W AH T S AE P", "ai": "EY AY", "chatgpt": "CH AE T JH IY P IY T IY", "superpowers": "S UW P ER P AW ER Z",
           "uxplained": "Y UW EH K S P L EY N D", "swiggy": "S W IH G IY", "biryani": "B IH R Y AA N IY", "upi": "Y UW P IY AY", "customising": "K AH S T AH M AY Z IH NG", "abracadabra": "AE B R AH K AH D AE B R AH", "chatbot": "CH AE T B AA T",
           "powerpoint": "P AW ER P OY N T", "bubblegum": "B AH B AH L G AH M", "nielsen's": "N IY L S AH N Z", "undefeated": "AH N D IH F IY T IH D", "autos": "AO T OW Z", "colour": "K AH L ER", "unplug": "AH N P L AH G"}
 ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()

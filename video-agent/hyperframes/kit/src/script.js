@@ -9,13 +9,13 @@ export const SERIES = "Design for AI", CHANNEL = "UXplained"; // the creator's n
 export const TITLE = "Design for AI: the kit"; // for the file only, no section number
 export const PLATFORMS = { youtube: "SUBSCRIBE", instagram: "FOLLOW" };
 
-const OLD = "old", NEW = "new", REF = "ref";
+const OLD = "old", NEW = "new", REF = "ref", YOU = "you"; // YOU: your own things, on brick
 export const WHO = {
-  gpt: ["ChatGPT", NEW], claude: ["Claude", NEW], gamma: ["Gamma", NEW], gemini: ["Gemini", NEW], me: ["Chatriyan", REF],
+  gpt: ["ChatGPT", NEW], claude: ["Claude", NEW], gamma: ["Gamma", NEW], gemini: ["Gemini", NEW], robot: ["Robot", NEW], me: ["Chatriyan", REF], brain: ["Brain", YOU],
   ppt: ["PowerPoint", OLD], maps: ["Google Maps", OLD], swiggy: ["Swiggy", OLD], yt: ["YouTube", OLD], wa: ["WhatsApp", OLD], kb: ["Keyboard", OLD], pc: ["Old Computer", OLD], theme: ["Theme Picker", OLD],
 };
 /** how much faster each voice plays than it was recorded (only when there are recordings) */
-export const RATE = { me: 1.1, gpt: 1.06, claude: 1, wa: 1, kb: 1.04, pc: 1, gamma: 1, gemini: 1, ppt: 1, maps: 1, swiggy: 1, yt: 1, theme: 1 };
+export const RATE = { me: 1.1, gpt: 1.06, claude: 1, wa: 1, kb: 1.04, pc: 1, gamma: 1, gemini: 1, ppt: 1, maps: 1, swiggy: 1, yt: 1, theme: 1, robot: 1, brain: 1 };
 
 /**
  * Every spoken line, in order: [name, who, words, options]. "|" starts the next caption (one to three short words each).

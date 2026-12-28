@@ -22,7 +22,8 @@ Discoverability, 1.4 Cognitive load, 1.5 Trust, 1.6 Human behaviour.
   the background). Confident, a little smug ("the superpower of 2022"). Not perfect: the book's
   later sections give Old AI real wins (prediction and hallucination 6.5, non-determinism 6.6,
   bias and sycophancy 6.7, user control 3.3 and 10.4, designing for when the AI is wrong 10.5).
-  From chapter 9 on, New AI members can also debate each other.
+  From chapter 9 on, New AI members can also debate each other. Its intern is **ROBOT** (since post 18), our own wind-up tin robot: fast, proud, and it never
+  asks. Whatever goes wrong because of an AI that nobody designed is the robot's mistake, never a real product's.
 - **CHATRIYAN** (the host): the only human, and the creator in person. Lets the debate run, then
   steps in at the deciding moment with the book's lesson and term, sets the round's measure, calls
   the result and keeps score. Calm, funny, on the viewer's side. On screen: a referee's coin (see
@@ -86,9 +87,14 @@ and YouTube by name, Keyboard as a generic character. Two guardrails keep that s
 | 4.3 | an AI idea in three parts | twelve things from a list: 24 steps vs 2 | New AI | 7–6 |
 | 4.4 | what only AI makes possible | tools the host found for it: 0 | New AI | 7–7 |
 | 5.1 | the framework in 4 steps | ideas that start with a service: 0 of 3 | nobody (you) | 7–7 |
+| 5.2 | the framework on an AI product that exists | what a misunderstanding costs: 1 line in the outline, not 8 slides | New AI | 7–8 |
+| 5.3 | the framework on an ordinary service | onions at your door: 40 without a question, 0 with one | Old AI | 8–8 |
+| 6.1 | input, processing, memory, output | parts the question runs through: 4, 4 and 4 | draw | 8–8 |
+| 6.2 | tokens, input and output | same answer, same five seconds: the first piece at once, or everything at the end | New AI | 8–9 |
+| 6.3 | the context window | the first rule after a very long chat: still there, or gone | Old AI | 9–9 |
 
-The scripts of 1.3 to 5.1 are in `video-agent/scripts/week-2027-01-04.md`, `-01-11`, `-01-18`, `-01-25` and `week-2027-02-01.md`. The last line of 5.1
-leads to section 5.2. On screen the score stands on a scoreboard with flip cards (`verdict` in the kit), and the winner's card turns when the
+The scripts of 1.3 to 6.3 are in `video-agent/scripts/week-2027-01-04.md`, `-01-11`, `-01-18`, `-01-25`, `week-2027-02-01.md` and `-02-08`. The last
+line of 6.3 leads to section 6.4. On screen the score stands on a scoreboard with flip cards (`verdict` in the kit), and the winner's card turns when the
 host calls the result: the one moment every round has.
 
 ## Look
@@ -120,6 +126,8 @@ project), and its character is in how it moves.
 | Gemini | Its spark of 2025 with the soft colours | A guest with no line yet (post 16): floats, turns a little, lets its work speak |
 | Swiggy | Its orange pin with the S | Always on its way: hops in with food, sure that you want it |
 | Theme Picker | Our own: a tiny paint roller with a palette | Small, polite, happy to be of use |
+| Robot | Our own: a wind-up tin robot with a gauge on its chest, no face (`robot` in the kit) | The intern: marches, throws its arms up, starts before anybody has finished speaking. The key on its back turns faster when it gets going |
+| Brain | Our own: a soft brick-coloured brain, no face. It's yours, so its name stands on brick | Quick and curious like your pointer, a little tired of the others: it was there first |
 | Chatriyan | A referee's coin, black and white stripes with a C | Controlled: comes level, lands on the tip |
 | **You** | A small brick-coloured cursor | The viewer. Thrown about by all of them, and in every shot |
 
@@ -165,7 +173,7 @@ ElevenLabs voices, asked for by the creator on 24 Dec 2026. Keep the same voice 
 | Google Maps | Bill | The veteran, unimpressed |
 | Keyboard | Laura | Quick, annoyed, clipped |
 | YouTube | Liam | The showman |
-| WhatsApp, Old Computer, PowerPoint, Gamma, Swiggy, Theme Picker | not chosen yet | Choose them with the creator, one voice each, before the first take |
+| WhatsApp, Old Computer, PowerPoint, Gamma, Swiggy, Theme Picker, Robot, Brain | not chosen yet | Choose them with the creator, one voice each, before the first take |
 
 These are the channel's own readings, not imitations of the products' real voices. Whoever speaks moves with their
 own voice: the logos swell with each syllable, Claude's rays quiver, the keyboard's keys go down, and a line across the
