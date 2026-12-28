@@ -77,7 +77,8 @@ The floor is about 2.3 below `look`. The captions cover everything lower than 3.
 - **A light that goes down:** export `dusk(T)` (0 to 1) and `NIGHT` (a colour) from `src/script.js`: the space and the haze behind the progress line
   follow by themselves. One scene alone can do it too, with `scene.userData.dusk(q)` in its update; `scene.userData.grid.visible = false` hides the lines
   on the floor there. If `NIGHT` is really dark (4.4: `#43363F`), headline and progress line turn light by themselves. Black things vanish in it, so give
-  them a cone of light. A round with its own `room` in `props.js` (1.4, 4.1, 4.3, 4.4) dims its space itself: leave this `film.js` out of it.
+  them a cone of light. White and coloured things turn muddy there, and logos grey: also export `DIM = [0.12, 0.1, 0.34]` (6.7, 7.1), then the lamps stay on
+  and only the space goes dark. A round with its own `room` in `props.js` (1.4, 4.1, 4.3, 4.4) dims its space itself: leave this `film.js` out of it.
 - **Moves** (`src/lib.js`): `actor(add, object, { k, sh })` = a thing with its shadow: `drop`, `hop`, `walk`, `at`, `sway`. Also `pop`, `stamp`, `jolt`, `seg`, `mix`, `kf`,
   `size`, `show`, `shock`, `burst`, `card(w, h, r, draw)` for anything flat with an edge, `decal` for print on a thing, `rbox` + `mat.black()` for a thing.
 

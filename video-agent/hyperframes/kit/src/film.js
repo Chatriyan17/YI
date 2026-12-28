@@ -18,9 +18,9 @@ function motes(n = 46, box = [22, 11, 26]) {
 }
 export function makeFilm(stage, { platform = "youtube", only } = {}) {
   const scene = new THREE.Scene(), cam = camera(), probe = camera(); scene.background = new THREE.Color(PAL.bg); scene.fog = new THREE.Fog(PAL.bg, 48, 120); const sun = lights(scene); scene.add(cam); const dust = motes(), ground = floor(0, 0, 132, 132); scene.add(dust, ground); // the lines on the floor come along, six units at a time
-  // the light goes down, 0 = day, 1 = the colour NIGHT. It follows dusk(T) of script.js by itself; a scene that wants its own evening calls scene.userData.dusk(q) in its update
-  const { dusk = () => 0, NIGHT = "#A892B0" } = { ...SCRIPT }, DAY = new THREE.Color(PAL.bg), EVE = new THREE.Color(NIGHT), LINE = new THREE.Color(PAL.line), LEVE = EVE.clone().multiplyScalar(0.8), FULL = [sun.k, sun.b, sun.h].map((l) => l.intensity);
-  scene.userData.dusk = (q) => { scene.background.copy(DAY).lerp(EVE, q); scene.fog.color.copy(scene.background); ground.material.color.copy(LINE).lerp(LEVE, q); [sun.k, sun.b, sun.h].forEach((l, i) => { l.intensity = FULL[i] * (1 - [0.62, 0.4, 0.42][i] * q); }); }; scene.userData.grid = ground;
+  // the light goes down, 0 = day, 1 = the colour NIGHT. It follows dusk(T) of script.js by itself; a scene that wants its own evening calls scene.userData.dusk(q) in its update. DIM = how much of each light goes away
+  const { dusk = () => 0, NIGHT = "#A892B0", DIM = [0.62, 0.4, 0.42] } = { ...SCRIPT }, DAY = new THREE.Color(PAL.bg), EVE = new THREE.Color(NIGHT), LINE = new THREE.Color(PAL.line), LEVE = EVE.clone().multiplyScalar(0.8), FULL = [sun.k, sun.b, sun.h].map((l) => l.intensity);
+  scene.userData.dusk = (q) => { scene.background.copy(DAY).lerp(EVE, q); scene.fog.color.copy(scene.background); ground.material.color.copy(LINE).lerp(LEVE, q); [sun.k, sun.b, sun.h].forEach((l, i) => { l.intensity = FULL[i] * (1 - DIM[i] * q); }); }; scene.userData.grid = ground;
   const all = SCENES.map((f) => f(scene, { platform, cam })), keys = all.flatMap((s) => s.views.map(([t, v, ease], i) => ({ t, v: { roll: 0, yaw: 0, pitch: 0.12, ...v }, ease: ease || E.io3, first: i === 0 && s.jump }))), shake = all.flatMap((s) => s.shakes || []), quick = all.flatMap((s) => s.quick || []);
   function view(T) {
     let i = keys.length - 1; while (i > 0 && keys[i].t > T) i -= 1; const a = keys[i], b = keys[i + 1]; let v = a.v;
