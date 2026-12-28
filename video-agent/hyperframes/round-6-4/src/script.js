@@ -57,7 +57,7 @@ export const DURATION = Math.round((CTA() + 2.6) * 30) / 30;
 /** The moments of every scene, by the word that sets them off. The scenes draw by this table and the sounds below are laid on it. */
 const J = (key, k, d = 0) => at(key, k) + d, CTA0 = CTA() - 0.12;
 export const CUE = {
-  hook: { BELL: 0.02, CAP: J("a1", 4, 0.02), KB: J("a2", 0, 0.05), DOG: J("a2", 4, 0.05), SIT: J("a3", 1, 0.05), JOY: [J("a4", 0, 0.05), J("a4", 2, 0.1), J("a4", 4, 0.1)], PC: J("a5", 0, 0.1), PEEK: J("a5", 5, 0.05), GONE: J("a5", 5, 0.62), STOP: J("stop", 0) },
+  hook: { BELL: 0.02, CAP: J("a1", 3, 0.05), KB: J("a2", 0, 0.05), DOG: J("a2", 4, 0.05), SIT: J("a3", 1, 0.05), JOY: [J("a4", 0, 0.05), J("a4", 2, 0.1), J("a4", 4, 0.1)], PC: J("a5", 0, 0.1), PEEK: J("a5", 5, 0.05), GONE: J("a5", 5, 0.62), STOP: J("stop", 0) },
   intro: { SLAM: J("stop", 0, 0.38), OPEN: J("me1", 0, -0.05) }, // STANDARD
   titles: { IN: J("me1", 0, -0.05), DESIGN: J("me1", 5), FORAI: J("me1", 6), UX: J("me1", 12), GO: J("b1", 0, -0.3) }, // STANDARD, but GO belongs to the line after me1
   // the library: books fly in, frost climbs and shuts on "freezes", then silence; four words are thrown at it and bounce off
@@ -102,6 +102,8 @@ export const HEADS = () => [
   // STANDARD
   [CTA() - 0.08, "DON'T MISS", "THE NEXT ROUND", CTA() + 0.3],
 ];
+/** a veil of sand behind the headline, for sets that stand taller than it */
+export const VEIL = () => [[H.DOG - 0.45, I.SLAM - 0.02]];
 /** STANDARD: when the doors of the intro are shut, nothing lies over them */
 export const DOORS = () => [I.SLAM - 0.14, I.OPEN + 0.12];
 /** flags on the progress line: [word, the moment it stands on, planted at, { row: 0 high, 1 low; open: 1 = an outlined question; side: -1 = hangs to the left; becomes: [when, word] }] */
