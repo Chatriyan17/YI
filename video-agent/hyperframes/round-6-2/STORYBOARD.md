@@ -7,7 +7,7 @@ answer onto a road of paper. A lavender block is always a token: on the paper, o
 | Line | What you see | What it's for |
 |---|---|---|
 | a1 | The machine over an empty depth. "On" stands on the paper, the arm slams "ion" next to it. Keyboard drums | Stakes, and the cover |
-| a2 | You run to the front edge and look over it. The paper ends in the air, a crumb falls and falls | Surprise: there's nothing there |
+| a2 | The camera swings to the side: the paper has a thick edge and stops in the air. You and Keyboard stand right at it. Beyond it hang three empty dashed places for the next pieces, and they go out one after the other. A crumb falls | Surprise: the rest is not there yet, clear with the sound off |
 | a3, a4 | The paper shoots out and "soup" lands in front of your feet, steaming | You read each piece as it's made |
 | a5 | Old Computer on a pillar, a cloth over its work. You peek, it slams it shut | The big question: finish first? |
 | stop, me1 | The doors, then the host's titles | The series |

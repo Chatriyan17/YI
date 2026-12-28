@@ -19,10 +19,17 @@ export function steam(n = 9, w = 2) { const r = rng(8), P = Array.from({ length:
 
 // ------------------------------------------------------------------ the paper
 /** an endless sheet with holes along both sides. set(length): it lies flat and runs from z = 0 towards the lens. Origin at its back edge, on top */
-export function paper(w, { hole = 0.6, th = 0.1 } = {}) {
+export function paper(w, { hole = 0.6, th = 0.1, edge = "#CDB9A6" } = {}) {
   const tex = (() => { const c = document.createElement("canvas"); c.width = 768; c.height = 128; const x = c.getContext("2d"), u = 768 / w; x.fillStyle = PAL.white; x.fillRect(0, 0, 768, 128); x.fillStyle = "#EFE6EC"; x.fillRect(0.52 * u, 0, 3, 128); x.fillRect((w - 0.52) * u, 0, 3, 128); x.fillStyle = "#D8C6B4"; [0.26, w - 0.26].forEach((p) => { x.beginPath(); x.ellipse(p * u, 64, 0.09 * u, (0.09 * 128) / hole, 0, 0, 7); x.fill(); }); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; })();
-  const top = mesh(new THREE.PlaneGeometry(w, 1).rotateX(-Math.PI / 2).translate(0, 0, 0.5), new THREE.MeshBasicMaterial({ map: tex })), body = mesh(new THREE.BoxGeometry(w, th, 1).translate(0, -th / 2 - 0.004, 0.5), mat.flat("#CDB9A6")); const g = group(top, body);
+  const top = mesh(new THREE.PlaneGeometry(w, 1).rotateX(-Math.PI / 2).translate(0, 0, 0.5), new THREE.MeshBasicMaterial({ map: tex })), body = mesh(new THREE.BoxGeometry(w, th, 1).translate(0, -th / 2 - 0.004, 0.5), mat.flat(edge)); const g = group(top, body);
   g.userData = { w, set(l) { g.visible = l > 0.01; top.scale.z = body.scale.z = Math.max(0.01, l); tex.repeat.y = l / hole; tex.offset.y = 0; } }; return g;
+}
+/** an empty place for a block that isn't there yet: a box of dashes, only the edges you see from the front left and above. fade(k) 0 to 1. Origin at the bottom, in the middle */
+export function ghost(w, h, d = h * 0.62, col = "#8C6BB0") {
+  const m = mat.flat(col, { transparent: true }), g = new THREE.Group(), t = 0.075, line = (len, put, u = 0.38) => { const n = Math.max(2, Math.round(len / u)), s = len / (n - 0.42); for (let i = 0; i < n; i += 1) put(-len / 2 + s * (i + 0.29), s * 0.58); };
+  [-1, 1].forEach((a) => [-1, 1].forEach((b) => {
+    if (a > 0 || b > 0) line(w, (p, l) => g.add(mesh(new THREE.BoxGeometry(l, t, t), m, at(p, h / 2 + (a * h) / 2, (b * d) / 2))), 0.52); if (a < 0 || b > 0) line(d, (p, l) => g.add(mesh(new THREE.BoxGeometry(t, t, l), m, at((a * w) / 2, h / 2 + (b * h) / 2, p)))); if (a < 0 || b > 0) line(h, (p, l) => g.add(mesh(new THREE.BoxGeometry(t, l, t), m, at((a * w) / 2, h / 2 + p, (b * d) / 2))));
+  })); g.userData = { fade(k) { g.visible = k > 0.01; m.opacity = k; } }; return g;
 }
 /** a wide shadow that lies on something: position it 0.012 above */
 export const shade = (w, d, o = 0.4) => blob(w, d, o);

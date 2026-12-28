@@ -6,6 +6,7 @@ estimated, with captions and effects only. The lines are the script's, word for 
 ## Creative calls
 
 - A lavender block is always a token. The answer is the same nine blocks in the hook, the race, the counting house and at the battery.
+- The surprise shot looks at the paper from the side, so its edge is the picture. The dashed places beyond it have the size of the next pieces.
 - The race is five true seconds: a piece about every half second, the first one before second 1, the ninth together with Old Computer's whole answer.
   When voices come, the pause for the race is the gap of line `w1` in `src/script.js`.
 - Old Computer's remaining time jumps (2 minutes, 3 hours, 4 seconds) and changes at most twice a second.
