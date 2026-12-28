@@ -41,8 +41,8 @@
     <div class="bar" id="bar">
       <div class="rail"></div><div class="fill" id="fill"></div><div class="ticks"><i style="left:-1px"></i><i style="left:50px"></i><i style="left:102px"></i><i style="left:153px"></i><i style="left:204px"></i><i style="left:256px"></i><i style="left:307px"></i><i style="left:358px"></i><i style="left:410px"></i><i style="left:461px"></i><i style="left:512px"></i><i style="left:564px"></i><i style="left:615px"></i><i style="left:666px"></i></div>
       <div class="flag right" id="f0" style="left:671px;top:1322px;height:54px"><span class="box" id="fa0">SPECIAL ?</span><span class="cloth" id="fb0">A DRAW</span></div>
-      <div class="flag left" id="f1" style="left:424px;top:1278px;height:98px"><span class="cloth" id="fa1">IN</span></div>
-      <div class="flag right" id="f2" style="left:443px;top:1322px;height:54px"><span class="cloth" id="fa2">WORK</span></div>
+      <div class="flag left" id="f1" style="left:424px;top:1322px;height:54px"><span class="cloth" id="fa1">IN</span></div>
+      <div class="flag left" id="f2" style="left:443px;top:1278px;height:98px"><span class="cloth" id="fa2">WORK</span></div>
       <div class="flag right" id="f3" style="left:476px;top:1278px;height:98px"><span class="cloth" id="fa3">MEMORY</span></div>
       <div class="flag right" id="f4" style="left:550px;top:1322px;height:54px"><span class="cloth" id="fa4">OUT</span></div>
       <div class="flag left" id="f5" style="left:882px;top:1278px;height:98px"><span class="cloth" id="fa5">NEXT ?</span></div>
@@ -96,7 +96,7 @@
           if (p[2]) tl.fromTo(id + "fb" + p[0], { autoAlpha: 0 }, { autoAlpha: 0, duration: 0.01 }, 0).set(id + "fa" + p[0], { autoAlpha: 0 }, p[2]).set(id + "fb" + p[0], { autoAlpha: 1 }, p[2]).fromTo(id + "fb" + p[0], { scale: 1.4 }, { scale: 1, duration: 0.24, ease: "back.out(2)" }, p[2]);
         });
         // a veil of sand behind the headline (VEIL in src/script.js)
-        [[16.278, 21.548], [22.83, 41.36], [48.562, 51.677], [53.055, 56.494], [60.369, 61.696]].forEach(function (v) { tl.fromTo(id + "veil", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none", immediateRender: false }, v[0]).to(id + "veil", { opacity: 0, duration: 0.25, ease: "none" }, v[1] - 0.25); });
+        [[16.278, 21.998], [22.83, 41.36], [48.562, 52.327], [53.055, 56.494], [60.369, 61.696]].forEach(function (v) { tl.fromTo(id + "veil", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none", immediateRender: false }, v[0]).to(id + "veil", { opacity: 0, duration: 0.25, ease: "none" }, v[1] - 0.25); });
         // the doors of the intro cover everything
         tl.to([id + "fog", id + "bar"], { opacity: 0, duration: 0.1, ease: "none" }, 8.893).to([id + "fog", id + "bar"], { opacity: 1, duration: 0.2, ease: "none" }, 10.868);
         window.__timelines = window.__timelines || {};

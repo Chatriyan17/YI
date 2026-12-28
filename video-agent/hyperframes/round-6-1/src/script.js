@@ -82,7 +82,7 @@ export const CUE = {
 };
 const { hook: H, intro: I, titles: C, ask: Q, rows: R, run: U, out: X, draw: D, hole: K, doors: W, type: Y, button: N } = CUE;
 /** a veil of sand behind the headline while the towers stand up into it: [from, to] */
-export const VEIL = () => [[Q.IN + 0.1, U.IN + 0.1], [U.PRESS + 0.1, D.IN + 0.15], [K.COIN - 0.1, K.KB + 0.35], [K.THROW + 0.1, K.OUT + 0.1], [W.THAT - 0.05, W.OUT + 0.1]];
+export const VEIL = () => [[Q.IN + 0.1, U.IN + 0.55], [U.PRESS + 0.1, D.IN + 0.15], [K.COIN - 0.1, K.KB + 1.0], [K.THROW + 0.1, K.OUT + 0.1], [W.THAT - 0.05, W.OUT + 0.1]];
 /** The headline: [from, first line, second line, when the second line slides in, options]. steps = [[when, words]]: the second line changes. null clears the space. */
 export const HEADS = () => [
   [0, "WHOSE HEAD", "IS SPECIAL ?", J("h1", 3, -0.05), { steps: [[H.MINE - 0.08, "MINE !"], [J("h3", 2, -0.05), "I WAS FIRST"]] }],
@@ -111,7 +111,7 @@ export const DOORS = () => [I.SLAM - 0.14, I.OPEN + 0.12];
 /** flags on the progress line: [word, the moment it stands on, planted at, { row: 0 high, 1 low; open: 1 = an outlined question; side: -1 = hangs to the left; becomes: [when, word] }] */
 export const FLAGS = () => [
   ["SPECIAL ?", D.DRAW, J("h1", 3), { row: 1, open: 1, becomes: [D.DRAW + 0.1, "A DRAW"] }],
-  ["IN", R.NAME[0], R.NAME[0], { row: 0, side: -1 }], ["WORK", R.NAME[1], R.NAME[1], { row: 1 }], ["MEMORY", R.NAME[2], R.NAME[2], { row: 0 }], ["OUT", R.NAME[3], R.NAME[3], { row: 1 }],
+  ["IN", R.NAME[0], R.NAME[0], { row: 1, side: -1 }], ["WORK", R.NAME[1], R.NAME[1], { row: 0, side: -1 }], ["MEMORY", R.NAME[2], R.NAME[2], { row: 0 }], ["OUT", R.NAME[3], R.NAME[3], { row: 1 }],
   ["NEXT ?", DURATION - 0.6, J("next", 0), { row: 0, side: -1 }],
 ];
 
