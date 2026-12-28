@@ -2,15 +2,15 @@
 import { hook } from "./a-hook.js";
 import { intro } from "./b-doors.js";
 import { titles } from "./c-titles.js";
-import { story } from "./d-story.js";
 import { travel } from "./t-travel.js";
 import { verdict } from "./y-verdict.js";
 import { button } from "./z-button.js";
 import * as O from "./objects.js";
+import * as P from "./props.js";
 
 export const SCENES = [
-  hook, intro, titles, story,
-  verdict({ won: [O.computer, O.powerpoint], lost: [O.chatgpt, O.gamma], before: [0, 2], after: [1, 2], x: 100 }),
-  button([O.powerpoint, O.chatgpt, O.computer, O.claude, O.swiggy], { x: 122 }),
+  hook, intro, titles,
+  verdict({ won: [O.pin, O.keyboard], lost: [P.sureRobot], before: [10, 9], after: [11, 9], x: 150 }),
+  button([O.pin, O.chatgpt, P.sureRobot, O.keyboard, O.claude], { x: 275 }),
   travel(),
 ];
