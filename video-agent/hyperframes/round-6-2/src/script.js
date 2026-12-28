@@ -44,7 +44,7 @@ export const LINES = [
   ["c2", "me", "And every piece | costs, | even | the thinking | you never see.", { gap: 1.5 }],
   ["j1", "kb", "Even | thank you?", { gap: 0.6 }],
   ["j2", "gpt", "Even | you're welcome.", { gap: 0.6 }],
-  ["s1", "me", "Shorter | is faster | and cheaper. | So design | the length, too.", { gap: 1.1, hold: { 4: 0.1 } }],
+  ["s1", "me", "Shorter | is faster | and cheaper. | So design | the length, too.", { gap: 1.3, hold: { 4: 0.1 } }],
   ["next", "me", "Next round: | it forgot | your very | first rule. | Why?", { gap: 0.9, hold: { 7: 0.15 } }], // the last line is always called "next"
 ];
 const L = Object.fromEntries(SPOKEN.map((l) => [l.key, l]));
@@ -67,7 +67,7 @@ export const CUE = {
   race: { IN: J("r1", 0, -0.35), ASK: J("r1", 2, 0.05), LANES: J("r1", 3, 0.05), WATCH: J("r1", 5, 0.05), START: RACE, P: P9.map((x) => RACE + x), T: [0.75, 1.9, 3.1].map((x) => RACE + x), END: RACE + 5, HERE: J("w1", 3, 0), OUT: J("w1", 7, -0.35) },
   verdict: { IN: J("w1", 7, -0.35), WIN: J("w1", 7, 0.1), FLIP: J("w1", 9, 0.42), OUT: J("h1", 0, -0.3) }, // STANDARD: FLIP lands just after "wins"
   fog: { IN: J("h1", 0, -0.3), PULL: J("h1", 1, 0), GPT: J("h2", 0, 0), SNAP: J("h2", 2, 0.1), BACK: J("h2", 4, 0.15), OUT: J("c1", 0, -0.3) },
-  gate: { IN: J("c1", 0, -0.3), Q: [0, 1, 2, 3, 4].map((i) => J("c1", 1, 0.05) + 0.27 * i), ASK: J("c1", 6, -0.02), A: [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => J("c1", 6, 0.08) + 0.17 * i), OUT: J("c2", 0, -0.35) },
+  gate: { IN: J("c1", 0, -0.3), Q: [0, 1, 2, 3, 4].map((i) => J("c1", 1, 0.3) + 0.28 * i), ASK: J("c1", 6, -0.02), A: [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => J("c1", 6, 0.08) + 0.17 * i), OUT: J("c2", 0, -0.35) },
   tank: { IN: J("c2", 0, -0.35), SIP: [J("c2", 1, 0.1), J("c2", 2, 0.12), J("c2", 3, 0.2)], OPEN: J("c2", 5, 0.05), THINK: [0, 1, 2, 3].map((i) => J("c2", 6, 0.1) + 0.33 * i), PUT: J("j1", 1, 0.1), GULP1: J("j1", -1, 0.12), REPLY: J("j2", 1, 0), GULP2: J("j2", -1, 0.12), STARE: J("j2", -1, 0.4), OUT: J("s1", 0, -0.3) },
   length: { IN: J("s1", 0, -0.3), CARD: J("s1", 0, 0.16), FAST: J("s1", 2, 0.05), CHEAP: J("s1", 4, 0.05), DIAL: J("s1", 5, 0), TURN: J("s1", 8, 0), DONE: J("s1", 8, 0.5), OUT: J("next", 0, -0.35) },
   board: { IN: J("next", 0, -0.35), STOP: J("next", 0, 0.42), LINES: [J("next", 3, 0), J("next", 5, 0), J("next", 7, 0.1)], EDGE: J("next", 8, 0) },
@@ -103,7 +103,7 @@ export const HEADS = () => [
 export const DOORS = () => [I.SLAM - 0.14, I.OPEN + 0.12];
 /** flags on the progress line: [word, the moment it stands on, planted at, { row: 0 high, 1 low; open: 1 = an outlined question; side: -1 = hangs to the left; becomes: [when, word] }] */
 export const FLAGS = () => [
-  ["PIECES ?", K.CARD, H.SOUP, { row: 1, open: 1, side: -1, becomes: [K.CARD, "TOKENS"] }], ["5 SECONDS", R.END, R.START, { row: 0 }], ["NEW AI", V.FLIP + 0.2, V.FLIP + 0.2, { row: 1 }],
+  ["PIECES ?", K.CARD, H.SOUP, { row: 1, open: 1, side: -1, becomes: [K.CARD, "TOKENS"] }], ["5 SECONDS", R.END, R.END, { row: 0, side: -1 }], ["NEW AI", V.FLIP + 0.2, V.FLIP + 0.2, { row: 1 }],
   ["LENGTH ?", S.DONE, F.PULL, { row: 0, open: 1, side: -1, becomes: [S.DONE, "YOU DECIDE"] }], ["NEXT ?", DURATION - 0.6, J("next", 0), { row: 1, side: -1 }],
 ];
 
@@ -118,7 +118,18 @@ const TITLE_SOUNDS = [[C.IN + 0.45, "money-coin-spin", -23], [C.DESIGN, "impact-
 const VERDICT_SOUNDS = [[V.IN + 0.15, "whoosh-medium-hard", -19], [V.WIN + 0.06, "impact-medium-firm", -18], [V.FLIP - 0.28, "whoosh-fast-hard", -19], ...hit(V.FLIP, -13, { duck: 2 }), [V.FLIP, "foley-card-touch", -16], [V.FLIP + 0.03, "celebration-popper", -16], [V.FLIP + 0.3, "impact-heavy-firm", -15], [V.FLIP + 0.32, "notification-success-fanfare", -14], [V.FLIP + 0.4, "celebration-confetti", -25]];
 const BUTTON_SOUNDS = [[N.GO + 0.16, "whoosh-medium-hard", -18], [N.GO + 0.4, "impact-heavy-firm", -14], [N.GO + 0.4, "impact-deep-firm", -17], ...tones(N.GO + 0.42, 0.07, [1, 3, 5], -20), ...row(N.GO + 0.42, 0.07, 3, "pop-medium-in", -20), [N.PRESS, "click-mouse-firm", -12], [N.PRESS, "impact-heavy-hard", -13], [N.PRESS + 0.02, "celebration-popper", -15], [N.PRESS + 0.05, "sting-playful-short", -14], [N.PRESS + 0.1, "tone-ding-high", -18], [N.PRESS + 0.2, "celebration-confetti", -23]];
 /** Every effect: [film second, sound (SFX Kit by Wyzowl, CC0), loudness in LUFS, { len, stop, rate, duck }]. One sound per thing that moves. */
-const land = (t, v = -14) => [[t, "impact-heavy-hard", v], [t, "typewriter-key-firm", v]], gulp = (t, v = -16) => [[t, "pop-medium-bubble", v], [t + 0.05, "transform-stretch", v - 6]];
+const land = (t, v = -14) => [[t - 0.12, "whoosh-fast-medium", v - 7], [t, "impact-heavy-hard", v], [t, "mechanical-switch-heavy", v - 1]], gulp = (t, v = -15) => [[t - 0.12, "pop-medium-bubble", v - 3], [t + 0.04, "pop-large-bubble", v]], chop = (t) => [[t - 0.08, "swish-hard", -17], [t, "mechanical-latch-heavy", -13], [t, "impact-heavy-firm", -14], [t + 0.05, "foley-wood-touch", -18]];
 export const SFX = [
+  [0.05, "mechanical-ratchet-light", -21], ...hit(H.ION, -12), [H.ION, "mechanical-latch-heavy", -14], [H.ION + 0.25, "keyboard-return-firm", -18], [0.95, "keyboard-typing-quick-short", -22], [J("a1", 5), "keyboard-space-firm", -18],
+  [H.LOOK, "whoosh-slow-medium", -19], [H.LOOK + 0.22, "foley-paper-touch", -18], [H.CRUMB, "faller-2s-soft", -21, { len: 1.7 }], [H.TURN + 0.05, "whoosh-slow-medium", -19], [H.SOUP - 0.34, "foley-paper-slide", -16], ...hit(H.SOUP, -12), [H.SOUP, "mechanical-latch-heavy", -14], [H.SOUP + 0.15, "foley-fabric-slide", -23],
+  [H.PC, "whoosh-medium-hard", -19], [H.PC + 0.3, "impact-heavy-hard", -15], [H.PEEK, "foley-fabric-slide", -16], [H.SHUT, "foley-fabric-touch", -14], [H.SHUT, "impact-heavy-firm", -15], [H.SHUT + 0.05, "digital-denied", -19],
+  [K.IN + 0.1, "whoosh-medium-medium", -20], [K.CARD, "impact-medium-hard", -16], [K.CARD + 0.03, "sting-bright-short", -20], [K.DOWN + 0.3, "impact-heavy-hard", -14], [K.DOWN + 0.32, "cinematic-metal-big", -21, { len: 0.8 }], [K.SOUP, "whoosh-medium-soft", -20], [K.SOUP + 0.12, "tone-step-3", -18], ...[K.CHOP, K.ONE, K.TWO].flatMap((t) => chop(t)), [K.BAR, "whoosh-medium-hard", -19], ...K.SAY.flatMap((t, i) => [[t, "impact-medium-firm", -16], [t + 0.02, "tone-step-" + [1, 3, 5][i], -16]]),
+  [R.IN + 0.1, "whoosh-medium-hard", -19], [R.IN + 0.35, "keyboard-typing-quick-short", -21], [R.LANES - 0.06, "click-mouse-firm", -16], [R.LANES + 0.05, "whoosh-medium-medium", -19], [R.LANES + 0.42, "pop-medium-in", -18], [R.WATCH, "pop-large-in", -18], [R.START, "time-timer", -18, { len: 0.6 }], ...[1, 2, 3, 4].map((i) => [R.START + i, "click-tap-firm", -18]),
+  ...R.P.flatMap((t, i) => land(t, -16 + 0.3 * i)), ...R.T.map((t) => [t + 0.02, "digital-blip-clear", -21]), [R.T[1] + 0.1, "swish-medium", -21], ...hit(R.END + 0.02, -12), ...row(R.END + 0.06, 0.12, 4, "tone-ding-high", -17), [R.HERE + 0.1, "notification-success-warm", -19],
+  [F.IN + 0.1, "whoosh-slow-soft", -20], [F.IN + 0.4, "mechanical-ratchet-heavy", -20], [F.IN + 0.95, "mechanical-ratchet-heavy", -21], [F.GPT, "impact-medium-firm", -17], [F.SNAP, "zip-in-hard", -15], [F.SNAP + 0.16, "impact-heavy-firm", -14], [F.BACK + 0.05, "appear-dissolve", -20], [F.BACK + 0.25, "impact-medium-soft", -19],
+  [G.IN + 0.1, "whoosh-medium-medium", -20], ...G.Q.flatMap((t, i) => [[t, "click-toggle-on-firm", -15], [t, "tone-step-" + (i + 1), -18]]), [G.ASK, "notification-attention-soft", -17], ...G.A.slice(0, 8).map((t) => [t, "impact-light-firm", -18]), ...hit(G.A[8], -14), [G.A[8] + 0.02, "notification-success-ding-ding", -17],
+  [Q.IN + 0.1, "whoosh-medium-hard", -20], ...Q.SIP.flatMap((t) => gulp(t)), [Q.OPEN, "foley-fabric-slide", -14], [Q.OPEN + 0.1, "shimmer-short-soft", -20], ...Q.THINK.flatMap((t) => gulp(t, -17)), [Q.PUT - 0.5, "impact-heavy-firm", -17], [Q.PUT + 0.05, "impact-light-firm", -17], ...gulp(Q.GULP1, -13), [Q.REPLY - 0.22, "impact-medium-firm", -18], [Q.REPLY + 0.3, "impact-light-firm", -18], ...gulp(Q.GULP2, -13), [Q.STARE + 0.05, "notification-failure-pluck", -19],
+  [S.IN + 0.1, "foley-paper-slide", -17], [S.IN + 0.5, "whoosh-slow-medium", -21], [S.CARD, "impact-medium-hard", -15], [S.FAST, "writing-marker-tick", -14], [S.FAST + 0.02, "tone-ding-high", -19], [S.CHEAP, "pop-large-in", -18], [S.DIAL + 0.1, "whoosh-medium-hard", -19], [S.DIAL + 0.33, "impact-heavy-firm", -15], ...row(S.TURN, 0.07, 7, "click-toggle-firm", -17), [S.TURN + 0.05, "reverse-whoosh-short-strong", -17], ...hit(S.DONE, -13), [S.DONE + 0.05, "notification-success-warm", -17],
+  [B.IN, "mechanical-slider-heavy", -17], [B.STOP, "impact-heavy-firm", -16], ...B.LINES.map((t) => [t, "writing-marker-tick", -16]), [B.LINES[1] + 0.05, "swish-soft", -22], [B.EDGE, "foley-wood-slide", -17], [B.EDGE + 0.1, "notification-attention-clear", -18],
   ...DOOR_SOUNDS, ...TITLE_SOUNDS, ...VERDICT_SOUNDS, ...BUTTON_SOUNDS,
 ];

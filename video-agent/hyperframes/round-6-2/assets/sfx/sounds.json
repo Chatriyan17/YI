@@ -1,4 +1,9 @@
 {
+ "appear-dissolve": {
+  "duration": 1.15,
+  "sync": 0,
+  "lufs": -25
+ },
  "celebration-confetti": {
   "duration": 2.05,
   "sync": 0.166,
@@ -29,9 +34,69 @@
   "sync": 0.009,
   "lufs": -25
  },
+ "click-tap-firm": {
+  "duration": 0.024,
+  "sync": 0.009,
+  "lufs": -25
+ },
+ "click-toggle-firm": {
+  "duration": 0.044,
+  "sync": 0.031,
+  "lufs": -25
+ },
+ "click-toggle-on-firm": {
+  "duration": 0.038,
+  "sync": 0.025,
+  "lufs": -25
+ },
+ "digital-blip-clear": {
+  "duration": 0.163,
+  "sync": 0.011,
+  "lufs": -22
+ },
+ "digital-denied": {
+  "duration": 0.35,
+  "sync": 0,
+  "lufs": -22
+ },
+ "faller-2s-soft": {
+  "duration": 1.831,
+  "sync": 0.011,
+  "lufs": -24
+ },
  "foley-card-touch": {
   "duration": 0.05,
   "sync": 0.01,
+  "lufs": -24
+ },
+ "foley-fabric-slide": {
+  "duration": 0.44,
+  "sync": 0.006,
+  "lufs": -25
+ },
+ "foley-fabric-touch": {
+  "duration": 0.265,
+  "sync": 0.022,
+  "lufs": -24
+ },
+ "foley-paper-slide": {
+  "duration": 0.492,
+  "sync": 0.006,
+  "lufs": -25
+ },
+ "foley-paper-touch": {
+  "duration": 0.31,
+  "sync": 0.022,
+  "lufs": -24
+ },
+ "foley-wood-slide": {
+  "duration": 0.585,
+  "sync": 0.01,
+  "lufs": -25
+ },
+ "foley-wood-touch": {
+  "duration": 0.128,
+  "sync": 0.012,
   "lufs": -24
  },
  "impact-deep-firm": {
@@ -64,9 +129,49 @@
   "sync": 0.01,
   "lufs": -22
  },
+ "impact-medium-soft": {
+  "duration": 0.21,
+  "sync": 0.013,
+  "lufs": -22
+ },
+ "keyboard-return-firm": {
+  "duration": 0.09,
+  "sync": 0.009,
+  "lufs": -25
+ },
+ "keyboard-space-firm": {
+  "duration": 0.116,
+  "sync": 0.009,
+  "lufs": -25
+ },
+ "keyboard-typing-quick-short": {
+  "duration": 0.73,
+  "sync": 0,
+  "lufs": -27
+ },
  "mechanical-latch-heavy": {
   "duration": 0.191,
   "sync": 0.078,
+  "lufs": -22.5
+ },
+ "mechanical-ratchet-heavy": {
+  "duration": 0.532,
+  "sync": 0,
+  "lufs": -22.5
+ },
+ "mechanical-ratchet-light": {
+  "duration": 0.398,
+  "sync": 0,
+  "lufs": -25
+ },
+ "mechanical-slider-heavy": {
+  "duration": 0.734,
+  "sync": 0.615,
+  "lufs": -22.5
+ },
+ "mechanical-switch-heavy": {
+  "duration": 0.099,
+  "sync": 0.021,
   "lufs": -22.5
  },
  "money-coin-spin": {
@@ -74,10 +179,40 @@
   "sync": 1.672,
   "lufs": -25
  },
+ "notification-attention-clear": {
+  "duration": 0.548,
+  "sync": 0,
+  "lufs": -21
+ },
+ "notification-attention-soft": {
+  "duration": 0.328,
+  "sync": 0,
+  "lufs": -24
+ },
+ "notification-failure-pluck": {
+  "duration": 0.319,
+  "sync": 0,
+  "lufs": -23.5
+ },
+ "notification-success-ding-ding": {
+  "duration": 0.987,
+  "sync": 0,
+  "lufs": -22.5
+ },
  "notification-success-fanfare": {
   "duration": 0.524,
   "sync": 0,
   "lufs": -22.5
+ },
+ "notification-success-warm": {
+  "duration": 0.68,
+  "sync": 0,
+  "lufs": -22.5
+ },
+ "pop-large-bubble": {
+  "duration": 0.208,
+  "sync": 0.011,
+  "lufs": -20
  },
  "pop-large-in": {
   "duration": 0.112,
@@ -99,10 +234,20 @@
   "sync": 0.01,
   "lufs": -25
  },
+ "reverse-whoosh-short-strong": {
+  "duration": 0.499,
+  "sync": 0.34,
+  "lufs": -20
+ },
  "riser-1s-soft": {
   "duration": 1.19,
   "sync": 0.982,
   "lufs": -24
+ },
+ "shimmer-short-soft": {
+  "duration": 0.478,
+  "sync": 0.012,
+  "lufs": -25
  },
  "sting-bold-short": {
   "duration": 1.708,
@@ -119,6 +264,26 @@
   "sync": 0.131,
   "lufs": -22.5
  },
+ "swish-hard": {
+  "duration": 0.175,
+  "sync": 0.054,
+  "lufs": -18
+ },
+ "swish-medium": {
+  "duration": 0.201,
+  "sync": 0.076,
+  "lufs": -21
+ },
+ "swish-soft": {
+  "duration": 0.223,
+  "sync": 0.085,
+  "lufs": -24
+ },
+ "time-timer": {
+  "duration": 1.102,
+  "sync": 0.139,
+  "lufs": -22
+ },
  "tone-ding-high": {
   "duration": 0.812,
   "sync": 0,
@@ -129,8 +294,18 @@
   "sync": 0,
   "lufs": -26
  },
+ "tone-step-2": {
+  "duration": 0.445,
+  "sync": 0,
+  "lufs": -26
+ },
  "tone-step-3": {
   "duration": 0.403,
+  "sync": 0,
+  "lufs": -26
+ },
+ "tone-step-4": {
+  "duration": 0.372,
   "sync": 0,
   "lufs": -26
  },
@@ -144,9 +319,44 @@
   "sync": 0.092,
   "lufs": -17
  },
+ "whoosh-fast-medium": {
+  "duration": 0.252,
+  "sync": 0.096,
+  "lufs": -20.5
+ },
  "whoosh-medium-hard": {
   "duration": 0.55,
   "sync": 0.201,
   "lufs": -17
+ },
+ "whoosh-medium-medium": {
+  "duration": 0.517,
+  "sync": 0.209,
+  "lufs": -20.5
+ },
+ "whoosh-medium-soft": {
+  "duration": 0.543,
+  "sync": 0.229,
+  "lufs": -24
+ },
+ "whoosh-slow-medium": {
+  "duration": 1.002,
+  "sync": 0.438,
+  "lufs": -20.5
+ },
+ "whoosh-slow-soft": {
+  "duration": 1.049,
+  "sync": 0.452,
+  "lufs": -24
+ },
+ "writing-marker-tick": {
+  "duration": 0.243,
+  "sync": 0.15,
+  "lufs": -25
+ },
+ "zip-in-hard": {
+  "duration": 0.284,
+  "sync": 0.188,
+  "lufs": -18
  }
 }
