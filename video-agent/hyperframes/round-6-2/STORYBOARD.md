@@ -17,7 +17,7 @@ answer onto a road of paper. A lavender block is always a token: on the paper, o
 | r2, race | Five true seconds. Left: the hourglass and a time that jumps. Right: nine pieces, and you read along | The tension |
 | w1 | At 5 the whole answer drops on the left, but the you over there sleeps. The scoreboard: 8 : 9 | The result |
 | h1, h2 | Old Computer measures the road that runs into the fog. ChatGPT looks out of it. The tape snaps back, empty | Head fake: not even the AI knows |
-| c1 | The question rolls into a counting house: 5. The answer comes out in front: ? until the last piece, then 9 | In before, out after |
+| c1 | The question rolls into a counting house from the right, so it can be read: 5. The answer comes out in front: ? until the last piece, then 9 | In before, out after |
 | c2 | A battery as big as a room. Every piece sips. A curtain opens: hidden pieces sip as well | What it costs |
 | j1, j2 | A tiny "thank you", a sip. "you're welcome", a sip. Everybody stares at the battery | The joke, with air |
 | s1 | A roll of paper as long as a street and a postcard. You turn the dial LENGTH down, the street rolls itself up | Lesson for the viewer |
