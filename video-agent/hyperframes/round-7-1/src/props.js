@@ -15,12 +15,12 @@ const glowTex = (() => { let t; return () => { if (t) return t; const c = docume
 export function halo(s, color = WARM) { const o = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), color, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })); o.scale.setScalar(s); o.renderOrder = 6; o.userData.set = (v) => { o.visible = v > 0.004; o.material.opacity = v; }; o.userData.set(0); return o; }
 /** a pool of light on anything flat. set(v) */
 export function pool(R, color = "#FFE3B4") { const m = new THREE.Mesh(new THREE.PlaneGeometry(R * 2, R * 2), new THREE.MeshBasicMaterial({ map: glowTex(), color, transparent: true, opacity: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, fog: false })); m.rotation.x = -Math.PI / 2; m.userData.set = (v) => { m.visible = v > 0.004; m.material.opacity = v; }; m.userData.set(0); return m; }
-/** a cone of light from above. set(p). Origin on the floor, H high, R wide at the floor */
-export function cone(H, R, { r = 0.5, o = 0.4 } = {}) {
-  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, R, H, 72, 1, true), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { c: { value: new THREE.Color("#FFF1DC") }, p: { value: 0 } },
+/** a cone of light from above, drawn only behind the things in it, so it never washes out a logo. set(p). Origin on the floor, H high, R wide at the floor */
+export function cone(H, R, { r = 0.5, o = 0.3 } = {}) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, R, H, 72, 1, true), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.BackSide, blending: THREE.AdditiveBlending, uniforms: { c: { value: new THREE.Color("#FFF1DC") }, p: { value: 0 } },
     vertexShader: "varying vec3 n, v; varying float h; void main(){ h = uv.y; vec4 q = modelViewMatrix * vec4(position, 1.0); n = normalize(normalMatrix * normal); v = normalize(-q.xyz); gl_Position = projectionMatrix * q; }",
     fragmentShader: "uniform vec3 c; uniform float p; varying vec3 n, v; varying float h; void main(){ float e = pow(abs(dot(normalize(n), normalize(v))), 2.2); float a = e * p * mix(0.9, 0.0, h * h) * smoothstep(0.0, 0.12, h); gl_FragColor = vec4(c * a, 1.0); }" }));
-  m.position.y = H / 2; m.renderOrder = 5; const g = group(m), f = pool(R * 1.25, "#FFF1DC"); f.position.y = 0.02; g.add(f); g.userData = { set(p) { m.visible = p > 0.004; m.material.uniforms.p.value = p * o; f.userData.set(p * 0.5); } }; g.userData.set(0); return g;
+  m.position.y = H / 2; m.renderOrder = 5; const g = group(m), f = pool(R * 1.25, "#FFF1DC"); f.position.y = 0.02; g.add(f); g.userData = { set(p) { m.visible = p > 0.004; m.material.uniforms.p.value = p * o; f.userData.set(p * 0.42); } }; g.userData.set(0); return g;
 }
 
 // ------------------------------------------------------------------ the town on the phone

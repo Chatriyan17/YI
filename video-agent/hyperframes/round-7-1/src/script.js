@@ -38,7 +38,7 @@ export const LINES = [
   ["k1", "kb", "Two for | the old team!", { gap: 0.85 }],
   ["g1", "gemini", "Read your | handwriting. | Make you | a picture.", { gap: 0.8, hold: { 2: 0.5 } }],
   ["c1", "claude", "Click through | a website | for you.", { gap: 1.0 }],
-  ["win", "me", "Three against two. | New AI | wins.", { gap: 1.15, hold: { 2: 0.45 } }],
+  ["win", "me", "Three against two. | New AI | wins.", { gap: 1.45, hold: { 2: 0.45 } }],
   ["b1", "me", "And the biggest one? | Everybody | forgets it.", { gap: 1.5, hold: { 3: 0.15 } }],
   ["t1", "gpt", "Talk the way | you talk. | I understand.", { gap: 0.55, hold: { 4: 0.5 } }],
   ["k2", "kb", "It chats! | I said that first!", { gap: 1.15 }],
@@ -61,10 +61,10 @@ export const CUE = {
   intro: { SLAM: J("stop", 0, 0.38), OPEN: J("me1", 0, -0.05) }, // STANDARD
   titles: { IN: J("me1", 0, -0.05), DESIGN: J("me1", 5), FORAI: J("me1", 6), UX: J("me1", 12), GO: J("q1", 0, -0.42) }, // STANDARD, but GO belongs to the line after me1
   ask: { IN: J("q1", 0, -0.3), PAD: J("q1", 0, 0.15), Q: J("q1", 6, -0.05) },
-  photos: { IN: J("q1", -1, 0.12), FACE: J("f1", 2, 0.1), W1: J("f1", 2, 0.3), WALK: J("f1", 3, -0.2), LASSO: J("f1", 5, 0.1), PUFF: J("f1", 10, 0.12), W2: J("f1", 10, 0.3), TWO: J("k1", 0, -0.25), KB: J("k1", 2, 0.05) },
-  gemini: { IN: J("k1", -1, 0.12), ROOF: J("k1", -1, 0.4), NOTE: J("g1", 0, -0.2), READ: J("g1", 0, 0.25), W1: J("g1", 2, 0.35), DRAW: J("g1", 3, -0.05), DONE: J("g1", 6, 0.2), W2: J("g1", 6, 0.3) },
-  claude: { IN: J("g1", -1, 0.42), ROOF: J("g1", -1, 0.7), OPEN: J("c1", 0, 0.1), PICK: J("c1", 3, 0.05), CART: J("c1", 5, 0.1), W: J("c1", 5, 0.35), END: J("c1", -1, 0.6) },
-  count: { IN: J("win", 0, -0.45), ONE: J("win", 0, 0.05), TWO: J("win", 2, 0.05) },
+  photos: { IN: J("q1", -1, 0.12), FACE: J("f1", 2, 0.1), WALK: J("f1", 3, -0.2), LASSO: J("f1", 5, 0.1), PUFF: J("f1", 10, 0.12), TWO: J("k1", 0, -0.35), W1: J("k1", 0, -0.05), W2: J("k1", 1, 0.2), KB: J("k1", 2, 0.05) },
+  gemini: { IN: J("k1", -1, 0.12), ROOF: J("k1", -1, 0.4), NOTE: J("g1", 0, -0.2), READ: J("g1", 0, 0.25), W1: J("win", 0, -0.45), DRAW: J("g1", 3, -0.05), DONE: J("g1", 6, 0.2), W2: J("win", 0, -0.2) },
+  claude: { IN: J("g1", -1, 0.42), ROOF: J("g1", -1, 0.7), OPEN: J("c1", 0, 0.1), PICK: J("c1", 3, 0.05), CART: J("c1", 5, 0.1), W: J("win", 0, 0.05), END: J("c1", -1, 0.6) },
+  count: { IN: J("win", 0, -0.85), ONE: J("win", 0, 0.42), TWO: J("win", 2, 0.05) },
   verdict: { IN: J("win", 3, -0.35), WIN: J("win", 3, 0.02), FLIP: J("win", 5, 0.45), OUT: J("b1", 0, -0.35) }, // STANDARD: FLIP lands just after "wins"
   big: { IN: J("b1", 0, -0.25), FORGET: J("b1", 4), LIT: J("t1", 0, -0.3), TYPE: J("t1", 0, -0.05), SENT: J("t1", 4, 0.3), GOT: J("t1", 6, 0.12), W: J("t1", 6, 0.3), KB: J("k2", 1, 0.02), PROUD: J("k2", 5, 0.05) },
   morning: { IN: J("les", 0, -0.45), DAWN: J("les", 0, -0.1), TEAR: J("les", 3, 0.05), HANG: J("les", 5, 0.1), OPEN: [7, 8, 9].map((k) => J("les", k, 0.02)), WRITE: J("les", 11) },
