@@ -164,11 +164,6 @@
   "sync": 0,
   "lufs": -25
  },
- "mechanical-slider-heavy": {
-  "duration": 0.734,
-  "sync": 0.615,
-  "lufs": -22.5
- },
  "money-coin-spin": {
   "duration": 2.065,
   "sync": 1.672,

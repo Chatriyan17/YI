@@ -14,7 +14,7 @@ import * as O from "./objects.js";
 
 export const SCENES = [
   hook, intro, titles, kitchen, three, tills,
-  verdict({ won: [O.computer, O.swiggy], lost: [O.chatgpt, O.robot], before: [7, 8], after: [8, 8], x: 162, apart: [2.25, 0.98] }),
+  verdict({ won: [O.computer, O.swiggy], lost: [O.chatgpt, O.robot], before: [7, 8], after: [8, 8], x: 162, apart: [2.42, 1.24] }),
   home, heads,
   button([O.swiggy, O.chatgpt, O.computer, O.robot, O.keyboard], { x: 230 }),
   travel(),

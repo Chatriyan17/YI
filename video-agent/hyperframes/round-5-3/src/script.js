@@ -95,8 +95,6 @@ export const HEADS = () => [
   [J("win", 0, -0.05), "1 QUESTION", "0 ONIONS", J("win", 2, -0.05)],
   [J("win", 6, -0.05), "THIS ROUND", "OLD AI WINS", J("win", 8, -0.03)],
   [J("l1", 0, -0.05), "AI FILLS IT", "YOU SAY YES", J("l1", 6, -0.05)],
-  [M.UP + 0.02, null],
-  [M.UP + 0.36, "AI FILLS IT", "YOU SAY YES", M.UP + 0.44],
   [J("l2", 0, -0.05), "LEFTOVERS ?", "ONION SOUP", J("l2", 1, -0.05)],
   [J("next", 0, -0.05), "NEXT ROUND", "3 HEADS", J("next", 4, -0.05), { steps: [[J("next", 6, -0.05), "YOURS TOO"]] }],
   // STANDARD
@@ -109,7 +107,7 @@ export const FLAGS = () => [
   ["40 ONIONS", H.LAST, H.LAST, { row: 0 }],
   ["WHO SAID YES ?", B.SLAM, J("a6", -1), { row: 1, open: 1, side: -1, becomes: [B.SLAM + 0.15, "ASK ONCE"] }],
   ["SHOW WHY", B.TAGS[0], B.TAGS[0], { row: 0, side: -1 }], ["OLD AI", V.FLIP, V.FLIP + 0.1, { row: 0, side: -1 }],
-  ["YOU SAY YES", M.YES, M.YES, { row: 1, side: -1 }], ["NEXT ?", DURATION - 0.6, J("next", 0), { row: 0, side: -1 }],
+  ["YES", M.YES, M.YES, { row: 1, side: -1 }], ["NEXT ?", DURATION - 0.6, J("next", 0), { row: 0, side: -1 }],
 ];
 
 /** STANDARD: the whole mix sits this much lower in the render, so nothing clips; tools/finish.mjs brings it back up behind a limiter */
@@ -134,7 +132,7 @@ export const SFX = [
   [B.TAP, "click-mouse-firm", -12], [B.TAP + 0.06, "mechanical-latch-heavy", -14], [B.TAP + 0.14, "faller-1s-strong", -19], ...row(B.TAP + 0.3, 0.09, 6, "impact-medium-soft", -20, -1), [B.GONE + 0.08, "impact-heavy-hard", -13], [B.GONE + 0.08, "cinematic-metal-big", -19, { len: 0.8 }], [B.GONE + 0.3, "notification-success-warm", -19],
   ...row(B.RUN, 0.13, 5, "impact-light-firm", -21), [B.SLAM - 0.3, "whoosh-medium-hard", -16], ...hit(B.SLAM, -11, { duck: 2 }), [B.SLAM, "cinematic-slam-big", -15, { len: 1.4 }], [B.SLAM + 0.02, "cinematic-metal-big", -17, { len: 1.1 }], [B.SLAM + 0.2, "impact-heavy-firm", -15],
   [B.GPT + 0.3, "impact-medium-firm", -17], [B.SIGH, "transform-deflate", -19], [B.PC + 0.05, "impact-heavy-firm", -15], [B.NUDGE, "impact-medium-soft", -16], [B.NUDGE + 0.1, "foley-wood-slide", -19], [J("j2", -1, 0.55), "impact-light-soft", -17], [B.ONE + 0.1, "whoosh-medium-medium", -20],
-  [M.IN + 0.15, "whoosh-medium-hard", -19], ...M.TAGS.flatMap((t, i) => [[t, "foley-card-touch", -15], [t, "tone-step-" + (i + 1), -18]]), [M.YES, "click-mouse-firm", -12], [M.YES, "impact-heavy-hard", -13], [M.YES + 0.03, "notification-success-flourish", -15], [M.UP, "mechanical-slider-heavy", -15], [M.DOOR, "whoosh-slow-soft", -21], [M.DOOR + 0.35, "foley-plastic-slide", -20], [M.POT, "props-shop-bell", -20, { len: 0.9 }], [M.POT + 0.1, "impact-medium-firm", -17], [M.POT + 0.5, "props-drip", -19],
+  [M.IN + 0.15, "whoosh-medium-hard", -19], ...M.TAGS.flatMap((t, i) => [[t, "foley-card-touch", -15], [t, "tone-step-" + (i + 1), -18]]), [M.YES, "click-mouse-firm", -12], [M.YES, "impact-heavy-hard", -13], [M.YES + 0.03, "notification-success-flourish", -15], [M.YES - 0.42, "pop-large-in", -18], [M.UP, "whoosh-fast-hard", -19], [M.DOOR, "whoosh-slow-soft", -21], [M.DOOR + 0.35, "foley-plastic-slide", -20], [M.POT, "props-shop-bell", -20, { len: 0.9 }], [M.POT + 0.1, "impact-medium-firm", -17], [M.POT + 0.5, "props-drip", -19],
   [Q.IN + 0.15, "whoosh-medium-hard", -19], ...Q.HEADS.flatMap((t, i) => [[t, "impact-heavy-firm", -16], [t, "tone-step-" + (i + 1), -16]]), [Q.PULL, "foley-fabric-slide", -14], [Q.PULL + 0.1, "riser-1s-soft", -21],
   ...DOOR_SOUNDS, ...TITLE_SOUNDS, ...VERDICT_SOUNDS, ...BUTTON_SOUNDS,
 ];

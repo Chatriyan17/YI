@@ -23,7 +23,7 @@ like a garage door in front of the till.
 | s7 | ARE YOU SURE? falls in front of the till. The floor answers | Ask once, before you pay |
 | j1, j2 | ChatGPT leans on it and sighs. Old Computer nudges the last onion, it rolls to ChatGPT's feet. Silence | The joke of the film |
 | win | You on top of the window, then the scoreboard: 8 : 8 | One question, 0 onions |
-| l1 | Your door again. A full basket, a label on everything. You press YES, the window goes up, the basket rolls home | The picture to save |
+| l1 | Your door again. A full basket, a label on everything. The question pops up, you press YES, it shrinks into its own button, the basket rolls home | The picture to save |
 | l2 | The robot in a paper apron, with a steaming pot | The joke, with air |
 | next | Three towers under cloths, on the roofs a brain, a computer, ChatGPT. You lift the first cloth by its corner | Rehook |
 | end | SUBSCRIBE or FOLLOW, and you press it | |

@@ -135,11 +135,11 @@ export function hatch(S = 2.7) { const hole = decal(S, S, (x) => { const q = x.c
 
 // ------------------------------------------------------------------ the question
 /** our own old window, black and white, as big as a garage door: title bar, the question, YES and NO as thick keys. press(p) pushes YES in, lit(p) turns it lavender. Origin at the middle of its lower edge */
-export const ASK = { W: 7.3, H: 4.9, YES: [-1.6, 1.12], NO: [1.35, 1.12] };
+export const ASK = { W: 7.3, H: 4.9, YES: [-1.08, 1.12], NO: [1.08, 1.12] };
 export function askWindow() {
   const { W, H } = ASK, k = mat.black(), w = mat.white(), g = group(mesh(rbox(W, H, 0.62, 0.16, 4), k, P(0, H / 2, 0)), mesh(rbox(W - 0.34, H - 1.12, 0.2, 0.06, 3), w, P(0, (H - 0.78) / 2, 0.26))), bar = decal(W - 0.3, 0.74, (x, a, b) => { print(x, "ONE QUESTION", 0.18, b / 2 + 0.13, 0.26, { align: "left" }); x.fillStyle = PAL.white; [0, 1, 2].forEach((i) => { rr(x, a - 0.5 - i * 0.44, b / 2 - 0.15, 0.3, 0.3, 0.06); x.fill(); }); }, { ppu: 170 }); bar.position.set(0, H - 0.47, 0.318); g.add(bar);
   const a = text3("ARE YOU", k, { size: 0.74, depth: 0.16, bevel: 0.025, track: 0.03 }), b = text3("SURE ?", k, { size: 0.74, depth: 0.16, bevel: 0.025, track: 0.03 }); a.position.set(-0.1, 3.4, 0.42); b.position.set(-0.1, 2.42, 0.42); g.add(a, b);
-  const key = (t, [x, y], ink, skin) => { const m = mesh(rbox(2.3, 1.05, 0.5, 0.14, 4), skin), e = mesh(rbox(2.5, 1.25, 0.3, 0.18, 4), k, P(0, 0, -0.1)), f = word(t, 0.5, { ink, w: 1.9 }); f.position.z = 0.262; const q = group(m, f), h = group(e, q); h.position.set(x, y, 0.5); g.add(h); q.userData.m = skin; return q; }; const y = key("YES", ASK.YES, PAL.black, mat.white()), n = key("NO", ASK.NO, PAL.black, mat.white()), c0 = new THREE.Color("#F3EFF2"), c1 = new THREE.Color("#A083C2");
+  const key = (t, [x, y], ink, skin) => { const m = mesh(rbox(1.82, 1.05, 0.5, 0.14, 4), skin), e = mesh(rbox(2.02, 1.25, 0.3, 0.18, 4), k, P(0, 0, -0.1)), f = word(t, 0.5, { ink, w: 1.6 }); f.position.z = 0.262; const q = group(m, f), h = group(e, q); h.position.set(x, y, 0.5); g.add(h); q.userData.m = skin; return q; }; const y = key("YES", ASK.YES, PAL.black, mat.white()), n = key("NO", ASK.NO, PAL.black, mat.white()), c0 = new THREE.Color("#F3EFF2"), c1 = new THREE.Color("#A083C2");
   g.userData = { press(p) { y.position.z = -0.15 * p; }, lit(p) { y.userData.m.color.copy(c0).lerp(c1, p); } }; return g;
 }
 
