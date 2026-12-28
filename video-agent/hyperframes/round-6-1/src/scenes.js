@@ -2,7 +2,12 @@
 import { hook } from "./a-hook.js";
 import { intro } from "./b-doors.js";
 import { titles } from "./c-titles.js";
+import { towers } from "./d-towers.js";
+import { doors } from "./e-doors.js";
+import { type } from "./f-type.js";
+import { travel } from "./t-travel.js";
 import { button } from "./z-button.js";
+import { brain } from "./props.js";
 import * as O from "./objects.js";
 
-export const SCENES = [hook, intro, titles, button([O.keyboard, O.chatgpt, O.computer, O.claude, O.gamma], { x: 170 })];
+export const SCENES = [hook, intro, titles, towers, doors, type, button([O.keyboard, O.computer, brain, O.chatgpt], { x: 170 }), travel()];

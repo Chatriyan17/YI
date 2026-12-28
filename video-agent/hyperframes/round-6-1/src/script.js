@@ -82,7 +82,7 @@ export const CUE = {
 };
 const { hook: H, intro: I, titles: C, ask: Q, rows: R, run: U, out: X, draw: D, hole: K, doors: W, type: Y, button: N } = CUE;
 /** a veil of sand behind the headline while the towers stand up into it: [from, to] */
-export const VEIL = () => [[Q.IN + 0.35, Q.THROW + 0.2], [U.PRESS + 0.1, D.IN + 0.15], [K.THROW + 0.1, K.OUT + 0.1]];
+export const VEIL = () => [[Q.IN + 0.1, U.IN + 0.1], [U.PRESS + 0.1, D.IN + 0.15], [K.COIN - 0.1, K.KB + 0.35], [K.THROW + 0.1, K.OUT + 0.1], [W.THAT - 0.05, W.OUT + 0.1]];
 /** The headline: [from, first line, second line, when the second line slides in, options]. steps = [[when, words]]: the second line changes. null clears the space. */
 export const HEADS = () => [
   [0, "WHOSE HEAD", "IS SPECIAL ?", J("h1", 3, -0.05), { steps: [[H.MINE - 0.08, "MINE !"], [J("h3", 2, -0.05), "I WAS FIRST"]] }],
@@ -97,7 +97,7 @@ export const HEADS = () => [
   [J("i4", 0, -0.05), "3 HEADS", "4 OUT", R.NAME[3] - 0.08],
   [X.POP[0] - 0.05, "9:30", "SAYS THE BRAIN", X.POP[0] + 0.1, { steps: [[X.POP[1] - 0.05, "THE COMPUTER"], [X.POP[2] - 0.05, "AND CHATGPT"], [X.CORN - 0.08, "+ POPCORN"]] }],
   [D.IN - 0.02, null], // twelve rooms and four names have the whole picture to themselves
-  [D.BOARD - 0.02, "3 HEADS", "IT'S A DRAW", D.DRAW - 0.15],
+  [D.BOARD + 0.42, "3 HEADS", "IT'S A DRAW", D.DRAW - 0.15],
   [J("sp", 0, -0.05), "BUT I'M", "SPECIAL !", J("sp", 2, -0.05)],
   [J("t", 0, -0.05), "TRY IT", "NO MEMORY", J("t", 3, -0.05)],
   [J("k", 0, -0.05), "NO MEMORY", "WHAT TIME ?", J("k", 1, -0.05), { steps: [[J("x", 0, -0.05), "WHAT MOVIE ?"]] }],
@@ -111,8 +111,8 @@ export const DOORS = () => [I.SLAM - 0.14, I.OPEN + 0.12];
 /** flags on the progress line: [word, the moment it stands on, planted at, { row: 0 high, 1 low; open: 1 = an outlined question; side: -1 = hangs to the left; becomes: [when, word] }] */
 export const FLAGS = () => [
   ["SPECIAL ?", D.DRAW, J("h1", 3), { row: 1, open: 1, becomes: [D.DRAW + 0.1, "A DRAW"] }],
-  ["IN", R.NAME[0], R.NAME[0], { row: 0 }], ["WORK", R.NAME[1], R.NAME[1], { row: 1 }], ["MEMORY", R.NAME[2], R.NAME[2], { row: 0 }], ["OUT", R.NAME[3], R.NAME[3], { row: 1 }],
-  ["WHICH ?", W.THAT, W.THAT, { row: 1, side: -1 }], ["NEXT ?", DURATION - 0.6, J("next", 0), { row: 0, side: -1 }],
+  ["IN", R.NAME[0], R.NAME[0], { row: 0, side: -1 }], ["WORK", R.NAME[1], R.NAME[1], { row: 1 }], ["MEMORY", R.NAME[2], R.NAME[2], { row: 0 }], ["OUT", R.NAME[3], R.NAME[3], { row: 1 }],
+  ["NEXT ?", DURATION - 0.6, J("next", 0), { row: 0, side: -1 }],
 ];
 
 /** STANDARD: the whole mix sits this much lower in the render, so nothing clips; tools/finish.mjs brings it back up behind a limiter */
