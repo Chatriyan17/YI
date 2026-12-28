@@ -1,0 +1,20 @@
+# Round buttons: review notes
+
+Design for AI, 67.9 s, 1080×1920, 30 fps, one version for YouTube (SUBSCRIBE) and one for Instagram (FOLLOW). **No voices yet:** the timing is
+estimated, with captions and effects only. The lines are the script's, word for word.
+
+## Creative calls
+
+- The first line falls past the side of the board, not straight down behind it: that way its words stay readable the whole way. It then drops flat
+  behind the board, where line 15 needs it.
+- MAKE IT BLUE became MAKE IT BIG. In this series only logos bring other colours, so a blue button couldn't be shown, and a big one could: it's why the
+  button is as big as a car. The AI followed the newer message and lost the older rule.
+- The round button hangs right next to its rule, so the rule and the button read as a pair. It's one object with real corners in 18 steps, no swap.
+- The window lists the same five lines as the board. ROUND BUTTONS isn't among them. On the fresh board it is.
+- The rows are equally wide on purpose: they are weights in a stack, not chat bubbles.
+- The window is as empty as the board until the short note lands.
+
+## Known
+
+- The round button leaves the picture before the camera follows you: with it in the picture, the flight flickered too much.
+- The set is bare for about half a second at 1:01, except for you running. That's the kit's way between two sets.
