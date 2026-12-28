@@ -68,7 +68,7 @@ export const CUE = {
   sure: { IN: J("e1", 0, -0.45), LIFT: J("e1", 0, 0.15), DROP: J("e1", 8, 0.12), BANG: J("e1", -1, 0.12), OUT: J("win", 0, -0.35) },
   verdict: { IN: J("win", 0, -0.35), WIN: J("win", 0, 0.1), FLIP: J("win", 2, 0.45), OUT: J("g1", 0, -0.1) }, // STANDARD: FLIP lands just after "wins"
   chairs: { IN: J("g1", 0, -0.1), FIRST: J("g1", 2, 0.1), MORE: J("g1", 4, 0), ALL: J("g1", 5, 0), CARD: J("g1", 8, -0.02), OUT: J("h1", 0, -0.35) },
-  sides: { IN: J("h1", 0, -0.35), OFF: J("h1", 3, 0.1), NEW: J("h1", 8, 0.1), HOP: J("i1", 0, -0.05), FOR: J("i1", 0, 0.2), ROCK: J("i1", 2, 0), AGAINST: J("i1", 5, 0.2), PULL: J("i1", 6, 0), YOU: J("j1", 0, 0), TIP: J("j1", 2, 0.5), FLAT: J("j1", 2, 1.0), CUP: J("j1", 2, 1.65), JUMP: J("k1", 0, 0.1) },
+  sides: { IN: J("h1", 0, -0.35), OFF: J("h1", 3, 0.1), NEW: J("h1", 8, 0.1), HOP: J("i1", 0, -0.05), FOR: J("i1", 0, 0.2), ROCK: J("i1", 2, 0), AGAINST: J("i1", 5, 0.2), PULL: J("i1", 6, 0), YOU: J("j1", 0, 0), TIP: J("j1", 2, 0.5), FLAT: J("j1", 2, 1.0), CUP: J("j1", 2, 1.65), JUMP: J("k1", 0, 0.1), OUT: J("next", 0, -0.3) },
   town: { DARK: J("k1", -1, 0.3), IN: J("next", 0, -0.3), LIT: J("next", 3, 0.05) },
   button: { GO: CTA0, PRESS: CTA0 + 1.05 }, // STANDARD
 };

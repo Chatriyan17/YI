@@ -6,14 +6,14 @@ import { phoneTown, TOWN } from "./town.js";
 import { CUE } from "./script.js";
 
 export function town(scene, { cam }) {
-  const root = new THREE.Group(), B = [252, 0, -82], { IN, LIT } = CUE.town, OUT = CUE.button.GO; scene.add(root); const add = (o) => (root.add(o), o), tw = add(phoneTown()), sh = add(blob(TOWN.W * 1.5, TOWN.L * 1.25, 0.5)), you = actor(add, O.cursor(), { k: 1.05, sh: 1.8, deep: 0.55, dz: 0.05 }), u = tw.userData;
+  const root = new THREE.Group(), B = [190, 0, -82], { IN, LIT } = CUE.town, OUT = CUE.button.GO; scene.add(root); const add = (o) => (root.add(o), o), tw = add(phoneTown()), sh = add(blob(TOWN.W * 1.5, TOWN.L * 1.25, 0.5)), you = actor(add, O.cursor(), { k: 1.05, sh: 1.8, deep: 0.55, dz: 0.05 }), u = tw.userData;
   const look = (x, y, z, d, yaw, pitch) => ({ look: [B[0] + x, y, B[2] + z], d, yaw, pitch });
   return { root, from: IN - 0.1, to: OUT + 0.3, shakes: [],
     views: [[IN + 0.55, look(0, 3.2, 0, 57, 0.14, 0.31), E.io4], [LIT - 0.1, look(-0.4, 3.2, 0.8, 54, 0.06, 0.3), E.sine], [OUT - 0.02, look(-1.4, 3.3, 2.2, 49, -0.06, 0.27), E.io2]],
     update(T) {
       const go = seg(T, OUT - 0.02, OUT + 0.3, E.in3), rise = seg(T, IN + 0.1, IN + 0.55, E.out3), y = -9 * (1 - rise) * 0 - 12 * go; tw.position.set(B[0], y, B[2]); sh.position.set(B[0], 0.005, B[2]); sh.visible = go < 0.1;
       const on = seg(T, LIT, LIT + 0.08) * (1 - 0.7 * (T > LIT + 0.12 && T < LIT + 0.2 ? 1 : 0)); u.lights(0); u.light("photos", on); u.day(0); u.open("photos", 0);
-      const h = u.at("photos"), near = seg(T, LIT + 0.3, LIT + 0.9, E.io2); you.at(B[0] + mix(0.9, h[0] + 3.7, near), h[1] + y + jolt(T, LIT + 0.06, 0.8, 0.45) + 0.3 * Math.abs(Math.sin(near * Math.PI * 3)), B[2] + mix(3.4, h[2] - 1.9, near)); you.s.position.y = h[1] + 0.02 + y; you.u.pose(0, 0.12 * Math.sin(T * 3)); face(you.o, cam); you.show(T < OUT);
+      const h = u.at("photos"), near = seg(T, LIT + 0.3, LIT + 0.9, E.io2); you.at(B[0] + mix(0.9, h[0] + 3.7, near), h[1] + y + jolt(T, LIT + 0.06, 0.8, 0.45) + 0.3 * Math.abs(Math.sin(near * Math.PI * 3)), B[2] + mix(3.4, h[2] - 1.9, near)); you.s.position.y = h[1] + 0.02 + y; you.u.pose(0, 0.12 * Math.sin(T * 3)); face(you.o, cam); you.show(T > IN + 0.25 && T < OUT);
     },
   };
 }

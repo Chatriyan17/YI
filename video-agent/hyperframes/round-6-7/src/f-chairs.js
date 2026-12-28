@@ -5,7 +5,7 @@ import * as O from "./objects.js";
 import { CUE } from "./script.js";
 
 export function chairs(scene, { cam }) {
-  const root = new THREE.Group(), B = [186, 0, -82], { IN, FIRST, MORE, ALL, CARD, OUT } = CUE.chairs; scene.add(root); const add = (o) => (root.add(o), o);
+  const root = new THREE.Group(), B = [144, 0, -82], { IN, FIRST, MORE, ALL, CARD, OUT } = CUE.chairs; scene.add(root); const add = (o) => (root.add(o), o);
   const M = [-1.55, 0, -1.7], shop = add(maker()), shsh = add(blob(5.6, 3, 0.4)), mine = actor(add, roundChair(), { k: 0.86, sh: 2.2 }), wish = add(sign(["LIKE THIS,", "PLEASE"], { w: 2.3, h: 1.15, y: 3.35, k: 0.3 })), you = actor(add, O.cursor(), { k: 0.62, sh: 1.1, deep: 0.55, dz: 0.05 }), card = add(terms());
   // the first two come out of the machine; the others are simply everywhere: a few big ones, in rows that get smaller
   const out = [0, 1].map(() => actor(add, chair(), { k: 0.86, sh: 2.2 })), G = []; [[1.9, 5], [-4.6, 5], [-8.6, 6], [-13, 7], [-18, 8]].forEach(([z, n], r) => { for (let i = 0; i < n; i += 1) { const x = (i - (n - 1) / 2) * 3.0 + (r % 2 ? 0.9 : 0); if (r === 0 && x > -3.4 && x < 4.4) continue; if (r === 1 && Math.abs(x + 1.5) < 1.4) continue; G.push({ x, z: z + 0.5 * (hash(i + r * 9) - 0.5), t: 0.06 * r + 0.05 * Math.abs(x) / 3 + 0.05 * hash(i * 3 + r), a: 0.3 * (hash(i + 7 * r) - 0.5) }); } }); const rest = G.map(() => actor(add, chair(), { k: 0.86, sh: 2.2 }));

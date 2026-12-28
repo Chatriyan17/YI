@@ -17,7 +17,7 @@ const reach = (q) => { const f = (q - Math.floor(q)) * Math.PI / 2, R = S * 0.13
 const LEAN = 7; // how far the set drops when the camera leaves
 
 export function plate(scene, { cam }) {
-  const root = new THREE.Group(), B = [84, 0, -82], { IN, LIFT, GOOD, YES1, BUMP1, BAD, YES2, BUMP2, CARD, OUT } = CUE.plate; scene.add(root);
+  const root = new THREE.Group(), B = [78, 0, -82], { IN, LIFT, GOOD, YES1, BUMP1, BAD, YES2, BUMP2, CARD, OUT } = CUE.plate; scene.add(root);
   const { add, on, pl, w, bot, kb, pc, you, wheel, under } = stage(root, B), X0 = -0.45, z = B[2] - 4.6;
   const good = add(sign(["GOOD ?"], { y: 4.8, h: 1.15, w: 3.7, shift: 0.42 })), bad = add(sign(["BAD ?"], { y: 4.8, h: 1.15, w: 3.7, shift: 0.42 })), yes = [0, 1].map(() => add(sign(["YES !"], { w: 2.3, h: 1.0, y: 0, k: 0.5, fill: PAL.lav, post: false }))), coin = add(O.coin()), card = add(terms()), SX = [-2.85, 2.75];
   const rings = [BUMP1, ...BUMP2].map(() => on(shock(PAL.lav, { w: 0.09 }))), bits = [BUMP1, ...BUMP2].map((_, i) => on(burst(12, 20 + i, { size: 0.13, speed: 4.5, up: 2, colors: ["#E3C49C", PAL.black] })));
@@ -46,7 +46,7 @@ export function plate(scene, { cam }) {
 }
 
 export function sure(scene, { cam }) {
-  const root = new THREE.Group(), B = [132, 0, -82], { IN, LIFT, DROP, BANG, OUT } = CUE.sure; scene.add(root);
+  const root = new THREE.Group(), B = [116, 0, -82], { IN, LIFT, DROP, BANG, OUT } = CUE.sure; scene.add(root);
   const { on, pl, bot, kb, pc, you, wheel, under } = stage(root, B), X0 = -2.75, DX = 3.2, dr = on(makeDoor()), dsh = on(blob(4.6, 3.6, 0.35)), ring = on(shock(PAL.white, { w: 0.08 })), bits = on(burst(20, 41, { size: 0.15, speed: 5.5, up: 2.5, life: 0.6, colors: ["#E3C49C", PAL.black, PAL.white] }));
   const T1 = mix(LIFT, DROP, 0.36), T2 = mix(LIFT, DROP, 0.68), LEANS = [[-9, 0.17], [T1, 0.03, 1.1, 0.35], [T2, 0.03, 1.1, 0.35], [DROP + 0.16, 0.02, 1.4, 0.3], [BANG, -0.05, 1.3, 0.25]], FALLS = [[LIFT - 0.5, T1], [T1 + 0.16, T2]], look = (x, y, d, yaw, pitch) => ({ look: [B[0] + x, y, B[2]], d, yaw, pitch });
   return { root, from: IN - 0.1, to: OUT + 0.3, shakes: [[T1, 0.4], [T2, 0.45], [DROP + 0.17, 0.5], [BANG, 0.7]], quick: [[DROP - 0.02, DROP + 0.2, 4]],

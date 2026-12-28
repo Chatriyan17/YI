@@ -5,7 +5,7 @@ import { belt as makeBelt, BELT, parcel as makeParcel, heart } from "./props.js"
 import { CUE } from "./script.js";
 
 export function update(scene, { cam }) {
-  const root = new THREE.Group(), B = [108, 0, -82], { IN, NICE, STOP, BACK, OUT } = CUE.update; scene.add(root); const add = (o) => (root.add(o), o);
+  const root = new THREE.Group(), B = [97, 0, -82], { IN, NICE, STOP, BACK, OUT } = CUE.update; scene.add(root); const add = (o) => (root.add(o), o);
   const gpt = actor(add, O.chatgpt(), { k: 0.62, sh: 3 }), belt = add(makeBelt(16)), box = add(makeParcel("UPDATE", "APRIL 2025")), you = actor(add, O.cursor(), { k: 0.68, sh: 1.2, deep: 0.55, dz: 0.05 }), plinth = add(mesh(rbox(2.7, 1.5, 1.9, 0.14, 4), mat.white())), hearts = Array.from({ length: 9 }, () => add(heart(0.33)));
   const look = (x, y, d, yaw, pitch) => ({ look: [B[0] + x, y, B[2]], d, yaw, pitch }), travel = (T) => 0.42 * (seg(T, IN - 0.2, STOP) * (STOP - IN + 0.2)) - 0 + (T > STOP ? 0.12 * Math.sin(Math.min(1, (T - STOP) / (BACK - STOP)) * Math.PI) : 0) - 9 * seg(T, BACK, OUT - 0.2, E.in2);
   return { root, from: IN - 0.1, to: OUT + 0.3, shakes: [[STOP, 0.4]],
