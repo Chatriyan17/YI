@@ -7,10 +7,10 @@ import { CUE } from "./script.js";
 const X = 112, Z = -82, DARK = 1;
 export function doors(scene, { cam }) {
   const root = new THREE.Group(); scene.add(root); const add = (o) => (root.add(o), o), { IN, OPEN, THAT, OUT } = CUE.doors, { DH } = P;
-  const t = add(P.doorTower(DARK)), sh = add(O.blob(7.5, 4, 0.4)), sign = add(O.plank("YOUR AI", { w: 3.6, h: 0.95, d: 0.6, m: undefined })), you = add(O.cursor()), halo = add(shock(PAL.brick, { flat: false, w: 0.07 })), U = t.userData;
+  const t = add(P.doorTower(DARK)), sh = add(O.blob(7.5, 4, 0.4)), sign = add(O.plank("YOUR AI", { w: 3.4, h: 0.85, d: 0.6, m: undefined })), you = add(O.cursor()), halo = add(shock(PAL.brick, { flat: false, w: 0.07 })), U = t.userData;
   const y = (r) => (3 - r) * DH + 0.16, v = (x, h, d, yaw, pitch = 0.05) => ({ look: [X + x + 0.02 * d, h, Z], d, yaw, pitch });
   return { root, from: IN - 0.1, to: OUT + 0.3, shakes: [[THAT, 0.4]],
-    views: [[IN + 0.46, v(-0.2, 5.75, 52, -0.14), E.io4], [OPEN[3], v(-0.2, 5.65, 50, 0.04), E.sine], [THAT - 0.05, v(-0.2, 5.65, 49.5, 0.05), E.sine], [THAT + 0.4, v(0, y(DARK) + 0.75, 35, 0.1), E.io3], [OUT, v(0, y(DARK) + 0.75, 33, 0.02), E.sine]],
+    views: [[IN + 0.46, v(-0.2, 4.95, 56, -0.14), E.io4], [OPEN[3], v(-0.2, 4.85, 54.5, 0.04), E.sine], [THAT - 0.05, v(-0.2, 4.85, 54, 0.05), E.sine], [THAT + 0.4, v(0, y(DARK) + 0.75, 35, 0.1), E.io3], [OUT, v(0, y(DARK) + 0.75, 33, 0.02), E.sine]],
     update(T) {
       const go = 13 * seg(T, OUT - 0.1, OUT + 0.26, E.in3); root.position.y = -go; const it = seg(T, THAT - 0.1, THAT + 0.05);
       t.position.set(X, 0, Z); t.rotation.z = wobble(T, THAT, 0.012, 3, 6); sh.position.set(X, 0.012, Z); sign.position.set(X, 4 * DH + 0.22 + jolt(T, THAT, 0.3), Z - 0.7); sign.rotation.z = 0.02 * Math.sin(T * 2.4);
