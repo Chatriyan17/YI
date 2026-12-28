@@ -63,17 +63,19 @@ export const CUE = {
   ask: { IN: J("q1", 0, -0.3), PAD: J("q1", 0, 0.15), Q: J("q1", 6, -0.05) },
   photos: { IN: J("q1", -1, 0.12), FACE: J("f1", 2, 0.1), WALK: J("f1", 3, -0.2), LASSO: J("f1", 5, 0.1), PUFF: J("f1", 10, 0.12), TWO: J("k1", 0, -0.35), W1: J("k1", 0, -0.05), W2: J("k1", 1, 0.2), KB: J("k1", 2, 0.05) },
   gemini: { IN: J("k1", -1, 0.12), ROOF: J("k1", -1, 0.4), NOTE: J("g1", 0, -0.2), READ: J("g1", 0, 0.25), W1: J("win", 0, -0.45), DRAW: J("g1", 3, -0.05), DONE: J("g1", 6, 0.2), W2: J("win", 0, -0.2) },
-  claude: { IN: J("g1", -1, 0.42), ROOF: J("g1", -1, 0.7), OPEN: J("c1", 0, 0.1), PICK: J("c1", 3, 0.05), CART: J("c1", 5, 0.1), W: J("win", 0, 0.05), END: J("c1", -1, 0.6) },
+  claude: { IN: J("g1", -1, 0.36), ROOF: J("g1", -1, 0.7), OPEN: J("c1", 0, 0.1), PICK: J("c1", 3, 0.05), CART: J("c1", 5, 0.1), W: J("win", 0, 0.05), END: J("c1", -1, 0.6) },
   count: { IN: J("win", 0, -0.85), ONE: J("win", 0, 0.42), TWO: J("win", 2, 0.05) },
   verdict: { IN: J("win", 3, -0.35), WIN: J("win", 3, 0.02), FLIP: J("win", 5, 0.45), OUT: J("b1", 0, -0.35) }, // STANDARD: FLIP lands just after "wins"
-  big: { IN: J("b1", 0, -0.25), FORGET: J("b1", 4), LIT: J("t1", 0, -0.3), TYPE: J("t1", 0, -0.05), SENT: J("t1", 4, 0.3), GOT: J("t1", 6, 0.12), W: J("t1", 6, 0.3), KB: J("k2", 1, 0.02), PROUD: J("k2", 5, 0.05) },
+  big: { IN: J("b1", 0, -0.42), FORGET: J("b1", 4), LIT: J("t1", 0, -0.3), TYPE: J("t1", 0, -0.05), SENT: J("t1", 4, 0.3), GOT: J("t1", 6, 0.12), W: J("t1", 6, 0.3), KB: J("k2", 1, 0.02), PROUD: J("k2", 5, 0.05) },
   morning: { IN: J("les", 0, -0.45), DAWN: J("les", 0, -0.1), TEAR: J("les", 3, 0.05), HANG: J("les", 5, 0.1), OPEN: [7, 8, 9].map((k) => J("les", k, 0.02)), WRITE: J("les", 11) },
   lamp: { IN: J("les", -1, 0.25), POINT: J("k3", 0), ROOF: J("k3", 3, 0.45), BULB: J("k3", 3, 0.75), LOOK: J("j1", 2, 0.4), DROP: J("j1", 2, 0.75), END: J("next", 0, -0.2) },
-  boxes: { IN: J("next", 0, -0.2), LAND: [0, 1, 2].map((k) => J("next", 0, 0.28 + 0.2 * k)), CARDS: J("next", 2, 0.1), WAIT: J("next", 6) },
+  boxes: { IN: J("next", 0, -0.35), LAND: [0, 1, 2].map((k) => J("next", 0, 0.04 + 0.2 * k)), CARDS: J("next", 2, 0.1), WAIT: J("next", 6) },
   button: { GO: CTA0, PRESS: CTA0 + 1.05 }, // STANDARD
 };
 const { hook: H, intro: I, titles: C, verdict: V, button: N } = CUE;
 const { photos: F, gemini: G, claude: K, count: T3, big: B, morning: M, lamp: P, boxes: X } = CUE;
+/** a veil of sand behind the headline while the open roofs stand behind it */
+export const VEIL = () => [[M.DAWN + 0.9, P.END + 0.3]];
 /** the light: 1 = night, 0 = day. It's night in the town, day for the host's titles behind the doors, night again, and morning for the lesson */
 export const NIGHT = "#43363F";
 export function dusk(T) {
@@ -113,7 +115,7 @@ export const HEADS = () => [
 export const DOORS = () => [I.SLAM - 0.14, I.OPEN + 0.12];
 /** flags on the progress line: [word, the moment it stands on, planted at, { row: 0 high, 1 low; open: 1 = an outlined question; side: -1 = hangs to the left; becomes: [when, word] }] */
 export const FLAGS = () => [
-  ["OLD AI 2", F.TWO, J("k1", 0), { row: 0 }], ["WHO WINS ?", V.FLIP, C.UX, { row: 1, open: 1, side: -1, becomes: [V.FLIP + 0.2, "NEW AI 3"] }], ["JUST TALK", B.GOT, B.GOT, { row: 0 }], ["NEXT ?", DURATION - 0.6, J("next", 0), { row: 0, side: -1 }],
+  ["OLD AI 2", F.TWO, J("k1", 0), { row: 0 }], ["WHO WINS ?", V.FLIP, C.UX, { row: 1, open: 1, side: -1, becomes: [V.FLIP + 0.2, "NEW AI 3"] }], ["JUST TALK", B.GOT, B.GOT, { row: 1 }], ["NEXT ?", DURATION - 0.6, J("next", 0), { row: 0, side: -1 }],
 ];
 
 /** STANDARD: the whole mix sits this much lower in the render, so nothing clips; tools/finish.mjs brings it back up behind a limiter */

@@ -32,7 +32,7 @@ const SIGNS = {
 };
 /** one app as a little house on its tile. roof "old" = black, "new" = lavender; tile "white" or "lav". The front looks along +z. Origin on the screen, under the tile.
  *  light(p), open(p), shadow(x, p) = somebody walks behind the window (x -1 to 1). TILE = where the floor of the house is, WALL = top of the walls, TOP = the ridge */
-export function appHouse({ w = 3.3, d = 2.9, wall = 1.75, rise = 1.35, tile = "white", roof = "old", sign, plate } = {}) {
+export function appHouse({ w = 3.3, d = 2.9, wall = 1.75, rise = 1.35, tile = "white", roof = "old", sign, plate, dark } = {}) {
   const g = new THREE.Group(), T = 0.24, th = 0.14, W = mat.white(), skin = roof === "new" ? mat.lav() : mat.black(), warm = mat.solid("#EFE2D2", { emissive: new THREE.Color(WARM), emissiveIntensity: 0 }), add = (geo, m, x, y, z, to = g) => { const q = mesh(geo, m, at(x, y, z)); to.add(q); return q; };
   const base = mesh(extrude(roundRect(w + 1.15, d + 1.35, 0.85), { depth: T, bevel: 0.06, seg: 3, curve: 14 }), tile === "lav" ? mat.lav() : mat.white(), at(0, T / 2, 0.1)); base.rotation.x = -Math.PI / 2; g.add(base);
   // four walls with a floor: when the roof is up you look into a lit room
@@ -47,14 +47,14 @@ export function appHouse({ w = 3.3, d = 2.9, wall = 1.75, rise = 1.35, tile = "w
   const lid = new THREE.Group(), half = w / 2 + 0.28, len = Math.hypot(half, rise), a = Math.atan2(rise, half), D = d + 0.44; lid.position.set(0, T + wall, -d / 2); g.add(lid);
   [-1, 1].forEach((s) => { const q = mesh(rbox(len + 0.1, 0.17, D, 0.07, 3), skin, at(s * half / 2, rise / 2 + 0.06, d / 2)); q.rotation.z = -s * a; lid.add(q); const v = mesh(rbox(len + 0.1, 0.2, 0.09, 0.03, 2), W, at(s * half / 2, rise / 2 + 0.06, d / 2 + D / 2 + 0.01)); v.rotation.z = -s * a; lid.add(v); });
   const gs = new THREE.Shape(); gs.moveTo(-w / 2 + 0.03, 0); gs.lineTo(w / 2 - 0.03, 0); gs.lineTo(0, rise * (w / 2 - 0.03) / half); gs.closePath(); [d - th / 2, th / 2].forEach((z) => lid.add(mesh(new THREE.ExtrudeGeometry(gs, { depth: th, bevelEnabled: false }).translate(0, 0, -th / 2), W, at(0, 0, z))));
-  const inside = mat.solid("#EBDDCB", { side: THREE.DoubleSide, emissive: new THREE.Color(WARM), emissiveIntensity: 0 }), back = mesh(new THREE.ShapeGeometry(gs), inside, at(0, 0.02, th + 0.02)); lid.add(back);
-  const lining = mat.solid("#E9D9C6", { emissive: new THREE.Color(WARM), emissiveIntensity: 0 }); [-1, 1].forEach((s) => { const q = mesh(new THREE.BoxGeometry(len - 0.25, 0.05, d - 0.35), lining, at(s * (half / 2 - 0.12), rise / 2 - 0.09, d / 2)); q.rotation.z = -s * a; lid.add(q); });
+  const inside = mat.solid("#EBDDCB", { side: THREE.DoubleSide, emissive: new THREE.Color(WARM), emissiveIntensity: 0 }), back = mesh(new THREE.ShapeGeometry(gs), dark ? mat.solid("#4A3B56", { side: THREE.DoubleSide }) : inside, at(0, 0.02, th + 0.02)); lid.add(back);
+  const lining = mat.solid(dark ? "#5B4968" : "#E9D9C6", { emissive: new THREE.Color(WARM), emissiveIntensity: 0 }); [-1, 1].forEach((s) => { const q = mesh(new THREE.BoxGeometry(len - 0.25, 0.05, d - 0.35), lining, at(s * (half / 2 - 0.12), rise / 2 - 0.09, d / 2)); q.rotation.z = -s * a; lid.add(q); });
   const chim = group(mesh(rbox(0.5, 0.75, 0.5, 0.06, 2), W), mesh(rbox(0.64, 0.17, 0.64, 0.05, 2), skin, at(0, 0.4, 0))); chim.position.set(w * 0.27, rise * 0.72 + 0.2, d * 0.3); lid.add(chim);
   if (sign) { const s = decal(0.9, 0.9, (x) => { x.translate(0.45, 0.45); x.strokeStyle = x.fillStyle = roof === "new" ? "#7F5FA6" : PAL.black; x.lineWidth = 0.075; x.lineCap = x.lineJoin = "round"; SIGNS[sign](x); }, { ppu: 200 }); s.position.set(0, rise * 0.36, d + 0.02); s.renderOrder = 2; lid.add(s); }
   let name; if (plate) { name = group(mesh(rbox(w * 0.86, ph, 0.14, 0.07, 3), mat.black()), decal(w * 0.86, ph, (x, p, q) => print(x, plate, p / 2, q / 2 + 0.15, 0.3, { set: "head" }), { ppu: 200 })); name.children[1].position.z = 0.08; name.position.set(0, 0.36, d + 0.12); lid.add(name); }
   const spill = pool(w * 1.05), air = halo(w * 1.7); spill.position.set(w * 0.1, T + 0.03, d / 2 + 0.55); air.position.set(wx, wy, F + 0.3); g.add(spill, air); const up = halo(w * 1.9); up.position.set(0, T + wall + 0.5, 0); g.add(up);
   const U = g.userData = { TILE: T, WALL: T + wall, TOP: T + wall + rise, w, d, lid, name, chimney: [w * 0.27, T + wall + rise * 0.72 + 0.7, -d * 0.2], on: 0, up: 0,
-    light(p) { U.on = p; tint(pane.color, NIGHTPANE, "#FFDC9E", p); warm.emissiveIntensity = inside.emissiveIntensity = 0.5 * p; lining.emissiveIntensity = 0.22 * p; U.paint(); }, open(p) { U.up = p; lid.rotation.x = -2.15 * p; U.paint(); }, dim: 1,
+    light(p) { U.on = p; tint(pane.color, NIGHTPANE, "#FFDC9E", p); warm.emissiveIntensity = inside.emissiveIntensity = 0.5 * p; lining.emissiveIntensity = dark ? 0 : 0.22 * p; U.paint(); }, open(p) { U.up = p; lid.rotation.x = -2.35 * p; U.paint(); }, dim: 1,
     paint() { spill.userData.set(0.55 * U.on * U.dim); air.userData.set(0.3 * U.on * U.dim); up.userData.set(0.42 * U.on * clamp(U.up * 1.6) * U.dim); },
     shadow(x, p) { who.opacity = 0.75 * p; sh.visible = p > 0.01; sh.position.x = wx + clamp(x, -1, 1) * (ww / 2 - 0.24); } };
   U.light(0); U.open(0); U.shadow(0, 0); return g;
@@ -63,7 +63,7 @@ export function appHouse({ w = 3.3, d = 2.9, wall = 1.75, rise = 1.35, tile = "w
 export const TOWN = { W: 16, L: 27, Y: 0.55 };
 /** who lives where: [x, z, how it is turned, what kind of house]. The big dark one stands in the middle, the street runs up to it */
 const PLAN = {
-  photos: [-4.3, 7.2, 0, { roof: "old", tile: "white" }], torch: [4.3, 7.2, 0, { roof: "old", tile: "lav", plate: "TORCH" }],
+  photos: [-4.3, 7.2, 0, { roof: "old", tile: "white" }], torch: [4.3, 7.2, 0, { roof: "old", tile: "lav", plate: "TORCH", dark: true }],
   gemini: [-5.35, -0.6, 0.3, { roof: "new", tile: "white" }], chatgpt: [0, -1.4, 0, { w: 4.2, d: 3.3, wall: 2.15, rise: 1.7, roof: "new", tile: "white" }], claude: [5.35, -0.6, -0.3, { roof: "new", tile: "lav" }],
   mail: [-4.6, -8.6, 0.12, { roof: "old", tile: "lav", sign: "mail" }], clock: [0, -9.0, 0, { roof: "new", tile: "white", sign: "clock" }], note: [4.6, -8.6, -0.12, { roof: "old", tile: "white", sign: "note" }],
 };

@@ -15,7 +15,7 @@ import * as O from "./objects.js";
 
 export const SCENES = [
   town, hook, intro, titles, ask, gemini, claude, count,
-  verdict({ won: [O.claude, O.gemini], lost: [O.photos, O.keyboard], before: [12, 10], after: [12, 11], x: 27, k: 0.3, apart: [2.2, 0.95], away: [1.15, 2.5] }),
+  verdict({ won: [O.claude, O.gemini], lost: [O.photos, O.keyboard], before: [12, 10], after: [12, 11], x: 27, k: 0.3, apart: [2.25, 1.2], away: [1.25, 2.5] }),
   big, morning, boxes,
   button([O.photos, O.gemini, O.chatgpt, O.claude, O.keyboard], { x: 74 }),
   travel(),
