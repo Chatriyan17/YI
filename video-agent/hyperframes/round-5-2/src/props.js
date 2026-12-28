@@ -33,7 +33,7 @@ export const SNAKE = [
 const code = (x, a, b, L, k = 0.17) => { const n = L.length; rr(x, a, b, 3.72, n * 0.34 + 0.26, 0.12); x.fillStyle = K; x.fill(); L.forEach((t, i) => print(x, t.trimStart(), a + 0.2 + (t.length - t.trimStart().length) * 0.13, b + 0.39 + i * 0.34, k, { align: "left", color: i % 2 ? "#CDB6E6" : "#FFFFFF" })); };
 /** the same eight, about the python that people write */
 export const CODE = [
-  (x) => { rr(x, 2.3, 0.42, 1.55, 1.5, 0.24); x.fillStyle = PAL.lav; x.fill(); print(x, "</>", 3.08, 1.42, 0.5, { set: "head", color: K }); print(x, "PYTHON", 0.24, 1.3, 0.36, { set: "head", align: "left", color: K }); bar(x, 0.26, 1.56, 1.1, 0.14, "#DDD3DA"); },
+  (x) => { rr(x, 2.52, 0.5, 1.42, 1.4, 0.24); x.fillStyle = PAL.lav; x.fill(); print(x, "</>", 3.23, 1.38, 0.4, { set: "head", color: K }); print(x, "PYTHON", 0.24, 1.3, 0.33, { set: "head", align: "left", color: K }); bar(x, 0.26, 1.56, 1.1, 0.14, "#DDD3DA"); },
   (x) => { head(x, "HELLO"); code(x, 0.24, 0.95, ["name = \"team\"", "print(\"Hi\", name)"]); },
   (x) => { head(x, "LISTS"); ["A", "B", "C", "D"].forEach((t, i) => { rr(x, 0.28 + i * 0.94, 1.05, 0.82, 0.82, 0.12); x.fillStyle = i === 2 ? PAL.lav : K; x.fill(); print(x, t, 0.69 + i * 0.94, 1.6, 0.3, { set: "head", color: i === 2 ? K : "#fff" }); }); },
   (x) => { head(x, "LOOPS"); code(x, 0.24, 0.95, ["for n in names:", "  print(n)"]); },
@@ -45,6 +45,9 @@ export const CODE = [
 /** the grid on the big screen: three to a row, the ninth place is free */
 export const SW = 2.72, SH = (SW * 9) / 16, GRID = (i) => [(i % 3 - 1) * 2.94, (1 - Math.floor(i / 3)) * 1.76, 0.2];
 export const deck = (D, o) => D.map((d) => O.slide(d, { w: SW, thin: 0.75, ...o }));
+
+/** the same slide in another colour, after Gamma has been there */
+export const tinted = (f) => { const k = SW / 4.2; return card(SW, SH, 0.18 * k, (x) => { x.scale(k, k); f(x); }, { fill: "#BFA6D9", edge: 0.07 * k * 0.75, rim: 0.05 * k, gap: 0.05 * k, depth: 0.14, ppu: 170 }); };
 
 /** a screen as tall as a house. Origin on the floor; the middle of its picture is at (0, MID) */
 export function bigScreen({ low = 1.95 } = {}) {
@@ -69,9 +72,9 @@ export const NAMES = ["SERVICE", "WORK", "AI", "DESIGN"];
  *  lit(k) turns it on. Origin on the floor */
 export function lamp(i) {
   const R = 0.62, k = mat.black(), glass = mat.solid("#554A5B", { roughness: 0.35 }), post = mesh(new THREE.CylinderGeometry(0.1, 0.12, 1, 18).translate(0, -0.5, 0), k), foot = mesh(new THREE.CylinderGeometry(0.42, 0.55, 0.2, 32), k, at(0, 0.1, 0)), top = group(mesh(new THREE.SphereGeometry(R, 40, 28), glass), mesh(new THREE.CylinderGeometry(0.3, 0.36, 0.24, 28), k, at(0, -R - 0.02, 0)), mesh(new THREE.CylinderGeometry(0.14, 0.24, 0.16, 24), k, at(0, R + 0.03, 0)));
-  const no = [PAL.black, "#8A7D92"].map((c) => { const d = decal(0.8, 0.8, (x) => print(x, String(i + 1), 0.4, 0.62, 0.44, { set: "head", color: c }), { ppu: 200 }); d.renderOrder = 9; d.material.depthTest = true; top.add(d); return d; }), halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), color: "#FFF1D6", transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })); halo.scale.setScalar(4.4); top.add(halo);
+  const no = [PAL.black, "#8A7D92"].map((c) => { const d = decal(0.8, 0.8, (x) => print(x, String(i + 1), 0.4, 0.62, 0.44, { set: "head", color: c }), { ppu: 200 }); d.renderOrder = 9; d.material.depthTest = true; top.add(d); return d; }), halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), color: "#FFF1D6", transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })); halo.scale.setScalar(4.4); const rim = mesh(new THREE.TorusGeometry(R + 0.015, 0.05, 12, 64), k); top.add(halo, rim);
   const plate = label(NAMES[i], { h: 0.5, ppu: 220 }), g = group(foot, post, top, plate), ON = new THREE.Color("#FFF9EE"), OFF = new THREE.Color("#554A5B");
-  cut(g); g.userData = { R, top, halo, rise(p, high = 4.4) { g.visible = p > 0.001; const y = high - (high + 1.6) * (1 - p); top.position.y = y; post.position.y = y - R; post.scale.y = Math.max(0.01, high - R); foot.position.y = 0.1 - 1.2 * (1 - p); plate.position.set(0, y - 1.18, 0.3); }, lit(v, T = 0) { glass.color.copy(OFF).lerp(ON, v); glass.emissive.copy(ON).multiplyScalar(0.55 * v); halo.visible = v > 0.01; halo.material.opacity = v * (0.42 + 0.03 * Math.sin(T * 2.2 + i)); no[0].visible = v > 0.5; no[1].visible = v <= 0.5; plate.visible = v > 0.02; plate.scale.setScalar(Math.max(0.01, E.back(1.8)(clamp(v)))); }, face(cam) { no.forEach((d) => { d.position.set(0, 0, 0); const q = cam.position.clone().sub(g.position).sub(top.position).normalize(); d.position.copy(q.multiplyScalar(R + 0.03)); d.quaternion.copy(cam.quaternion); }); plate.quaternion.copy(cam.quaternion); } };
+  cut(g); g.userData = { R, top, halo, rise(p, high = 4.4) { g.visible = p > 0.001; const y = high - (high + 1.6) * (1 - p); top.position.y = y; post.position.y = y - R; post.scale.y = Math.max(0.01, high - R); foot.position.y = 0.1 - 1.2 * (1 - p); plate.position.set(0, y - 1.18, 0.3); }, lit(v, T = 0) { glass.color.copy(OFF).lerp(ON, v); glass.emissive.copy(ON).multiplyScalar(0.55 * v); halo.visible = v > 0.01; halo.material.opacity = v * (0.42 + 0.03 * Math.sin(T * 2.2 + i)); no[0].visible = v > 0.5; no[1].visible = v <= 0.5; plate.visible = v > 0.02; plate.scale.setScalar(Math.max(0.01, E.back(1.8)(clamp(v)))); }, face(cam) { no.forEach((d) => { d.position.set(0, 0, 0); const q = cam.position.clone().sub(g.position).sub(top.position).normalize(); d.position.copy(q.multiplyScalar(R + 0.03)); d.quaternion.copy(cam.quaternion); }); plate.quaternion.copy(cam.quaternion); rim.quaternion.copy(cam.quaternion); } };
   g.userData.rise(1); g.userData.lit(0); return g;
 }
 
@@ -93,7 +96,7 @@ export function block(kind, s = 1.12) {
 export const PILE = (() => { const s = 1.16, out = [], R = [["?", "?", "?", "?"], ["?", "?", "?"], ["box", "T", "pic", "line"].slice(0, 2), ["pic"]]; [[-1.5, 0], [-1, 1], [-0.5, 2], [0, 3]].forEach(([x0, r]) => R[r].forEach((k, i) => out.push([k, (x0 + i) * s, (r + 0.5) * s]))); return [...out, ["line", -1.62 * s, 2.5 * s], ["move", 1.62 * s, 2.5 * s]].slice(0, 12); })();
 /** one stone slab, as tall as you: a finished slide somebody has to check. Origin at its foot, in the middle */
 export function stone(i) {
-  const f = decal(1.7, 2.2, (x, w) => { print(x, String(i + 1), 0.42, 0.72, 0.46, { set: "head", color: K }); x.strokeStyle = K; x.lineWidth = 0.06; rr(x, w - 0.62, 0.26, 0.42, 0.42, 0.07); x.stroke(); [1.3, 1.0, 1.2, 0.8].forEach((b, n) => bar(x, 0.2, 1.05 + n * 0.27, b, 0.13, "#8E8580")); }, { ppu: 140 }); f.position.set(0, 1.18, 0.172);
+  const f = decal(1.7, 2.2, (x, w) => { print(x, String(i + 1), 0.42, 0.72, 0.46, { set: "head", color: K }); x.strokeStyle = K; x.lineWidth = 0.06; [1.3, 1.0, 1.2].forEach((b, n) => bar(x, 0.2, 0.98 + n * 0.27, b, 0.13, "#8E8580")); x.lineJoin = "miter"; x.strokeRect(w - 0.62, 1.66, 0.4, 0.4); }, { ppu: 140 }); f.position.set(0, 1.18, 0.172);
   const g = cut(group(mesh(rbox(1.9, 2.4, 0.32, 0.09, 3), mat.solid("#CFC2C6", { roughness: 0.85 }), at(0, 1.2, 0)), f)); return g;
 }
 
@@ -102,14 +105,14 @@ export const SHEET = { w: 5.0, h: 5.5, y: (i) => 5.5 / 2 - 1.28 - i * 0.53 };
 /** the outline: one sheet, eight lines. line(i, k) = how far line i has come in. Line one is left empty, its words are things of their own. Origin in the middle */
 export function sheet8() {
   const { w, h, y } = SHEET, g = card(w, h, 0.22, (x) => { print(x, "OUTLINE", 0.36, 0.74, 0.36, { set: "head", align: "left", color: K }); x.fillStyle = "#E6DCE4"; for (let i = 0; i < 9; i += 1) x.fillRect(0.36, 1.02 + i * 0.53, w - 0.72, 0.02); }, { edge: 0.08, rim: 0.0001, gap: 0.0001, depth: 0.1, ppu: 150 });
-  const rows = Array.from({ length: 8 }, (_, i) => { const n = decal(0.5, 0.46, (x) => print(x, String(i + 1), 0.25, 0.34, 0.23, { set: "head", color: K }), { ppu: 230 }), t = i ? decal(3.4, 0.3, (x) => bar(x, 0, 0.06, [0, 2.9, 2.2, 3.1, 2.5, 2.8, 2.0, 2.4][i], 0.18, "#CFC4CC"), { ppu: 120 }) : null; n.position.set(-w / 2 + 0.6, y(i), 0.03); if (t) t.position.set(-w / 2 + 1.05 + 1.7, y(i), 0.03); g.add(n, ...(t ? [t] : [])); return [n, t]; });
+  const rows = Array.from({ length: 8 }, (_, i) => { const n = decal(0.5, 0.46, (x) => print(x, String(i + 1), 0.25, 0.34, 0.23, { set: "head", color: K }), { ppu: 230 }), t = i ? decal(3.4, 0.3, (x) => bar(x, 0, 0.06, [0, 2.9, 2.2, 3.1, 2.5, 2.8, 2.0, 2.4][i], 0.18, "#CFC4CC"), { ppu: 120 }) : null; n.position.set(-w / 2 + 0.6, y(i), 0.03); if (t) t.position.set(-w / 2 + 1.05 + 1.7, y(i), 0.03); [n, t].forEach((o) => { if (o) o.renderOrder = 4; }); g.add(n, ...(t ? [t] : [])); return [n, t]; });
   g.userData.line = (i, k) => rows[i].forEach((o) => { if (o) { o.visible = k > 0.01; o.scale.setScalar(Math.max(0.01, k)); } }); return g;
 }
 /** words as thin letters that can move one by one. Origin at the left end, in the middle of the capitals */
 export function words(t, size, color = PAL.black) { return text3(t, mat.flat(color), { size, depth: 0.04, bevel: 0.004, align: "left", track: 0.012 }); }
 /** a magnifying glass with a lavender rim. Origin in the middle of the glass */
 export function lens(r = 0.75) {
-  const g = group(mesh(new THREE.TorusGeometry(r, r * 0.1, 16, 64), mat.lav()), mesh(new THREE.TorusGeometry(r * 1.09, r * 0.045, 10, 64), mat.black()), mesh(new THREE.CircleGeometry(r, 56), new THREE.MeshBasicMaterial({ color: "#FFFFFF", transparent: true, opacity: 0.5, depthWrite: false }), at(0, 0, -0.12))), h = group(mesh(rbox(r * 0.24, r * 0.4, r * 0.24, 0.05, 3), mat.white(), at(0, -r * 1.28)), mesh(rbox(r * 0.32, r * 1.1, r * 0.32, 0.12, 4), mat.black(), at(0, -r * 1.95))); h.rotation.z = 0.75; g.add(h);
+  const g = group(mesh(new THREE.TorusGeometry(r, r * 0.1, 16, 64), mat.lav()), mesh(new THREE.TorusGeometry(r * 1.09, r * 0.045, 10, 64), mat.black()), mesh(new THREE.CircleGeometry(r, 56), new THREE.MeshBasicMaterial({ color: "#FFFFFF", transparent: true, opacity: 0.16, depthWrite: false }), at(0, 0, -0.12))), h = group(mesh(rbox(r * 0.24, r * 0.4, r * 0.24, 0.05, 3), mat.white(), at(0, -r * 1.28)), mesh(rbox(r * 0.32, r * 1.1, r * 0.32, 0.12, 4), mat.black(), at(0, -r * 1.95))); h.rotation.z = 0.75; g.add(h);
   const glint = mesh(new THREE.TorusGeometry(r * 0.8, r * 0.035, 8, 24, 0.7), mat.flat("#FFFFFF"), at(0, 0, 0.03)); glint.rotation.z = 1.9; g.add(glint); return g;
 }
 /** a deep armchair you can sit back in, from the side of the viewer: its back to the lens. Origin on the floor, seat at SEAT */

@@ -110,8 +110,8 @@ export const HEADS = () => [
 export const DOORS = () => [I.SLAM - 0.14, I.OPEN + 0.12];
 /** flags on the progress line: [word, the moment it stands on, planted at, { row: 0 high, 1 low; open: 1 = an outlined question; side: -1 = hangs to the left; becomes: [when, word] }] */
 export const FLAGS = () => [
-  ["PROOF ?", V.FLIP, J("a5", 2), { row: 1, open: 1, side: -1, becomes: [V.FLIP + 0.2, "PASSED"] }],
-  ["SERVICE", X.LIT[0], X.LIT[0], { row: 0 }], ["WORK", X.LIT[1], X.LIT[1], { row: 1 }], ["AI", X.LIT[2], X.LIT[2], { row: 0 }], ["1 LINE", K.TAP, K.TAP, { row: 1 }], ["DESIGN", X.LIT[3], X.LIT[3], { row: 0 }],
+  ["1", X.LIT[0], X.LIT[0], { row: 0 }], ["2", X.LIT[1], X.LIT[1], { row: 0 }], ["3", X.LIT[2], X.LIT[2], { row: 0 }], ["1 LINE", K.TAP, K.TAP, { row: 1, side: -1 }], ["4", X.LIT[3], X.LIT[3], { row: 0 }],
+  ["PROOF ?", V.FLIP, J("a5", 2), { row: 1, open: 1, becomes: [V.FLIP + 0.2, "PASSED"] }],
   ["NEXT ?", DURATION - 0.6, J("next", 0), { row: 0, side: -1 }],
 ];
 

@@ -43,12 +43,12 @@
       <div class="head clip" id="h20" data-start="70.326" data-duration="2.674" data-track-index="0"><div class="in" id="n20"><div class="one" id="o20" style="font-size:125px;top:274.0px">DON&#8217;T MISS</div><div class="two" id="t20-0"><span style="font-size:74px;height:97px;line-height:97px">THE NEXT ROUND</span></div></div></div>
     <div class="bar" id="bar">
       <div class="rail"></div><div class="fill" id="fill"></div><div class="ticks"><i style="left:-1px"></i><i style="left:47px"></i><i style="left:94px"></i><i style="left:142px"></i><i style="left:190px"></i><i style="left:237px"></i><i style="left:285px"></i><i style="left:333px"></i><i style="left:380px"></i><i style="left:428px"></i><i style="left:476px"></i><i style="left:523px"></i><i style="left:571px"></i><i style="left:619px"></i><i style="left:666px"></i></div>
-      <div class="flag left" id="f0" style="left:738px;top:1322px;height:54px"><span class="box" id="fa0">PROOF ?</span><span class="cloth" id="fb0">PASSED</span></div>
-      <div class="flag right" id="f1" style="left:408px;top:1278px;height:98px"><span class="cloth" id="fa1">SERVICE</span></div>
-      <div class="flag right" id="f2" style="left:444px;top:1322px;height:54px"><span class="cloth" id="fa2">WORK</span></div>
-      <div class="flag right" id="f3" style="left:486px;top:1278px;height:98px"><span class="cloth" id="fa3">AI</span></div>
-      <div class="flag right" id="f4" style="left:604px;top:1322px;height:54px"><span class="cloth" id="fa4">1 LINE</span></div>
-      <div class="flag right" id="f5" style="left:650px;top:1278px;height:98px"><span class="cloth" id="fa5">DESIGN</span></div>
+      <div class="flag right" id="f0" style="left:408px;top:1278px;height:98px"><span class="cloth" id="fa0">1</span></div>
+      <div class="flag right" id="f1" style="left:444px;top:1278px;height:98px"><span class="cloth" id="fa1">2</span></div>
+      <div class="flag right" id="f2" style="left:486px;top:1278px;height:98px"><span class="cloth" id="fa2">3</span></div>
+      <div class="flag left" id="f3" style="left:604px;top:1322px;height:54px"><span class="cloth" id="fa3">1 LINE</span></div>
+      <div class="flag right" id="f4" style="left:650px;top:1278px;height:98px"><span class="cloth" id="fa4">4</span></div>
+      <div class="flag right" id="f5" style="left:738px;top:1322px;height:54px"><span class="box" id="fa5">PROOF ?</span><span class="cloth" id="fb5">PASSED</span></div>
       <div class="flag left" id="f6" style="left:882px;top:1278px;height:98px"><span class="cloth" id="fa6">NEXT ?</span></div>
       <div class="knob" id="knob"></div>
       <div class="time"><b id="now">0:00</b><span> / 1:13</span></div><div class="name" id="name">UXplained</div>
@@ -93,12 +93,12 @@
         for (var s = 1; s < D; s += 1) tl.set(id + "now", { textContent: Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2) }, s);
         // [flag, planted at, turns into its answer at]
         [
-      [0, 12.468, 57.449],
-      [1, 22.613, 0],
-      [2, 26.44, 0],
-      [3, 30.85, 0],
-      [4, 43.24, 0],
-      [5, 47.992, 0],
+      [0, 22.613, 0],
+      [1, 26.44, 0],
+      [2, 30.85, 0],
+      [3, 43.24, 0],
+      [4, 47.992, 0],
+      [5, 12.468, 57.449],
       [6, 66.276, 0],
         ].forEach(function (p) {
           tl.fromTo(id + "f" + p[0], { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, duration: 0.26, ease: "back.out(2.2)" }, p[1]);
