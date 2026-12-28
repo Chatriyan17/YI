@@ -135,6 +135,10 @@ have these, each with a line in the file that says where its origin is. Copy the
   Small letters flicker under a camera shake: keep it under 0.15 there (4.3).
 - **Swiggy's mark from the side** closes the notch of its S: let it look at the lens. **Logos in the dark** turn grey: `relit(logo, 2)` from `logos.js` (4.3).
 - **Print on a card** vanishes behind its face from some angles: give the decal a `renderOrder`.
+- **A wall seen exactly edge-on** shines through what stands in front of it as a hairline: draw the walls first and the front after them (`renderOrder` and `depthFunc`
+  in 6.1's `props.js`). A `blob` can shine through a floor just above it: switch off its `polygonOffset` there (6.1's `d-towers.js`).
+- **A camera that travels past a set full of stripes** (floors, shelves, windows) flickers. Let the set stand in a pale mist while the camera moves, and keep only
+  the ones on the move clear: `mist` in 6.1's `d-towers.js`. It also shows who to watch.
 - **Things that aren't there:** `mergeVertices` in this three.js, and `tone-step-6` in the sound kit (1 to 5 only).
 - **A render dies** with the shell that started it: run `deliver` as a background job and wait for its message. Finished pieces are kept.
 - **The picture test names the same single picture again and again:** two surfaces at the same depth flicker there (the cab's tyres in 1.5). Drawing it
@@ -149,5 +153,5 @@ One recording per character in `assets/voice/`, named like the keys in `WHO` (`m
 follow the voices. A word the tool doesn't know gets its sounds in `PHONES` in `tools/align.py`. Rounds 1.3 to 3.3 were made
 before the last fixes: copy `src/c-titles.js` from here into the round first (a shorter empty moment after the host's name) and `src/t-travel.js` (not in 3.1), add
 `travel()` as the last entry of `src/scenes.js` (you somersault where the floor stood empty). Rounds 4.1 to 6.3 have both. Look at every change of set, and run
-`look flash` on the new timing: 2.4, 3.1, 4.2, 4.4, 5.3 and 6.3 are
+`look flash` on the new timing: 2.4, 3.1, 4.2, 4.4, 5.3, 6.1 and 6.3 are
 close to the limit (22 to 24.3% of 25%). In 6.2 the five seconds of the race are the `gap` of line `w1` in `src/script.js`: five true seconds, whatever the voices do.
