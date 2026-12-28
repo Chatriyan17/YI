@@ -34,5 +34,5 @@ estimated, with captions and effects only. The lines are the script's, word for 
 
 - 2,036 of 2,036 frames each. `deliver`: ALL TESTS PASSED, both files are the same as the project. No black or frozen stretch.
 - Flashing: worst patch 22.5% (limit 25%, at 0:31, the push), red 1.0%. Test it again when the voices change the timing.
-- Sound: −14.6 LUFS, true peak −1.5 dBTP. Measured, not listened to by a person.
-- `hyperframes check`: no errors. It ran before the last small moves (the classroom, the pointer at the drawer).
+- Sound: −14.6 (YouTube) and −14.5 LUFS (Instagram), true peak −1.5 dBTP or lower. Measured, not listened to by a person.
+- `hyperframes check`: no errors. Run again after the changes above; only the lamp became a little darker since.
