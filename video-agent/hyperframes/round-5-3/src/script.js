@@ -87,12 +87,16 @@ export const HEADS = () => [
   [J("s4", 0, -0.05), "THE ROBOT", "BUYS IT ALL", J("s4", 2, -0.05)],
   [J("s5", 0, -0.05), "4 DESIGN", "NOT YET", J("s5", 1, -0.05), { steps: [[B.TAGS[0] - 0.05, "SHOW WHY"]] }],
   [J("s6", 0, -0.05), "WRONG ?", "1 TAP", B.TAP - 0.1, { steps: [[B.GONE, "GONE"]] }],
-  [J("s7", 0, -0.05), "BEFORE", "YOU PAY", J("s7", 2, -0.05), { steps: [[B.SLAM - 0.02, "ASK ONCE"]] }],
+  [J("s7", 0, -0.05), "BEFORE", "YOU PAY", J("s7", 2, -0.05)],
+  [B.SLAM - 0.36, null],
+  [B.SLAM + 0.05, "ASK ONCE", "BEFORE YOU PAY", B.SLAM + 0.3],
   [J("j1", 0, -0.05), "NOBODY LIKES", "THAT QUESTION", J("j1", 2, -0.05)],
   [J("j2", 0, -0.05), "NOBODY LIKES", "40 ONIONS", J("j2", 2, -0.05)],
   [J("win", 0, -0.05), "1 QUESTION", "0 ONIONS", J("win", 2, -0.05)],
   [J("win", 6, -0.05), "THIS ROUND", "OLD AI WINS", J("win", 8, -0.03)],
   [J("l1", 0, -0.05), "AI FILLS IT", "YOU SAY YES", J("l1", 6, -0.05)],
+  [M.UP + 0.02, null],
+  [M.UP + 0.36, "AI FILLS IT", "YOU SAY YES", M.UP + 0.44],
   [J("l2", 0, -0.05), "LEFTOVERS ?", "ONION SOUP", J("l2", 1, -0.05)],
   [J("next", 0, -0.05), "NEXT ROUND", "3 HEADS", J("next", 4, -0.05), { steps: [[J("next", 6, -0.05), "YOURS TOO"]] }],
   // STANDARD
@@ -104,8 +108,8 @@ export const DOORS = () => [I.SLAM - 0.14, I.OPEN + 0.12];
 export const FLAGS = () => [
   ["40 ONIONS", H.LAST, H.LAST, { row: 0 }],
   ["WHO SAID YES ?", B.SLAM, J("a6", -1), { row: 1, open: 1, side: -1, becomes: [B.SLAM + 0.15, "ASK ONCE"] }],
-  ["SHOW WHY", B.TAGS[0], B.TAGS[0], { row: 0, side: -1 }], ["OLD AI", V.FLIP, V.FLIP + 0.1, { row: 0 }],
-  ["YOU SAY YES", M.YES, M.YES, { row: 1 }], ["NEXT ?", DURATION - 0.6, J("next", 0), { row: 0, side: -1 }],
+  ["SHOW WHY", B.TAGS[0], B.TAGS[0], { row: 0, side: -1 }], ["OLD AI", V.FLIP, V.FLIP + 0.1, { row: 0, side: -1 }],
+  ["YOU SAY YES", M.YES, M.YES, { row: 1, side: -1 }], ["NEXT ?", DURATION - 0.6, J("next", 0), { row: 0, side: -1 }],
 ];
 
 /** STANDARD: the whole mix sits this much lower in the render, so nothing clips; tools/finish.mjs brings it back up behind a limiter */

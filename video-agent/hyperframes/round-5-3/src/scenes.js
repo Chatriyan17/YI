@@ -5,12 +5,17 @@ import { titles } from "./c-titles.js";
 import { kitchen } from "./d-kitchen.js";
 import { three } from "./e-three.js";
 import { tills } from "./f-till.js";
+import { verdict } from "./y-verdict.js";
+import { home } from "./g-home.js";
+import { heads } from "./h-heads.js";
 import { travel } from "./t-travel.js";
 import { button } from "./z-button.js";
 import * as O from "./objects.js";
 
 export const SCENES = [
   hook, intro, titles, kitchen, three, tills,
+  verdict({ won: [O.computer, O.swiggy], lost: [O.chatgpt, O.robot], before: [7, 8], after: [8, 8], x: 162, apart: [2.25, 0.98] }),
+  home, heads,
   button([O.swiggy, O.chatgpt, O.computer, O.robot, O.keyboard], { x: 230 }),
   travel(),
 ];
