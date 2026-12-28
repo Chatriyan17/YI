@@ -58,7 +58,7 @@ export const DURATION = Math.round((CTA() + 2.6) * 30) / 30;
 const J = (key, k, d = 0) => at(key, k) + d, CTA0 = CTA() - 0.12;
 const RACE = J("r2", 0), P9 = [0.55, 1.1, 1.65, 2.2, 2.75, 3.3, 3.85, 4.4, 5]; // two pieces a second, the first one before second 1, the ninth at 5
 export const CUE = {
-  hook: { ION: 0.62, LOOK: J("a2", 0, 0.05), CRUMB: J("a2", 3, 0), TURN: J("a3", 0, -0.15), SOUP: J("a4", 1, 0.14), PC: J("a5", 0, -0.3), PEEK: J("a5", 2, 0.02), SHUT: J("a5", 3, 0.1), STOP: J("stop", 0) },
+  hook: { ION: 0.55, LOOK: J("a2", 0, 0.05), CRUMB: J("a2", 3, 0), TURN: J("a3", 0, -0.15), SOUP: J("a4", 1, 0.14), PC: J("a5", 0, -0.3), PEEK: J("a5", 2, 0.02), SHUT: J("a5", 3, 0.1), STOP: J("stop", 0) },
   intro: { SLAM: J("stop", 0, 0.38), OPEN: J("me1", 0, -0.05) }, // STANDARD
   titles: { IN: J("me1", 0, -0.05), DESIGN: J("me1", 5), FORAI: J("me1", 6), UX: J("me1", 12), GO: J("t1", 0, -0.3) }, // STANDARD, but GO belongs to the line after me1
   // the belt and the blade
