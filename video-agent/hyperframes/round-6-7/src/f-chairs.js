@@ -21,7 +21,7 @@ export function chairs(scene, { cam }) {
       // yours, with its sign; you jump up and down next to it, then you just look
       const amaze = seg(T, ALL, ALL + 0.4); mine.at(B[0] + 2.0, dn + jolt(T, IN + 0.5, 0.25), B[2] + 1.2); mine.o.rotation.set(0, -0.3 + 0.08 * Math.sin(T * 1.8), 0); mine.s.visible = go < 0.1; wish.position.set(B[0] + 2.05, dn, B[2] - 0.6); wish.rotation.set(0, -0.12, 0.02 * Math.sin(T * 2.2)); wish.userData.hang.scale.setScalar(1);
       you.at(B[0] + 3.35, dn + jolt(T, IN + 0.55, 0.45) + jolt(T, FIRST + 0.25, 0.7, 0.42) + jolt(T, MORE + 0.3, 0.4) + jolt(T, ALL + 0.7, 0.5), B[2] + 1.9); you.u.pose(0, 0.12 * Math.sin(T * 5) + 0.3 * amaze * Math.sin(T * 2.4)); face(you.o, cam); you.show(T < OUT - 0.1); if (go > 0.1) you.s.visible = false;
-      size(card, 1.12 * pop(T, CARD)); card.userData.lit(T > CARD + 0.05 ? 2 : 0); card.position.set(B[0] - 1.7, 1.5 + 0.06 * Math.sin(T * 2) + dn, B[2] + 7.5); face(card, cam);
+      size(card, 0.98 * pop(T, CARD)); card.userData.lit(T > CARD + 0.05 ? 2 : 0); card.position.set(B[0] - 2.35, 3.75 + 0.06 * Math.sin(T * 2) + dn, B[2] + 7.5); face(card, cam);
     },
   };
 }

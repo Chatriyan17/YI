@@ -49,7 +49,7 @@ export function plate() {
 /** a board on a post: sign(["GOOD ?"]) or two lines. Origin on the floor, y = how high the middle of the board hangs. userData.hang = the group with the board in it */
 export function sign(lines, { w = 3.1, h = 1.2, y = 4.5, k = 0.52, fill = PAL.white, ink = PAL.black, post = true, shift = 0 } = {}) {
   const m = fill === PAL.white ? mat.white() : fill === PAL.lav ? mat.lav() : mat.black(), size = Math.min(k, ...lines.map((t) => ((w - 0.5 - 2 * shift) * cap("head")) / em(t, "head"))), lh = size * 1.5, f = decal(w - 0.16, h - 0.16, (x, a, b) => lines.forEach((t, i) => print(x, t, a / 2 + shift, b / 2 + size / 2 + (i - (lines.length - 1) / 2) * lh, size, { set: "head", color: ink })), { ppu: 200 }); f.position.z = 0.135;
-  const hang = group(mesh(rbox(w + 0.16, h + 0.16, 0.18, 0.2, 5), mat.black(), P(0, 0, -0.04)), mesh(rbox(w, h, 0.2, 0.15, 5), m, P(0, 0, 0.02)), f); hang.position.y = y; const g = group(hang); if (post) g.add(mesh(rbox(0.24, y, 0.2, 0.06, 3), mat.black(), P(0, y / 2, -0.16)), mesh(rbox(1.5, 0.2, 1.0, 0.09, 3), mat.black(), P(0, 0.1, -0.16))); g.userData = { hang, w, h }; return g;
+  const hang = group(mesh(rbox(w + 0.16, h + 0.16, 0.18, 0.2, 5), mat.black(), P(0, 0, -0.04)), mesh(rbox(w, h, 0.2, 0.15, 5), m, P(0, 0, 0.02)), f); hang.position.y = y; const g = group(hang); if (post) g.add(mesh(rbox(0.24, y, 0.2, 0.06, 3), mat.black(), P(0, y / 2, -0.16)), mesh(rbox(1.5, 0.2, 1.0, 0.09, 3), mat.black(), P(0, 0.1, -0.16))); g.userData = { hang, w, h, print: f }; return g;
 }
 /** the card with both terms: lit(0) = neither, 1 = sycophancy, 2 = bias. Origin in the middle */
 export const CARD = [4.7, 2.9];

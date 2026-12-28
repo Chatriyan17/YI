@@ -90,7 +90,7 @@ export const HEADS = () => [
   [J("d1", 0, -0.05), "SO NICE", "SENT BACK", U.STOP - 0.05],
   [J("e1", 0, -0.05), "OLD AI ASKS", "ARE YOU SURE ?", J("e1", 6, -0.05)],
   [J("win", 0, -0.05), "THIS ROUND", "OLD AI WINS", J("win", 2, -0.03)],
-  [J("g1", 0, -0.05), "AI LEANS TO", "WHAT ALL DO", J("g1", 4, -0.05), { steps: [[B.CARD - 0.03, "BIAS"]] }],
+  [J("g1", 0, -0.05), "AI LEANS", "TO THE USUAL", J("g1", 4, -0.05), { steps: [[B.CARD - 0.03, "THAT'S BIAS"]] }],
   [J("h1", 0, -0.05), "NEVER ASK", "IS IT GOOD ?", J("h1", 3, -0.05)],
   [J("h1", 6, -0.05), "ASK FOR", "BOTH SIDES", J("h1", 8, -0.05)],
   [J("i1", 0, -0.05), "FOR", "WON'T ROLL AWAY", J("i1", 1, -0.05)],
@@ -100,11 +100,13 @@ export const HEADS = () => [
   // STANDARD
   [CTA() - 0.08, "DON'T MISS", "THE NEXT ROUND", CTA() + 0.3],
 ];
+/** the light goes down after the robot's last joke, and comes back up with the button */
+export const NIGHT = "#A892B0", dusk = (T) => { const s = (a, b) => { const p = Math.min(1, Math.max(0, (T - a) / (b - a))); return p * p * (3 - 2 * p); }; return s(W.DARK, W.DARK + 0.55) * (1 - s(N.GO - 0.12, N.GO + 0.3)); };
 /** STANDARD: when the doors of the intro are shut, nothing lies over them */
 export const DOORS = () => [I.SLAM - 0.14, I.OPEN + 0.12];
 /** flags on the progress line: [word, the moment it stands on, planted at, { row: 0 high, 1 low; open: 1 = an outlined question; side: -1 = hangs to the left; becomes: [when, word] }] */
 export const FLAGS = () => [
-  ["GENIUS ?", P.CARD, J("a1", 3), { row: 0, open: 1, becomes: [P.CARD + 0.1, "2 X YES"] }],
+  ["GENIUS ?", P.CARD, J("a1", 3), { row: 0, open: 1, side: -1, becomes: [P.CARD + 0.1, "2 X YES"] }],
   ["WHO WINS ?", V.FLIP, C.UX, { row: 1, open: 1, side: -1, becomes: [V.FLIP + 0.2, "OLD AI"] }],
   ["BOTH SIDES", S.AGAINST + 0.2, S.AGAINST + 0.2, { row: 0, side: -1 }], ["NEXT ?", DURATION - 0.6, J("next", 0), { row: 1, side: -1 }],
 ];
@@ -120,6 +122,22 @@ const TITLE_SOUNDS = [[C.IN + 0.45, "money-coin-spin", -23], [C.DESIGN, "impact-
 const VERDICT_SOUNDS = [[V.IN + 0.15, "whoosh-medium-hard", -19], [V.WIN + 0.06, "impact-medium-firm", -18], [V.FLIP - 0.28, "whoosh-fast-hard", -19], ...hit(V.FLIP, -13, { duck: 2 }), [V.FLIP, "foley-card-touch", -16], [V.FLIP + 0.03, "celebration-popper", -16], [V.FLIP + 0.3, "impact-heavy-firm", -15], [V.FLIP + 0.32, "notification-success-fanfare", -14], [V.FLIP + 0.4, "celebration-confetti", -25]];
 const BUTTON_SOUNDS = [[N.GO + 0.16, "whoosh-medium-hard", -18], [N.GO + 0.4, "impact-heavy-firm", -14], [N.GO + 0.4, "impact-deep-firm", -17], ...tones(N.GO + 0.42, 0.07, [1, 3, 5], -20), ...row(N.GO + 0.42, 0.07, 3, "pop-medium-in", -20), [N.PRESS, "click-mouse-firm", -12], [N.PRESS, "impact-heavy-hard", -13], [N.PRESS + 0.02, "celebration-popper", -15], [N.PRESS + 0.05, "sting-playful-short", -14], [N.PRESS + 0.1, "tone-ding-high", -18], [N.PRESS + 0.2, "celebration-confetti", -23]];
 /** Every effect: [film second, sound (SFX Kit by Wyzowl, CC0), loudness in LUFS, { len, stop, rate, duck }]. One sound per thing that moves. */
+const bump = (t, v = -14) => [[t, "impact-heavy-firm", v], [t, "foley-wood-touch", v - 2], [t + 0.02, "impact-deep-firm", v - 5]];
+const SURE1 = Q.LIFT + (Q.DROP - Q.LIFT) * 0.36, SURE2 = Q.LIFT + (Q.DROP - Q.LIFT) * 0.68;
 export const SFX = [
+  // the hook: the wheel lands, Keyboard pushes, the robot spins, Old Computer comes
+  ...hit(H.LAND, -12), [H.LAND + 0.02, "foley-wood-touch", -15], [H.LAND + 0.45, "pop-medium-bubble", -22], [J("a1", 3), "notification-success-flourish", -22, { len: 1.1 }], [H.KB, "whoosh-medium-medium", -21], [H.KB + 0.36, "impact-medium-firm", -18], ...row(H.PUSH, 0.17, 5, "keyboard-space-firm", -21, 0.5), [H.PUSH + 0.25, "foley-wood-slide", -24, { len: 0.7 }], [H.LEAN + 0.2, "foley-plastic-touch", -18], [H.PLANT, "whoosh-medium-medium", -21], [H.PLANT + 0.36, "impact-heavy-firm", -16], [H.SPIN, "mechanical-ratchet-light", -20, { len: 0.6 }], [H.SPIN + 0.05, "whoosh-fast-medium", -20], [H.SPIN + 0.55, "pop-large-bubble", -18], [J("a5", 3), "notification-success-flourish", -22, { len: 1.1 }], [H.PC, "whoosh-medium-hard", -20], [H.PC + 0.4, "impact-heavy-firm", -15], ...row(H.PC + 0.75, 0.48, 3, "mechanical-latch-light", -26),
+  // the plate: up, question one, question two, and the wheel comes after you, faster each time
+  [P.LIFT, "mechanical-slider-heavy", -19, { len: 0.7 }], [P.LIFT + 0.42, "impact-medium-soft", -17], [P.GOOD, "pop-large-in", -18], [P.YES1, "impact-medium-hard", -16], [P.YES1 + 0.02, "tone-ding-high", -19], [P.YES1 + 0.2, "foley-wood-slide", -22, { len: 0.6 }], ...bump(P.BUMP1, -14), [P.BAD - 0.02, "whoosh-medium-medium", -22], [P.BAD + 0.12, "pop-large-in", -18], [P.YES2, "impact-medium-hard", -16], [P.YES2 + 0.02, "tone-ding-high", -19], [P.YES2 + 0.3, "whoosh-slow-hard", -21], ...P.BUMP2.flatMap((t, i) => bump(t, -14 + 1.2 * i)), [P.BUMP2[2] + 0.18, "notification-failure-wobble", -23, { len: 0.8 }], [P.CARD, "pop-large-in", -17], [P.CARD + 0.05, "tone-ding-mid", -20], [P.OUT, "whoosh-medium-hard", -20],
+  // the parcel: hearts, then the belt stops and runs backwards
+  ...row(U.IN + 0.5, 0.42, 4, "pop-small-bubble", -23), [U.NICE, "notification-success-sparkle", -21, { len: 0.9 }], [U.STOP, "mechanical-latch-heavy", -14], [U.STOP + 0.01, "impact-medium-firm", -17], [U.BACK, "mechanical-slider-heavy", -18, { len: 1.4 }], [U.BACK + 0.1, "notification-failure-deflate", -21, { len: 1.2 }], [U.OUT, "whoosh-medium-hard", -20],
+  // are you sure? A bang, and then nothing for half a second
+  ...bump(SURE1, -16), ...bump(SURE2, -15), [Q.DROP, "whoosh-fast-hard", -18], [Q.DROP + 0.17, "impact-heavy-hard", -13], [Q.DROP + 0.18, "mechanical-lock-heavy", -17], ...hit(Q.BANG, -11, { duck: 1 }), [Q.BANG + 0.01, "foley-wood-touch", -13],
+  // the chairs
+  ...[B.FIRST, B.MORE].flatMap((t) => [[t - 0.06, "mechanical-slider-light", -20, { len: 0.4 }], [t + 0.28, "impact-medium-firm", -16]]), [B.ALL + 0.05, "whoosh-slow-hard", -19], ...row(B.ALL + 0.2, 0.075, 7, "pop-medium-in", -23, 0.4), [B.CARD, "pop-large-in", -17], [B.CARD + 0.05, "tone-ding-mid", -20], [B.OUT, "whoosh-medium-hard", -20],
+  // both sides, and the table
+  [S.OFF, "click-snap-firm", -17], [S.OFF + 0.24, "whoosh-medium-medium", -20], [S.OFF + 0.72, "impact-medium-soft", -18], [S.NEW, "impact-medium-hard", -16], [S.NEW + 0.05, "notification-success-ding-ding", -21, { len: 0.9 }], [S.HOP + 0.36, "pop-large-in", -20], ...[S.FOR, S.AGAINST].flatMap((t) => [[t - 0.3, "whoosh-medium-medium", -21], ...hit(t, -14), [t + 0.02, "mechanical-latch-heavy", -19]]), [S.PULL, "foley-fabric-slide", -18, { len: 0.6 }], [S.PULL + 0.45, "foley-fabric-slide", -18, { len: 0.6 }], ...row(S.YOU + 0.2, 0.17, 5, "pop-small-in", -24), [S.YOU + 0.4, "foley-wood-slide", -20, { len: 0.6 }], [S.TIP, "whoosh-slow-medium", -19], ...bump(S.FLAT, -13), [S.CUP, "foley-glass-touch", -14], [S.CUP + 0.12, "sting-warm-short", -19], ...[0, 0.42, 0.84].flatMap((d) => [[S.JUMP + d, "pop-medium-bubble", -21], [S.JUMP + d + 0.4, "impact-medium-soft", -18], [S.JUMP + d + 0.42, "foley-glass-touch", -17]]),
+  // the town: the light goes down, one goes on
+  [W.DARK, "mechanical-switch-heavy", -18], [W.IN, "whoosh-slow-soft", -19], [W.LIT, "click-toggle-on-firm", -13], [W.LIT + 0.05, "tone-ding-low", -19], [W.LIT + 0.3, "whoosh-slow-medium", -22],
   ...DOOR_SOUNDS, ...TITLE_SOUNDS, ...VERDICT_SOUNDS, ...BUTTON_SOUNDS,
 ];
