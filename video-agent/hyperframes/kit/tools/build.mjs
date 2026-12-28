@@ -117,6 +117,7 @@ writeFileSync(root + "compositions/hud.html", `<!-- built by tools/build.mjs fro
     <style>
       #hud { position: absolute; inset: 0; font-family: "Gantari", sans-serif; font-weight: 900; color: var(--ink); ${Object.entries(INK[inks[0][1]]).map(([k, v]) => `${k}: ${v};`).join(" ")} }
       #hud .fog { position: absolute; left: 0; right: 0; top: 1096px; bottom: 0; background-color: ${SCRIPT.dusk ? shade(SCRIPT.dusk(0)) : C.cream}; -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0.5) 80px, #000 170px); mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0.5) 80px, #000 170px); }
+      #hud .veil { position: absolute; left: 0; top: 0; width: 1080px; height: 620px; opacity: 0; background: linear-gradient(to bottom, ${C.cream} 0, ${C.cream} 480px, rgba(247, 232, 213, 0) 620px); }
       #hud .head, #hud .in { position: absolute; left: 0; top: 0; width: 1080px; height: 560px; }
       #hud .one { ${EDGE || (SCRIPT.dusk ? "text-shadow: 0 0 26px var(--halo), 0 0 8px var(--halo); " : "")}position: absolute; left: 0; width: 1080px; text-align: center; line-height: 0.72; letter-spacing: -0.022em; white-space: nowrap; -webkit-text-stroke: 3.4px var(--ink); paint-order: stroke fill; }
       #hud .two { position: absolute; left: 0; top: 362px; width: 1080px; text-align: center; opacity: 0; }
@@ -133,7 +134,7 @@ writeFileSync(root + "compositions/hud.html", `<!-- built by tools/build.mjs fro
       #hud .cloth { padding: 0 22px 0 11px; font: 700 21px/36px "JetBrains Mono", monospace; background: var(--ink); color: var(--paper); clip-path: polygon(0 0, 100% 0, calc(100% - 11px) 50%, 100% 100%, 0 100%); } #hud .left .cloth { padding: 0 11px 0 22px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 11px 50%); }
       #hud .box { padding: 0 10px; font-size: 22px; line-height: 30px; border: 3px solid var(--ink); border-radius: 4px; background: var(--space); }
     </style>
-    <div class="fog" id="fog"></div>
+    <div class="fog" id="fog"></div>${SCRIPT.VEIL ? '<div class="veil" id="veil"></div>' : ""}
 ${hud.join("\n")}
     <div class="bar" id="bar">
       <div class="rail"></div><div class="fill" id="fill"></div><div class="ticks">${ticks}</div>
@@ -171,6 +172,8 @@ ${night.length ? `        // the haze goes dark with the room
         [${night.join(", ")}].forEach(function (k, i, a) { if (i) tl.to(id + "fog", { backgroundColor: k[1], duration: k[0] - a[i - 1][0], ease: "none" }, a[i - 1][0]); });
 ` : ""}${inks.length > 1 ? `        // black ink by day, light ink at night
         var INK = ${JSON.stringify(INK)}; [${inks.slice(1).map(([t, v]) => `[${f(t)}, ${v}]`).join(", ")}].forEach(function (k) { tl.set("#hud", INK[k[1]], k[0]); });
+` : ""}${SCRIPT.VEIL ? `        // a veil of sand behind the headline (VEIL in src/script.js)
+        [${SCRIPT.VEIL().map(([a, b]) => `[${f(a)}, ${f(b)}]`).join(", ")}].forEach(function (v) { tl.fromTo(id + "veil", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none", immediateRender: false }, v[0]).to(id + "veil", { opacity: 0, duration: 0.25, ease: "none" }, v[1] - 0.25); });
 ` : ""}        // the doors of the intro cover everything
         tl.to([id + "fog", id + "bar"], { opacity: 0, duration: 0.1, ease: "none" }, ${f(doors[0])}).to([id + "fog", id + "bar"], { opacity: 1, duration: 0.2, ease: "none" }, ${f(doors[1])});
         window.__timelines = window.__timelines || {};

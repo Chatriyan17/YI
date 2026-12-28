@@ -99,6 +99,11 @@ have these, each with a line in the file that says where its origin is. Copy the
 | 4.3 | `props.js` | `bulb`, `foot`, `stem`, `lamp` (an idea in three parts that lights up), `halo`, `pool` and `pendant` (warm light), `theatre`, `paddle` (a red X that turns into a tick), `fridge` with `list12`, `thing` (twelve groceries), `cart` with a counter, `shelf` without an end, `labels`, `refill`, `table15`, `corner` |
 | 4.4 | `props.js`, `telugu.js` | A museum at night: `hall` (columns, a carpet), `glassCase`, `stand` with `plate` and ropes, `spot`, `cone`, `pool` and `specks` (light with dust in it), `guard` (Old Computer with a cap and keys), `shop`, `trolley`, `cloth`, `chest` (drawers that open, empty), the reel on a phone, `step`; the Telugu line as print (`printTelugu`) or as solid signs (`telugu3`) |
 | 5.1 | `props.js`, `e-top.js` | `step` (a stair with its name, rises out of the floor), `bill` (folds like a fan, a line of light reads it), `baton`, `robot`, `chat`, `stopwatch`, `screw`, `weight`, `calendar` (rings), `balance`, `phone` with three pieces, `cup` |
+| 5.2 | `python.js`, `props.js` | `python` (a snake as long as you like that crawls along any path), `little` (a worm that straightens up and becomes `</>`), `bigScreen` with `deck` (eight slides on a screen as tall as a house), `seat` and `mate` (a colleague with a laptop), `lamp` (a globe with a number that lights up), `lectern`, `block` with `PILE` (a mountain of work), `stone` (slabs that fall like dominoes), `sheet8` (an outline of eight lines) with `words`, `lens`, `armchair`, `blueprint` on a `table`, `tick` (drawn by hand), `crane`, `storey` and `roof` (a house that is built), `shop` (sliding doors), `trolley` |
+| 5.3 | `props.js`, `roll.js` | `onions` and `onion` (forty that roll, pour and pile up), `frontDoor` (as tall as the stage), `trolley` (wire, wheels, a squeak), `milk`, `flour`, `bread`, `carrots`, `why` with `string` (a label that says the reason), `openFridge`, `job` (three keys), `bigMilk` (a window, a level, a bell), `list` (lines lift off), `flourShelf`, `till` (as big as a shed), `hatch`, `askWindow` (ARE YOU SURE?), `page` (a calendar page that turns), `pot`, `apron`, `brain`, `veiled` (a tower under a cloth), `post`, `dolly` |
+| 6.1 | `props.js`, `d-towers.js`, `e-doors.js` | `tower` (four rooms; its whole front falls over) with `nameplank` across three of them, `brain`, `cloth` (over a head), `question` (a ball that changes its print), the things in the twelve rooms, `lift` (a tray on ropes), `popcorn`, `solidBubble`, `doorTower` (four names, four doors, light or dark behind them); `mist` (what stands still turns pale while the camera travels, only the ones on the move stay clear) |
+| 6.2 | `props.js`, `d-cut.js` | `piece` and `answer` (heavy printed blocks, pieces of a sentence), `machine` (a typing machine as big as a house, the paper comes out at the front), `paper` (an endless sheet), a blade over a belt that cuts words, `pillar`, `mist`, `cloth`, `steam`, `hourglass`, `stopwatch`, `tape`, `counter`, `battery` (clear, with a level that sloshes), `curtain`, `street` (an answer that rolls up), `dial`, `postcard`, `whiteboard` |
+| 6.3 | `props.js` | `okButton` (round to square, as real geometry), `drawing`, `plate`, `board` (a whiteboard on wheels), `sponge`, `smear`, `curtain`, `chat` (a long paper with a torn end), `heap`, `lens`, `drawer` (as long as a corridor), `dust`, `windowPane`, `lamp` (a warning light), `summary`, `desk`, `bell` |
 
 ## Rules
 
@@ -117,7 +122,8 @@ have these, each with a line in the file that says where its origin is. Copy the
 - **Two things in the same place** cut into each other: stagger them by 0.7 in z.
 - **A label under the headline** disappears. Keep things below the "top" of the table.
 - **A headline on something black** can't be read. Move the camera back until the black thing is under it. Where that isn't possible, `export const EDGE = true;`
-  in `src/script.js` gives the first line a sand-coloured edge (4.2; not for a film with `dusk`).
+  in `src/script.js` gives the first line a sand-coloured edge (4.2; not for a film with `dusk`). A set taller than the space below the headline (6.1: three towers):
+  `export const VEIL = () => [[from, to], …]` lays a veil of sand between the set and the headline for those seconds.
 - **Something that rides on a moving thing** (a word on a falling plate, a character on a cart) must be placed after that thing in `update(T)`, or it stands where
   the thing was one picture ago. Only `deliver`'s comparison finds this (6.3).
 - **Things that fall in from above** cross the headline. Let them come out from behind its black bar, like the cup does now (`y-verdict.js`), or from the side.
@@ -138,5 +144,6 @@ One recording per character in `assets/voice/`, named like the keys in `WHO` (`m
 `python3 tools/align.py`, `node tools/voices.mjs --dry`, `node tools/voices.mjs`, and `node tools/deliver.mjs <slug> --fresh`. Pictures, captions and sounds
 follow the voices. A word the tool doesn't know gets its sounds in `PHONES` in `tools/align.py`. Rounds 1.3 to 3.3 were made
 before the last fixes: copy `src/c-titles.js` from here into the round first (a shorter empty moment after the host's name) and `src/t-travel.js` (not in 3.1), add
-`travel()` as the last entry of `src/scenes.js` (you somersault where the floor stood empty). Rounds 4.1 to 5.1 have both. Look at every change of set, and run
-`look flash` on the new timing: 2.4, 3.1, 4.2 and 4.4 are close to the limit (23.5 to 24.3% of 25%).
+`travel()` as the last entry of `src/scenes.js` (you somersault where the floor stood empty). Rounds 4.1 to 6.3 have both. Look at every change of set, and run
+`look flash` on the new timing: 2.4, 3.1, 4.2, 4.4, 5.3 and 6.3 are
+close to the limit (22 to 24.3% of 25%). In 6.2 the five seconds of the race are the `gap` of line `w1` in `src/script.js`: five true seconds, whatever the voices do.
