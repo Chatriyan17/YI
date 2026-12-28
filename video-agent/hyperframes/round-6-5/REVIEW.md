@@ -30,3 +30,8 @@ estimated, with captions and effects only. The lines are the script's, word for 
 
 - In the finished film the pin had lost its shadow after its flight behind the board (second 11). `drop()` hides an actor's shadow before it lands and
   `hop()` doesn't bring it back: call `show()` after them. Fixed, and that part drawn again.
+
+## Tests on both finished files
+
+All passed: size, 2083 of 2083 frames, sound length, loudness -14.4 LUFS, peak -1.5 dB, pictures the same as the project. Flashing: worst patch 24.8% of
+the 25% allowed, second 57.5, so it passes with little room. Don't add anything bright there. The last second says SUBSCRIBED in one and FOLLOWING in the other.
