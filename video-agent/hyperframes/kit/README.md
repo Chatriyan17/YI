@@ -118,6 +118,9 @@ have these, each with a line in the file that says where its origin is. Copy the
 - **A label under the headline** disappears. Keep things below the "top" of the table.
 - **A headline on something black** can't be read. Move the camera back until the black thing is under it. Where that isn't possible, `export const EDGE = true;`
   in `src/script.js` gives the first line a sand-coloured edge (4.2; not for a film with `dusk`).
+- **Something that rides on a moving thing** (a word on a falling plate, a character on a cart) must be placed after that thing in `update(T)`, or it stands where
+  the thing was one picture ago. Only `deliver`'s comparison finds this (6.3).
+- **Things that fall in from above** cross the headline. Let them come out from behind its black bar, like the cup does now (`y-verdict.js`), or from the side.
 - **Running past a shelf** flickers with many narrow boxes, not with a few wide ones. A magnifier that stops at every thing flickers, one that glides doesn't.
   Small letters flicker under a camera shake: keep it under 0.15 there (4.3).
 - **Swiggy's mark from the side** closes the notch of its S: let it look at the lens. **Logos in the dark** turn grey: `relit(logo, 2)` from `logos.js` (4.3).
