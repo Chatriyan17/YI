@@ -1,5 +1,5 @@
 // The big things of this round. Each says in one line where its origin is and how to use it.
-import { THREE, PAL, E, seg, mix, clamp, mat, mesh, group, rbox, burst, shock, text3, decal, print, rr, card, em, cap } from "./lib.js";
+import { THREE, PAL, E, seg, mix, clamp, mat, mesh, group, rbox, burst, shock, text3, decal, print, rr, card, em, cap, blob } from "./lib.js";
 
 const at = (x, y, z = 0) => ({ x, y, z });
 export const WATER = "#CFC9E6"; // one calm, pale colour for everything wet
@@ -121,3 +121,22 @@ export function tapVideo(i, w = 1.5) { const h = w * 0.64; return card(w, h, 0.0
 export function packet() { const w = 1.7, h = 2.3, g = group(mesh(rbox(w, h, 0.1, 0.09, 3), mat.black()), mesh(rbox(w - 0.09, h - 0.09, 0.12, 0.07, 3), mat.flat("#FFFFFF"))), f = decal(w - 0.12, h - 0.12, (x, a, b) => { rr(x, 0, 0, a, 0.52, 0.06); x.fillStyle = PAL.black; x.fill(); print(x, "WASHER", a / 2, 0.36, 0.2, { set: "head" }); print(x, "PART NUMBER", a / 2, 0.86, 0.115, { color: PAL.black }); print(x, "1/2", a / 2, 1.88, Math.min(0.72, ((a - 0.24) * cap("head")) / em("1/2", "head")), { set: "head", color: PAL.black }); }, { ppu: 300 }); f.position.z = 0.068; f.renderOrder = 1; const hole = mesh(new THREE.TorusGeometry(0.1, 0.035, 8, 24), mat.black(), at(0, h / 2 + 0.1, 0)); g.add(f, hole); return g; }
 /** an open door to stand in the way: 2.5 wide, 3.6 high, the leaf swings to the back. Origin on the floor in the middle of the opening */
 export function openDoor() { const m = mat.white(), g = group(mesh(rbox(0.3, 3.7, 0.5, 0.08, 3), m, at(-1.35, 1.85, 0)), mesh(rbox(0.3, 3.7, 0.5, 0.08, 3), m, at(1.35, 1.85, 0)), mesh(rbox(3.0, 0.3, 0.5, 0.08, 3), m, at(0, 3.7, 0))); return g; }
+/** a small scooter to stand on, it drives to the right (+x). Deck 0.53 high, 3 long, the handlebar ends at 1.5. The robot stands in the middle at k 0.85. Origin on the road */
+export const DECK = 0.53;
+export function scooter() {
+  const k = mat.black(), l = mat.lav(), w = mat.white(), wheel = (x) => { const q = group(mesh(new THREE.TorusGeometry(0.29, 0.12, 14, 36), k), mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.16, 24).rotateX(Math.PI / 2), w)); q.position.set(x, 0.41, 0); return q; };
+  const front = group(mesh(rbox(0.2, 1.15, 0.8, 0.09, 4), l, at(0, 0.62, 0)), mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.4, 14), k, at(0, 1.2, 0)), mesh(new THREE.CapsuleGeometry(0.075, 1.15, 4, 14).rotateX(Math.PI / 2), k, at(0, 1.38, 0)), mesh(new THREE.SphereGeometry(0.16, 20, 14), w, at(0.13, 0.95, 0))); front.position.set(1.18, 0.2, 0); front.rotation.z = 0.12;
+  const g = group(mesh(rbox(2.4, 0.16, 0.78, 0.07, 4), l, at(0.02, DECK - 0.08, 0)), mesh(rbox(0.75, 0.14, 0.5, 0.06, 3), k, at(-1.35, 0.86, 0)), front), wheels = [wheel(-1.35), wheel(1.45)]; g.add(...wheels); g.userData = { front, wheels, bar: 1.55 }; return g;
+}
+/** the traffic jam: `lanes` = [[z, first x, how many, nudge], …], soft toy cars bumper to bumper, all heading to the right (+x). Each 3.4 long, one every 3.95, roof at CAR.top.
+ *  run(T, { sink, hum }) lets them idle on the spot, each in its own time; sink moves them all down. roof(lane, i) = where to land on one. Origin on the road */
+export const CAR = { l: 3.4, step: 3.95, top: 1.62 };
+export function jam(lanes) {
+  const cars = lanes.flatMap(([z, x0, n, nudge = 0], q) => Array.from({ length: n }, (_, i) => ({ x: x0 + nudge + i * CAR.step, z, f: 6 + ((i * 7 + q * 5) % 5), a: i * 1.7 + q, c: (i * 3 + q * 2) % 5 }))), g = new THREE.Group(), o = new THREE.Object3D();
+  const paint = ["#F3EFF2", "#A083C2", "#D9CDDA", "#7D6A93", "#A5443D"].map((c) => new THREE.Color(c)), part = (geo, m, spots, tinted) => { const im = new THREE.InstancedMesh(geo, m, cars.length * spots.length); im.frustumCulled = false; im.userData.spots = spots; if (tinted) cars.forEach((c, i) => spots.forEach((_, j) => im.setColorAt(i * spots.length + j, paint[c.c]))); g.add(im); return im; };
+  const W4 = [-1, 1].flatMap((a) => [-1, 1].map((b) => [a * 1.02, 0.34, b * 0.72])), body = [part(rbox(CAR.l, 0.72, 1.6, 0.24, 5), mat.solid("#FFFFFF", { roughness: 0.55 }), [[0, 0.68, 0]], 1), part(rbox(1.95, 0.75, 1.36, 0.26, 5), mat.solid("#FFFFFF", { roughness: 0.55 }), [[-0.16, 1.24, 0]], 1), part(rbox(1.62, 0.42, 1.4, 0.13, 4), mat.solid("#3A3140", { roughness: 0.4 }), [[-0.16, 1.24, 0]]), part(rbox(1.99, 0.42, 1.08, 0.13, 4), mat.solid("#3A3140", { roughness: 0.4 }), [[-0.16, 1.24, 0]]), part(rbox(0.12, 0.2, 0.3, 0.05, 2), mat.solid("#FFF6E2"), [[1.68, 0.76, 0.5], [1.68, 0.76, -0.5]]), part(rbox(0.12, 0.18, 0.3, 0.05, 2), mat.solid("#8E3B35"), [[-1.68, 0.78, 0.5], [-1.68, 0.78, -0.5]])], wheels = [part(new THREE.CylinderGeometry(0.34, 0.34, 0.28, 26).rotateX(Math.PI / 2), mat.solid("#1D191E"), W4), part(new THREE.CylinderGeometry(0.16, 0.16, 0.31, 18).rotateX(Math.PI / 2), mat.solid("#F3EFF2"), W4)];
+  const shade = cars.map((c) => { const s = blob(4.1, 2.3, 0.36); s.position.set(c.x, 0.012, c.z); g.add(s); return s; });
+  g.userData = { cars, roof: (x, z) => [x - 0.16, CAR.top, z], run(T, { sink = 0, hum = 1, hit = () => 0 } = {}) {
+    [...body, ...wheels].forEach((im) => { const wh = wheels.includes(im), s = im.userData.spots; cars.forEach((c, i) => { const up = wh ? 0 : 0.028 * hum * Math.sin(T * c.f + c.a) - hit(c, T); s.forEach((p, j) => { o.position.set(c.x + p[0], p[1] + up - sink, c.z + p[2]); o.updateMatrix(); im.setMatrixAt(i * s.length + j, o.matrix); }); }); im.instanceMatrix.needsUpdate = true; }); shade.forEach((s) => { s.visible = sink < 0.3; });
+  } }; g.userData.run(0); return g;
+}
