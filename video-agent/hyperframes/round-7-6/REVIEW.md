@@ -23,8 +23,8 @@ estimated, with captions and effects only, no music. The lines are the script's,
 
 ## Found by the last test
 
-- The first render failed the picture comparison at 0:17: a key that starts to grow lay level with the floor of the case, so its icon flickered for one
-  picture. Keys start a hair higher now.
+- The first two renders failed the picture comparison at 0:17: the icon of a growing key popped in at full strength within a single picture, level with
+  the floor of the case. Keys start a hair higher now, and their icons fade in as they rise.
 
 ## The kit
 

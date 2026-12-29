@@ -12,7 +12,7 @@ export function keys(scene, { cam }) {
     update(T) {
       const R = theRoom(), { clock: c, kb, you, u } = R; R.clear();
       const open = seg(T, BACK - 0.15, BACK + 0.75, E.io2); u.unroll(E.back(1.1)(open)); R.shade.visible = open > 0.6; R.shade.material.opacity = 0.4 * seg(open, 0.6, 1);
-      if (T > BACK + 0.75) R.sleep(T); ORDER.forEach((k, n) => u.grow(k, E.back(1.5)(seg(T, BACK + 0.05 + 0.06 * n, BACK + 0.4 + 0.06 * n)))); R.names(7, seg(T, BACK - 0.2, BACK + 0.1));
+      if (T > BACK + 0.75) R.sleep(T); ORDER.forEach((k, n) => u.grow(k, E.back(1.5)(seg(T, BACK + 0.05 + 0.06 * n, BACK + 0.4 + 0.06 * n)))); R.names(7, seg(T, BACK - 0.2, BACK + 0.1)); ORDER.forEach((k, n) => { if (k !== 7) R.names(k, seg(T, BACK + 0.07 + 0.06 * n, BACK + 0.32 + 0.06 * n)); }); // the icons come up softly with their keys
       // "twelve keys": they bow one after the other, without a sound; and with Keyboard they play along
       for (let i = 0; i < 12; i += 1) u.press(i, Math.max(0.55 * tap(T, WAVE + 0.05 * i, 0.1), T > HUG && i < 6 ? 0.6 * Math.max(0, Math.sin((T - HUG) * 11 - i * 1.2)) * (1 - seg(T, END - 0.25, END)) : 0));
       const s = R.on(7), wave = jolt(T, WAVE + 0.36, 0.35); c.show(true); c.at(s[0], s[1] + wave, s[2], 0); R.ground(c, s[1]); c.u.talk(T); c.o.rotation.set(0, -0.12 + 0.05 * Math.sin(T * 1.6), 0.035 * Math.sin(T * 2.4) - 0.1 * seg(T, KB, KB + 0.4)); c.u.sink(0.12); c.u.hammer(0.3 * Math.sin(T * 2));
