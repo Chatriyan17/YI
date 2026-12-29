@@ -187,4 +187,4 @@ before the last fixes: copy `src/c-titles.js` from here into the round first (a 
 `travel()` as the last entry of `src/scenes.js` (you somersault where the floor stood empty). Rounds 4.1 to 7.8 are up to date (6.6 and 7.2 to 7.8 need no somersault). Copy `tools/build.mjs` into
 every round up to 7.5: in the older one a flag's pole can run through the flag below it (1.3, 3.3, 4.1, 4.2, 5.3), and it doesn't name flags that lie on each other (3.3, 5.2). Look at every change of set, and run
 `look flash` on the new timing: 2.4, 3.1, 4.2, 4.4, 5.3, 6.1, 6.3, 6.5 and all of 7.1 to
-7.6 are close to the limit (22 to 24.8% of 25%; the closest are 6.5 at 0:57 and 7.6 in its first second). In 6.2 the five seconds of the race are the `gap` of line `w1` in `src/script.js`: five true seconds, whatever the voices do.
+7.8 are close to the limit (22 to 24.8% of 25%; the closest are 6.5 at 0:57, 7.6 in its first second and 7.8 at 0:39, on the way to the press's letters). In 6.2 the five seconds of the race are the `gap` of line `w1` in `src/script.js`: five true seconds, whatever the voices do.
