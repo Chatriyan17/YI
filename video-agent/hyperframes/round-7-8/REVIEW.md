@@ -27,10 +27,15 @@ estimated, with captions and effects only. The lines are the script's, word for 
 
 ## Measured on the finished files
 
-@@
+- 2,277 of 2,277 frames each. `deliver`: ALL TESTS PASSED, both files are the same as the project.
+- Flashing: worst patch 23.7% (limit 25%, in the second from 39.67), red 0.0%.
+- Sound: -14.3 LUFS, true peak -1.7 dBTP. Measured, not listened to by a person.
+- `hyperframes check`: no errors. Run before the last small changes (a headline that stays longer, a shorter swing to the coins).
 
 ## Good to know
 
 - Two moments failed the flash test at first: the way into the lead letters (spokes sweeping past the left edge) and the wall of numbers. They pass
   because the camera leaves the engine early and slowly, the wall moves back without a turn of the camera, and its numbers fade. Keep that, and
   test again when the voices change the timing.
+- When the picture test names the same spot again after a redraw, look for two surfaces at the same height. Here the coins' core lay flat on the
+  counter and flickered gold for a few frames before the first coin landed.
