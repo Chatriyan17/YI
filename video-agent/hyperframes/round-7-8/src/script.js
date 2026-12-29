@@ -106,6 +106,8 @@ export const HEADS = () => [
 ];
 /** a veil of sand behind the headline while the wooden frame of the press stands there */
 export const VEIL = () => [[O.TYPE - 0.05, O.WIDE + 0.12]];
+/** the last picture is quiet: a little evening, so the light under the flap can be seen */
+export const NIGHT = "#B79CB4", DIM = [0.3, 0.25, 0.3], dusk = (T) => 0.8 * Math.min(1, Math.max(0, (T - Z.UP) / 0.9)) * (1 - Math.min(1, Math.max(0, (T - N.GO + 0.1) / 0.4)));
 /** STANDARD: when the doors of the intro are shut, nothing lies over them */
 export const DOORS = () => [I.SLAM - 0.14, I.OPEN + 0.12];
 /** flags on the progress line: [word, the moment it stands on, planted at, { row: 0 high, 1 low; open: 1 = an outlined question; side: -1 = hangs to the left; becomes: [when, word] }] */
