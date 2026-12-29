@@ -30,7 +30,7 @@ export function wedding(scene, { cam }) {
       const first = T < M.IN + 0.45, second = T > W.IN - 0.35 && T < W.END + 0.5; root.visible = first || second; if (!root.visible) return;
       const w = party(T), p = drive(w), back = T > W.BACK, late = T > W.END - 0.5 ? seg(T, W.END - 0.5, W.END - 0.1, E.in2) : 0, come = first ? seg(T, S.DIVE + 0.42, S.DIVE + 0.75, E.out3) : seg(T, W.IN + 0.5, W.IN + 0.85, E.out3); // the houses sink when the robot is back on the bridge
       const kk = Math.max(0.001, come * (1 - late)), cz = first ? Z0 - 18 : late ? Z0 - 24 : Z0; set.scale.setScalar(kk); set.position.set(X0 * (1 - kk), 0, cz * (1 - kk)); // the street grows out of the floor and shrinks back into it: nothing flies past the lens bank.visible = true;
-      wash.userData.wind(T, 1 + 2.6 * Math.exp(-((p - 0.45) ** 2) * 90)); clock.position.set(X0, 3.95, Z0 - 3.15); clock.scale.setScalar(0.72);
+      wash.visible = p < 0.85; wash.userData.wind(T, 1 + 2.6 * Math.exp(-((p - 0.45) ** 2) * 90)); clock.position.set(X0, 3.95, Z0 - 3.15); clock.scale.setScalar(0.72);
       const party0 = seg(w, R.GO + 1.6, R.GO + 1.95, E.back(1.2)); [arch, ash, clock, ctrl, bride, cs, bs, kb, ks, desk, guests, ...cones].forEach((o) => { o.visible = party0 > 0.01; }); arch.scale.setScalar(0.94 * Math.max(0.001, party0)); // the party pops up as soon as you have driven past its place
       clock.scale.setScalar(0.72 * Math.max(0.001, party0)); clock.position.y = 2.95 * party0; // it hangs from the top of the arch
       const min = w < R.STOP ? mix(17, 59, seg(w, R.GO, R.STOP)) : w < X.CLOCK ? 59 : 60, tick = w > X.CLOCK ? Math.exp(-6 * (w - X.CLOCK)) * Math.sin(26 * (w - X.CLOCK)) : 0; clock.userData.time(min); clock.rotation.z = 0.12 * tick + 0.015 * Math.sin(w * 2);

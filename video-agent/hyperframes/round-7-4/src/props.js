@@ -1,7 +1,8 @@
 // The things of this round. Each says in one line where its origin is and how to use it. The cow has her own file (cow.js), the city too (city.js).
 import { THREE, PAL, E, seg, mix, clamp, hash, rng, mat, mesh, group, rbox, extrude, roundRect, text3, decal, print, rr, em, cap, blob } from "./lib.js";
-import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { loud } from "./voice.js";
+/** several geometries as one. (three.js has its own for this, but the finished film's build only carries the core of three.js) */
+const mergeGeometries = (list) => { const pos = [], nor = [], idx = [], g = new THREE.BufferGeometry(); list.forEach((q) => { const at0 = pos.length / 3; pos.push(...q.attributes.position.array); nor.push(...q.attributes.normal.array); idx.push(...Array.from(q.index.array, (i) => i + at0)); }); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3)); g.setIndex(idx); return g; };
 
 const at = (x, y, z = 0) => ({ x, y, z });
 // ------------------------------------------------------------------ from round 7.3, the same code in both films: the ring, the scooter, the jam

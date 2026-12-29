@@ -23,7 +23,7 @@ export const cityEye = eye([
 ]);
 export const lateEye = eye([
   [M.IN + 0.45, { look: L(LESSON, 0, 1.9), d: 29, yaw: -0.12, pitch: 0.2 }, E.io4], [M.SEE, { look: L(LESSON, 0, 1.9), d: 27.5, yaw: 0, pitch: 0.14 }, E.sine], [M.OUT, { look: L(LESSON, 0, 1.9), d: 27.5, yaw: 0.06, pitch: 0.15 }, E.sine],
-  [W.IN + 0.5, { look: L(WED, -0.2, 2.7), d: 32, yaw: -0.05, pitch: 0.12 }, E.io4], [W.CLICK, { look: L(WED, -0.3, 2.55), d: 26.5, yaw: 0.05, pitch: 0.11 }, E.sine], [W.BACK, { look: L(WED, -0.3, 2.55), d: 26, yaw: 0.05, pitch: 0.11 }, E.sine], [W.BACK + 0.35, RIDE(R.STOP), E.io2], ...between(W.BACK + 0.4, W.END - 0.05).map((t) => [t, RIDE(party(t)), E.lin]), // the camera drives back as well, the same way
+  [W.IN + 0.5, { look: L(WED, -0.2, 2.7), d: 32, yaw: -0.05, pitch: 0.12 }, E.io4], [W.CLICK, { look: L(WED, -0.3, 2.5), d: 29, yaw: 0.05, pitch: 0.11 }, E.sine], [W.BACK, { look: L(WED, -0.3, 2.5), d: 28.5, yaw: 0.05, pitch: 0.11 }, E.sine], [W.BACK + 0.35, RIDE(R.STOP), E.io2], ...between(W.BACK + 0.4, W.END - 0.05).map((t) => [t, RIDE(party(t)), E.lin]), // the camera drives back as well, the same way
   [W.END + 0.2, RIDE(R.GO), E.lin], [W.END + 0.85, { look: L(J0, 3.9, 4.0, 0.4), d: 43, yaw: -0.85, pitch: 0.13 }, E.io2], [G.OUT, { look: L(J0, 3.9, 4.0, 0.4), d: 41.5, yaw: -0.82, pitch: 0.13 }, E.sine],
   [Z.IN + 0.5, { look: L(HAT, -0.2, 3.25), d: 47, yaw: 0.12, pitch: 0.1 }, E.io3], [N.GO - 0.02, { look: L(HAT, -0.2, 3.25), d: 45, yaw: -0.05, pitch: 0.12 }, E.sine],
 ], { shakes: [[W.CLICK, 0.5]] });
