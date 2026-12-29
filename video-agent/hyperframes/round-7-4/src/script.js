@@ -70,7 +70,7 @@ export const CUE = {
   ride: { GO: J("s1", 10, 0.2), ARCH: J("h1", 0, -0.05), STOP: J("h1", 1, 0.08) },
   ten: { CLOCK: J("win", 0, 0.05), FIVE: J("win", 0, 0.45), RIGHT: J("win", 2, 0.05), FALL: J("win", 3, 0.12), RING: J("win", 3, 0.5) },
   verdict: { IN: J("win", 4, -0.45), WIN: J("win", 4, 0.02), FLIP: J("win", 6, 0.45), OUT: J("les", 0, -0.35) }, // STANDARD: FLIP lands just after "wins"
-  lesson: { IN: J("les", 0, -0.4), LIFT: J("les", 2, -0.05), SEE: J("les", 8), DOWN: J("les", -1, 0.55), OUT: J("v1", 0, -0.45) },
+  lesson: { IN: J("les", 0, -0.4), LIFT: J("les", 2, -0.05), SEE: J("les", 8), DOWN: J("les", -1, 0.32), OUT: J("v1", 0, -0.45) },
   vow: { IN: J("v1", 0, -0.45), LEAN: J("v1", 1), RING: J("v1", -1, 0.02), CLICK: J("v1", -1, 0.45), BACK: J("v2", 1, 0.05), END: J("r1", 0, -0.35) },
   again: { ARMS: J("r1", 0, 0.02), OUT: J("next", 0, -0.35) },
   hat: { IN: J("next", 0, -0.35), EARS: J("next", 2, 0.05), UP: J("next", 3, 0.05), LOOK: J("next", 6) },
