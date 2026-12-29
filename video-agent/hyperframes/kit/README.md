@@ -78,7 +78,8 @@ The floor is about 2.3 below `look`. The captions cover everything lower than 3.
 - **Whole scenes:** `t-travel.js` (you somersault over the empty floor between two sets, by itself), `b-doors.js` (AI VS AI), `c-titles.js` (the host, Design for AI, UXplained), `y-verdict.js` (the scoreboard; `won: []` is a draw,
   `apart` and `away` give big characters more room, the cue `ALL` makes both sides jump again), `z-button.js` (SUBSCRIBE or FOLLOW).
 - **Never an empty stage, without the somersault:** let the sets stand only 15 apart and sink while the camera leaves (`OUT + 0.08` to `OUT + 0.38`), so the next one is in the
-  picture before the old one is gone. Copy `c-titles.js` and `y-verdict.js` from 6.6 for it, put the titles at x = 69 and `button` 14 after your last set, then run `look flash`.
+  picture before the old one is gone. In `scenes.js`: `titlesAt({ x: 69, close: true })` instead of `titles`, `close: true` for `verdict`, no `travel()`, and `button` 14 after your
+  last set. Then run `look flash`.
 - **A light that goes down:** export `dusk(T)` (0 to 1) and `NIGHT` (a colour) from `src/script.js`: the space and the haze behind the progress line
   follow by themselves. One scene alone can do it too, with `scene.userData.dusk(q)` in its update; `scene.userData.grid.visible = false` hides the lines
   on the floor there. If `NIGHT` is really dark (4.4: `#43363F`), headline and progress line turn light by themselves. Black things vanish in it, so give
