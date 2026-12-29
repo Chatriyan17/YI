@@ -102,9 +102,11 @@ and YouTube by name, Keyboard as a generic character. Two guardrails keep that s
 | 7.4 | understanding the system | one way through a jam: "five minutes" or 43, the clock says 43 | Old AI | 13–12 |
 | 7.5 | execution | three tricks: 2 by the new team, 1 by the old one | New AI | 13–13 |
 | 7.6 | the capabilities, held against a product | keys an alarm clock plays: 1 of 12 | nobody (you) | 13–13 |
+| 7.7 | agentic behaviour | the same wish for both, steps found alone: 0 (and no ticket) vs 4 (and a seat) | New AI | 13–14 |
+| 7.8 | speed and scale are measures | say what you do without the word "faster": 2 old machines can, the robot's box can't | Old AI | 14–14 |
 
-The scripts of 1.3 to 7.6 are in `video-agent/scripts/week-2027-01-04.md`, `-01-11`, `-01-18`, `-01-25`, `week-2027-02-01.md`, `-02-08`, `-02-15` and `-02-22`.
-The last line of 7.6 leads to section 7.7. On screen the score stands on a scoreboard with flip cards (`verdict` in the kit), and the winner's card turns when the
+The scripts of 1.3 to 7.8 are in `video-agent/scripts/week-2027-01-04.md`, `-01-11`, `-01-18`, `-01-25`, `week-2027-02-01.md`, `-02-08`, `-02-15`, `-02-22` and `week-2027-03-01.md`.
+The last line of 7.8 leads to section 8.1. On screen the score stands on a scoreboard with flip cards (`verdict` in the kit), and the winner's card turns when the
 host calls the result: the one moment every round has.
 
 ## Look
@@ -140,11 +142,18 @@ project), and its character is in how it moves.
 | Robot | Our own: a wind-up tin robot with a gauge on its chest, no face (`robot` in the kit) | The intern: marches, throws its arms up, starts before anybody has finished speaking. The key on its back turns faster when it gets going |
 | Brain | Our own: a soft brick-coloured brain, no face. It's yours, so its name stands on brick | Quick and curious like your pointer, a little tired of the others: it was there first |
 | Alarm Clock | Our own (Old AI, 7.6): two bells, a hammer, two feet, a big white dial, no face | Loud and proud of the one thing it can do. Its bells sink when somebody hangs a sign on it |
+| Washing Machine | Our own (Old AI, 7.7): white, as big as a house, a round door with a black ring, a dial with three steps, no face | Smug and literal: does exactly what you said. Speaks with its door, walks by shaking |
+| The Rocket | The steam engine of 1829 as our own soft object (Old AI, 7.8): a tall white chimney, big front wheels, its name on a plate | An old champion: comes in slowly, in a cloud of steam |
+| Printing Press | Our own (Old AI, 7.8): a wooden frame, a big screw with a lever, lead letters | Dry and quick-witted: prints what it says |
 | Chatriyan | A referee's coin, black and white stripes with a C | Controlled: comes level, lands on the tip |
 | **You** | A small brick-coloured cursor | The viewer. Thrown about by all of them, and in every shot |
 
 **The twelve superpowers** (the capabilities of chapter 7) are cards with a picture, and they live in three white boxes: YOU, SYSTEM and WORK. 7.2 to 7.6
-share them (`src/powers.js` in the kit). In 7.6 they're the twelve keys of a piano. Use the same cards whenever a later round names one of them.
+share them (`src/powers.js` in the kit). In 7.6 they're the twelve keys of a piano, in 7.7 four of those keys are stairs, and in 7.8 SPEED and SCALE turn
+out to be dials that only work on top of a key. Use the same cards whenever a later round names one of them.
+
+**Keyboard's family:** its keys CTRL and Z are a couple and got married in 7.4 (as soon as they touch, everything is undone), its Mom is a typewriter (7.7) and its
+Grandma a printing press (7.8). The Mom of the birthday poem in 6.6 is yours, a grey pointer with glasses.
 
 **Lettering:** Gantari Black for headlines, captions and 3D words, JetBrains Mono for small labels. (The reel's own font, Avenir Next
 Heavy, is a paid Apple font. If the creator buys a licence, it can replace Gantari.)
