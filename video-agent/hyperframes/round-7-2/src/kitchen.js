@@ -14,6 +14,7 @@ export const THUDS = OPEN.flat().flatMap(([a, b]) => (b < 1e8 ? [a + 0.36, b + 0
 export function kitchen(scene) {
   const root = new THREE.Group(); scene.add(root); const add = (o) => (root.add(o), o);
   const box = [0, 1, 2].map((i) => actor(add, P.openBox(i), { k: S, sh: 6.4, deep: 0.8 })), ramp = [0, 1, 2].map(() => add(blob(5.4, 5.6, 0.4)));
+  [...box.map((b) => b.s), ...ramp].forEach((o) => { o.material.polygonOffset = false; }); // pulled to the front (as in the kit) they shine through the floor of an open box, more or less by the size of the picture
   return { root, from: -1, to: CUE.tap.IN + 0.5, views: [], shakes: THUDS.map((t) => [t, 0.4]),
     update(T, eye) {
       root.visible = !(T > CUE.titles.IN && T < CUE.titles.GO - 0.2); if (!root.visible) return;
