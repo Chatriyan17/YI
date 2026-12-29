@@ -75,7 +75,7 @@ The floor is about 2.3 below `look`. The captions cover everything lower than 3.
 - **The twelve superpowers** (`src/powers.js`, shared by 7.2 to 7.6): `powerCard(i)` with its own picture and name (`POWERS`; its back is the blank card of 7.1, `light(p)` wakes it up),
   `powerBox(i)` = the three boxes YOU, SYSTEM and WORK, the same as the closed ones at the end of 7.1 (`lid(p)`, `word(p)`), and `powerIcon` for a key or a sign.
 - **Notes:** a sound called `note-c4`, `note-cs4` (s = sharp) up to `note-b4` is one note of a soft little piano. `tools/sounds.mjs` makes it itself, octaves 3 to 5.
-- **Whole scenes:** `t-travel.js` (you somersault over the empty floor between two sets, by itself), `b-doors.js` (AI VS AI), `c-titles.js` (the host, Design for AI, UXplained), `y-verdict.js` (the scoreboard; `won: []` is a draw,
+- **Whole scenes:** `t-travel.js` (you somersault over the empty floor between two sets, by itself), `b-doors.js` (AI VS AI), `c-titles.js` (the host, Design for AI, UXplained), `y-verdict.js` (the scoreboard; `won: []` is a draw, with `prize: true` nobody wins and the cup, YOU on its foot, drops next to you (7.6),
   `apart` and `away` give big characters more room, the cue `ALL` makes both sides jump again), `z-button.js` (SUBSCRIBE or FOLLOW).
 - **Never an empty stage, without the somersault:** let the sets stand only 15 apart and sink while the camera leaves (`OUT + 0.08` to `OUT + 0.38`), so the next one is in the
   picture before the old one is gone. In `scenes.js`: `titlesAt({ x: 69, close: true })` instead of `titles`, `close: true` for `verdict`, no `travel()`, and `button` 14 after your
@@ -120,6 +120,9 @@ have these, each with a line in the file that says where its origin is. Copy the
 | 7.1 | `props.js`, `things.js`, `town.js` | `phoneTown` (your phone as a town square at night, the apps are houses) with `appHouse` (light, a shadow behind the window, a roof that opens), `halo`, `pool`, `cone`; one set for nearly the whole film, the camera moves about in it. `notepad` with `hand` and `writeOn` (your handwriting appears at your tip), `snap` (printed photos), `beach` (a photo as big as a wall: a frame round a face, a stranger who vanishes), `note` (from crumpled to neat), `frame` (a picture grows in it), `shop` (a website as big as a room), `plainWords`, `router`, `torch`, `bulb`, `bigBox`, `powerCard` |
 | 7.2 | `props.js`, `march.js`, `tap.js` | thick soup that runs: `stream`, `puddle`, `wave`, `swell`, `plop`, `dollop` (on a head), `march` (the robot walks and leaves a trail of it); `pizzaBox` (a lid, a floor that falls out, it soaks), `openBox` (the three boxes of `powers.js` with a front that folds down), `pot` and `bowl` (as big as bathtubs), `ladle`, `spoon`, `stove`, `bell`, `cookHat` (for the robot, never for a logo), `slip` (an order on a wire), `ask` (a question with a box to tick), `pair` (two words that belong together), `mic`, `plinth`, `cone`, `letter`, `steam` |
 | 7.3 | `props.js`, `kitchen.js`, `g-jam.js` | One kitchen for nearly the whole film: `bigTap` (as tall as a house; a drop as big as a car swells, hangs and lands), `water` with `waterAt` (a calm surface that sends out rings; things float on it), `potLid` (a boat), `wall` (two halves that open a step further each time, with morning behind them), `longPaper` (comes from a roll, a word lights up), `photo` with a ring that closes round one part, `drawTap`, `tapVideo`, `washer` (as big as a swimming ring), `packet`, `pillow`, `crooked` (letters that dance), `wallClock`, `openDoor`, `scooter`, `jam` (toy cars bumper to bumper) |
+| 7.4 | `props.js`, `cow.js`, `city.js`, `places.js`, `camera.js`, `hat.js` | One world for nearly the whole film, with a road through it (`way`): a bridge in a jam, a small road past `house`, `washing` on a line and a `stall`, and a wedding. `cowBig` (as big as a bus: chews, blinks, a flower in its mouth), `city` (a town from above, with cars and a route) and `glass` (the same town once more as a sheet per Saturday), `scooter`, `ring` (a gold swimming ring), `jam`, `live` (a video call on a phone), `bigClock` (a station clock, `time(minutes after nine)`), `numberDoor` (a number as big as a door that swings open), `arch` (of flowers), `couple` (CTRL with a bow tie, Z with a veil), `smallBook`, `flag` |
+| 7.5 | `props.js`, `herd.js` | `topHat` (as big as a house, things come out of it), `rabbit`, `rabbits` (hundreds, each with its shadow) with `slots`, `toss` and `land` (a heap that really piles up, for any second), `clapping` and `clapWord`, `garland` (warm lamps), `carousel` (a stage that turns, three stands on it), `note` (from crumpled to neat) with `hand` (your handwriting), `hoop` (with a thin skin), `balloonRabbit`, `ruleMachine` (a horn, a lever, a spring: trigger and action), `strip` (paper without an end), `doorSwitch` (ON or OFF, as big as a door), `glove`, `sign` |
+| 7.6 | `props.js`, `room.js` | `piano` (the twelve superpowers as keys as big as cars: `press`, `light`, `lift` and `spot` for each one, `PIANO.KEYS` says which is where), `clock` (an alarm clock: bells that sink, a hammer, feet), `bed` (the blanket can be pulled up), `train` (a white one, also from the side), `washer`, `fridge`, `bellPush` (a doorbell), `days` (a calendar page), `leaf`, `jam` (as a picture on the wall), `rays`, `glint`, `tone` (a note to look at), `zed`, `confetti`, `dust` |
 
 ## Rules
 
@@ -154,6 +157,8 @@ have these, each with a line in the file that says where its origin is. Copy the
 - **Running past a shelf** flickers with many narrow boxes, not with a few wide ones. A magnifier that stops at every thing flickers, one that glides doesn't.
   Small letters flicker under a camera shake: keep it under 0.15 there (4.3).
 - **Swiggy's mark from the side** closes the notch of its S: let it look at the lens. **Logos in the dark** turn grey: `relit(logo, 2)` from `logos.js` (4.3).
+- **Hundreds of small things in the air** fail the flash test by far (7.5: rabbits, 83%). Let about thirty fly, and the rest come up out of the floor together.
+- **Something that grows out of the floor** starts a hair above it, and its print fades in, or a whole icon pops up within one picture (7.6).
 - **Print on a card** vanishes behind its face from some angles: give the decal a `renderOrder`.
 - **A wall seen exactly edge-on** shines through what stands in front of it as a hairline: draw the walls first and the front after them (`renderOrder` and `depthFunc`
   in 6.1's `props.js`). A `blob` can shine through a thin floor just above it (a box, a tray): switch off its `polygonOffset` there (6.1's `d-towers.js`, 7.2's `kitchen.js`).
@@ -161,7 +166,7 @@ have these, each with a line in the file that says where its origin is. Copy the
 - **Flags on the progress line:** `build` says when two in one row lie on each other. Change a row or a side in `FLAGS`.
 - **A camera that travels past a set full of stripes** (floors, shelves, windows) flickers. Let the set stand in a pale mist while the camera moves, and keep only
   the ones on the move clear: `mist` in 6.1's `d-towers.js`. It also shows who to watch.
-- **Things that aren't there:** `mergeVertices` in this three.js, and `tone-step-6` in the sound kit (1 to 5 only).
+- **Things that aren't there:** everything from `three/examples`: the preview has it, the finished film doesn't (`check` finds it, 7.4). Also `mergeVertices` in this three.js, and `tone-step-6` in the sound kit (1 to 5 only).
 - **A render dies** with the shell that started it: run `deliver` as a background job and wait for its message. Finished pieces are kept.
 - **The picture test names the same single picture again and again:** two surfaces at the same depth flicker there (the cab's tyres in 1.5). Drawing it
   again doesn't help, move one of them by 0.02.
@@ -174,7 +179,7 @@ One recording per character in `assets/voice/`, named like the keys in `WHO` (`m
 `python3 tools/align.py`, `node tools/voices.mjs --dry`, `node tools/voices.mjs`, and `node tools/deliver.mjs <slug> --fresh`. Pictures, captions and sounds
 follow the voices. A word the tool doesn't know gets its sounds in `PHONES` in `tools/align.py`. Rounds 1.3 to 3.3 were made
 before the last fixes: copy `src/c-titles.js` from here into the round first (a shorter empty moment after the host's name) and `src/t-travel.js` (not in 3.1), add
-`travel()` as the last entry of `src/scenes.js` (you somersault where the floor stood empty). Rounds 4.1 to 7.1 have both (6.6 needs no somersault). Copy `tools/build.mjs` into
-every round up to 7.3: in the older one a flag's pole can run through the flag below it (1.3, 3.3, 4.1, 4.2, 5.3), and it doesn't name flags that lie on each other (3.3, 5.2). Look at every change of set, and run
-`look flash` on the new timing: 2.4, 3.1, 4.2, 4.4, 5.3, 6.1, 6.3, 6.5 and 7.1 are
-close to the limit (22 to 24.8% of 25%, 6.5 the closest, at 0:57). In 6.2 the five seconds of the race are the `gap` of line `w1` in `src/script.js`: five true seconds, whatever the voices do.
+`travel()` as the last entry of `src/scenes.js` (you somersault where the floor stood empty). Rounds 4.1 to 7.6 are up to date (6.6 and 7.2 to 7.6 need no somersault). Copy `tools/build.mjs` into
+every round up to 7.5: in the older one a flag's pole can run through the flag below it (1.3, 3.3, 4.1, 4.2, 5.3), and it doesn't name flags that lie on each other (3.3, 5.2). Look at every change of set, and run
+`look flash` on the new timing: 2.4, 3.1, 4.2, 4.4, 5.3, 6.1, 6.3, 6.5, 7.1, 7.2, 7.3, 7.5
+and 7.6 are close to the limit (22 to 24.8% of 25%; the closest are 6.5 at 0:57 and 7.6 in its first second). In 6.2 the five seconds of the race are the `gap` of line `w1` in `src/script.js`: five true seconds, whatever the voices do.
