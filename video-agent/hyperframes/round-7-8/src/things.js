@@ -39,8 +39,8 @@ export function shell(R = 1.35, m = mat.lav()) {
 }
 /** the same box as rocketBox, but slow: a snail's shell instead of the rocket and two feelers in front. feel(T) moves them. 6 high, drives to +x */
 export function snailBox() {
-  const b = rocketBox({ back: null }), u = b.userData, s = shell(1.35), horns = [0.55, -0.55].map((z) => { const h = group(mesh(new THREE.CapsuleGeometry(0.07, 0.85, 4, 12), mat.black(), at(0, 0.45)), mesh(new THREE.SphereGeometry(0.17, 20, 14), mat.black(), at(0, 0.98))); h.position.set(2.0, -0.85, z); u.load.add(h); return h; });
-  s.position.set(-0.45, 0.5, 0); u.load.add(s); const sh = blob(3.0, 2.0, 0.36); sh.position.set(-0.45, -0.765, 0); sh.material.polygonOffset = false; u.load.add(sh);
+  const b = rocketBox({ back: null }), u = b.userData, s = shell(1.72), horns = [0.55, -0.55].map((z) => { const h = group(mesh(new THREE.CapsuleGeometry(0.07, 0.85, 4, 12), mat.black(), at(0, 0.45)), mesh(new THREE.SphereGeometry(0.17, 20, 14), mat.black(), at(0, 0.98))); h.position.set(2.0, -0.85, z); u.load.add(h); return h; });
+  s.scale.x = -1; s.rotation.z = -0.55; s.position.set(-0.35, 0, 0); s.position.y = -0.9 - new THREE.Box3().setFromObject(s).min.y; u.load.add(s); const sh = blob(3.0, 2.0, 0.36); sh.position.set(-0.45, -0.765, 0); sh.material.polygonOffset = false; u.load.add(sh);
   u.shell = s; u.feel = (T) => horns.forEach((h, i) => { h.rotation.z = -0.35 + 0.14 * Math.sin(T * 1.7 + i * 1.3); }); return b;
 }
 /** An air conditioner as big as a bus: white, long and round, a louvre at the bottom, and one small closed flap on the right with light behind it. No brand.

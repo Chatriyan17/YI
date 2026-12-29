@@ -16,5 +16,5 @@ import * as O from "./objects.js";
 export const SCENES = [
   hook, intro, titlesAt({ x: 60, close: true }), sum, keys, old, quiz,
   verdict({ won: [miniLoco, miniPress], lost: [O.robot], before: [13, 14], after: [14, 14], x: 157, close: true, apart: [2.5, 0.95], away: [1.35] }),
-  copy, slow, button([O.keyboard, miniLoco, O.robot, miniPress, O.computer], { x: 214 }),
+  copy, slow, button([O.keyboard, miniLoco, O.robot, miniPress, O.computer], { x: 204 }),
 ];
