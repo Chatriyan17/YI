@@ -2,7 +2,8 @@
 import { hook } from "./a-hook.js";
 import { intro } from "./b-doors.js";
 import { titles } from "./c-titles.js";
+import { theShow } from "./d-show.js";
 
 export const SCENES = [
-  hook, intro, titles,
+  hook, intro, titles, theShow,
 ];

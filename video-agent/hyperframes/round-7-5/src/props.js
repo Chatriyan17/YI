@@ -50,7 +50,7 @@ export function rabbits(n) {
 }
 
 /** A top hat as big as a house, upside down: black silk, a lavender band, lavender inside. Origin on the floor. Things come out of it at [0, TOP, 0], inside R */
-export function topHat() {
+export function topHat({ floor = "#120D14" } = {}) {
   const TOP = 5.2, R = 2.05, W = 3.8, v2 = (a) => a.map(([x, y]) => new THREE.Vector2(x, y)), silk = mat.black({ roughness: 0.42, side: THREE.DoubleSide }), g = new THREE.Group(), hat = new THREE.Group(); g.add(hat);
   // the crown gets a little narrower towards the brim, the way a real one does; its flat top lies on the floor
   const wall = (y) => mix(2.62, R + 0.14, E.sine(clamp(y / TOP))), out = [[0.001, 0.02], [2.2, 0.02], [2.45, 0.05], [2.58, 0.16]]; for (let i = 1; i <= 16; i += 1) { const y = mix(0.3, TOP - 0.1, i / 16); out.push([wall(y), y]); }
@@ -59,7 +59,7 @@ export function topHat() {
   const lip = [[R + 0.02, TOP - 0.16], [R + 0.3, TOP - 0.13], ...Array.from({ length: 8 }, (_, i) => [mix(R + 0.5, W - 0.12, i / 7), TOP - 0.12]), [W - 0.03, TOP - 0.1], [W, TOP - 0.02], [W - 0.03, TOP + 0.06], ...Array.from({ length: 8 }, (_, i) => [mix(W - 0.12, R + 0.4, i / 7), TOP + 0.05]), [R + 0.12, TOP + 0.03], [R, TOP - 0.06]];
   hat.add(mesh(new THREE.LatheGeometry(v2(out), 96), silk), mesh(curl(new THREE.LatheGeometry(v2(lip), 120)), silk));
   // inside: a lavender lining that gets dark towards the bottom
-  const ing = new THREE.LatheGeometry(v2([[0.001, 0.4], [2.2, 0.4], ...Array.from({ length: 9 }, (_, i) => { const y = mix(0.5, TOP - 0.05, i / 8); return [wall(y) - 0.13, y]; })]), 72), q = ing.attributes.position, col = []; for (let i = 0; i < q.count; i += 1) { const c = new THREE.Color("#120D14").lerp(new THREE.Color("#8F72B2"), clamp((q.getY(i) - 1.6) / 3.6) ** 1.7); col.push(c.r, c.g, c.b); } ing.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); hat.add(mesh(ing, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, side: THREE.DoubleSide })));
+  const ing = new THREE.LatheGeometry(v2([[0.001, 0.4], [2.2, 0.4], ...Array.from({ length: 9 }, (_, i) => { const y = mix(0.5, TOP - 0.05, i / 8); return [wall(y) - 0.13, y]; })]), 72), q = ing.attributes.position, col = []; for (let i = 0; i < q.count; i += 1) { const c = new THREE.Color(floor).lerp(new THREE.Color("#8F72B2"), clamp((q.getY(i) - 1.6) / 3.6) ** 1.7); col.push(c.r, c.g, c.b); } ing.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); hat.add(mesh(ing, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, side: THREE.DoubleSide })));
   // the band sits right under the brim, with a flat bow at the side
   const b0 = 3.55, b1 = 4.8, band = [[wall(b0) + 0.02, b0], [wall(b0) + 0.07, b0 + 0.05], [wall(4.2) + 0.075, 4.2], [wall(b1) + 0.07, b1 - 0.05], [wall(b1) + 0.02, b1]]; hat.add(mesh(new THREE.LatheGeometry(v2(band), 96), mat.lav({ roughness: 0.5 })));
   const bow = group(...[-1, 1].map((s) => { const l = mesh(rbox(0.74, 0.98, 0.2, 0.09, 4), mat.lav({ color: "#B49ACF", roughness: 0.5 }), P(s * 0.42, 0, 0)); l.rotation.y = s * 0.18; return l; }), mesh(rbox(0.32, 1.14, 0.3, 0.08, 4), mat.lav({ color: "#8F72B2" }))); const a = 0.95; bow.position.set(Math.sin(a) * (wall(4.18) + 0.14), 4.18, Math.cos(a) * (wall(4.18) + 0.14)); bow.rotation.set(0, a, 0); hat.add(bow);
@@ -120,13 +120,13 @@ const bars = (x, a, b, ws, h, c, gap = 0.3) => ws.forEach((w, i) => { rr(x, a, b
 const key2 = (x, a, b, w, t) => { rr(x, a - w / 2, b - 0.44, w, 0.88, 0.16); x.fillStyle = PAL.black; x.fill(); print(x, t, a, b + 0.17, 0.34, { set: "head" }); };
 export const SPEECH = [
   (x, w, h) => { key2(x, w * 0.27, h * 0.42, 1.35, "CTRL"); x.fillStyle = PAL.brick; pic(x, 1, w * 0.54, h * 0.42, 0.34); key2(x, w * 0.76, h * 0.42, 0.9, "Z"); print(x, "THE SPEECH", w / 2, h * 0.86, 0.3, { set: "head", color: PAL.black }); },
-  (x, w, h) => { title(x, w, "HOW THEY MET"); x.strokeStyle = PAL.black; x.lineWidth = 0.07; x.beginPath(); x.moveTo(0.4, h * 0.65); x.lineTo(w - 0.4, h * 0.65); x.stroke(); [0.2, 0.5, 0.8].forEach((p, i) => { x.fillStyle = i === 2 ? PAL.brick : PAL.lav; pic(x, i === 2 ? 1 : 0, w * p, h * 0.65, 0.3); }); },
+  (x, w, h) => { title(x, w, "HOW THEY MET", 0.31); x.strokeStyle = PAL.black; x.lineWidth = 0.07; x.beginPath(); x.moveTo(0.4, h * 0.65); x.lineTo(w - 0.4, h * 0.65); x.stroke(); [0.2, 0.5, 0.8].forEach((p, i) => { x.fillStyle = i === 2 ? PAL.brick : PAL.lav; pic(x, i === 2 ? 1 : 0, w * p, h * 0.65, 0.3); }); },
   (x, w, h) => { x.fillStyle = PAL.lav; rr(x, 0.3, 0.3, w * 0.45, h - 0.6, 0.14); x.fill(); x.fillStyle = "#fff"; pic(x, 1, 0.3 + w * 0.225, h * 0.52, 0.55); bars(x, w * 0.58, h * 0.3, [1.4, 1.1, 1.3], 0.2, "#D9D0D8", 0.42); },
   (x, w, h) => { title(x, w, "LOVE"); [0.25, 0.4, 0.62, 0.95].forEach((v, i) => { const H = h * 0.52 * v; rr(x, w * (0.16 + i * 0.18), h * 0.9 - H, w * 0.13, H, 0.06); x.fillStyle = i === 3 ? PAL.brick : i % 2 ? PAL.black : PAL.lav; x.fill(); }); },
   (x, w, h) => { title(x, w, "UNDO ?"); print(x, "NEVER", w / 2, h * 0.76, 0.62, { set: "head", color: PAL.brick }); },
   (x, w, h) => { title(x, w, "THANKS TO"); bars(x, w * 0.2, h * 0.5, [w * 0.6, w * 0.45, w * 0.55], 0.2, PAL.lav, 0.36); },
   (x, w, h) => { print(x, "\"", 0.35, h * 0.62, 1.1, { set: "head", align: "left", color: PAL.lav }); bars(x, w * 0.3, h * 0.34, [w * 0.55, w * 0.42], 0.26, PAL.black, 0.5); },
-  (x, w, h) => { print(x, "CHEERS !", w / 2, h * 0.6, 0.62, { set: "head", color: PAL.black }); x.fillStyle = PAL.lav; [0.12, 0.3, 0.72, 0.9].forEach((p, i) => pic(x, 0, w * p, h * (i % 2 ? 0.2 : 0.82), 0.1)); },
+  (x, w, h) => { print(x, "CHEERS !", w / 2, h * 0.6, 0.5, { set: "head", color: PAL.black }); x.fillStyle = PAL.lav; [0.12, 0.3, 0.72, 0.9].forEach((p, i) => pic(x, 0, w * p, h * (i % 2 ? 0.2 : 0.82), 0.1)); },
 ];
 /** a rabbit made of balloons: long shiny sausages, twisted together. Origin at its feet */
 export function balloonRabbit() {
@@ -137,7 +137,7 @@ export function balloonRabbit() {
 /** the robot's sign on the front of the third stand, and behind it the machine that does it. Origin on the drum, the sign looks along +z, the machine along -z.
  *  run(T, claps, lags) = the clap hits the horn, the lever tips, the spring lets go lag seconds later. LAUNCH = where a rabbit starts, in the machine's own view (x to the right) */
 export function ruleMachine() {
-  const g = new THREE.Group(), w = 3.0, h = 2.2, k = mat.black(), wh = mat.white(), wall = group(mesh(rbox(w, h, 0.16, 0.12, 4), wh, P(0, h / 2 + 0.35, 0)), mesh(rbox(w + 0.14, h + 0.14, 0.1, 0.14, 4), k, P(0, h / 2 + 0.35, 0)), ...[-1, 1].map((s) => mesh(rbox(0.16, 0.6, 0.16, 0.04, 2), k, P(s * 1.1, 0.3, 0))));
+  const g = new THREE.Group(), w = 3.0, h = 2.2, k = mat.black(), wh = mat.white(), wall = group(mesh(rbox(w, h, 0.16, 0.12, 4), mat.white({ color: "#FFFFFF", emissive: "#FFFFFF", emissiveIntensity: 0.12 }), P(0, h / 2 + 0.35, 0)), mesh(rbox(w + 0.14, h + 0.14, 0.1, 0.14, 4), k, P(0, h / 2 + 0.35, 0)), ...[-1, 1].map((s) => mesh(rbox(0.16, 0.6, 0.16, 0.04, 2), k, P(s * 1.1, 0.3, 0))));
   const a = hand("CLAP", 0.62, { color: "#120E12", pen: 0.17, seed: 3, neat: 0.32 }), b = hand("= RABBIT", 0.62, { color: "#120E12", pen: 0.17, seed: 8, neat: 0.32, max: w - 0.5 }); a.position.set(-0.05, 1.98, 0.095); b.position.set(0, 1.0, 0.095); wall.add(a, b); g.add(wall);
   const M = new THREE.Group(); M.rotation.y = Math.PI; g.add(M); M.add(mesh(rbox(w - 0.2, 0.12, 0.9, 0.05, 2), k, P(0, 0.06, 0.55)));
   // the horn that hears it
@@ -153,7 +153,7 @@ export function ruleMachine() {
 }
 /** an endless strip of paper with rules on it, pulled out to the right. run(T, length, [x, y, z] of the slot): it comes out, hangs down and lies on the floor in waves; returns its end */
 export function strip(rules, L = 13, h = 0.92) {
-  const n = 170, ppu = 105, img = sheet(L, h, (x) => { x.fillStyle = "#FFFFFF"; x.fillRect(0, 0, L, h); x.fillStyle = PAL.black; x.fillRect(0, 0, L, 0.045); x.fillRect(0, h - 0.045, L, 0.045); let q = L - 0.4, i = 0; while (q > 0.5) { const t = rules[i % rules.length], w = em(t, "head") * (0.36 / cap("head")); q -= w; if (q < 0.2) break; print(x, t, q, h / 2 + 0.18, 0.36, { set: "head", align: "left", color: PAL.black }); q -= 0.34; x.fillStyle = PAL.lav; x.beginPath(); x.arc(q, h / 2, 0.1, 0, 7); x.fill(); q -= 0.34; i += 1; } }, ppu);
+  const n = 170, ppu = 105, img = sheet(L, h, (x) => { x.fillStyle = "#FFFFFF"; x.fillRect(0, 0, L, h); x.fillStyle = PAL.black; x.fillRect(0, 0, L, 0.045); x.fillRect(0, h - 0.045, L, 0.045); let q = L - 0.4, i = 0; while (q > 0.5) { const t = rules[i % rules.length], w = em(t, "head") * (0.34 / cap("head")); q -= w; if (q < 0.2) break; print(x, t, q, h / 2 + 0.17, 0.34, { set: "head", align: "left", color: PAL.black }); q -= 0.34; x.fillStyle = PAL.lav; x.beginPath(); x.arc(q, h / 2, 0.1, 0, 7); x.fill(); q -= 0.34; i += 1; } }, ppu);
   const geo = new THREE.PlaneGeometry(1, h, n, 1), m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: img, side: THREE.DoubleSide, roughness: 0.9, emissive: new THREE.Color("#FFFFFF"), emissiveMap: img, emissiveIntensity: 0.22 })); m.frustumCulled = false; const p = geo.attributes.position, uv = geo.attributes.uv;
   m.userData = { run(T, len, [x0, y0, z0]) { const path = (d) => { const fall = seg(d, 0, 1.7, E.io2), wave = seg(d, 1.2, 2.6); return [x0 + d * 0.93, mix(y0, h / 2 + 0.03, fall) + 0.03 * wave * Math.sin(d * 2.4 - T * 4), z0 + 0.42 * wave * Math.sin(d * 1.25 - T * 1.1)]; }; for (let j = 0; j <= 1; j += 1) for (let i = 0; i <= n; i += 1) { const k = j * (n + 1) + i, d = (i / n) * len, [a, b, c] = path(d); p.setXYZ(k, a, b + (j ? -h / 2 : h / 2), c); uv.setX(k, (d + L - len) / L); } p.needsUpdate = uv.needsUpdate = true; geo.computeVertexNormals(); return path(len); } }; return m;
 }

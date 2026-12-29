@@ -4,7 +4,7 @@ import { THREE, PAL, E, seg, mix, blob, drop, jolt, shock, burst, rain } from ".
 import * as O from "./objects.js";
 import { CUE } from "./script.js";
 
-export const A = [69, 0, -82]; // this round: closer to the next set, and sinking a little later, so the stage is never empty
+export const A = [75, 0, -82]; // this round: closer to the next set, and sinking a little later, so the stage is never empty
 export function titles(scene) {
   const root = new THREE.Group(); scene.add(root); const add = (o) => (root.add(o), o), { IN, DESIGN, FORAI, UX, GO } = CUE.titles;
   const coin = add(O.coin()), csh = add(blob(3, 1.3, 0.4)), one = add(O.standing("DESIGN", 1.05, { track: 0.04 })), two = add(O.standing("FOR AI", 1.05, { track: 0.04 })), ux = add(O.standing("UXplained", 0.88, { track: 0.03, depth: 0.6 })), lsh = add(blob(8, 2.4, 0.36)), s1 = add(shock(PAL.white)), b1 = add(burst(30, 12, { size: 0.17, speed: 9, up: 4, colors: [PAL.white, PAL.black, PAL.lav] }));
