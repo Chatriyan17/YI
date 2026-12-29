@@ -86,7 +86,7 @@ export const HEADS = () => [
   [J("me1", 1, -0.05), "CHATRIYAN", "DESIGN FOR AI", C.DESIGN - 0.05, { steps: [[C.UX - 0.05, "ON UXPLAINED"]] }],
   [J("b1", 0, -0.05), "NOTHING", "BUT FASTER", J("b1", 4, -0.05)],
   [J("s1", 0, -0.05), "SPEED", "+ SCALE", J("s1", 1, -0.05), { steps: [[J("s1", 2, -0.05), "SUPERPOWERS ?"]] }],
-  [J("s2", 0, -0.05), "HOW FAST ?", "JUST A NUMBER", J("s2", 7, -0.05)],
+  [J("s2", 0, -0.05), "HOW FAST ?", "JUST A NUMBER", J("s2", 5, -0.05)],
   [J("s2", 8, -0.05), "WHAT IT DOES", "= SUPERPOWER", J("s2", 13, -0.05)],
   [J("d1", 0, -0.05), "FASTER", "SINCE 1829", J("d1", 5, -0.05), { steps: [[J("d2", 2, -0.05), "SINCE 1455"]] }],
   [J("d3", 0, -0.05), "GRANDMA ?!", "SAME A, B, C", J("d3", -1, 0.1)],
