@@ -83,7 +83,7 @@ export function dusk(T) {
   const s = (a, b) => { const p = Math.min(1, Math.max(0, (T - a) / (b - a))); return p < 0.5 ? 2 * p * p : 1 - 2 * (1 - p) ** 2; };
   if (T < I.OPEN - 0.2) return 1 - s(I.SLAM + 0.2, I.SLAM + 0.5);
   if (T < S.IN) return s(C.GO - 0.1, C.GO + 0.4) * (1 - s(G.OPEN, G.OPEN + 0.9));
-  return 0.8 * s(Z.IN - 0.05, Z.IN + 0.45) * (1 - s(Z.LAND, Z.LAND + 0.6));
+  return 0.95 * s(Z.IN - 0.05, Z.IN + 0.45) * (1 - s(Z.LAND, Z.LAND + 0.6));
 }
 /** The headline: [from, first line, second line, when the second line slides in, options]. steps = [[when, words]]: the second line changes. null clears the space. */
 export const HEADS = () => [

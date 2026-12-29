@@ -46,9 +46,9 @@ export function kitchen(scene, { cam }) {
   const tongue = add(new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2).translate(0, 0, -0.5), new THREE.MeshStandardMaterial({ color: P.WATER, roughness: 0.5, transparent: true, emissive: new THREE.Color("#DAD4EE"), emissiveIntensity: 0.12 }))); tongue.renderOrder = -1;
   const asleep = (k, T, p) => k.userData.keys.forEach((q, i) => { q.position.z = mix(q.position.z, 0.2 + 0.07 * Math.sin(T * 2.3 + i * 0.06), p); });
 
-  return { root, from: -1, to: V.IN + 0.62, views: [],
+  return { root, from: -1, to: 999, views: [],
     update(now) {
-      const T = now < I.SLAM ? Math.min(now, H.STOP + 0.03) : now, on = now < I.SLAM || now > X.IN - 0.02; all.visible = on; if (!on) return;
+      const T = now < I.SLAM ? Math.min(now, H.STOP + 0.03) : now, on = now < I.SLAM || (now > X.IN - 0.02 && now < V.IN + 0.6); all.visible = on; if (!on) return;
       const lv = levelAt(T), g = gapAt(T), hits = HITS, w = (x, z) => P.waterAt(lv, T, x, z, hits), late = now > I.SLAM, off = seg(T, G.OPEN + 0.75, G.OPEN + 1.45), away = Math.max(0, T - G.GO) , flow = 13 * away * away + 4 * away; // flow = how far the water has carried them through the gate
       sea.userData.run(T, lv, hits, 1 - off); W.set(g); W.drop(seg(T, G.OPEN, G.OPEN + 0.3, E.in2)); W.day(1 - seg(T, G.OPEN + 0.5, G.OPEN + 0.95)); W.light(g, w, late ? (1 - seg(T, G.OPEN, G.OPEN + 0.8)) : 0.75 + 0.25 * Math.cos(T * 5) * seg(T, H.NO + 0.2, H.NO + 0.4) * (1 - seg(T, H.BACK - 0.1, H.BACK)));
       const run = seg(T, G.OPEN + 0.12, G.OPEN + 1.1, E.out2); tongue.visible = run > 0 && off < 1; tongue.position.set(0, 0.06 + 0.5 * (1 - run), P.WALL.z + 0.3); tongue.scale.set(2 * g * (0.55 + 0.45 * run), 1, 0.1 + 30 * run); tongue.material.opacity = 1 - off;

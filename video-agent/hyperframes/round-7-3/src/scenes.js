@@ -4,6 +4,8 @@ import { hook, kitchen, powers } from "./kitchen.js";
 import { intro } from "./b-doors.js";
 import { titles } from "./c-titles.js";
 import { verdict } from "./y-verdict.js";
+import { lesson } from "./e-lesson.js";
+import { sleep } from "./f-sleep.js";
 import { button } from "./z-button.js";
 import * as O from "./objects.js";
 import { CUE } from "./script.js";
@@ -12,5 +14,6 @@ const morning = (make) => (...a) => ({ ...make(...a), from: CUE.gate.OPEN - 0.1 
 export const SCENES = [
   kitchen, hook, intro, titles, powers,
   morning(verdict({ won: [O.chatgpt], lost: [O.youtube, O.computer], before: [12, 11], after: [12, 12], x: 0, z: -120, apart: [1.5], away: [0.95, 2.25], k: 0.36 })),
+  lesson, sleep,
   button([O.keyboard, O.chatgpt, O.robot, O.computer, O.youtube], { x: 74, z: -120 }),
 ];
