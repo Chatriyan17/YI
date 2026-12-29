@@ -65,7 +65,7 @@ export const CUE = {
   cards: { IN: J("b1", 0, -0.42), TURN: J("b1", 1, -0.05), FALL: [J("b1", 4, -0.05), J("b1", 7, -0.05), J("b1", 11, -0.05)], END: J("k1", 0, -0.2) },
   mic: { IN: J("k1", 0, -0.35), THROW: J("k1", 3, 0.35), SPIT: J("k1", 3, 0.95), LAND: J("f1", 2, 0.12), CARD: J("f1", 3, 0.02), TERM: J("f1", 8, 0.02), OUT: J("o1", 0, -0.35) },
   three: { SLIP: J("o1", 0, -0.2), OPEN: J("o1", 4, 0.1), HIT: [J("r2", 0, 0.12), J("r2", 1, 0.12), J("r2", 2, 0.12)], SMOKE: J("r2", -1, 0.1), SHUT: J("o2", 2, 0.05) },
-  one: { IN: J("o2", 2, -0.1), OPEN: J("o2", 3, 0), SLIP: J("o2", 4, 0.1), BELL: J("g1", 0, -0.12), GOT: J("g1", 3, 0.05), SPOON: J("k2", 0, 0), FEEL: J("g2", 1, 0.05), COLD: J("g2", -1, 0) },
+  one: { IN: J("o2", 2, -0.1), OPEN: J("o2", 3, 0), SLIP: J("o2", 4, 0.42), BELL: J("g1", 0, 0.1), GOT: J("g1", 3, 0.05), SPOON: J("k2", 0, 0), FEEL: J("g2", 1, 0.05), COLD: J("g2", -1, 0) },
   both: { IN: J("o3", 0, -0.4), RUN: J("o3", 0, 0), POUR: J("o3", 3, 0.02), BOX: J("o3", 5, 0), GO: J("o3", 6, 0.1) },
   two: { IN: J("p2", 0, -0.62), OPEN: J("p2", 0, -0.35), BOWL: J("p2", 4, 0.02), SYS: J("p2", 6, 0) },
   all: { IN: J("win", 0, -0.42), RUN: J("win", 0, -0.1), LAND: J("win", 1, 0.55), POUR: J("win", 2, -0.35), DINNER: J("win", 2, 0.1), ALONE: J("win", 3, 0) },

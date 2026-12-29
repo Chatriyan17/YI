@@ -16,10 +16,10 @@ export function kitchen(scene) {
   const box = [0, 1, 2].map((i) => actor(add, P.openBox(i), { k: S, sh: 6.4, deep: 0.8 })), ramp = [0, 1, 2].map(() => add(blob(5.4, 5.6, 0.4)));
   return { root, from: -1, to: CUE.tap.IN + 0.5, views: [], shakes: THUDS.map((t) => [t, 0.4]),
     update(T, eye) {
-      root.visible = !(T > CUE.titles.IN && T < CUE.titles.GO - 0.2) && !(T > CUE.verdict.IN + 0.5 && T < CUE.verdict.OUT - 0.1); if (!root.visible) return;
+      root.visible = !(T > CUE.titles.IN && T < CUE.titles.GO - 0.2); if (!root.visible) return;
       box.forEach((b, i) => {
         const p = down(i, T), thud = THUDS.reduce((v, t) => v + (T > t && T < t + 0.6 ? 0.012 * Math.exp(-8 * (T - t)) * Math.sin(30 * (T - t)) : 0), 0);
-        b.at(K(i), 0, Z, thud); b.u.open(p); b.u.far(i === 1 && T > B.BOX && T < T2.OPEN ? 0 : seg(eye.position.z - Z, 35, 40)); /* close up it would stand behind the headline */ const c = seg(T, C.FALL[i] + 0.1, C.FALL[i] + 0.35, E.out2); b.u.word(c); b.u.front.children[1].visible = c > 0.005 && p < 0.98;
+        b.at(K(i), 0, Z, thud); b.u.open(p); b.u.far(seg(eye.position.z - Z, 35, 40), i === 1 && T < T2.OPEN ? seg(T, B.GO, B.GO + 0.2) : 0); /* close up it would stand behind the headline */ const c = seg(T, C.FALL[i] + 0.1, C.FALL[i] + 0.35, E.out2); /* big black letters flicker while the camera flies past them, so they are away for that moment */ const calm = [[R.SHUT - 0.3, U.OPEN + 0.55], [CUE.verdict.IN - 0.1, CUE.verdict.OUT + 0.6], [D.SHUT - 0.2, CUE.tap.IN + 0.6]].reduce((v, [s, e]) => v * (1 - seg(T, s, s + 0.2) * (1 - seg(T, e, e + 0.25))), 1), w = c * calm; b.u.word(w); b.u.front.children[1].visible = w > 0.005 && p < 0.98;
         // the box chews on the microphone, and the lid jumps when something goes in
         let lid = 0; if (i === 0) { const x = T - M.THROW; lid = 0.5 * seg(x, -0.22, -0.02, E.out2) * (1 - seg(x, 0.06, 0.16)) + (x > 0.16 && x < 0.62 ? 0.05 * Math.abs(Math.sin(x * 34)) : 0) + (T > M.SPIT - 0.04 ? 0.6 * Math.exp(-4 * (T - M.SPIT)) * Math.abs(Math.cos(9 * (T - M.SPIT))) : 0); b.o.rotation.z = x > 0.1 && x < 0.62 ? 0.02 * Math.sin(x * 40) : 0; }
         for (let j = 0; j < 5; j += 1) { const t = C.FALL[i] + 0.24 + 0.07 * j; if (j < [5, 4, 3][i] && T > t && T < t + 0.3) lid += 0.05 * Math.sin((Math.PI * (T - t)) / 0.3); }

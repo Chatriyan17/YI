@@ -12,7 +12,7 @@ import * as O from "./objects.js";
 
 export const SCENES = [
   kitchen, hook, intro, titles, cards, mic, dinner,
-  verdict({ won: [], lost: [O.computer, O.chatgpt], before: [12, 11], after: [12, 11], x: 24 }),
+  verdict({ won: [], lost: [O.computer, O.chatgpt], before: [12, 11], after: [12, 11], x: 14 }),
   questions, tap,
-  button([O.computer, O.chatgpt, O.robot, O.claude, O.keyboard], { x: 44 }),
+  button([O.computer, O.chatgpt, O.robot, O.claude, O.keyboard], { x: 31 }),
 ];

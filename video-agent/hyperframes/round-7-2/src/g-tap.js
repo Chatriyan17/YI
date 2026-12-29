@@ -5,7 +5,7 @@ import * as P from "./props.js";
 import { bigTap } from "./tap.js";
 import { CUE } from "./script.js";
 
-export const AT = [23, 0, -82];
+export const AT = [14.5, 0, -82];
 export function tap(scene, { cam }) {
   const root = new THREE.Group(); scene.add(root); const add = (o) => (root.add(o), o), { IN, DROP } = CUE.tap, OUT = CUE.button.GO;
   const t = add(bigTap()), kb = actor(add, O.keyboard(), { k: 0.46, sh: 2.2 }), you = actor(add, O.cursor(), { k: 0.6, sh: 1.1, deep: 0.55 }), skin = P.soupy(), pool = add(P.puddle(3, skin)), drops = [0, 1].map(() => add(P.stream(skin, 14, 10)));
