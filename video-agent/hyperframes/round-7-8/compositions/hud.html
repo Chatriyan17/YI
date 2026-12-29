@@ -110,7 +110,7 @@
         // the haze goes dark with the room
         [[0, "#f7e8d5"], [68.733, "#f7e8d5"], [68.8, "#f7e8d5"], [68.867, "#f3e4d3"], [68.933, "#f0e0d1"], [69, "#eddccf"], [69.067, "#e9d9ce"], [69.133, "#e6d5cc"], [69.2, "#e3d1ca"], [69.267, "#dfccc8"], [69.333, "#dbc8c6"], [69.4, "#d8c4c4"], [69.467, "#d4bfc2"], [69.533, "#d0bbc0"], [69.6, "#ccb6be"], [69.667, "#c8b1bc"], [69.733, "#c6afbb"], [73.067, "#c6afbb"], [73.133, "#cfb9c0"], [73.2, "#d8c4c4"], [73.267, "#e0cec8"], [73.333, "#e8d7cd"], [73.4, "#efdfd1"], [73.467, "#f7e8d5"], [73.533, "#f7e8d5"]].forEach(function (k, i, a) { if (i) tl.to(id + "fog", { backgroundColor: k[1], duration: k[0] - a[i - 1][0], ease: "none" }, a[i - 1][0]); });
         // a veil of sand behind the headline (VEIL in src/script.js)
-        [[39.888, 41.538]].forEach(function (v) { tl.fromTo(id + "veil", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none", immediateRender: false }, v[0]).to(id + "veil", { opacity: 0, duration: 0.25, ease: "none" }, v[1] - 0.25); });
+        [[39.688, 41.538]].forEach(function (v) { tl.fromTo(id + "veil", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none", immediateRender: false }, v[0]).to(id + "veil", { opacity: 0, duration: 0.25, ease: "none" }, v[1] - 0.25); });
         // the doors of the intro cover everything
         tl.to([id + "fog", id + "bar"], { opacity: 0, duration: 0.1, ease: "none" }, 11.545).to([id + "fog", id + "bar"], { opacity: 1, duration: 0.2, ease: "none" }, 13.52);
         window.__timelines = window.__timelines || {};
