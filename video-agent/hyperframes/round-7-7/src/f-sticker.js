@@ -9,12 +9,12 @@ const K = 0.92; // how big it is here
 export const stickerAt = ({ x = 142 } = {}) => (scene, { cam }) => {
   const S = [x, 0, -86], root = new THREE.Group(); scene.add(root); const add = (o) => (root.add(o), o), { IN, SQUEEZE, STICK, PEEL, OFF, WORD, OUT } = CUE.sticker;
   const m = add(P.washer()), msh = add(blob(12, 8, 0.48)), st = add(P.sticker()), coin = actor(add, O.coin(), { k: 0.55, sh: 2 }), you = actor(add, O.cursor(), { k: 1.05, sh: 1.6, deep: 0.55 }), ring = add(shock(PAL.white, { flat: false, w: 0.05 }));
-  const D = [x + M.DX * K, (M.DY - 0.05) * K, S[2] + (F + 0.42) * K];
-  return { root, from: IN - 0.1, to: OUT + 0.45, shakes: [[SQUEEZE + 0.3, 0.35], [STICK, 0.4]], quick: [],
+  const D = [x + M.DX * K, (M.DY - 0.05) * K, S[2] + (F + 0.62) * K];
+  return { root, from: IN - 0.1, to: OUT + 0.45, shakes: [[STICK, 0.35]], quick: [],
     views: [[IN + 0.42, { look: [x + 0.3, 4.4, S[2] + 2], d: 50, yaw: 0.12, pitch: 0.08 }, E.io4], [PEEL, { look: [x + 0.4, 4.4, S[2] + 2], d: 48, yaw: 0.04, pitch: 0.08 }, E.sine], [PEEL + 0.45, { look: [x + 1.3, 5.7, S[2] + 3], d: 34, yaw: -0.05, pitch: 0.04 }, E.io2], [OFF + 0.3, { look: [x + 1.2, 5.7, S[2] + 3], d: 33, yaw: -0.1, pitch: 0.04 }, E.sine], [WORD + 0.2, { look: [x + 0.4, 4.5, S[2] + 2], d: 48, yaw: 0.0, pitch: 0.08 }, E.io2], [OUT, { look: [x + 0.4, 4.5, S[2] + 2], d: 46.5, yaw: 0.08, pitch: 0.08 }, E.sine]],
     update(T) {
       const go = seg(T, OUT + 0.08, OUT + 0.38, E.in3), y = -12 * go, near = E.out2(seg(T, IN - 0.1, SQUEEZE + 0.75)), walk = 1 - seg(T, SQUEEZE + 0.6, SQUEEZE + 0.8), shy = seg(T, OFF - 0.2, OFF + 0.2), u = m.userData;
-      m.scale.setScalar(K); m.position.set(x, y, S[2] - 5 * (1 - near)); m.rotation.set(0, 0.05 * Math.sin(T * 1.4) + 0.1 * walk * Math.sin(T * 8), 0); shaking(m, T, 1.1 * walk + 0.35 * seg(T, STICK, STICK + 0.05) * (1 - seg(T, STICK + 0.4, STICK + 0.7))); m.rotation.z += -0.035 * shy; msh.position.set(x, 0.012, m.position.z + 0.8); msh.visible = go < 0.4;
+      m.scale.setScalar(K); m.position.set(x, y, S[2] - 5 * (1 - near)); m.rotation.set(0, 0.05 * Math.sin(T * 1.4) + 0.06 * walk * Math.sin(T * 7), 0); shaking(m, T, 0.6 * walk + 0.3 * seg(T, STICK, STICK + 0.05) * (1 - seg(T, STICK + 0.4, STICK + 0.7))); m.rotation.z += -0.035 * shy; msh.position.set(x, 0.012, m.position.z + 0.8); msh.visible = go < 0.4;
       u.talk(T); u.door(kf(T, [CUE.verdict.OUT + 0.5, 0], [STICK + 0.05, 0.16, E.sine], [STICK + 0.5, 0.0, E.in2])); u.dial(0.2 * jolt(T, OFF + 0.35, 1, 0.3)); u.lamps(...(T > STICK && T < PEEL + 0.4 ? [1, 1, 1] : [0, 0, 0]));
       // the sticker: pressed on, then rolled up from its corner and away
       const fly = seg(T, OFF, OFF + 0.5, E.io2), p = mix(0.12 * E.out2(seg(T, PEEL, PEEL + 0.25)) + 0.72 * E.io2(seg(T, PEEL + 0.3, OFF)), 0.16, fly), far = 1 - seg(T, SQUEEZE + 0.35, STICK, E.in2); st.userData.peel(p); st.scale.setScalar(K * (T < STICK ? mix(1.5, 1, seg(T, SQUEEZE + 0.35, STICK, E.in2)) : 1) * mix(1, 0.8, fly)); st.visible = true;
