@@ -79,7 +79,7 @@ export const TUNE = (t, gap = 0.21) => [5, 2, 4, 7].map((k, i) => [k, t + gap * 
 /** The headline: [from, first line, second line, when the second line slides in, options]. steps = [[when, words]]: the second line changes. null clears the space. */
 export const HEADS = () => [
   [0, "SUNDAY, 7:00", "RING ! RING !", J("a1", 1, -0.05)],
-  [J("a2", 0, -0.05), "IT'S SUNDAY !", "LET ME SLEEP", J("a2", 1, 0.15)],
+  [J("a2", 0, -0.05), "IT'S SUNDAY !", "LET ME SLEEP", J("a2", 1, -0.15)],
   [J("a3", 0, -0.05), "WHAT'S", "SUNDAY ?", J("a3", 1, -0.05)],
   [J("a4", 0, -0.05), "WHAT ELSE", "CAN YOU DO ?", J("a4", 4, -0.05)],
   // STANDARD
@@ -107,7 +107,7 @@ export const HEADS = () => [
 export const DOORS = () => [I.SLAM - 0.14, I.OPEN + 0.12];
 /** flags on the progress line: [word, the moment it stands on, planted at, { row: 0 high, 1 low; open: 1 = an outlined question; side: -1 = hangs to the left; becomes: [when, word] }] */
 export const FLAGS = () => [
-  ["1 OF 12", A.SIGN, A.LAND, { row: 0 }], ["ANY IDEAS ?", D.TUNE, C.UX, { row: 1, open: 1, side: -1, becomes: [D.PAGE + 0.3, "3 IDEAS"] }], ["YOU WIN", V.FLIP, V.FLIP, { row: 1 }], ["NEXT ?", DURATION - 0.6, J("next", 0), { row: 0, side: -1 }],
+  ["1 OF 12", A.SIGN, A.LAND, { row: 0 }], ["ANY IDEAS ?", D.TUNE, C.UX, { row: 1, open: 1, side: -1, becomes: [D.PAGE + 0.3, "3 IDEAS"] }], ["YOU WIN", V.FLIP, V.FLIP, { row: 1, side: -1 }], ["NEXT ?", DURATION - 0.6, J("next", 0), { row: 0, side: -1 }],
 ];
 
 /** STANDARD: the whole mix sits this much lower in the render, so nothing clips; tools/finish.mjs brings it back up behind a limiter */
