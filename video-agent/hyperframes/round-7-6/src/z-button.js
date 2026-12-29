@@ -2,10 +2,11 @@
 // The camera arrives by itself at CUE.button.GO + 0.32, so the scene before it needs a last view at GO - 0.02.
 import { THREE, PAL, E, seg, mix, kf, clamp, label, blob, decal, print, face, pop, put, shock, burst, mesh, group, rbox, mat, tint, show } from "./lib.js";
 import * as O from "./objects.js";
+import { clock } from "./props.js";
 import { CUE, DURATION, CHANNEL, PLATFORMS } from "./script.js";
 
 // how big each of them stands on the button
-const FIT = new Map([[O.chatgpt, 0.43], [O.claude, 0.41], [O.pin, 0.42], [O.youtube, 0.36], [O.whatsapp, 0.4], [O.gamma, 0.43], [O.powerpoint, 0.38], [O.swiggy, 0.42], [O.gemini, 0.42], [O.photos, 0.41], [O.computer, 0.44], [O.keyboard, 0.34], [O.robot, 0.53]]);
+const FIT = new Map([[O.chatgpt, 0.43], [O.claude, 0.41], [O.pin, 0.42], [O.youtube, 0.36], [O.whatsapp, 0.4], [O.gamma, 0.43], [O.powerpoint, 0.38], [O.swiggy, 0.42], [O.gemini, 0.42], [O.photos, 0.41], [O.computer, 0.44], [O.keyboard, 0.34], [O.robot, 0.53], [clock, 0.44]]);
 /** button([O.powerpoint, O.chatgpt, O.computer, O.claude, O.keyboard], { x }): five makers from left to right, and where it stands. Take x 20 or more to the right of the last set */
 export const button = (cast, { x = 350, z = -82 } = {}) => (scene, { cam, platform }) => {
   const root = new THREE.Group(); scene.add(root); const add = (o) => (root.add(o), o), { GO, PRESS } = CUE.button, Z = [x, 0, z];

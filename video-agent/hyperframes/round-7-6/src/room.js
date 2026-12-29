@@ -6,7 +6,7 @@ import * as P from "./props.js";
 import { CUE } from "./script.js";
 
 /** where the front edge of the piano stands, and where it stands again for the last part, further along the way */
-export const HOME = [0, 0, -78], LATER = 54;
+export const HOME = [0, 0, -78], LATER = 62;
 let R; export const theRoom = () => R;
 export function room(scene) {
   scene.fog.near = 95; scene.fog.far = 190; // all twelve keys in one picture need the camera far back
