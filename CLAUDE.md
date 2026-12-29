@@ -57,8 +57,8 @@ the creator whether to merge it: the next chat starts from the main branch.
 **Ten posts side by side** (the creator, 27 Dec 2026): posts 3 to 12, sections 1.3 to 3.3, each in its own chat on its own branch, from script to
 finished video without stopping for approval, and without voices for now (they come later). Later that day the next five: posts 13 to 17,
 sections 4.1 to 5.1. On 28 Dec 2026 five more: posts 18 to 22, sections 5.2 to 6.3, and the same day another five: posts 23 to 27, sections 6.4
-to 7.1. All twenty-five are finished and merged. The same day once more: posts 28 to 32, sections 7.2 to 7.6 (all finished but
-30). On 29 Dec 2026 two more, in the works as well: posts 33 and 34, sections 7.7 and 7.8. The one after them (35) is section 8.1.
+to 7.1, and once more: posts 28 to 32, sections 7.2 to 7.6. All thirty are finished and merged. On 29 Dec 2026 two more, in the works:
+posts 33 and 34, sections 7.7 and 7.8. The one after them (35) is section 8.1.
 The chat that opens such a batch checks each film (the preview sheets, then the crowded moments with `look --big`) and merges it.
 How such a chat works, from the script to the handover: `video-agent/series/one-post.md`.
 
