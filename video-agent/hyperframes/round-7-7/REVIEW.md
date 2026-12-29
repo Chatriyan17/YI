@@ -24,7 +24,11 @@ estimated, with captions and effects only. The lines are the script's, word for 
 
 ## Measured on the finished files
 
-Being measured: the two files are still rendering.
+- 2,337 of 2,337 frames each. `deliver`: ALL TESTS PASSED, both files are the same as the project.
+- Flashing: worst patch 22.0% (limit 25%, at 0:18, where the block lands), red 0.2%. Test it again when the voices change the timing.
+- Sound: -14.4 LUFS, true peak -2 dBTP. Measured, not listened to by a person.
+- `hyperframes check`: no errors. Warnings: the small upper headline and the progress line stand in the kit's fixed places, a little outside the safe
+  zone. NO STEP HERE is readable for 0.7 s only, because the line under it is that short; the voices will change that.
 
 ## Good to know
 
@@ -33,3 +37,5 @@ Being measured: the two files are still rendering.
 - Foam shrinks where it lies when it's blown away. Flying across the picture it failed the test.
 - Only six other visitors run for the window. Twelve in two colours failed.
 - The block with SAID lands a tenth of a second after its word, when the camera has arrived.
+- The picture test found a real mistake in the first render: `stair` showed its icon by the light of the picture before. `up` and `light` both set it
+  now, in any order. If you copy `stair`, take this version.
