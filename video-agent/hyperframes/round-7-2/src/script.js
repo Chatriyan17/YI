@@ -72,7 +72,7 @@ export const CUE = {
   verdict: { IN: J("win", 7, -0.35), WIN: J("win", 7, 0.1), FLIP: J("win", 9, 0.45), ALL: J("win", 9, 0.5), OUT: J("l1", 0, -0.35) }, // STANDARD: FLIP lands just after "draw"
   ask: { IN: J("l1", 0, -0.4), Q: [J("l1", 2, -0.05), J("l1", 6, -0.05), J("l1", 9, -0.05)], TICK: [J("l1", 5, 0.2), J("l1", 8, 0.18), J("l1", 13, 0.2)] },
   sweet: { SHUT: J("r3", 0, -0.42), HERE: J("r3", 0, 0.05), DRIP: J("r3", -1, 0.35), OUT: J("next", 0, -0.3) },
-  tap: { IN: J("next", 0, -0.3), DROP: J("next", -1, 0.3) },
+  tap: { IN: J("next", 0, -0.3), DROP: J("next", -1, 0.08) },
   button: { GO: CTA0, PRESS: CTA0 + 1.05 }, // STANDARD
 };
 const { hook: H, intro: I, titles: C, cards: B, mic: M, three: R, one: U, both: P, two: S2, all: A, verdict: V, ask: Q, sweet: D, tap: W, button: N } = CUE;
@@ -90,10 +90,12 @@ export const HEADS = () => [
   [J("f1", 0, -0.05), "A MICROPHONE", "= FEATURE", J("f1", 2, -0.05)],
   [J("f1", 3, -0.05), "IT GETS YOU", "= CAPABILITY", J("f1", 6, -0.05)],
   [J("o1", 0, -0.05), "1 SOUP", "NOT SPICY", J("o1", 2, -0.05), { steps: [[J("o1", 4, -0.05), "ONLY BOX 3"]] }],
-  [J("r2", 0, -0.05), "SOUP FOR", "EVERYBODY !", R.HIT[1], { steps: [[R.SMOKE, "0 DINNERS"]] }],
+  [J("r2", 0, -0.05), "SOUP FOR", "EVERYBODY !", R.HIT[1]],
+  [R.SMOKE, "TOO SPICY", "0 DINNERS", R.SMOKE + 0.4],
   [J("o2", 0, -0.05), "IT NEVER", "LISTENED", J("o2", 1, -0.05), { steps: [[J("o2", 2, -0.05), "ONLY BOX 1"]] }],
   [J("g1", 0, -0.05), "NOT SPICY", "UNDERSTOOD", J("g1", 2, -0.05)],
-  [J("k2", 0, -0.05), "AND THE", "SOUP ?", J("k2", 2, -0.05), { steps: [[U.COLD + 0.1, "0 DINNERS"]] }],
+  [J("k2", 0, -0.05), "AND THE", "SOUP ?", J("k2", 2, -0.05)],
+  [J("g2", 0, -0.05), "IT GETS YOU", "0 DINNERS", U.COLD + 0.1],
   [J("o3", 0, -0.05), "BOX 1 + 3", "RIGHT SOUP", J("o3", 3, -0.05), { steps: [[P.BOX, "PIZZA BOX !"]] }],
   [J("p2", 0, -0.05), "SOUP GOES", "IN A BOWL", J("p2", 2, -0.05), { steps: [[S2.SYS, "THE SYSTEM"]] }],
   [J("win", 0, -0.05), "ALL 3", "DINNER !", J("win", 2, -0.05)],

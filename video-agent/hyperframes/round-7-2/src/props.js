@@ -29,7 +29,7 @@ export function stream(m = soupy(), n = 30, sides = 14) {
 export function puddle(n, m = soupy(), h = 0.12) {
   const prof = [[0, h]]; for (let i = 0; i <= 8; i += 1) { const a = (i / 8) * Math.PI * 0.5; prof.push([1 - 0.13 + 0.13 * Math.sin(a), h * Math.cos(a)]); }
   const geo = new THREE.LatheGeometry(prof.map((p) => new THREE.Vector2(Math.max(0.0001, p[0]), p[1])), 56), all = Array.from({ length: n }, () => mesh(geo, m)), g = group(...all);
-  g.userData.put = (i, x, z, r) => { const q = all[i]; q.visible = r > 0.02; if (q.visible) { q.position.set(x, 0.002, z); q.scale.set(r, 1, r); } }; all.forEach((q) => { q.visible = false; }); return g;
+  g.userData.put = (i, x, z, r) => { const q = all[i]; q.visible = r > 0.02; if (q.visible) { q.position.set(x, 0.002, z); q.scale.set(r, Math.min(1, r * 1.6), r); } }; all.forEach((q) => { q.visible = false; }); return g;
 }
 /** the low wave: a loaf of soup, steep in front, long behind. run(x, z, h, width) rolls to the left */
 export function wave(m = soupy()) {
@@ -67,7 +67,7 @@ export function openBox(i) {
   g.add(mesh(rbox(t, h, d, 0.05, 3), skin, at(-w / 2 + t / 2, h / 2, 0)), mesh(rbox(t, h, d, 0.05, 3), skin, at(w / 2 - t / 2, h / 2, 0)), mesh(new THREE.BoxGeometry(w - 0.1, h - 0.04, t), room, at(0, h / 2, -d / 2 + t / 2)), mesh(new THREE.BoxGeometry(w - 0.1, 0.05, d - 0.1), room, at(0, 0.025, 0)), mesh(new THREE.BoxGeometry(w - 0.1, 0.06, d - 0.1), room, at(0, h - 0.4, 0)), under, lid);
   const front = new THREE.Group(), leaf = mesh(rbox(w, h, t, 0.055, 3), skin, at(0, h / 2, 0)); sign.position.set(0, 1.2, t / 2 + 0.008); front.add(leaf, sign); front.position.set(0, 0, d / 2 - t / 2); g.add(front);
   const name = decal(2.4, 0.5, (x, a, b) => print(x, GROUPS[i][1], a / 2, b / 2 + 0.15, 0.3, { set: "head", color: PAL.black }), { ppu: 300 }); name.position.set(0, 0, d / 2 + 0.108); name.renderOrder = 1; lid.add(name);
-  g.userData = { ...pb.userData, front, open(p) { front.rotation.x = (Math.PI / 2) * p; front.position.y = 0.07 * Math.min(1, Math.max(0, p)); name.material.opacity = clamp((p - 0.6) * 3); name.visible = p > 0.6; } }; g.userData.lid(0); g.userData.open(0); return g;
+  g.userData = { ...pb.userData, front, open(p) { front.rotation.x = (Math.PI / 2) * p; front.position.y = 0.07 * Math.min(1, Math.max(0, p)); name.userData.p = clamp((p - 0.6) * 3); }, far(v) { const q = v * (name.userData.p || 0); name.material.opacity = q; name.visible = q > 0.01; } }; g.userData.lid(0); g.userData.open(0); return g;
 }
 
 // ------------------------------------------------------------------ the kitchen
@@ -124,5 +124,5 @@ export function letter() {
   const s = new THREE.Shape(); s.moveTo(-w / 2, 0); s.lineTo(w / 2, 0); s.lineTo(0.25, 0.85); s.lineTo(-0.25, 0.85); s.closePath(); const flap = mesh(new THREE.ShapeGeometry(s), m, at(0, h, -0.5)); flap.rotation.x = -0.25; g.add(mesh(new THREE.BoxGeometry(w, h, 0.05), m, at(0, h / 2, -0.52)), flap, ice, fr, mesh(new THREE.BoxGeometry(0.05, h, 1), m, at(-w / 2, h / 2, 0)), mesh(new THREE.BoxGeometry(0.05, h, 1), m, at(w / 2, h / 2, 0)), mesh(new THREE.BoxGeometry(w, 0.05, 1), m, at(0, 0.03, 0))); g.userData = { w, h, ice }; return g;
 }
 /** steam or smoke: a few soft wisps that climb. run(T, k) */
-export function steam(n = 5, { h = 1.6, w = 1.4, r = 0.2, color = "#FFFFFF" } = {}) { const all = Array.from({ length: n }, () => mesh(new THREE.SphereGeometry(r, 18, 12), mat.flat(color, { transparent: true, depthWrite: false }))), g = group(...all); g.userData = { run(T, k = 1) { g.visible = k > 0.01; all.forEach((p, i) => { const u = (T * 0.6 + i / n) % 1; p.position.set((((i * 0.618) % 1) - 0.5) * w + 0.14 * Math.sin(T * 2.2 + i * 2), h * u, 0); p.scale.setScalar((0.45 + 0.9 * u) * k); p.material.opacity = 0.7 * Math.sin(Math.PI * u); }); } }; return g; }
+export function steam(n = 9, { h = 1.6, w = 1.4, r = 0.2, color = "#FFFFFF" } = {}) { const all = Array.from({ length: n }, () => mesh(new THREE.SphereGeometry(r, 18, 12), mat.flat(color, { transparent: true, depthWrite: false }))), g = group(...all); g.userData = { run(T, k = 1) { g.visible = k > 0.01; all.forEach((p, i) => { const u = (T * 0.6 + i / n) % 1; p.position.set((((i * 0.618) % 1) - 0.5) * w + 0.14 * Math.sin(T * 2.2 + i * 2), h * u, 0); p.scale.setScalar((0.5 + 1.1 * u) * k); p.material.opacity = 0.5 * Math.sin(Math.PI * u); }); } }; return g; }
 void label; void blob;
