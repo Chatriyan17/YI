@@ -66,9 +66,9 @@ export const CUE = {
   clock: { IN: J("c1", 0, -0.35), LAND: J("c1", 0, 0.2), RING: J("c1", 5, 0.05), RUN: J("n1", 0, 0.1), SIGN: J("k2", 2, 0.02), SINK: J("k2", 4, 0.1), OUT: J("n2", 0, -0.1), LIFT: J("n2", 2, 0.05), IDEA: J("n2", 6, 0.02) },
   ideas: { MAPS: J("m1", 0, 0.12), JAM: J("m1", 2, 0.02), BACK: J("m1", 4, 0.05), CLAUDE: J("l1", 0, 0.1), SNOOZE: [J("l1", 2), J("l1", 4), J("l1", 5)], KB: J("k3", 1, 0.1), PAGE: J("k3", 3, 0.02), TUNE: J("k3", -1, 0.42) },
   crash: { RUN: J("r1", 0, -0.3), JUMP: J("r1", 2, 0.1), HIT: J("r1", 3, 0.32), LEG: J("n3", 0, 0.25), PULL: J("n3", 1, 0.1), DARK: J("n3", 5), TUNE: J("n3", -1, 0.2) },
-  things: { IN: J("n3", -1, 1.2), AT: [J("les", 1, 0.05), J("les", 3, 0.25), J("les", 5, 0.25)], GLIM: J("les", 8, -0.05), THINK: J("les", 11), OUT: J("win", 0, -0.45) },
-  verdict: { IN: J("win", 0, -0.45), WIN: J("win", 0, 0.1), FLIP: J("win", 4, 0.4), OUT: J("s1", 0, -1.75) },
-  sunday: { IN: J("s1", 0, -1.75), BREATH: J("s1", 0, -0.95), SEE: J("s1", 0, -0.12), TIP: J("s1", 1, 0.1), END: J("next", 0, -0.35) },
+  things: { IN: J("n3", -1, 1.2), AT: [J("les", 1, 0.12), J("les", 3, 0.38), J("les", 5, 0.5)], GLIM: J("les", 8, -0.05), THINK: J("les", 11), OUT: J("win", 0, -0.45) },
+  verdict: { IN: J("win", 0, -0.45), WIN: J("win", 0, 0.1), FLIP: J("win", 4, 0.4), OUT: J("s1", 0, -1.45) },
+  sunday: { IN: J("s1", 0, -1.45), BREATH: J("s1", 0, -0.95), SEE: J("s1", 0, -0.12), TIP: J("s1", 1, 0.1), END: J("next", 0, -0.35) },
   four: { IN: J("next", 0, -0.35), PRESS: J("next", 2, 0.08), CHORD: J("next", 4, 0.12), TRAIN: J("next", 5, -0.2), STOP: J("next", 8, 0.25) },
   button: { GO: CTA0, PRESS: CTA0 + 1.05 }, // STANDARD
 };

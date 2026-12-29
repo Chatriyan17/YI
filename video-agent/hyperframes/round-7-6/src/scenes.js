@@ -19,5 +19,5 @@ export const SCENES = [
   room, hook, intro, titles, keys, one, ideas, crash, things,
   verdict({ won: [], lost: [O.keyboard, O.claude], before: [13, 13], after: [13, 13], x: 46, k: 0.32, prize: P.youCup }),
   sunday,
-  button([O.pin, O.robot, P.clock, O.claude, O.keyboard], { x: 90 }),
+  button([O.robot, O.claude, P.clock, O.pin, O.keyboard], { x: 90 }),
 ];
