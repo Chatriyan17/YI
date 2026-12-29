@@ -1,5 +1,5 @@
 // The next film's star, the same code as in round 7.5: the top hat as big as a house, the rabbit and the lamps on their cord. That film owns them: change them there first.
-import { THREE, PAL, seg, mix, clamp, hash, rng, mat, mesh, group, rbox, blob } from "./lib.js";
+import { THREE, PAL, E, seg, mix, clamp, hash, rng, mat, mesh, group, rbox, blob } from "./lib.js";
 export const P = (x, y, z = 0) => ({ x, y, z });
 /** several geometries in one, each with its own colour: [[geometry, colour or (x, y, z, nx, ny, nz) => colour], ...] */
 function join(parts) {
