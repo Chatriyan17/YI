@@ -19,7 +19,7 @@ estimated, with captions and effects only, no music. The lines are the script's,
 - After the crash the alarm clock was cut off at the edge, and Google Maps and Keyboard flew through each other. Both have their own way now.
 - Three jumps of the clock touched the headline. They are lower.
 - The flash test failed twice: at the quick move along the keys (0:23) and at the crash (0:47). The camera is calmer in both places.
-- LET ME SLEEP was too short to read and comes earlier. The flag YOU WIN hangs to the left, away from the pole of NEXT ?.
+- LET ME SLEEP was too short to read and comes earlier (0.94 s now, `check` would like 1.05). The flag YOU WIN hangs to the left, away from the pole of NEXT ?.
 
 ## Found by the last test
 
@@ -34,4 +34,8 @@ estimated, with captions and effects only, no music. The lines are the script's,
 
 ## Measured on the finished files
 
-(the last run is still going)
+- 2,251 of 2,251 frames each. `deliver`: ALL TESTS PASSED, both files are the same as the project. No black or frozen stretch.
+- Flashing: worst patch 24.7% (limit 25%, in the first second, the ringing clock and the rabbits), red 0.0%. That is close: test it again when the
+  voices change the timing.
+- Sound: -14.4 LUFS, true peak -1.7 dBTP. Measured, not listened to by a person.
+- `hyperframes check`: no errors, contrast 49 of 49.
