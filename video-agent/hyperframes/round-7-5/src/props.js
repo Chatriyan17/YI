@@ -157,3 +157,21 @@ export function strip(rules, L = 13, h = 0.92) {
   const geo = new THREE.PlaneGeometry(1, h, n, 1), m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: img, side: THREE.DoubleSide, roughness: 0.9, emissive: new THREE.Color("#FFFFFF"), emissiveMap: img, emissiveIntensity: 0.22 })); m.frustumCulled = false; const p = geo.attributes.position, uv = geo.attributes.uv;
   m.userData = { run(T, len, [x0, y0, z0]) { const path = (d) => { const fall = seg(d, 0, 1.7, E.io2), wave = seg(d, 1.2, 2.6); return [x0 + d * 0.93, mix(y0, h / 2 + 0.03, fall) + 0.03 * wave * Math.sin(d * 2.4 - T * 4), z0 + 0.42 * wave * Math.sin(d * 1.25 - T * 1.1)]; }; for (let j = 0; j <= 1; j += 1) for (let i = 0; i <= n; i += 1) { const k = j * (n + 1) + i, d = (i / n) * len, [a, b, c] = path(d); p.setXYZ(k, a, b + (j ? -h / 2 : h / 2), c); uv.setX(k, (d + L - len) / L); } p.needsUpdate = uv.needsUpdate = true; geo.computeVertexNormals(); return path(len); } }; return m;
 }
+
+// ------------------------------------------------------------------ since the finale
+/** a switch as big as a door, for the front of the hat: RABBITS, ON or OFF. set(1) = on, set(0) = off, screws(turns) turns its four screws. Origin at its foot */
+export function doorSwitch() {
+  const w = 2.7, h = 3.1, tr = mat.solid("#A083C2"), knob = mesh(new THREE.CylinderGeometry(0.54, 0.54, 0.42, 48).rotateX(Math.PI / 2), mat.white()), g = group(mesh(rbox(w, h, 0.42, 0.26, 5), mat.black(), P(0, h / 2, 0)), mesh(rbox(w - 0.24, h - 0.24, 0.1, 0.2, 5), mat.solid("#2A242C"), P(0, h / 2, 0.19)), mesh(rbox(2.36, 1.24, 0.2, 0.61, 8), tr, P(0, 1.1, 0.24)), knob);
+  const say = (t, x, y, k, c) => { const d = decal(em(t, "head") * (k / cap("head")) + 0.2, k + 0.3, (q, a, b) => print(q, t, a / 2, b / 2 + k / 2, k, { set: "head", color: c }), { ppu: 260 }); d.position.set(x, y, 0.36); g.add(d); return d; }, on = say("ON", -0.58, 1.1, 0.36, PAL.black), off = say("OFF", 0.52, 1.1, 0.36, PAL.white); say("RABBITS", 0, 2.28, 0.34, PAL.white).position.z = 0.26;
+  const sc = [[-1, 0.27], [1, 0.27], [-1, h - 0.27], [1, h - 0.27]].map(([x, y]) => { const q = group(mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.12, 24).rotateX(Math.PI / 2), mat.solid("#D8CFD3")), mesh(new THREE.BoxGeometry(0.19, 0.045, 0.03), mat.black(), P(0, 0, 0.06))); q.position.set(x * (w / 2 - 0.27), y, 0.27); g.add(q); return q; });
+  g.userData = { w, h, set(p) { knob.position.set(mix(-0.56, 0.56, p), 1.1, 0.46 - 0.1 * Math.sin(Math.PI * p)); tint(tr.color, "#6B6268", "#A083C2", p); on.visible = p > 0.6; off.visible = p < 0.4; }, screws(a) { sc.forEach((q, i) => { q.rotation.z = -a + i * 0.7; }); } }; g.userData.set(1); return g;
+}
+/** a magician's white glove, its palm to the side, fingers up; side = -1 left, 1 right. Origin at the cuff, about 1.2 high */
+export function glove(side = 1) {
+  const m = mat.white({ color: "#FFFFFF" }), g = group(mesh(rbox(0.3, 0.52, 0.56, 0.14, 5), m, P(0, 0.5, 0)), mesh(rbox(0.36, 0.18, 0.54, 0.08, 4), mat.lav(), P(0, 0.17, 0)));
+  [-0.2, 0, 0.2].forEach((z, i) => { const f = mesh(new THREE.CapsuleGeometry(0.105, 0.3, 4, 12), m, P(0, 0.9 + (i === 1 ? 0.06 : 0), z)); f.rotation.x = z * 0.7; g.add(f); }); const t = mesh(new THREE.CapsuleGeometry(0.1, 0.2, 4, 12), m, P(-side * 0.1, 0.55, 0.33)); t.rotation.x = 0.9; g.add(t); return g;
+}
+/** a sign on a pole: two lines. Origin at the foot of the pole; the board's middle sits at y = h */
+export function sign(lines, { w = 2.75, h = 3 } = {}) {
+  const c = card(w, 1.5, 0.2, (x) => { const k = Math.min(0.36, ...lines.map((l) => ((w - 0.4) / em(l, "head")) * cap("head"))); lines.forEach((l, i) => print(x, l, w / 2, 0.68 + i * 0.54, k, { set: "head", color: PAL.black })); }); c.position.y = h; return group(mesh(new THREE.CylinderGeometry(0.09, 0.09, h, 16), mat.black(), P(0, h / 2, -0.12)), c);
+}

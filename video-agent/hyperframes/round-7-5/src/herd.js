@@ -25,7 +25,7 @@ export const fidget = (T, i, every = 2.6, h = 0.3) => { const e = every * (0.7 +
 export function herd(places, births, { from, peak, dur = 0.95, spread = 0.9, grow = 0.14, glow = 0.09 } = {}) {
   const g = rabbits(places.length), u = g.userData; u.skin.emissiveIntensity = glow; const B = typeof births === "function" ? places.map((_, i) => births(i)) : births;
   u.births = B; u.places = places; u.run = (T, { sink = 0, lift = 0, calm = 1, base = 0 } = {}) => {
-    places.forEach((q, i) => { const t0 = B[i]; if (t0 === undefined || T < t0) { u.off(i); return; } const pk = peak + 0.9 * (hash(i + 5.1) - 0.5), a = [from[0] + spread * (hash(i + 1.7) - 0.5) * 2, from[1], from[2] + spread * (hash(i + 2.9) - 0.5)], D = dur * (0.92 + 0.16 * hash(i + 8.8));
+    places.forEach((q, i) => { const t0 = B[i]; if (t0 === undefined || T < t0) { u.off(i); return; } const pk = (typeof peak === "function" ? peak(i) : peak) + 0.8 * (hash(i + 5.1) - 0.5), a = [from[0] + spread * (hash(i + 1.7) - 0.5) * 2, from[1], from[2] + spread * (hash(i + 2.9) - 0.5)], D = dur * (0.92 + 0.16 * hash(i + 8.8));
       if (T < t0 + D) { const f = toss(T, t0, a, [q.x, base + q.y, q.z], pk, D); u.put(i, f.x, f.y - sink, f.z, { s: q.k * Math.max(0.05, seg(T, t0, t0 + grow, E.out2)), yaw: q.yaw + 2.2 * (1 - f.p) * (hash(i + 4) - 0.5), lean: clamp(-f.v * 0.05, -0.5, 0.55), ear: earLag(f.v), stretch: 0.012 * Math.abs(f.v), floor: base - sink }); return; }
       const [h, v] = fidget(T, i), l = land(T, t0 + D); u.put(i, q.x, base + q.y + h * calm + lift - sink, q.z, { s: q.k, yaw: q.yaw + 0.12 * Math.sin(T * 1.3 + i), ear: earLag(v * calm) + EARS(i) + 0.1 * Math.sin(T * 2.1 + i * 1.9) + 1.2 * Math.max(0, -l), stretch: l, floor: q.j ? null : base - sink }); });
     u.done();
