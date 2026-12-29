@@ -105,7 +105,7 @@ export const HEADS = () => [
   [CTA() - 0.08, "DON'T MISS", "THE NEXT ROUND", CTA() + 0.3],
 ];
 /** a veil of sand behind the headline while the wooden frame of the press stands there */
-export const VEIL = () => [[O.TYPE - 0.05, O.WIDE + 0.12]];
+export const VEIL = () => [[O.TYPE - 0.5, O.WIDE + 0.15]];
 /** the last picture is quiet: a little evening, so the light under the flap can be seen */
 export const NIGHT = "#B79CB4", DIM = [0.3, 0.25, 0.3], dusk = (T) => 0.8 * Math.min(1, Math.max(0, (T - Z.UP) / 0.9)) * (1 - Math.min(1, Math.max(0, (T - N.GO + 0.1) / 0.4)));
 /** STANDARD: when the doors of the intro are shut, nothing lies over them */
