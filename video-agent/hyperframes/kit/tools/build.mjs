@@ -97,9 +97,12 @@ heads.forEach(([t0, one, two, t2, { steps = [] } = {}], n) => {
 const px = (t) => Math.round(X0 + (BOX * t) / DURATION), clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`, flags = [], plant = [];
 FLAGS().forEach(([word, on, t, { row = 0, open, side = 1, becomes } = {}], n) => {
   const x = px(on), top = row ? 1322 : 1278, cloth = (w, o, id) => `<span class="${o ? "box" : "cloth"}" id="${id}">${esc(w)}</span>`;
-  flags.push(`      <div class="flag ${side < 0 ? "left" : "right"}" id="f${n}" style="left:${x}px;top:${top}px;height:${1376 - top}px">${cloth(word, open, `fa${n}`)}${becomes ? cloth(becomes[1], 0, `fb${n}`) : ""}</div>`);
+  flags.push([row, `      <div class="flag ${side < 0 ? "left" : "right"}" id="f${n}" style="left:${x}px;top:${top}px;height:${1376 - top}px">${cloth(word, open, `fa${n}`)}${becomes ? cloth(becomes[1], 0, `fb${n}`) : ""}</div>`]);
   plant.push(`      [${n}, ${f(t)}, ${becomes ? f(becomes[0]) : 0}],`);
 });
+// two flags in one row that can be read at the same time may not lie on each other. (The upper row is written first, so the lower flags always hang in front of its poles.)
+const seen = FLAGS().flatMap(([word, on, t, { row = 0, open, side = 1, becomes } = {}], n) => [[word, t, becomes ? becomes[0] : DURATION, open], ...(becomes ? [[becomes[1], becomes[0], DURATION, 0]] : [])].map(([w, a, b, box]) => { const x = px(on), l = box ? 26 + 22 * em(w) : 33 + 12.6 * w.length; return { n, w, a, b, row, l: side < 0 ? x + 4 - l : x, r: side < 0 ? x + 4 : x + l }; }));
+seen.forEach((p) => seen.forEach((q) => { const from = Math.max(p.a, q.a); if (q.n > p.n && p.row === q.row && Math.min(p.b, q.b) - from > 0.1 && Math.min(p.r, q.r) - Math.max(p.l, q.l) > 2) console.log(`note: from ${from.toFixed(1)} s the flag "${q.w}" lies on "${p.w}": change a row or a side in FLAGS`); }));
 // where the light changes, a key every fifteenth of a second: the same mix of the two colours as in the world (in linear light)
 const lin = (h) => [1, 3, 5].map((i) => { const c = parseInt(h.slice(i, i + 2), 16) / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }), shade = (d) => "#" + lin(C.cream).map((a, i) => { const c = a + (lin(SCRIPT.NIGHT)[i] - a) * d; return Math.round(255 * (c <= 0.0031308 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - 0.055)).toString(16).padStart(2, "0"); }).join("");
 // a sand-coloured edge round the headline's first line, so it stays readable in front of black things: export const EDGE = true in src/script.js (round 4.2; not for a film with dusk)
@@ -138,7 +141,7 @@ writeFileSync(root + "compositions/hud.html", `<!-- built by tools/build.mjs fro
 ${hud.join("\n")}
     <div class="bar" id="bar">
       <div class="rail"></div><div class="fill" id="fill"></div><div class="ticks">${ticks}</div>
-${flags.join("\n")}
+${flags.sort((a, b) => a[0] - b[0]).map((v) => v[1]).join("\n")}
       <div class="knob" id="knob"></div>
       <div class="time"><b id="now">0:00</b><span> / ${clock(DURATION)}</span></div><div class="name" id="name">${esc(CHANNEL)}</div>
     </div>
