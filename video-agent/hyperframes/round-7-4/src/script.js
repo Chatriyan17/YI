@@ -70,7 +70,7 @@ export const CUE = {
   ride: { GO: J("s1", 10, 0.2), ARCH: J("h1", 0, -0.05), STOP: J("h1", 1, 0.08) },
   ten: { CLOCK: J("win", 0, 0.05), FIVE: J("win", 0, 0.45), RIGHT: J("win", 2, 0.05), FALL: J("win", 3, 0.12), RING: J("win", 3, 0.5) },
   verdict: { IN: J("win", 4, -0.45), WIN: J("win", 4, 0.02), FLIP: J("win", 6, 0.45), OUT: J("les", 0, -0.35) }, // STANDARD: FLIP lands just after "wins"
-  lesson: { IN: J("les", 0, -0.4), LIFT: J("les", 5, -0.1), SEE: J("les", 8), DOWN: J("les", -1, 0.55), OUT: J("v1", 0, -0.45) },
+  lesson: { IN: J("les", 0, -0.4), LIFT: J("les", 2, -0.05), SEE: J("les", 8), DOWN: J("les", -1, 0.55), OUT: J("v1", 0, -0.45) },
   vow: { IN: J("v1", 0, -0.45), LEAN: J("v1", 1), RING: J("v1", -1, 0.02), CLICK: J("v1", -1, 0.45), BACK: J("v2", 1, 0.05), END: J("r1", 0, -0.35) },
   again: { ARMS: J("r1", 0, 0.02), OUT: J("next", 0, -0.35) },
   hat: { IN: J("next", 0, -0.35), EARS: J("next", 2, 0.05), UP: J("next", 3, 0.05), LOOK: J("next", 6) },
@@ -78,14 +78,14 @@ export const CUE = {
 };
 const { hook: H, intro: I, titles: C, door: D, data: A, patterns: P, cow: K, predict: F, system: S, ride: R, ten: X, verdict: V, lesson: M, vow: W, again: G, hat: Z, button: N } = CUE;
 /** the light: 0 = day, 1 = evening. Only the last picture, the party, is in the evening */
-export const NIGHT = "#A594BC", DIM = [0.06, 0.1, 0.24];
+export const NIGHT = "#A08AAA", DIM = [0.12, 0.1, 0.34];
 export function dusk(T) {
   const s = (a, b) => { const p = Math.min(1, Math.max(0, (T - a) / (b - a))); return p < 0.5 ? 2 * p * p : 1 - 2 * (1 - p) ** 2; };
   return s(Z.IN - 0.05, Z.IN + 0.6) * (1 - s(N.GO - 0.05, N.GO + 0.45));
 }
 /** The headline: [from, first line, second line, when the second line slides in, options]. steps = [[when, words]]: the second line changes. null clears the space. */
 export const HEADS = () => [
-  [0, "WEDDING", "AT 10:00", J("a1", 4, -0.05), { steps: [[J("a1", 6, -0.05), "WHERE'S THE RING"]] }],
+  [0, "WEDDING", "AT 10:00", J("a1", 4, -0.05), { steps: [[J("a1", 6, -0.05), "THE RING ?!"]] }],
   [J("a2", 0, -0.05), "ROBOT SAYS", "5 MINUTES", J("a2", 0, 0.1)],
   [J("a3", 0, -0.05), "MAPS SAYS", "43", H.MIN],
   [J("a4", 0, -0.05), "NEARLY", "THERE !", J("a4", 2, -0.05)],
@@ -101,7 +101,7 @@ export const HEADS = () => [
   [J("s1", 0, -0.05), "THE SYSTEM", "IT'S A SCOOTER", J("s1", 6, -0.05), { steps: [[J("s1", 9, -0.05), "SMALL ROAD"]] }],
   [J("h1", 0, -0.05), "I'M HERE !", "IT'S 10:00", X.CLOCK, { steps: [[X.RIGHT, "43 MINUTES"]] }],
   [J("win", 4, -0.05), "MAPS KNEW IT", "OLD AI WINS", J("win", 6, -0.03)],
-  [J("les", 0, -0.05), "ASK YOUR AI", "WHAT DO YOU KNOW", J("les", 5, -0.05)],
+  [J("les", 0, -0.05), "DOES IT KNOW", "THE ROAD ?", J("les", 5, -0.05)],
   [J("v1", 0, -0.05), "CTRL ...", "DO YOU TAKE Z ?", J("v1", 3, -0.05)],
   [J("v2", 0, -0.05), "CTRL + Z", "UNDO !", W.BACK],
   [J("r1", 0, -0.05), "ROBOT SAYS", "5 MINUTES", J("r1", 0, 0.1)],

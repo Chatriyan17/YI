@@ -8,7 +8,7 @@ import { rolled } from "./a-bridge.js";
 import { CUE } from "./script.js";
 
 const { hook: H, intro: I, cow: K, system: S, ride: R, ten: X, lesson: M, vow: W, again: G, hat: Z } = CUE;
-const PARTY = X.RING + 0.5; // at the second visit the party goes on from here
+const PARTY = X.RING; // at the second visit the party goes on from here
 /** the wedding's own time. Normal at first; from the vow on it picks up where we left; and after the click it runs backwards, faster and faster, until the robot is back in the jam */
 export const SPEED = { from: W.BACK, to: W.END };
 export function party(T) {
@@ -32,11 +32,11 @@ export function rider(scene, { cam }) {
       const v = u.talk(T, 1), idle = 2.35 + 0.2 * Math.sin(T * 9), A = a ? kf(T, [0, 1.2], [CUE.hook.MAPS - 2.35, 1.2], [CUE.hook.MAPS - 2.2, 2.75, E.back(1.6)], [CUE.hook.MAPS - 0.1, 2.75], [CUE.hook.MAPS + 0.1, 1.0, E.io2], [H.ROLL + 0.2, 1.0], [H.ROLL + 0.4, 2.8, E.back(1.6)], [H.KNOCK - 0.3, 2.8], [H.KNOCK, 1.1, E.io2]) : back || go ? 2.7 : five ? 2.75 : p >= 1 ? kf(w, [R.STOP, 2.7], [X.CLOCK, 2.7], [X.CLOCK + 0.3, 1.0, E.io2]) : now > W.END ? 1.4 : 1.2, wave = 0.2 * Math.sin((back ? w : T) * 15) * (A > 2 ? 1 : 0.25);
       u.arms(A + wave + 0.1 * v, A - wave + 0.1 * v); u.look(a ? kf(T, [H.MAPS, 0], [H.MAPS + 0.2, 0.75, E.out3], [H.ROLL, 0.75], [H.ROLL + 0.2, 0, E.io2], [H.KNOCK, 0], [H.KNOCK + 0.2, 0.7, E.io2]) : 0.1 * Math.sin(T * 1.7), v * 0.12 * Math.sin(T * 10)); u.wind(back ? w : T, go ? 3 : 0.5);
       // the ring: round its belly, until it flies over to the two keys (ten.js puts it there)
-      const S0 = 0.8, off = c || d ? seg(w, X.RING, X.RING + 0.5) : 0, bx = x, by = y + cheer + at5 + jolt(T, G.ARMS, 0.3) + P.DECK + 0.85 * 1.32 + 0.05 * Math.sin(T * 9), up = [WED[0] - 0.55, 4.3, WED[2] + 0.2], dn = seg(w, RINGUP, DOWN, E.in2), hang = up[1] + 0.12 * Math.sin(w * 2.6) - (up[1] - 0.8) * dn;
+      const S0 = 0.8, off = c || d ? seg(w, LEANING - 0.35, LEANING + 0.25) : 0, bx = x, by = y + cheer + at5 + jolt(T, G.ARMS, 0.3) + P.DECK + 0.85 * 1.32 + 0.05 * Math.sin(T * 9), up = [WED[0] - 0.35, 3.35, WED[2] + 0.2], dn = seg(w, RINGUP, DOWN, E.in2), hang = up[1] + 0.12 * Math.sin(w * 2.6) - (up[1] - 0.3) * dn;
       const e = E.io2(off); ring.position.set(mix(bx, up[0], e), mix(by, hang, e) + (off < 1 ? 1.1 * Math.sin(Math.PI * off) : 0), mix(z, up[2], e)); ring.scale.setScalar(mix(S0, 1.32, e) * (1 + 0.05 * v)); ring.rotation.set(mix(0.17 + 0.07 * Math.sin(T * 9), 0.2 * (1 - dn) + 0.02, e), mix(jam ? TURN : yaw, w * 0.6, e), 0); if (off >= 1) ring.rotation.z = 0.08 * Math.sin(w * 3) * (1 - dn);
       ssh.position.set(x, jam ? 0.02 : 0.014, z + 0.1); ssh.rotation.z = yaw; ssh.visible = sink < 0.2; ssh.userData.lift(Math.max(0, y));
       // you hang on at the back and fly like a flag
       you.visible = go && !(c && w < R.GO); if (you.visible) { const f = Math.sin(p * 60), bx2 = Math.cos(yaw), bz2 = -Math.sin(yaw); put(you, x - bx2 * 1.5 + 1.35, y + 1.75 + 0.16 * f, z - bz2 * 1.5, 0.62); face(you, cam); you.userData.pose(0.1, back ? 0.7 + 0.12 * f : -0.75 + 0.12 * f); }
-      hit.position.set(WED[0] - 2.95, 0.03, WED[2] + 0.8); hit.userData.run(w < 0 ? -9 : w, R.STOP, { from: 0.8, to: 4 }); dust.userData.run(w < 0 ? -9 : w, R.STOP, [WED[0] - 2.95, 0.2, WED[2] + 1]);
+      hit.position.set(WED[0] - 2.6, 0.03, WED[2] + 0.8); hit.userData.run(w < 0 ? -9 : w, R.STOP, { from: 0.8, to: 4 }); dust.userData.run(w < 0 ? -9 : w, R.STOP, [WED[0] - 2.6, 0.2, WED[2] + 1]);
     } };
 }

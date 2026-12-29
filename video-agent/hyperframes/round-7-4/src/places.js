@@ -8,6 +8,6 @@ export const COW = [36, -1.6]; // the front of the jam, on the road
 export const DOOR = [-34, 0, -82], CITY = [-34, 0, -116], TITLES = [-54, 0, -82];
 export const WED = [0, 0, -34], BOARD = [34, 0, -34], LESSON = [17, 0, -34], HAT = [-24, 0, -84], BUTTON = -2;
 /** the robot's way out of the jam and down the lane: [x, z] */
-const WAY = new THREE.CatmullRomCurve3([[0, -82], [0.15, -76], [0.2, -70], [-0.35, -61], [0.35, -52], [0, -44], [0, -38], [-1.2, -34.6], [-2.95, -33.2]].map(([x, z]) => new THREE.Vector3(x, 0, z)), false, "centripetal"); WAY.arcLengthDivisions = 400;
+const WAY = new THREE.CatmullRomCurve3([[0, -82], [0.15, -76], [0.2, -70], [-0.35, -61], [0.35, -52], [0, -44], [0, -38], [-1.1, -34.6], [-2.6, -33.4]].map(([x, z]) => new THREE.Vector3(x, 0, z)), false, "centripetal"); WAY.arcLengthDivisions = 400;
 /** p = 0 in the jam, 1 at the wedding: { x, z, yaw } with yaw = where the scooter points. It turns round on the spot first */
 export function way(p) { const q = WAY.getPointAt(clamp(p)), t = WAY.getTangentAt(clamp(p)), a = Math.atan2(-t.z, t.x), k = seg(p, 0, 0.09, E.io2); return { x: q.x, z: q.z, yaw: mix(TURN, a, k) }; }
