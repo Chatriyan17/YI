@@ -81,7 +81,7 @@ export const HEADS = () => [
   [0, "SUNDAY, 7:00", "RING ! RING !", J("a1", 1, -0.05)],
   [J("a2", 0, -0.05), "IT'S SUNDAY !", "LET ME SLEEP", J("a2", 1, 0.15)],
   [J("a3", 0, -0.05), "WHAT'S", "SUNDAY ?", J("a3", 1, -0.05)],
-  [J("a4", 0, -0.05), "CAN'T IT DO", "MORE ?", J("a4", 4, -0.05)],
+  [J("a4", 0, -0.05), "WHAT ELSE", "CAN YOU DO ?", J("a4", 4, -0.05)],
   // STANDARD
   [I.SLAM - 0.08, null],
   [J("me1", 1, -0.05), "CHATRIYAN", "DESIGN FOR AI", C.DESIGN - 0.05, { steps: [[C.UX - 0.05, "ON UXPLAINED"]] }],
