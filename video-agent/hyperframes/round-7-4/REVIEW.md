@@ -22,4 +22,7 @@ estimated, with captions and effects only. The lines are the script's, word for 
 
 ## Measured on the finished files
 
-Final numbers follow when the last render is through.
+- 2,208 of 2,208 frames each. `deliver`: ALL TESTS PASSED, both files are the same as the project. No black or frozen stretch.
+- Flashing: worst patch 22.2% (limit 25%, at 0:19, through the door into the city), red 0.1%. Test it again when the voices change the timing.
+- Sound: −14.6 LUFS, true peak −1.8 dBTP. Measured, not listened to by a person.
+- `hyperframes check`: no errors.
