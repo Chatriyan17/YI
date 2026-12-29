@@ -62,7 +62,7 @@ export const CUE = {
   hook: { DROP: J("a1", 1, 0.3), D2: J("a5", 1, 0.1), PAN: J("a2", 0, -0.42), PC: J("a2", 0, 0.02), RING: J("a3", 1, 0.02), WATER: J("a3", 5, 0.02), NO: J("a4", 0), BACK: J("a5", 0, -0.35), STOP: J("stop", 0) },
   intro: { SLAM: J("stop", 0, 0.38), OPEN: J("me1", 0, -0.05) }, // STANDARD
   titles: { IN: J("me1", 0, -0.05), DESIGN: J("me1", 5), FORAI: J("me1", 6), UX: J("me1", 12), GO: J("q1", 0, -0.42) }, // STANDARD, but GO belongs to the line after me1
-  box: { IN: J("q1", 0, -0.42), BOX: J("q1", 0, 0.05), LID: J("q1", 1, 0.1), CARDS: J("q1", 2, 0.05), TERM: J("q1", 4, 0.02), GPT: J("q1", -1, 0.15) },
+  box: { IN: J("q1", 0, -0.42), BOX: J("q1", 0, 0.05), LID: J("q1", 1, 0.1), CARDS: J("q1", 2, 0.05), TERM: J("q1", 4, 0.02), GPT: J("l1", 1, 0.12) },
   lang: { ON: J("l1", 1, 0.02), OPEN: J("l1", 1, 0.25), SAY: J("l2", 0), FLY: J("l2", -1, -0.05), IN: J("l2", -1, 0.4), OUT: [0, 1, 2].map((k) => J("l3", k, 0.03)) },
   intent: { ON: J("i1", 1, 0.02), OPEN: J("i1", 1, 0.25), Q: J("i1", 2), PUSH: J("i1", 5, 0.1), IN: J("i1", -1, 0.3), PILLOW: J("i2", 1, 0.06), REST: J("i2", 1, 0.45) },
   memory: { ON: J("m1", 1, 0.02), OPEN: J("m1", 1, 0.25), RUN: J("m1", 2, -0.05), END: J("m2", 0, -0.12), LIT: J("m2", 0, 0.05) },
