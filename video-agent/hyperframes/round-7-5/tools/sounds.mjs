@@ -34,7 +34,7 @@ export function sounds(ids, dir) {
       if ("sha512-" + createHash("sha512").update(readFileSync(tmp + "/p.tgz")).digest("base64") !== HASH) throw new Error("the sound pack is not the one this film was made with");
       execFileSync("tar", ["-xzf", tmp + "/p.tgz", "-C", tmp, "--no-same-owner"]);
       const all = new Map(JSON.parse(readFileSync(tmp + "/package/sounds.json")).sounds.map((s) => [s.id, s]));
-      ids.forEach((id) => {
+      ids.filter((id) => !NOTE.test(id)).forEach((id) => {
         const s = all.get(id); if (!s || !/^sounds\/[a-z-]+\/[a-z0-9-]+\.flac$/.test(s.file)) throw new Error("no sound " + id);
         copyFileSync(`${tmp}/package/${s.file}`, `${dir}${id}.flac`); have[id] = { duration: s.duration, sync: s.sync.at, lufs: s.level.lufs };
       });
