@@ -1,16 +1,16 @@
-// The running order. The doors, the titles, the button and the somersault between the sets are the same in every round; everything else is this round's own.
-import { hook } from "./a-hook.js";
+// The running order. The doors, the titles, the scoreboard and the button are the same in every round; everything else is this round's own.
+// The kitchen (kitchen.js) is one set: hook and powers only move the camera in it. Behind its wall, 38 further back, stand the scoreboard and all that follows.
+import { hook, kitchen, powers } from "./kitchen.js";
 import { intro } from "./b-doors.js";
 import { titles } from "./c-titles.js";
-import { story } from "./d-story.js";
-import { travel } from "./t-travel.js";
 import { verdict } from "./y-verdict.js";
 import { button } from "./z-button.js";
 import * as O from "./objects.js";
+import { CUE } from "./script.js";
 
+const morning = (make) => (...a) => ({ ...make(...a), from: CUE.gate.OPEN - 0.1 }); // it waits out there while the gate opens
 export const SCENES = [
-  hook, intro, titles, story,
-  verdict({ won: [O.computer, O.powerpoint], lost: [O.chatgpt, O.gamma], before: [0, 2], after: [1, 2], x: 100 }),
-  button([O.powerpoint, O.chatgpt, O.computer, O.claude, O.swiggy], { x: 122 }),
-  travel(),
+  kitchen, hook, intro, titles, powers,
+  morning(verdict({ won: [O.chatgpt], lost: [O.youtube, O.computer], before: [12, 11], after: [12, 12], x: 0, z: -120, apart: [1.5], k: 0.38 })),
+  button([O.keyboard, O.chatgpt, O.robot, O.computer, O.youtube], { x: 74, z: -120 }),
 ];
