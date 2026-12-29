@@ -42,7 +42,7 @@ export function piano({ plain = false } = {}) {
   const pose = (k) => { k.key.rotation.x = 0.062 * k.press - 0.3 * k.lift; k.slab.visible = k.fan.visible = k.lift > 0.01; k.fan.material.opacity = 0.85 * Math.min(1, k.lift * 1.6); };
   g.userData = { all, frame,
     /** how far key i has grown out of the case, and how far the case has rolled out from key 7 (round 7.6 starts with that key alone) */
-    grow(i, p) { const k = all[i]; k.key.visible = p > 0.01; k.key.scale.y = Math.max(0.01, p); k.key.position.y = 0.5 + (k.top - 0.5) * p; }, unroll(p) { frame.visible = p > 0.01; frame.scale.x = Math.max(0.01, p); frame.position.x = W * (1 - p); },
+    grow(i, p) { const k = all[i]; k.key.visible = p > 0.01; k.key.scale.y = Math.max(0.01, p); k.key.position.y = 0.55 + (k.top - 0.55) * p; /* a hair above the floor of the case: level with it, the icon flickers */ }, unroll(p) { frame.visible = p > 0.01; frame.scale.x = Math.max(0.01, p); frame.position.x = W * (1 - p); },
     press(i, p) { all[i].press = p; pose(all[i]); }, lift(i, p) { all[i].lift = p; pose(all[i]); },
     light(i, p) { const k = all[i], u = k.key.userData; p = clamp(p); k.skin.color.copy(k.base).lerp(LAV, p); k.skin.emissive.copy(LAV).multiplyScalar(0.22 * p); if (u.lit) { u.lit.material.opacity = p; u.lit.visible = p > 0.01; u.ic.material.opacity = 1 - p; u.ic.visible = p < 0.99; } },
     spot(i, z = -1.7) { const k = all[i], a = k.key.rotation.x, d = L - 0.05 + z; return [k.x, k.top - d * Math.sin(a), -L + 0.05 + d * Math.cos(a)]; } };
