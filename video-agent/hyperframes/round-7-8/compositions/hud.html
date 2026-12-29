@@ -21,7 +21,7 @@
       #hud .cloth { padding: 0 22px 0 11px; font: 700 21px/36px "JetBrains Mono", monospace; background: var(--ink); color: var(--paper); clip-path: polygon(0 0, 100% 0, calc(100% - 11px) 50%, 100% 100%, 0 100%); } #hud .left .cloth { padding: 0 11px 0 22px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 11px 50%); }
       #hud .box { padding: 0 10px; font-size: 22px; line-height: 30px; border: 3px solid var(--ink); border-radius: 4px; background: var(--space); }
     </style>
-    <div class="fog" id="fog"></div>
+    <div class="fog" id="fog"></div><div class="veil" id="veil"></div>
       <div class="head clip" id="h0" data-start="0" data-duration="2.98" data-track-index="0"><div class="in" id="n0"><div class="one" id="o0" style="font-size:123px;top:274.7px">1,000 TIMES</div><div class="two" id="t0-0"><span style="font-size:106px;height:119px;line-height:119px">FASTER</span></div></div></div>
       <div class="head clip" id="h1" data-start="2.98" data-duration="2.25" data-track-index="0"><div class="in" id="n1"><div class="one" id="o1" style="font-size:148px;top:265.7px">SOLD !</div><div class="two" id="t1-0"><span style="font-size:106px;height:119px;line-height:119px">AT WHAT ?</span></div></div></div>
       <div class="head clip" id="h2" data-start="5.23" data-duration="1.617" data-track-index="0"><div class="in" id="n2"><div class="one" id="o2" style="font-size:148px;top:265.7px">AT BEING</div><div class="two" id="t2-0"><span style="font-size:106px;height:119px;line-height:119px">FAST</span></div></div></div>
@@ -107,6 +107,8 @@
           tl.fromTo(id + "f" + p[0], { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, duration: 0.26, ease: "back.out(2.2)" }, p[1]);
           if (p[2]) tl.fromTo(id + "fb" + p[0], { autoAlpha: 0 }, { autoAlpha: 0, duration: 0.01 }, 0).set(id + "fa" + p[0], { autoAlpha: 0 }, p[2]).set(id + "fb" + p[0], { autoAlpha: 1 }, p[2]).fromTo(id + "fb" + p[0], { scale: 1.4 }, { scale: 1, duration: 0.24, ease: "back.out(2)" }, p[2]);
         });
+        // a veil of sand behind the headline (VEIL in src/script.js)
+        [[40.138, 41.508]].forEach(function (v) { tl.fromTo(id + "veil", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none", immediateRender: false }, v[0]).to(id + "veil", { opacity: 0, duration: 0.25, ease: "none" }, v[1] - 0.25); });
         // the doors of the intro cover everything
         tl.to([id + "fog", id + "bar"], { opacity: 0, duration: 0.1, ease: "none" }, 11.545).to([id + "fog", id + "bar"], { opacity: 1, duration: 0.2, ease: "none" }, 13.52);
         window.__timelines = window.__timelines || {};
