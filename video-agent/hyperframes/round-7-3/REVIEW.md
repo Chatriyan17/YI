@@ -19,4 +19,13 @@ estimated, with captions and effects only. The lines are the script's, word for 
 
 ## Measured on the finished files
 
-The final render is still running. The results go here when it is done.
+- 2,322 of 2,322 frames each. `deliver`: ALL TESTS PASSED, both files are the same as the project.
+- Flashing: worst patch 22.5% (limit 25%, at 1:09, on the way to the door), red 1.0%. Test it again when the voices change the timing.
+- Sound: -14.3 LUFS, true peak -1.9 dBTP. Measured, not listened to by a person.
+- `hyperframes check`: no errors.
+
+## Good to know
+
+- The flight to the jam failed the flash test at first. It passes because the door is already open, sinks as the camera leaves, only one car stands
+  behind the scooter in its lane, and the car windows and wheels are a soft purple grey. Keep that when the scene changes.
+- A shadow on a pot lid must lie above the lid's floor (0.105 at this size). At 0.05 the lid cut it with a hard edge, and the picture test found it.
