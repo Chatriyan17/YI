@@ -76,13 +76,13 @@ export const CUE = {
   button: { GO: CTA0, PRESS: CTA0 + 1.05 }, // STANDARD
 };
 const { hook: H, intro: I, titles: C, verdict: V, button: N, box: X, lang: A, intent: Q, memory: M, photo: P, yt: Y, gate: G, lesson: S, sleep: Z, jam: R } = CUE;
-/** the light: 1 = night, 0 = day. Three in the morning, day for the host's titles behind the doors, night again. With every superpower a little more
- *  morning comes through the wall, and behind the gate it's day. For the last drop it gets dim once more, so that everybody can sleep */
+/** the light: 1 = night, 0 = day. Three in the morning, day for the host's titles behind the doors, night again. The morning stands behind the
+ *  wall, and when the gate opens it's day. For the last drop it gets dim once more, so that everybody can sleep */
 export const NIGHT = "#A594BC", DIM = [0.06, 0.1, 0.24];
 export function dusk(T) {
   const s = (a, b) => { const p = Math.min(1, Math.max(0, (T - a) / (b - a))); return p < 0.5 ? 2 * p * p : 1 - 2 * (1 - p) ** 2; };
   if (T < I.OPEN - 0.2) return 1 - s(I.SLAM + 0.2, I.SLAM + 0.5);
-  if (T < S.IN) return s(C.GO - 0.1, C.GO + 0.4) * (1 - 0.1 * s(A.OPEN, A.OPEN + 0.5) - 0.1 * s(Q.OPEN, Q.OPEN + 0.5) - 0.12 * s(M.OPEN, M.OPEN + 0.5) - 0.13 * s(P.OPEN, P.OPEN + 0.5) - 0.55 * s(G.OPEN, G.OPEN + 0.9));
+  if (T < S.IN) return s(C.GO - 0.1, C.GO + 0.4) * (1 - s(G.OPEN, G.OPEN + 0.9));
   return 0.8 * s(Z.IN - 0.05, Z.IN + 0.45) * (1 - s(Z.LAND, Z.LAND + 0.6));
 }
 /** The headline: [from, first line, second line, when the second line slides in, options]. steps = [[when, words]]: the second line changes. null clears the space. */
@@ -96,7 +96,7 @@ export const HEADS = () => [
   // STANDARD
   [I.SLAM - 0.08, null],
   [J("me1", 1, -0.05), "CHATRIYAN", "DESIGN FOR AI", C.DESIGN - 0.05, { steps: [[C.UX - 0.05, "ON UXPLAINED"]] }],
-  [J("q1", 0, -0.05), "5 POWERS", "GET YOU", J("q1", 5, -0.05)],
+  [J("q1", 0, -0.05), "5 POWERS", "THAT GET YOU", J("q1", 5, -0.05)],
   [J("l1", 0, -0.05), "LANGUAGE", "YOUR WORDS", J("l1", 2, -0.05)],
   [J("l2", 0, -0.05), "IT'S CRYING !", "TAP DRIPS", A.OUT[1] - 0.05],
   [J("i1", 0, -0.05), "INTENT", "WHAT YOU WANT", J("i1", 5, -0.05)],
@@ -105,7 +105,7 @@ export const HEADS = () => [
   [J("m2", 0, -0.05), "KITCHEN", "GOT IT", J("m2", 1, -0.05)],
   [J("s1", 0, -0.05), "MULTIMODAL", "SHOW IT", J("s1", 4, -0.05)],
   [J("s2", 0, -0.05), "A WASHER", "THE SMALL ONE", J("s2", 6, -0.05)],
-  [J("y1", 0, -0.05), "PERSONAL", "YOUTUBE'S", J("y1", 2, -0.05), { steps: [[J("y1", 8, -0.05), "10 MORE TAPS"]] }],
+  [J("y1", 0, -0.05), "PERSONAL", "YOUTUBE HAS IT", J("y1", 2, -0.05), { steps: [[J("y1", 8, -0.05), "10 MORE TAPS"]] }],
   [J("win", 0, -0.05), "4 TO 1", "NEW AI WINS", J("win", 5, -0.03)],
   [J("les", 0, -0.05), "WHAT MAY", "PEOPLE GIVE ?", J("les", 4, -0.05)],
   [J("les", 8, -0.05), "1 EXACT WORD", "OR ANYTHING ?", J("les", 11, -0.05)],

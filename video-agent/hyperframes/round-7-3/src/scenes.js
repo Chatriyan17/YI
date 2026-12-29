@@ -11,6 +11,6 @@ import { CUE } from "./script.js";
 const morning = (make) => (...a) => ({ ...make(...a), from: CUE.gate.OPEN - 0.1 }); // it waits out there while the gate opens
 export const SCENES = [
   kitchen, hook, intro, titles, powers,
-  morning(verdict({ won: [O.chatgpt], lost: [O.youtube, O.computer], before: [12, 11], after: [12, 12], x: 0, z: -120, apart: [1.5], k: 0.38 })),
+  morning(verdict({ won: [O.chatgpt], lost: [O.youtube, O.computer], before: [12, 11], after: [12, 12], x: 0, z: -120, apart: [1.5], away: [0.95, 2.25], k: 0.36 })),
   button([O.keyboard, O.chatgpt, O.robot, O.computer, O.youtube], { x: 74, z: -120 }),
 ];
